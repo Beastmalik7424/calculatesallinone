@@ -87,8 +87,14 @@ jobs:
           python -c "import os,pathlib; client=os.environ.get('ADSENSE_CLIENT','ca-pub-9453966537556063').strip(); expected='google.com, '+client.removeprefix('ca-')+', DIRECT, f08c47fec0942fa0'; assert pathlib.Path('public/ads.txt').read_text(encoding='utf-8').strip() == expected, 'ads.txt must match the configured publisher ID'"
           if grep -Eq 'Ø|Ù|Ã|âŒ|âˆ|Â©' public/ur/index.html; then echo 'Mojibake found in Urdu home page'; exit 1; fi
           if grep -Eq 'âŒ«|Ã·|Ã—|âˆ’' public/index.html; then echo 'Corrupted calculator symbols found'; exit 1; fi
-      - name: Verify sitemap coverage and internal links
+      - name: Verify sitemap coverage, locked baseline and internal links
         run: python tests/site-output-smoke.py
+      - name: Run PR #366 EMI, Zakat and AdSense acceptance contracts
+        run: |
+          node tests/emi-calculator-smoke.cjs
+          node tests/zakat-fiqh-methods.cjs
+          node tests/zakat-calculator-quality-smoke.cjs
+          python tests/adsense-site-policy.py
       - name: Audit the scoped SEO pages
         run: python3 tests/seo-seven-pages.py
       - name: Test Nu HTML validator failover handling
@@ -150,7 +156,9 @@ jobs:
           node tests/years-to-days-browser.cjs
           node tests/homepage-responsive-browser.cjs
           node tests/all-calculator-layout-browser.cjs
+          BASE_URL=http://127.0.0.1:4174 node tests/emi-viewport-audit.cjs
           node tests/tool-pages-contrast-browser.cjs
+          node tests/cookie-consent-browser.cjs
       # Protected Vercel previews are verified separately through the authenticated Vercel connector.
       - name: Test safe monetization configuration
         run: python tests/monetization-smoke.py
