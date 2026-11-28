@@ -146,6 +146,8 @@ check(re.search(r"""<script\b[^>]*src=["']https://pagead2\.googlesyndication\.co
 build_source = (Path("build.py")).read_text(encoding="utf-8")
 check("ADSENSE_CMP_VERIFIED" in build_source,
       "AdSense must remain disabled until a verified CMP gate is configured.")
+check("ADSENSE_CMP_INTEGRATION_ACTIVE = False" in build_source,
+      "AdSense must remain code-level disabled until a certified CMP/TCF runtime is integrated.")
 check('src="/assets/cookie-consent.js' not in all_html,
       "a non-certified home-grown consent script must not be shipped on generated pages.")
 check(not (Path("static") / "cookie-consent.js").exists(),
