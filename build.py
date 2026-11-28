@@ -1738,9 +1738,9 @@ def head(title, desc, path, schema, lang="en", noindex=False, alternates=None):
             alt += '<link rel="alternate" hreflang="' + code + '" href="' + SITE_URL + href + '">\n'
     ads = ""
     ads_config = ""
-    # Ownership verification is safe while ads are disabled. Never emit the
-    # ad-serving script in the initial HTML; the consent component loads it only
-    # after an accepted choice and the independently verified CMP gate.
+    # Ownership verification is safe while ads are disabled. Do not emit
+    # ad-serving configuration or a home-grown consent signal. Ad serving must
+    # remain disabled until a real Google-certified CMP/TCF integration exists.
     verification = ""
     if ADSENSE_CLIENT:
         verification = '<meta name="google-adsense-account" content="' + html.escape(ADSENSE_CLIENT, quote=True) + '">\n'
@@ -1879,7 +1879,6 @@ def shell(main_html, lang="en", current_path=None):
         '</div></footer>\n'
         + '<script src="/assets/zakat-calculator.js?v=' + ZAKAT_JS_ASSET_VERSION + '" defer></script>\n'
         + '<script src="/assets/app.js?v=' + APP_JS_ASSET_VERSION + '" defer></script>\n'
-        + '<script src="/assets/cookie-consent.js?v=20261128" defer></script>\n'
         + '</body>\n</html>\n'
     )
 
@@ -3071,8 +3070,8 @@ def main():
             "<strong>No accounts or first-party analytics.</strong> CalculatesAll does not offer user accounts, does not currently run its own analytics and does not sell personal information. Like most websites, our hosting provider (Vercel) may process standard server request logs, including IP address, browser type, requested page and request time, to deliver and secure the site.",
             "<strong>Advertising and cookies.</strong> No Google AdSense ad units are currently displayed on CalculatesAll, and the site does not currently load the AdSense ad-serving script. Ads may be introduced after Google approval and configuration. This policy governs Google AdSense and DoubleClick advertising if and when ads are enabled. Google and other third-party vendors use advertising cookies to serve and measure ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve personalized or non-personalized ads, manage frequency and protect advertising. DoubleClick and other Google advertising services may set or read cookies on your browser. Google and its partners may also use web beacons, IP addresses and device identifiers for advertising measurement and security. Read <a class='underline text-sky-800 dark:text-sky-300' href='https://policies.google.com/technologies/partner-sites' target='_blank' rel='noopener noreferrer'>how Google uses information from sites that use its services</a> and the <a class='underline text-sky-800 dark:text-sky-300' href='https://policies.google.com/technologies/ads' target='_blank' rel='noopener noreferrer'>Google advertising technologies page</a>.",
             "<strong>Your choices.</strong> You can opt out of personalised advertising by visiting <a class='underline text-sky-800 dark:text-sky-300' href='https://www.google.com/settings/ads' target='_blank' rel='noopener noreferrer'>Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a class='underline text-sky-800 dark:text-sky-300' href='https://www.aboutads.info' target='_blank' rel='noopener noreferrer'>www.aboutads.info</a>. Opting out stops personalised ads; you may still see non-personalised ads. You can also block or delete cookies in your browser settings.",
-            "<strong>Cookie preference.</strong> The Accept/Reject banner stores your optional advertising choice in this browser's localStorage under the key cookie_consent, with the value accepted or rejected. This is a browser-specific preference, not an account record. You can clear it by deleting this site's local data in your browser settings.",
-            "<strong>Visitors in the EEA, UK and Switzerland.</strong> No consent management platform is currently active on this website. The first-party Accept/Reject banner records a local preference but is not a Google-certified CMP or an IAB Transparency and Consent Framework (TCF) integration. Before personalised advertising is enabled for visitors in the EEA, UK or Switzerland, the site will use a Google-certified CMP integrated with the IAB Transparency and Consent Framework (TCF) and provide the required consent choices.",
+            "<strong>Advertising consent status.</strong> Advertising is disabled, no advertising consent banner is active, and the site does not store an advertising-consent preference. The theme and Tasbih settings described above are separate site features, not advertising consent. If advertising is introduced, a Google-certified consent management platform (CMP) integrated with the IAB Transparency and Consent Framework (TCF) will be configured and tested before ad requests are enabled.",
+            "<strong>Visitors in the EEA, UK and Switzerland.</strong> No advertising is served and no consent management platform is currently active. A simple site notice is not a substitute for a certified CMP. Before ad requests are enabled in regions where Google requires it, the site must use a Google-certified CMP integrated with the IAB Transparency and Consent Framework (TCF), including the current TCF requirements for consent strings, and verify that the CMP's consent signals are respected by the ad-serving integration.",
             "<strong>Children.</strong> CalculatesAll is a general-audience website. It is not directed at children under 13 and we do not knowingly collect personal information from children.",
             "<strong>Effective date:</strong> 28 November 2026 (November 28, 2026).",
             "<strong>External links.</strong> Some pages link to official sources such as the World Health Organization or NIST. Those websites have their own privacy policies.",
