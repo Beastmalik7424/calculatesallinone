@@ -116,6 +116,15 @@ function throws(fn) {
   try { fn(); return false; } catch { return true; }
 }
 
+test("1,000,000 at 12% over 60 months gives a 22,244.45 monthly EMI", () =>
+  Engine.emiCents(100000000, 12, 60) === 2224445);
+test("0% annual interest uses principal divided by 60 months", () =>
+  Engine.emiCents(100000000, 0, 60) === 1666667);
+test("EMI form validation rejects zero, negative, empty, non-numeric and 1e12 principal inputs", () =>
+  ["0", "-1", "", "abc", "1e12", "1000000000000"].every(value =>
+    !Engine.validateInputs(value, "12", "60").ok));
+test("EMI form validation accepts a positive fractional principal and zero annual rate", () =>
+  Engine.validateInputs("1.5", "0", "60").ok);
 test("amount parser accepts grouped decimals exactly", () =>
   Engine.parseAmount("1,000,000.50", { min: 1, max: 1000000000 }).value === 100000050);
 test("amount parser rejects negative, blank, exponent, malformed commas, excess decimals and injection", () =>
