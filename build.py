@@ -21,6 +21,10 @@ ADSENSE_SLOT = os.environ.get("ADSENSE_SLOT", "").strip()
 ADSENSE_CONSENT_READY = os.environ.get("ADSENSE_CONSENT_READY", "").strip().lower() == "true"
 # Set only after a Google-certified CMP/TCF integration has been independently verified.
 ADSENSE_CMP_VERIFIED = os.environ.get("ADSENSE_CMP_VERIFIED", "").strip().lower() == "true"
+# No certified CMP/TCF runtime is currently integrated into the site. Keep this
+# code-level gate false until the real CMP is installed and its consent signals
+# are wired to the ad request path; environment flags alone cannot activate ads.
+ADSENSE_CMP_INTEGRATION_ACTIVE = False
 if ADSENSE_SLOT and not ADSENSE_SLOT.isdigit():
     raise SystemExit("ADSENSE_SLOT must contain digits only, using the slot ID from your AdSense ad unit")
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "malikadeelbhatti@gmail.com").strip()
@@ -1511,7 +1515,8 @@ def write_review_sheet():
 def ad_slot():
     # Fail closed until valid IDs and account-side consent setup are confirmed.
     # ADSENSE_CONSENT_READY is a manual deployment safeguard, not CMP verification.
-    if not ADSENSE_CLIENT or not ADSENSE_SLOT or not ADSENSE_CONSENT_READY or not ADSENSE_CMP_VERIFIED:
+    if (not ADSENSE_CLIENT or not ADSENSE_SLOT or not ADSENSE_CONSENT_READY or
+            not ADSENSE_CMP_VERIFIED or not ADSENSE_CMP_INTEGRATION_ACTIVE):
         return ""
     return ('<div class="my-10 min-h-[100px]" aria-label="Advertisement">'
             '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ADSENSE_CLIENT + '" '
