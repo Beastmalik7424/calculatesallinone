@@ -148,6 +148,10 @@ check("ADSENSE_CMP_VERIFIED" in build_source,
       "AdSense must remain disabled until a verified CMP gate is configured.")
 check('src="/assets/cookie-consent.js' not in all_html,
       "a non-certified home-grown consent script must not be shipped on generated pages.")
+check(not (Path("static") / "cookie-consent.js").exists(),
+      "the non-certified home-grown consent source must be removed.")
+check("ca-adsense-client" not in all_html and "ca-adsense-consent-ready" not in all_html,
+      "unconnected ad-loader configuration must not be emitted into page HTML.")
 check("No advertising consent banner is active" in privacy_text,
       "/privacy/ must not present a custom accept/reject notice as legal advertising consent.")
 check("does not store an advertising-consent preference" in privacy_text,
