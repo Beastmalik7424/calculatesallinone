@@ -1608,7 +1608,11 @@ _tracked_input_css = subprocess.check_output(["git", "show", "HEAD:styles/input.
 assert _git_blob_sha(_tracked_input_css) == "3e9e0671373512c19c24af12b062712f2f6cd6b0", "Locked Tailwind input CSS changed."
 _tracked_tailwind_config = subprocess.check_output(["git", "show", "HEAD:tailwind.config.js"], text=True)
 assert _git_blob_sha(_tracked_tailwind_config) == "1cc7ac939a68b9a6168d5a8d87e44d568d5aeefa", "Tailwind CSS generation configuration changed."
-assert _git_blob_sha((_repo / "vercel.json").read_text(encoding="utf-8")) == "3033a3dc2113a6b479d125e5ee4c0a0b34067196", "Existing Vercel routes/redirects or deployment configuration changed."
+# Vercel CLI may normalize or rewrite the working-tree config during its build.
+# Compare the committed source, as the locked CSS checks above do, so the
+# deployment tool cannot create a false-positive baseline failure.
+_tracked_vercel_config = subprocess.check_output(["git", "show", "HEAD:vercel.json"], text=True)
+assert _git_blob_sha(_tracked_vercel_config) == "3033a3dc2113a6b479d125e5ee4c0a0b34067196", "Committed Vercel routes/redirects or deployment configuration changed."
 _emi_style = re.search(r"<style\b[^>]*>[\s\S]*?</style>", _emi_source, re.I)
 assert _emi_style and _git_blob_sha(_emi_style.group(0)) == "313fa77c1f120bc2c6d205d6df7cac1bdeb7f360", "Locked inline EMI calculator CSS changed."
 _emi_form = re.search(r'<form id="loan-form"[^>]*>[\s\S]*?</form>', _emi_source, re.I)
