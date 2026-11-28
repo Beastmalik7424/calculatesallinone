@@ -689,12 +689,13 @@ for required_text in (
     "Google and other third-party vendors use advertising cookies to serve and measure ads based on a user's prior visits to this website or other websites",
     "Google's use of advertising cookies enables it and its partners to serve personalized or non-personalized ads",
     "DoubleClick",
-    "cookie_consent",
+    "No advertising consent banner is active",
+    "does not store an advertising-consent preference",
     "November 28, 2026",
     "https://policies.google.com/technologies/partner-sites",
     "https://www.google.com/settings/ads",
     "https://www.aboutads.info",
-    "No consent management platform is currently active",
+    "No advertising is served and no consent management platform is currently active",
     "web beacons", "IP addresses",
 ):
     assert required_text in privacy_html, "Privacy page missing required AdSense disclosure: " + required_text
