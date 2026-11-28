@@ -61,7 +61,7 @@ check("No Google AdSense ad units are currently displayed" in privacy_text,
       "/privacy/ must distinguish the current no-ad state from future advertising.")
 check("does not currently load the AdSense ad-serving script" in privacy_text,
       "/privacy/ must accurately describe the current inactive ad-code state.")
-check("No consent management platform is currently active" in privacy_text,
+check("No advertising is served and no consent management platform is currently active" in privacy_text,
       "/privacy/ must not imply a CMP is already operating when no CMP is configured.")
 check("Google-certified CMP integrated with the IAB Transparency and Consent Framework (TCF)" in privacy_text,
       "/privacy/ must state the certified-CMP/TCF prerequisite before regional personalized ads are enabled.")
