@@ -117,6 +117,10 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
     await tap.click();
     assert.equal(await count.innerText(), "1", "custom target 10,000 must be accepted");
 
+    await custom.fill("1");
+    await tap.click();
+    assert.equal(await count.innerText(), "2", "custom target 1 must be accepted as the lower boundary");
+
     tasbih.once("dialog", dialog => dialog.accept());
     await reset.click();
     assert.equal(await count.innerText(), "0", "Reset must clear the current count");
