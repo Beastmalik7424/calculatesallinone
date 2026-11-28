@@ -158,7 +158,7 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
       await auditPage.close();
     }
 
-    console.log("PASS: consent unset/accepted/rejected persistence, ad-script gating, Tasbih presets, custom targets, Undo, Reset and keyboard single-fire.");
+    console.log("PASS: no uncertified consent UI or ad-loader, calculator action remains unobstructed, and Tasbih presets, custom targets, Undo, Reset and keyboard single-fire.");
   } finally {
     await browser.close();
   }
