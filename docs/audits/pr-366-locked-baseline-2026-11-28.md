@@ -43,7 +43,7 @@ The PR base is `main` at `e3f548ad4670fbfae8372b12319d887c088b0ace`. Compared wi
 - **Content-Security-Policy:** removes `https://news.google.com` from the `script-src` allowlist. No other CSP directive or origin changes.
 - **Asset Cache-Control:** changes the `/assets/(.*)` response header from `public, max-age=3600` to `public, max-age=86400`.
 
-The eight other security headers in the catch-all header rule are unchanged. The complete `routes` array is unchanged: all 11 route patterns, redirect destinations and 301/308 status codes match the PR base. Neither version defines a `rewrites` array, so no rewrite rule was added, removed or changed. The PR-head `vercel.json` blob hash is `3033a3dc2113a6b479d125e5ee4c0a0b34067196`, identical to the separately locked baseline commit; it is the comparison with `main`, not the locked baseline, that contains the two changes above.
+The seven other security headers in the catch-all header rule are unchanged. The complete `routes` array is unchanged: all 11 route patterns, redirect destinations and 301/308 status codes match the PR base. Neither version defines a `rewrites` array, so no rewrite rule was added, removed or changed. The PR-head `vercel.json` blob hash is `3033a3dc2113a6b479d125e5ee4c0a0b34067196`, identical to the separately locked baseline commit; it is the comparison with `main`, not the locked baseline, that contains the two changes above.
 
 ## Verification scope
 
