@@ -26,35 +26,28 @@ try:
         build.ADSENSE_SLOT = "1234567890"
         build.ADSENSE_CONSENT_READY = True
         build.ADSENSE_CMP_VERIFIED = True
-        slot = build.ad_slot()
-        assert 'data-ad-client="ca-pub-1234567890123456"' in slot
-        assert 'data-ad-slot="1234567890"' in slot
+        assert build.ADSENSE_CMP_INTEGRATION_ACTIVE is False
+        assert build.ad_slot() == "", "Ad slots must remain disabled until a real certified CMP/TCF runtime is integrated"
         page_head = build.head("Test", "Description", "/", [], lang="en")
-        assert "adsbygoogle.js" not in page_head, "The ad library must never be emitted before browser consent."
-        assert '<meta name="ca-adsense-client" content="ca-pub-1234567890123456">' in page_head
-        assert '<meta name="ca-adsense-slot" content="1234567890">' in page_head
-        assert '<meta name="ca-adsense-consent-ready" content="true">' in page_head
+        assert "adsbygoogle.js" not in page_head, "The ad library must not be emitted before a real CMP integration."
+        assert "ca-adsense-client" not in page_head
+        assert "ca-adsense-slot" not in page_head
+        assert "ca-adsense-consent-ready" not in page_head
+        assert '<meta name="google-adsense-account" content="ca-pub-1234567890123456">' in page_head
 
+        # Environment variables alone must not activate ads without the code-level CMP integration.
+        build.ADSENSE_CMP_INTEGRATION_ACTIVE = False
+        assert build.ad_slot() == ""
         build.ADSENSE_SLOT = ""
         assert build.ad_slot() == "", "Ads must stay disabled when no real ad-unit slot is configured"
-        page_head_without_slot = build.head("Test", "Description", "/", [], lang="en")
-        assert "adsbygoogle.js" not in page_head_without_slot, "Do not download AdSense JavaScript when no ad slot is configured"
-        assert '<meta name="google-adsense-account" content="ca-pub-1234567890123456">' in page_head_without_slot, "Use the lightweight AdSense meta-tag ownership verification method"
-
-        # Even with valid IDs, ad code stays disabled until account-side consent setup is confirmed.
         build.ADSENSE_SLOT = "1234567890"
         build.ADSENSE_CONSENT_READY = False
-        assert build.ad_slot() == "", "Ad slots must stay disabled until consent readiness is confirmed"
-        page_head_without_consent = build.head("Test", "Description", "/", [], lang="en")
-        assert "adsbygoogle.js" not in page_head_without_consent, "Do not emit AdSense JavaScript before consent readiness is confirmed"
-        assert '<meta name="google-adsense-account" content="ca-pub-1234567890123456">' in page_head_without_consent, "Ownership verification must remain available without the ad library"
-        assert build.ad_slot() == "", "Ad slots must stay disabled until consent readiness is confirmed"
-
+        assert build.ad_slot() == "", "Ads must stay disabled until account-side consent setup is confirmed"
         build.ADSENSE_CONSENT_READY = True
         build.ADSENSE_CMP_VERIFIED = False
-        assert build.ad_slot() == "", "Ad slots must stay disabled until a certified CMP is verified"
+        assert build.ad_slot() == "", "Ads must stay disabled until the CMP verification gate is confirmed"
         page_head_without_cmp = build.head("Test", "Description", "/", [], lang="en")
-        assert "ca-adsense-client" not in page_head_without_cmp, "Ad configuration must remain absent until CMP verification"
+        assert "ca-adsense-client" not in page_head_without_cmp
 
         # Reject malformed, shortened, overlong, or incorrectly prefixed publisher IDs.
         for invalid_client in ("ca-pub-123", "ca-pub-" + "1" * 17, "pub-" + "1" * 16):
