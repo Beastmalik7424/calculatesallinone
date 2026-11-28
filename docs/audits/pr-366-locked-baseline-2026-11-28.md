@@ -10,6 +10,8 @@
 | Locked source | Baseline blob SHA-1 | Audited branch result |
 |---|---|---|
 | `static/site.css` | `38e0cf0d66aba5e12158ef7df3c20b9c99eb6a18` | Identical |
+| `styles/input.css` | `3e9e0671373512c19c24af12b062712f2f6cd6b0` | Identical |
+| `tailwind.config.js` (CSS generation config) | `1cc7ac939a68b9a6168d5a8d87e44d568d5aeefa` | Identical |
 | EMI inline `<style>` block in `emi-calculator.html` | `313fa77c1f120bc2c6d205d6df7cac1bdeb7f360` | Identical |
 | EMI `#loan-form` markup | `dff94086048c64abcb643c2d32654b578a4c95b6` | Identical |
 | Tasbih `ui` source fragment containing `#t-count` | `be61d415a0ad7fb5d5c2a0515f3fdb2cb03b3301` | Identical |
