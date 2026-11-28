@@ -8,6 +8,61 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
 (async () => {
   const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
   try {
+    // Inject consent after first paint and prove it does not move calculator geometry.
+    const shiftPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await shiftPage.route(base + "/years-to-days-calculator/", async route => {
+      const response = await route.fetch();
+      const html = await response.text();
+      assert.match(html, /cookie-consent\.js/, "the Years-to-Days page must include the consent source");
+      const withoutConsent = html.replace(
+        /<script\b[^>]*src=["'][^"']*cookie-consent\.js[^"']*["'][^>]*>\s*<\/script>/i,
+        ""
+      );
+      await route.fulfill({ response, body: withoutConsent });
+    });
+    await shiftPage.goto(base + "/years-to-days-calculator/", { waitUntil: "load", timeout: 30000 });
+    const geometry = () => shiftPage.evaluate(() => Object.fromEntries(
+      ["main h1", "#yd-value", "#yd-submit"].map(selector => {
+        const rect = document.querySelector(selector).getBoundingClientRect();
+        return [selector, [rect.x, rect.y, rect.width, rect.height]];
+      })
+    ));
+    const beforeConsent = await geometry();
+    await shiftPage.addScriptTag({ url: base + "/assets/cookie-consent.js" });
+    await shiftPage.locator("#ca-cookie-consent").waitFor({ state: "visible" });
+    const afterConsent = await geometry();
+    for (const selector of Object.keys(beforeConsent)) {
+      for (let i = 0; i < 4; i++) {
+        assert.ok(Math.abs(beforeConsent[selector][i] - afterConsent[selector][i]) < 0.5,
+          "consent banner must not shift " + selector + " geometry");
+      }
+    }
+    await shiftPage.close();
+
+    // Browser storage denial must be handled without breaking the banner or calculator page.
+    const blockedStorage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const blockedErrors = [];
+    blockedStorage.on("pageerror", error => blockedErrors.push(error.message));
+    await blockedStorage.addInitScript(() => {
+      const get = Storage.prototype.getItem;
+      const set = Storage.prototype.setItem;
+      Storage.prototype.getItem = function (key) {
+        if (key === "cookie_consent") throw new Error("storage blocked");
+        return get.call(this, key);
+      };
+      Storage.prototype.setItem = function (key, value) {
+        if (key === "cookie_consent") throw new Error("storage blocked");
+        return set.call(this, key, value);
+      };
+    });
+    await blockedStorage.goto(base + "/years-to-days-calculator/", { waitUntil: "load", timeout: 30000 });
+    await blockedStorage.locator("#ca-cookie-consent").waitFor({ state: "visible" });
+    await blockedStorage.locator("#ca-cookie-reject").click();
+    assert.equal(await blockedStorage.locator("#ca-cookie-consent").count(), 0,
+      "the consent banner must remain usable when localStorage throws");
+    assert.deepEqual(blockedErrors, [], "blocked localStorage must not produce uncaught page errors");
+    await blockedStorage.close();
+
     const page = await browser.newPage({ viewport: { width: 320, height: 568 } });
     let adRequests = 0;
     await page.route(base + "/years-to-days-calculator/**", async route => {
@@ -137,6 +192,52 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
     assert.equal(await count.innerText(), "3", "Space on the count button must not double-fire");
     await tasbih.keyboard.press("Enter");
     assert.equal(await count.innerText(), "4", "Enter on the count button must not double-fire");
+
+    // Exercise completion, not only selection, for every published preset.
+    for (const preset of ["99", "100"]) {
+      await target.selectOption(preset);
+      for (let i = 0; i < Number(preset); i++) await tap.click();
+      assert.equal(await count.innerText(), preset, preset + " taps must complete the matching preset");
+      assert.match(await tasbih.locator("#t-progress").innerText(), new RegExp(preset + " of " + preset));
+      tasbih.once("dialog", dialog => dialog.accept());
+      await reset.click();
+      assert.equal(await count.innerText(), "0", "Reset after preset " + preset + " must clear the count");
+    }
+
+    // Check every requested page over HTTP and validate the four core pages' schemas against page text.
+    for (const path of [
+      "/emi-calculator/", "/tasbih-counter/", "/years-to-days-calculator/", "/zakat-calculator/",
+      "/privacy/", "/terms/", "/about/", "/contact/"
+    ]) {
+      const auditPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      const response = await auditPage.goto(base + path, { waitUntil: "load", timeout: 30000 });
+      assert.equal(response && response.status(), 200, path + " must return HTTP 200");
+      assert.equal(await auditPage.locator("h1").count(), 1, path + " must contain exactly one H1");
+      const footer = auditPage.locator("footer");
+      for (const required of ["/privacy/", "/terms/", "/about/", "/contact/"]) {
+        assert.ok(await footer.locator('a[href="' + required + '"]').count(),
+          path + " footer must link to " + required);
+      }
+      if (["/emi-calculator/", "/tasbih-counter/", "/years-to-days-calculator/", "/zakat-calculator/"].includes(path)) {
+        const schemas = await auditPage.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
+          nodes.flatMap(node => {
+            const parsed = JSON.parse(node.textContent);
+            return Array.isArray(parsed) ? parsed : [parsed];
+          })
+        );
+        const apps = schemas.filter(node => node["@type"] === "WebApplication");
+        const faqs = schemas.filter(node => node["@type"] === "FAQPage");
+        assert.equal(apps.length, 1, path + " must publish exactly one WebApplication schema");
+        assert.equal(faqs.length, 1, path + " must publish exactly one FAQPage schema");
+        const bodyText = await auditPage.locator("body").evaluate(node => node.textContent.replace(/\s+/g, " "));
+        for (const question of faqs[0].mainEntity) {
+          assert.ok(bodyText.includes(question.name), path + " must visibly include FAQ: " + question.name);
+          assert.ok(bodyText.includes(question.acceptedAnswer.text),
+            path + " FAQ answer must match visible content: " + question.name);
+        }
+      }
+      await auditPage.close();
+    }
 
     console.log("PASS: consent unset/accepted/rejected persistence, ad-script gating, Tasbih presets, custom targets, Undo, Reset and keyboard single-fire.");
   } finally {
