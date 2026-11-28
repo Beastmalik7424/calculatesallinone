@@ -1590,3 +1590,47 @@ assert "Choose a target of 33, 100 or 1000, or choose unlimited" not in worship_
 # Pakistan EMI guidance must distinguish the SBP policy rate from a lender's quoted rate.
 assert "The SBP policy rate is not the same as a lender's quoted loan markup or a KIBOR-linked rate" in emi_html, "EMI guidance must distinguish the central-bank policy rate from the lender's actual borrowing rate"
 assert 'href="https://www.sbp.org.pk/our-operations/monetary-policy"' in emi_html, "EMI guidance must link to the official State Bank of Pakistan monetary-policy source"
+
+
+# PR #366 locked baseline: CSS, calculator UI geometry and URL inventory.
+# Values are Git blob SHA-1s captured from exact base commit bed42dbb446742d5dc241da2e4de7d3b843e18a9.
+def _git_blob_sha(text):
+    data = text.encode("utf-8")
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+
+_repo = Path(".")
+_build_source = (_repo / "build.py").read_text(encoding="utf-8")
+_emi_source = (_repo / "emi-calculator.html").read_text(encoding="utf-8")
+assert _git_blob_sha((_repo / "static/site.css").read_text(encoding="utf-8")) == "38e0cf0d66aba5e12158ef7df3c20b9c99eb6a18", "Locked shared CSS changed."
+assert _git_blob_sha((_repo / "vercel.json").read_text(encoding="utf-8")) == "3033a3dc2113a6b479d125e5ee4c0a0b34067196", "Existing Vercel routes/redirects or deployment configuration changed."
+_emi_style = re.search(r"<style\b[^>]*>[\s\S]*?</style>", _emi_source, re.I)
+assert _emi_style and _git_blob_sha(_emi_style.group(0)) == "313fa77c1f120bc2c6d205d6df7cac1bdeb7f360", "Locked inline EMI calculator CSS changed."
+_emi_form = re.search(r'<form id="loan-form"[^>]*>[\s\S]*?</form>', _emi_source, re.I)
+assert _emi_form and _git_blob_sha(_emi_form.group(0)) == "dff94086048c64abcb643c2d32654b578a4c95b6", "Locked EMI calculator form markup/positioning changed."
+
+def _ui_fragment(marker):
+    pos = _build_source.index(marker)
+    start = _build_source.rfind('"ui":', 0, pos)
+    end = _build_source.index('"guide":', pos)
+    assert start >= 0 and end > pos, "Unable to isolate locked calculator UI source for " + marker
+    return _build_source[start:end]
+
+for _marker, _expected in (
+    ('id="t-count"', "be61d415a0ad7fb5d5c2a0515f3fdb2cb03b3301"),
+    ('id="yd-submit"', "62ebae0620e8c92fe97fc4d6e412f59b689673ef"),
+    ('id="zakat-submit"', "1737b2d1c944fd99d6bb865ce8b94d2af2089774"),
+):
+    assert _git_blob_sha(_ui_fragment(_marker)) == _expected, "Locked calculator UI markup/positioning changed: " + _marker
+
+_tools_block = _build_source.split("TOOLS = [", 1)[1].split("CATEGORIES = [", 1)[0]
+_categories_block = _build_source.split("CATEGORIES = [", 1)[1].split("URDU = {", 1)[0]
+_static_block = _build_source.split("static_pages = [", 1)[1].split("    for path, title", 1)[0]
+_tool_slugs = re.findall(r'"slug"\s*:\s*"([^"]+)"', _tools_block)
+_category_slugs = re.findall(r'"slug"\s*:\s*"([^"]+)"', _categories_block)
+_static_paths = re.findall(r'\(\s*"(\/[^"]+\/)"', _static_block)
+assert _tool_slugs == ["zakat-calculator", "bmi-calculator", "profit-loss-calculator", "discount-calculator", "age-calculator", "unit-converter", "standard-calculator", "tasbih-counter", "stopwatch"], "Existing calculator URL inventory changed."
+assert _category_slugs == ["money", "health", "time", "math", "worship"], "Existing category URL inventory changed."
+assert _static_paths == ["/about/", "/privacy/", "/methodology/", "/editorial-policy/", "/terms/", "/affiliate-disclosure/", "/contact/"], "Existing static-page URL inventory changed."
+assert _git_blob_sha((_repo / "extra_calculator_pages.py").read_text(encoding="utf-8")) == "96def97450e9a77e46b853fa07b4c77aba8f65c5", "Additional calculator URL generator changed."
+assert _git_blob_sha((_repo / "hub_page.py").read_text(encoding="utf-8")) == "73b734e6c58eee2c50d55b46bb918692d1dae4b9", "Hub URL generator changed."
+print("PASS: PR #366 baseline locks preserve shared/inline CSS, all four calculator UI fragments, Vercel redirects and existing URL inventories.")
