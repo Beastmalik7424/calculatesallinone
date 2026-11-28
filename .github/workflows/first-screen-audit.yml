@@ -69,7 +69,7 @@ jobs:
         run: npm run build
       - name: Verify locked Playwright version
         run: |
-          node -e 'const v=require("playwright/package.json").version; if(v!=="1.64.1") throw new Error("Expected locked Playwright 1.64.1, got "+v); console.log("Locked Playwright version:",v);'
+          node -e 'const v=require("playwright/package.json").version; if(v!=="1.65.1") throw new Error("Expected locked Playwright 1.65.1, got "+v); console.log("Locked Playwright version:",v);'
       - name: Start local browser-test servers
         run: |
           python3 -m http.server 8123 --directory public >/tmp/site-server.log 2>&1 &

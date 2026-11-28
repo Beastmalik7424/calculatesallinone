@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "npm ci && npm run build",
+  "buildCommand": "npm run build",
   "outputDirectory": "public",
   "cleanUrls": false,
   "headers": [
@@ -9,7 +9,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-le9Uh/C89+syw6sAq1UMBp1jlOUPd1tL7j9rZIgeqa0=' 'sha256-a0vlo9RqrJ2aMGlVgE7YLcLmmIYIpLV8fht58LgyoR4=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://adservice.google.com https://*.doubleclick.net https://www.googletagservices.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://fazier.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://*.google.com https://*.gstatic.com https://ep1.adtrafficquality.google https://*.adtrafficquality.google; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-le9Uh/C89+syw6sAq1UMBp1jlOUPd1tL7j9rZIgeqa0=' 'sha256-a0vlo9RqrJ2aMGlVgE7YLcLmmIYIpLV8fht58LgyoR4=' 'sha256-215x/lKjZjuApt4d3heEJwq59EqLPSs1ZVPYvnkceew=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://adservice.google.com https://*.doubleclick.net https://www.googletagservices.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://fazier.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://*.google.com https://*.gstatic.com https://ep1.adtrafficquality.google https://*.adtrafficquality.google; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         },
         {
           "key": "X-Content-Type-Options",
@@ -34,10 +34,54 @@
         {
           "key": "Cross-Origin-Opener-Policy",
           "value": "same-origin"
-        },
+        }
+      ]
+    },
+    {
+      "source": "/assets/site.css",
+      "has": [
         {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://calculateallinone.vercel.app"
+          "type": "query",
+          "key": "v",
+          "value": "[a-f0-9]{16}"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/app.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": "[a-f0-9]{16}"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/zakat-calculator.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": "[a-f0-9]{16}"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -47,6 +91,12 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "v"
         }
       ]
     }
@@ -129,5 +179,7 @@
       },
       "status": 308
     }
-  ]
+  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci"
 }

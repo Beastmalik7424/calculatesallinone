@@ -30,6 +30,17 @@ assert.ok(html.includes('name="twitter:description" content="Calculate monthly E
 assert.match(html, /The loan amount alone is not enough to calculate EMI; enter the annual rate and repayment term too\./, "EMI 5-lakh FAQ must not invent an installment without a rate and term");
 assert.ok(html.includes("Pakistan loan EMI calculator") && html.includes("monthly instalment"), "EMI guide must use relevant Pakistan loan and monthly instalment search language");
 assert.ok(html.includes("reducing-balance") && html.includes("flat-rate markup"), "EMI guide must distinguish reducing-balance EMI from flat-rate markup");
+const shareLinkStart = html.indexOf("function shareLink(){");
+const readParamsStart = html.indexOf("function readParams(){");
+const selectTabStart = html.indexOf("function selectTab(");
+assert.ok(shareLinkStart >= 0 && readParamsStart > shareLinkStart, "EMI page must keep a testable share-link handler");
+const shareLinkSource = html.slice(shareLinkStart, readParamsStart);
+assert.ok(shareLinkSource.includes("location.pathname+'#'+params.toString()"), "Share links must put loan values in the URL fragment, not the request query");
+assert.ok(!shareLinkSource.includes("location.pathname+'?'+params.toString()"), "New share links must not expose loan values in the HTTP query string");
+assert.ok(selectTabStart > readParamsStart, "EMI page must keep a testable shared-link reader");
+const readParamsSource = html.slice(readParamsStart, selectTabStart);
+assert.ok(readParamsSource.includes("location.hash?location.hash.slice(1):location.search"), "EMI page must read fragment links and preserve legacy query links");
+assert.ok(shareLinkSource.includes("Anyone with the link can view those settings."), "Share action must disclose which loan settings are exposed to recipients");
 const schemaBlocks = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
   .map(([, raw]) => JSON.parse(raw));
 const schemas = schemaBlocks.flatMap(schema => Array.isArray(schema) ? schema : [schema]);
