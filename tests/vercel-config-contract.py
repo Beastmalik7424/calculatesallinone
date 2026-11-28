@@ -51,7 +51,7 @@ missing_v = [item for item in generic_assets[0].get("missing", [])
 assert len(missing_v) == 1, "Fallback asset caching must exclude URLs carrying a version query"
 generic_values = [h["value"] for h in generic_assets[0].get("headers", [])
                   if h.get("key", "").lower() == "cache-control"]
-assert generic_values == ["public, max-age=3600"]
+assert generic_values == ["public, max-age=86400"]
 
 build_source = (ROOT / "build.py").read_text(encoding="utf-8")
 for marker in (
