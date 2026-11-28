@@ -8,128 +8,42 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
 (async () => {
   const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
   try {
-    // Inject consent after first paint and prove it does not move calculator geometry.
-    const shiftPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    await shiftPage.route(base + "/years-to-days-calculator/", async route => {
-      const response = await route.fetch();
-      const html = await response.text();
-      assert.match(html, /cookie-consent\.js/, "the Years-to-Days page must include the consent source");
-      const withoutConsent = html.replace(
-        /<script\b[^>]*src=["'][^"']*cookie-consent\.js[^"']*["'][^>]*>\s*<\/script>/i,
-        ""
-      );
-      await route.fulfill({ response, body: withoutConsent });
-    });
-    await shiftPage.goto(base + "/years-to-days-calculator/", { waitUntil: "load", timeout: 30000 });
-    const geometry = () => shiftPage.evaluate(() => Object.fromEntries(
-      ["main h1", "#yd-value", "#yd-submit"].map(selector => {
-        const rect = document.querySelector(selector).getBoundingClientRect();
-        return [selector, [rect.x, rect.y, rect.width, rect.height]];
-      })
-    ));
-    const beforeConsent = await geometry();
-    await shiftPage.addScriptTag({ url: base + "/assets/cookie-consent.js" });
-    await shiftPage.locator("#ca-cookie-consent").waitFor({ state: "visible" });
-    const afterConsent = await geometry();
-    for (const selector of Object.keys(beforeConsent)) {
-      for (let i = 0; i < 4; i++) {
-        assert.ok(Math.abs(beforeConsent[selector][i] - afterConsent[selector][i]) < 0.5,
-          "consent banner must not shift " + selector + " geometry");
-      }
-    }
-    await shiftPage.close();
-
-    // Browser storage denial must be handled without breaking the banner or calculator page.
-    const blockedStorage = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    const blockedErrors = [];
-    blockedStorage.on("pageerror", error => blockedErrors.push(error.message));
-    await blockedStorage.addInitScript(() => {
-      const get = Storage.prototype.getItem;
-      const set = Storage.prototype.setItem;
-      Storage.prototype.getItem = function (key) {
-        if (key === "cookie_consent") throw new Error("storage blocked");
-        return get.call(this, key);
-      };
-      Storage.prototype.setItem = function (key, value) {
-        if (key === "cookie_consent") throw new Error("storage blocked");
-        return set.call(this, key, value);
-      };
-    });
-    await blockedStorage.goto(base + "/years-to-days-calculator/", { waitUntil: "load", timeout: 30000 });
-    await blockedStorage.locator("#ca-cookie-consent").waitFor({ state: "visible" });
-    await blockedStorage.locator("#ca-cookie-reject").click();
-    assert.equal(await blockedStorage.locator("#ca-cookie-consent").count(), 0,
-      "the consent banner must remain usable when localStorage throws");
-    assert.deepEqual(blockedErrors, [], "blocked localStorage must not produce uncaught page errors");
-    await blockedStorage.close();
-
+    // No ad units or ad-serving code are deployed. A home-grown Accept/Reject
+    // banner is not a certified CMP and must not be presented as advertising consent.
     const page = await browser.newPage({ viewport: { width: 320, height: 568 } });
+    const pageErrors = [];
     let adRequests = 0;
-    await page.route(base + "/years-to-days-calculator/**", async route => {
-      const response = await route.fetch();
-      const html = await response.text();
-      const consentMeta =
-        '<meta name="ca-adsense-client" content="ca-pub-0000000000000000">' +
-        '<meta name="ca-adsense-slot" content="1234567890">' +
-        '<meta name="ca-adsense-consent-ready" content="true">';
-      await route.fulfill({ response, body: html.replace(/<head>/i, "<head>" + consentMeta) });
+    page.on("pageerror", error => pageErrors.push(error.message));
+    await page.addInitScript(() => {
+      try { localStorage.setItem("cookie_consent", "accepted"); } catch (_) {}
     });
     await page.route("**/adsbygoogle.js*", async route => {
       adRequests += 1;
-      await route.fulfill({
-        status: 200,
-        contentType: "application/javascript",
-        body: "window.adsbygoogle = window.adsbygoogle || []; window.__testAdsScriptLoaded = true;"
-      });
+      await route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
     });
-
     await page.goto(base + "/years-to-days-calculator/", { waitUntil: "load", timeout: 30000 });
-    const banner = page.locator("#ca-cookie-consent");
-    await banner.waitFor({ state: "visible" });
-    const calculatorActionReachable = await page.locator("#yd-submit").evaluate(action => {
-      const rect = action.getBoundingClientRect();
+    assert.equal(await page.locator("#ca-cookie-consent").count(), 0,
+      "no non-certified first-party advertising consent banner may be shown");
+    assert.equal(await page.locator('script[src*="cookie-consent.js"]').count(), 0,
+      "the removed home-grown consent script must not be included");
+    assert.equal(await page.evaluate(() => localStorage.getItem("cookie_consent")), "accepted",
+      "legacy preference data may remain but must not act as a consent signal");
+    assert.equal(adRequests, 0,
+      "a legacy accepted flag must never load AdSense without a real CMP integration");
+    const action = page.locator("#yd-submit");
+    assert.equal(await action.isVisible(), true,
+      "the Years-to-Days calculator action must remain visible at 320x568");
+    const reachable = await action.evaluate(element => {
+      const rect = element.getBoundingClientRect();
       const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-      return action === hit || action.contains(hit);
+      return element === hit || element.contains(hit);
     });
-    assert.equal(calculatorActionReachable, true,
-      "the consent banner must not cover or intercept the Years-to-Days primary calculator action on a 320px viewport");
-    assert.equal(await page.evaluate(() => localStorage.getItem("cookie_consent")), null,
-      "unset consent must show the banner");
-    assert.ok(await page.evaluate(() => parseFloat(document.body.style.paddingBottom) > 0),
-      "bottom padding must be reserved while the banner is undecided");
-    assert.equal(adRequests, 0, "the advertising script must not load before a choice");
-
-    await page.locator("#ca-cookie-reject").click();
-    assert.equal(await page.evaluate(() => localStorage.getItem("cookie_consent")), "rejected");
-    await banner.waitFor({ state: "hidden" });
-    assert.equal(await page.evaluate(() => document.body.style.paddingBottom), "",
-      "body padding must be restored after rejection");
-    assert.equal(adRequests, 0, "reject must block the advertising script");
-
-    await page.reload({ waitUntil: "load" });
-    assert.equal(await page.locator("#ca-cookie-consent").count(), 0,
-      "a saved rejection must keep the banner hidden after reload");
-    assert.equal(adRequests, 0, "a saved rejection must continue to block ads");
-
-    await page.evaluate(() => localStorage.removeItem("cookie_consent"));
-    await page.reload({ waitUntil: "load" });
-    await page.locator("#ca-cookie-consent").waitFor({ state: "visible" });
-    await page.locator("#ca-cookie-accept").click();
-    assert.equal(await page.evaluate(() => localStorage.getItem("cookie_consent")), "accepted");
-    await page.waitForFunction(
-      () => document.querySelector('script[data-ca-adsense-loaded="true"]') !== null,
-      null,
-      { timeout: 5000 }
-    );
-    await page.waitForFunction(() => window.__testAdsScriptLoaded === true, null, { timeout: 5000 });
-    assert.equal(adRequests, 1, "accept must load the advertising script exactly once");
-    assert.equal(await page.locator("#ca-cookie-consent").count(), 0,
-      "a saved acceptance must hide the banner");
+    assert.equal(reachable, true, "the calculator action must remain unobstructed");
+    assert.deepEqual(pageErrors, [], "the page must not emit uncaught errors");
+    await page.close();
 
     const tasbih = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await tasbih.goto(base + "/tasbih-counter/", { waitUntil: "load", timeout: 30000 });
-    const tasbihBanner = tasbih.locator("#ca-cookie-consent");
-    if (await tasbihBanner.count()) await tasbih.locator("#ca-cookie-reject").click();
     const count = tasbih.locator("#t-count");
     const target = tasbih.locator("#t-target");
     const custom = tasbih.locator("#t-custom-target");
