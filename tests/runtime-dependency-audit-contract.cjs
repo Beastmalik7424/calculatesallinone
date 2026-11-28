@@ -37,11 +37,11 @@ function validateRuntimeDependencyIsolation(pkg, packageLock) {
 function runUnitChecks() {
   const base = {
     packages: {
-      "": { devDependencies: { playwright: "1.64.1" } },
+      "": { devDependencies: { playwright: "1.65.1" } },
       "node_modules/playwright": { dev: true },
     },
   };
-  assert.equal(validateRuntimeDependencyIsolation({ devDependencies: { playwright: "1.64.1" } }, base).ok, true);
+  assert.equal(validateRuntimeDependencyIsolation({ devDependencies: { playwright: "1.65.1" } }, base).ok, true);
   assert.equal(validateRuntimeDependencyIsolation({ dependencies: { express: "1.0.0" } }, base).ok, false);
   assert.equal(validateRuntimeDependencyIsolation({ devDependencies: {} }, {
     packages: { "": {}, "node_modules/example": { dev: false } },
