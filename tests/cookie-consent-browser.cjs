@@ -193,6 +193,11 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
     await tasbih.keyboard.press("Enter");
     assert.equal(await count.innerText(), "4", "Enter on the count button must not double-fire");
 
+    // Reset the keyboard and custom-target checks before measuring each preset from zero.
+    tasbih.once("dialog", dialog => dialog.accept());
+    await reset.click();
+    assert.equal(await count.innerText(), "0", "preset completion checks must start from zero");
+
     // Exercise completion, not only selection, for every published preset.
     for (const preset of ["99", "100"]) {
       await target.selectOption(preset);
