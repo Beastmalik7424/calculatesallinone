@@ -73,7 +73,7 @@ for phrase in (
     "Site operator: Muhammad Fayyaz Adeel, operating CalculateAllInOne",
     "Jurisdiction: Punjab, Pakistan",
     "DoubleClick",
-    "cookie_consent",
+    "No advertising consent banner is active",
     "November 28, 2026",
     "Effective date: 28 November 2026",
     "under 13",
@@ -146,21 +146,16 @@ check(re.search(r"""<script\b[^>]*src=["']https://pagead2\.googlesyndication\.co
 build_source = (Path("build.py")).read_text(encoding="utf-8")
 check("ADSENSE_CMP_VERIFIED" in build_source,
       "AdSense must remain disabled until a verified CMP gate is configured.")
-cookie_script_path = ROOT / "assets" / "cookie-consent.js"
-check(cookie_script_path.exists(), "generated cookie-consent.js asset is missing.")
-if cookie_script_path.exists():
-    cookie_script = cookie_script_path.read_text(encoding="utf-8")
-    check(re.search(r"function readChoice\(\)\s*\{\s*try\s*\{[\s\S]*?localStorage\.getItem", cookie_script) is not None,
-          "cookie_consent reads from localStorage must be protected by try/catch.")
-    check(re.search(r"function saveChoice\(value\)\s*\{\s*try\s*\{[\s\S]*?localStorage\.setItem", cookie_script) is not None,
-          "cookie_consent writes to localStorage must be protected by try/catch.")
-
-    check("cookie_consent" in cookie_script and '"accepted"' in cookie_script and '"rejected"' in cookie_script,
-          "cookie-consent.js must persist accepted/rejected choices under cookie_consent.")
-    check("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" in cookie_script,
-          "AdSense script must be loaded dynamically by the consent component only.")
-check('src="/assets/cookie-consent.js' in all_html,
-      "the consent component must be loaded on every generated page.")
+check('src="/assets/cookie-consent.js' not in all_html,
+      "a non-certified home-grown consent script must not be shipped on generated pages.")
+check("No advertising consent banner is active" in privacy_text,
+      "/privacy/ must not present a custom accept/reject notice as legal advertising consent.")
+check("does not store an advertising-consent preference" in privacy_text,
+      "/privacy/ must not claim to store an advertising consent signal.")
+check("No advertising is served and no consent management platform is currently active" in privacy_text,
+      "/privacy/ must state that ads and a certified CMP are both inactive.")
+check("cookie_consent" not in privacy_text,
+      "/privacy/ must not disclose a legacy preference that is no longer used.")
 check("No AdSense ad units are currently displayed" in affiliate_text,
       "/affiliate-disclosure/ must accurately state that no ad units are active.")
 check("does not currently load the AdSense ad-serving script" in affiliate_text,
