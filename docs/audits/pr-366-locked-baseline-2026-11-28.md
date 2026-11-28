@@ -32,9 +32,18 @@ The following source-declared inventories were extracted from the baseline gener
 
 | URL/deployment source | Baseline blob SHA-1 | Audited branch result |
 |---|---|---|
-| `vercel.json` (including redirects and rewrites) | `3033a3dc2113a6b479d125e5ee4c0a0b34067196` | Identical |
+| `vercel.json` (including redirects and rewrites) | `3033a3dc2113a6b479d125e5ee4c0a0b34067196` | Identical to the locked baseline commit `bed42dbb446742d5dc241da2e4de7d3b843e18a9`; see the separate PR-base comparison below |
 
 The generator's `TOOLS`, `CATEGORIES` and static-page path inventories are checked as exact ordered lists. The route-generation modules are locked by their blob hashes. Generated `public/` output is validated by the build and sitemap tests; it is never edited manually.
+
+### `vercel.json` comparison against the PR base
+
+The PR base is `main` at `e3f548ad4670fbfae8372b12319d887c088b0ace`. Compared with that commit, the audited PR head `690f2ab24261436da409513cfb35943404fa8c42` makes exactly these two header-value changes:
+
+- **Content-Security-Policy:** removes `https://news.google.com` from the `script-src` allowlist. No other CSP directive or origin changes.
+- **Asset Cache-Control:** changes the `/assets/(.*)` response header from `public, max-age=3600` to `public, max-age=86400`.
+
+The eight other security headers in the catch-all header rule are unchanged. The complete `routes` array is unchanged: all 11 route patterns, redirect destinations and 301/308 status codes match the PR base. Neither version defines a `rewrites` array, so no rewrite rule was added, removed or changed. The PR-head `vercel.json` blob hash is `3033a3dc2113a6b479d125e5ee4c0a0b34067196`, identical to the separately locked baseline commit; it is the comparison with `main`, not the locked baseline, that contains the two changes above.
 
 ## Verification scope
 
