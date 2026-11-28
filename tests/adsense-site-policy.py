@@ -116,6 +116,15 @@ for slug in ("emi-calculator", "tasbih-counter", "years-to-days-calculator", "za
               f"/{slug}/ WebApplication must describe the free calculator accurately.")
         check(not any(key in app for key in ("aggregateRating", "review", "reviews")),
               f"/{slug}/ must not invent ratings or reviews.")
+    main_match = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw, re.I)
+    main_html = main_match.group(1) if main_match else ""
+    main_html = re.sub(r"<form\b[\s\S]*?</form>", " ", main_html, flags=re.I)
+    main_html = re.sub(r"<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>", " ", main_html, flags=re.I)
+    main_text = html.unescape(re.sub(r"<[^>]+>", " ", main_html))
+    editorial_words = len(re.findall(r"[\w’'-]+", main_text, re.UNICODE))
+    check(editorial_words >= 400,
+          f"/{slug}/ must retain at least 400 words of original explanatory content outside its calculator form (found {editorial_words}).")
+    print(f"CONTENT /{slug}/: {editorial_words} explanatory words outside calculator form")
     if faqs:
         visible = page_text(slug)
         questions = faqs[0].get("mainEntity", [])
@@ -141,6 +150,11 @@ cookie_script_path = ROOT / "assets" / "cookie-consent.js"
 check(cookie_script_path.exists(), "generated cookie-consent.js asset is missing.")
 if cookie_script_path.exists():
     cookie_script = cookie_script_path.read_text(encoding="utf-8")
+    check(re.search(r"function readChoice\(\)\s*\{\s*try\s*\{[\s\S]*?localStorage\.getItem", cookie_script) is not None,
+          "cookie_consent reads from localStorage must be protected by try/catch.")
+    check(re.search(r"function saveChoice\(value\)\s*\{\s*try\s*\{[\s\S]*?localStorage\.setItem", cookie_script) is not None,
+          "cookie_consent writes to localStorage must be protected by try/catch.")
+
     check("cookie_consent" in cookie_script and '"accepted"' in cookie_script and '"rejected"' in cookie_script,
           "cookie-consent.js must persist accepted/rejected choices under cookie_consent.")
     check("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" in cookie_script,
