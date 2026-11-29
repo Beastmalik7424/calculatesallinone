@@ -1902,6 +1902,44 @@
           setDirection()
         }
       }
+      var asksForMonths = /\bmonths?\b/.test(normalizedQuestion)
+      var asksForDaysInQuestion = /\bdays?\b/.test(normalizedQuestion)
+      var yearMultiSource = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*years?\b/)
+      if (yearMultiSource && durationNumbers.length === 1 && asksForMonths && asksForDaysInQuestion) {
+        var multiYearValue = timeConversionNumber(yearMultiSource[1].replace(/,/g, ""))
+        if (multiYearValue === null) {
+          say("yd-result", "Enter a nonnegative number of years from 0 to 1,000,000.")
+          return
+        }
+        if (method.value === "calendar") {
+          if (!Number.isSafeInteger(multiYearValue)) {
+            say("yd-result", "Exact calendar mode requires a whole number of years. Choose an average method for fractional years.")
+            return
+          }
+          var multiYearCalendar = exactCalendarYearDays(dateInput.value, multiYearValue)
+          if (!multiYearCalendar) {
+            say("yd-result", "Enter a valid start date and a duration that ends in Gregorian year 9999 or earlier.")
+            return
+          }
+          say("yd-result", timeConversionFormat(multiYearValue) + " calendar years = " +
+            timeConversionFormat(multiYearCalendar.days) + " days and " +
+            timeConversionFormat(multiYearValue * 12) + " months. Start: " + dateInput.value +
+            ". End (exclusive): " + multiYearCalendar.endDate +
+            ". Leap days included: " + multiYearCalendar.leapDays + ".")
+          return
+        }
+        var multiYearFactor = Number(method.value)
+        if ([365, 365.25, 365.2425].indexOf(multiYearFactor) === -1) {
+          say("yd-result", "Choose a supported year-length method before converting this duration.")
+          return
+        }
+        var multiYearDays = multiYearValue * multiYearFactor
+        say("yd-result", timeConversionFormat(multiYearValue) + " years = " +
+          timeConversionFormat(multiYearDays) + " days and " +
+          timeConversionFormat(multiYearValue * 12) + " months. Uses " +
+          multiYearFactor + " days per year. The month count uses 12 months per year.")
+        return
+      }
       var monthQuestion = normalizedQuestion.match(/^(?:how many )?(\d+(?:,\d{3})*(?:\.\d+)?)\s+years?\s+in\s+(?:how many )?months?$/) || normalizedQuestion.match(/^how many months? (?:are )?in (\d+(?:,\d{3})*(?:\.\d+)?)\s+years?$/)
       if (monthQuestion) {
         var yearQuantity = timeConversionNumber(monthQuestion[1].replace(/,/g, ""))
@@ -1967,6 +2005,37 @@
         var monthValue = timeConversionNumber(monthOnlyDuration[1].replace(/,/g, ""))
         if (monthValue === null) {
           say("yd-result", "Enter a nonnegative number of months from 0 to 1,000,000.")
+          return
+        }
+        if (asksForYears && asksForDays) {
+          if (method.value === "calendar") {
+            if (!Number.isSafeInteger(monthValue)) {
+              say("yd-result", "Exact calendar mode requires a whole number of months. Choose an average method for fractional durations.")
+              return
+            }
+            var monthCalendarMulti = exactCalendarMonthDays(dateInput.value, monthValue)
+            if (!monthCalendarMulti) {
+              say("yd-result", "Enter a valid start date and a duration that ends in Gregorian year 9999 or earlier.")
+              return
+            }
+            say("yd-result", timeConversionFormat(monthValue) + " calendar months = " +
+              timeConversionFormat(monthCalendarMulti.days) + " days and " +
+              timeConversionFormat(monthValue / 12) + " years. Start: " + dateInput.value +
+              ". End (exclusive): " + monthCalendarMulti.endDate +
+              ". If the target month is shorter, the date is clipped to that month's final day.")
+            return
+          }
+          var monthMultiFactor = Number(method.value)
+          if ([365, 365.25, 365.2425].indexOf(monthMultiFactor) === -1) {
+            say("yd-result", "Choose a supported year-length method before converting this duration.")
+            return
+          }
+          var monthMultiDays = monthValue * monthMultiFactor / 12
+          say("yd-result", timeConversionFormat(monthValue) + " months = " +
+            timeConversionFormat(monthValue / 12) + " years and " +
+            timeConversionFormat(monthMultiDays) + " days. Uses " +
+            monthMultiFactor + " days per year (" +
+            timeConversionFormat(monthMultiFactor / 12) + " average days per month).")
           return
         }
         if (asksForYears && !asksForDays) {
