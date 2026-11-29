@@ -1901,8 +1901,9 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault()
       var normalizedQuestion = normalizeYearsDaysQuestion(valueInput.value)
-      if (/(?:^|[^\w.])[-−]\s*\d/.test(normalizedQuestion) ||
-          /\b(?:half|quarter|plus|minus|more|less|between|from|after|before|until|since|ago|later|today|tomorrow|yesterday)\b/.test(normalizedQuestion)) {
+      if (/\bmonths?\b/.test(normalizedQuestion) &&
+          (/(?:^|[^\w.])[-−]\s*\d/.test(normalizedQuestion) ||
+           /\b(?:half|quarter|plus|minus|more|less|between|from|after|before|until|since|ago|later|today|tomorrow|yesterday)\b/.test(normalizedQuestion))) {
         say("yd-result", "This calculator converts one nonnegative duration at a time. Enter a positive or zero quantity with its unit; use the Date Difference Calculator for date-relative intervals or the Query Calculator for arithmetic expressions.")
         return
       }
