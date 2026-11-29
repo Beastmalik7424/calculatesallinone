@@ -8,7 +8,7 @@ const observers = [];
 const insertedShareButtons = [];
 function element(id, value = "") {
   return elements[id] = {
-    id, value, checked: false, disabled: false, hidden: false, textContent: "", options: [], selectedIndex: 0,
+    id, value, type: "number", inputMode: "decimal", checked: false, disabled: false, hidden: false, textContent: "", options: [], selectedIndex: 0,
     attributes: {}, _handlers: {}, parentNode: { insertBefore(node) { insertedShareButtons.push(node); node.parentNode = this; }, appendChild(node) { insertedShareButtons.push(node); node.parentNode = this; } }, classList: {
       _set: new Set(),
       toggle(name, force) { if (force === undefined ? !this._set.has(name) : force) this._set.add(name); else this._set.delete(name); },
@@ -89,6 +89,75 @@ assert.equal(elements["yd-exact-fields"].hidden, true);
 assert.equal(elements["yd-start-date"].disabled, true);
 setValues({"yd-value":80,"yd-method":365}); submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /29,200 days for 80 years \(365-day year\)/);
+elements["yd-value"].value = "15 year mn kitnay month hoty hn";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /15 years = 180 months/, "Roman Urdu year-to-month question must return an exact month count");
+elements["yd-value"].value = "How many months are in 2.5 years?";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /2.5 years = 30 months/, "English question phrasing must return an exact month count");
+elements["yd-value"].value = "2.5 years in how many months";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /2.5 years = 30 months/, "source-first question phrasing must return an exact month count");
+elements["yd-value"].value = "15 saal mn kitnay din hoty hn";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /5,475 days for 15 years/, "Roman Urdu years-to-days question must use selected 365-day method");
+elements["yd-value"].value = "۱۵ سال میں کتنے دن ہوتے ہیں؟";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /5,475 days for 15 years/, "Urdu-script years-to-days question must normalize digits and units");
+elements["yd-value"].value = "۱۵ سال میں کتنے مہینے ہوتے ہیں؟";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /15 years = 180 months/, "Urdu-script years-to-months question must return exact months");
+elements["yd-value"].value = "How many days are in 2.5 years?";
+elements["yd-method"].value = "365.2425";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /913\.10625 days for 2.5 years/, "GSC decimal question query must use the selected Gregorian mean");
+elements["yd-value"].value = "How many hours are in 5 years?";
+elements["yd-method"].value = "365";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /43,800 hours/, "derived-hour questions must return the hours already calculated by the page");
+elements["yd-value"].value = "How many weeks are in 5 years?";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /260\.71428571 weeks/, "derived-week questions must return the weeks already calculated by the page");
+elements["yd-value"].value = "five years in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /1,825 days for 5 years/, "spoken single-number questions must be parsed");
+elements["yd-value"].value = "14 thousand days to years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /14,000 days = .* years/, "thousand magnitude must scale the input before conversion");
+elements["yd-value"].value = "21k days to years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /21,000 days = .* years/, "k suffix must scale the input before conversion");
+elements["yd-value"].value = "1 million days to years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /1,000,000 days = .* years/, "million magnitude at the supported limit must be accepted");
+elements["yd-value"].value = "1.3 million days to years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /Enter a number of days from 0 to 1,000,000/, "scaled quantities above the supported maximum must be rejected");
+elements["yd-value"].value = "11years in days";
+elements["yd-method"].value = "365";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /4,015 days for 11 years/, "GSC compact no-space query must be accepted");
+elements["yd-value"].value = "5 years is equal to how many days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /1,825 days for 5 years/, "GSC equal-to phrasing must preserve the full year quantity");
+elements["yd-method"].value = "365.2425";
+elements["yd-value"].value = "4745 days to years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /4,745 days = 12\.99136875 years/, "GSC reverse-conversion query must parse the complete day quantity");
+elements["yd-value"].value = "How many days are in 2 years and 10 months?";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /combines years and months.*start and end dates.*no partial years-only conversion/i, "mixed-unit questions must be explicitly rejected without dropping the month quantity");
+elements["yd-value"].value = "How many years are in 4,745 days?";
+submit("years-days-form");
+assert.equal(elements["yd-direction"].value, "days-to-years", "question source units must select the matching conversion direction");
+assert.match(elements["yd-result"].textContent, /4,745 days = .* years/, "GSC reverse-conversion question must return a years result");
+elements["yd-value"].value = "How many hours are in 4,745 days?";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /113,880 hours/, "reverse direction must expose exact hours from whole days");
+elements["yd-value"].value = "2 years and 10 months in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /combines years and months.*start and end dates.*no partial years-only conversion/i, "mixed years and months must be rejected explicitly without returning a partial years-only result");
+
 setValues({"yd-value":80,"yd-method":365.2425}); submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /29,219\.4 days/);
 setValues({"yd-value":80,"yd-method":365.25}); submit("years-days-form");

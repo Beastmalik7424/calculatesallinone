@@ -1284,7 +1284,7 @@ TOOLS.extend([
             '<select class="@I@" id="yd-method"><option value="365">365-day year</option><option value="365.25">Julian average (365.25)</option><option value="365.2425">Gregorian average (365.2425)</option><option id="yd-calendar-option" value="calendar">Exact calendar years (years to days only)</option></select></div>'
             '</div>'
             '<label class="@L@" id="yd-value-label" for="yd-value">Number of years</label>'
-            '<input class="@I@" id="yd-value" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="80" required>'
+            '<input class="@I@" id="yd-value" type="text" inputmode="text" value="80" required>'
             '<div id="yd-exact-fields" hidden><label class="@L@" for="yd-start-date">Start date (Gregorian calendar)</label>'
             '<input class="@I@" id="yd-start-date" type="date" min="0001-01-01" max="9999-12-31" disabled>'
             '<p class="mt-2 text-sm">Exact mode accepts whole years and counts actual days from the start date up to, but not including, the anniversary. For 29 February, a non-leap anniversary uses 1 March.</p></div>'

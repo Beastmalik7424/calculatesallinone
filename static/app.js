@@ -1737,33 +1737,73 @@
     return value.trim() !== "" && Number.isFinite(n) && n >= 0 && n <= 1000000 ? n : null
   }
 
+  function normalizeYearsDaysQuestion (raw) {
+    var digitSets = ["٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹"]
+    var text = Array.from(String(raw || "").toLowerCase()).map(function (character) {
+      for (var index = 0; index < digitSets.length; index++) {
+        var digit = digitSets[index].indexOf(character)
+        if (digit !== -1) return String(digit)
+      }
+      return character
+    }).join("")
+    var spokenNumbers = {
+      zero: "0", oh: "0", a: "1", an: "1", one: "1", two: "2", three: "3",
+      four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9",
+      ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14",
+      fifteen: "15", sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19",
+      twenty: "20", thirty: "30", forty: "40", fifty: "50", sixty: "60",
+      seventy: "70", eighty: "80", ninety: "90"
+    }
+    return text
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:thousand|k)\b/gi, function (match, amount) {
+        return String(Number(amount) * 1000)
+      })
+      .replace(/\b(\d+(?:\.\d+)?)\s*million\b/gi, function (match, amount) {
+        return String(Number(amount) * 1000000)
+      })
+      .replace(/\b(zero|oh|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/g, function (word) {
+        return spokenNumbers[word]
+      })
+      .replace(/سال(?:وں)?|سنوات?|سنة/g, " years ")
+      .replace(/مہینے|مہینہ|مہینوں|أشهر|شهر/g, " months ")
+      .replace(/دن|أيام|يوم/g, " days ")
+      .replace(/کتنے|کتنی|کتنا|كم عدد|كم/g, " how many ")
+      .replace(/میں|في/g, " in ")
+      .replace(/ہوتے ہیں|ہوتے|ہوتی|ہوتا ہے|ہیں|ہے/g, " ")
+      .replace(/\b(?:saal|sal)\b/g, " years ")
+      .replace(/\b(?:mahine|mahinay|mahina|mahinon|maheene|mahinay)\b/g, " months ")
+      .replace(/\b(?:din)\b/g, " days ")
+      .replace(/\b(?:haftay|hafta)\b/g, " weeks ")
+      .replace(/\b(?:ghantay|ghanta)\b/g, " hours ")
+      .replace(/\b(?:kitnay|kitne|kitni|kitna)\b/g, " how many ")
+      .replace(/\b(?:mn|mein|me)\b/g, " in ")
+      .replace(/\b(?:hoty|hote|hota|hotay|hain|hn|hai|hy)\b/g, " ")
+      .replace(/[؟?،]/g, " ")
+      .replace(/\s+/g, " ").trim()
+  }
+
   function parseTimeConversionInput (raw, direction) {
     if (typeof raw !== "string") return null
-    var text = raw.trim().toLowerCase()
+    var text = normalizeYearsDaysQuestion(raw)
     if (!text || /-(?=\s*\d)/.test(text)) return null
-
     var plain = text.replace(/,/g, "")
     if (/^\d+(?:\.\d+)?$/.test(plain) &&
         /^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(text)) {
       return timeConversionNumber(plain)
     }
-
     var numbers = text.match(/\d+(?:,\d{3})*(?:\.\d+)?/g) || []
     if (numbers.length !== 1) return null
     var token = numbers[0]
     if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(token)) return null
-
     var forward = direction === "years-to-days"
     var sourceUnit = forward ? "years?" : "days?"
-    var sourceMatches = text.match(new RegExp("\\b" + sourceUnit + "\\b", "g")) || []
+    var sourceMatches = text.match(new RegExp(sourceUnit + "\\b", "g")) || []
     if (sourceMatches.length !== 1) return null
-    if (/\b(?:months?|weeks?|hours?|minutes?|seconds?)\b/.test(text)) return null
+    if (/\bmonths?\b/.test(text)) return null
     if (/\b(?:half|quarter|plus|minus|more|less|between|from|after|before|until|since|ago|later|today|tomorrow|yesterday)\b/.test(text)) return null
-
     var escapedToken = token.replace(/\./g, "\\.")
     var quantityAndUnit = new RegExp("(?:^|[^\\w.])" + escapedToken + "\\s*" + sourceUnit + "\\b")
     if (!quantityAndUnit.test(text)) return null
-
     return timeConversionNumber(token.replace(/,/g, ""))
   }
 
@@ -1817,19 +1857,38 @@
     dateInput.value = String(today.getFullYear()).padStart(4, "0") + "-" +
       String(today.getMonth() + 1).padStart(2, "0") + "-" +
       String(today.getDate()).padStart(2, "0")
-    // Keep the original numeric input markup and layout. Switch this same
-    // field to text on focus so desktop and mobile users can type a question.
-    valueInput.addEventListener("focus", function () {
-      if (valueInput.type !== "text") {
-        valueInput.type = "text"
-        valueInput.inputMode = "text"
-      }
-    })
     direction.addEventListener("change", setDirection)
     method.addEventListener("change", setDateVisibility)
     setDirection()
     form.addEventListener("submit", function (event) {
       event.preventDefault()
+      var normalizedQuestion = normalizeYearsDaysQuestion(valueInput.value)
+      var sourceQuantityUnit = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(years?|days?)\b/)
+      if (sourceQuantityUnit) {
+        var inferredDirection = /^days?$/i.test(sourceQuantityUnit[2]) ? "days-to-years" : "years-to-days"
+        if (direction.value !== inferredDirection) {
+          direction.value = inferredDirection
+          setDirection()
+        }
+      }
+      var monthQuestion = normalizedQuestion.match(/^(?:how many )?(\d+(?:,\d{3})*(?:\.\d+)?)\s+years?\s+in\s+(?:how many )?months?$/) || normalizedQuestion.match(/^how many months? (?:are )?in (\d+(?:,\d{3})*(?:\.\d+)?)\s+years?$/)
+      if (monthQuestion) {
+        var yearQuantity = timeConversionNumber(monthQuestion[1].replace(/,/g, ""))
+        if (yearQuantity === null) {
+          say("yd-result", "Enter a nonnegative number of years from 0 to 1,000,000.")
+          return
+        }
+        var monthTotal = yearQuantity * 12
+        say("yd-result", timeConversionFormat(yearQuantity) + " years = " +
+          timeConversionFormat(monthTotal) + " months. Uses the exact calendar-unit relationship of 12 months per year; this is a unit conversion, not a count of days.")
+        return
+      }
+      if (direction.value === "years-to-days" &&
+          /\byears?\b/.test(normalizedQuestion) &&
+          /\bmonths?\b/.test(normalizedQuestion)) {
+        say("yd-result", "This input combines years and months. Use the Date Difference Calculator with explicit start and end dates for an exact calendar-day count; no partial years-only conversion was made.")
+        return
+      }
       var value = parseTimeConversionInput(valueInput.value, direction.value)
       if (direction.value === "days-to-years") {
         var reverseFactor = Number(method.value)
@@ -1854,7 +1913,10 @@
           breakdownYears + " " + yearLabel + ", " + breakdownMonths + " " +
           monthLabel + " and " + timeConversionFormat(roundedRemainingDays) +
           " " + dayLabel + " (average month: " + timeConversionFormat(averageMonthDays) +
-          " days). This is an estimate, not an exact calendar age. Exact calendar months require a start date.")
+          " days). Equivalent to " + timeConversionFormat(value / 7) + " weeks, " +
+          timeConversionFormat(value * 24) + " hours, " + timeConversionFormat(value * 1440) +
+          " minutes and " + timeConversionFormat(value * 86400) +
+          " seconds. This is an estimate, not an exact calendar age. Exact calendar months require a start date.")
         return
       }
       if (method.value === "calendar") {

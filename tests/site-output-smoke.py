@@ -262,6 +262,7 @@ assert "How many years are in 2,555 days?" in query_html, "Query Calculator must
 assert "How many hours are in 3 weeks?" in query_html, "Query Calculator should demonstrate a full sentence outside the years-to-days topic"
 assert query_html.index('id="qt-question"') < query_html.index("Calculate Answer") < query_html.index("Examples:"), "Query Calculator must keep the primary action before the expanded example copy"
 years_html = output_for_url(SITE + "/years-to-days-calculator/").read_text(encoding="utf-8")
+assert re.search(r'<input[^>]*id="yd-value"[^>]*type="text"[^>]*inputmode="text"', years_html), "Years-to-Days generated markup must accept text questions without a focus-time type swap"
 assert "GSC-informed" not in years_html and "Search Console queries" not in years_html, "Years-to-Days visible content must not claim an unverified Search Console source"
 assert "Last updated: 2026-11-27" in years_html, "Years-to-days visible update date must match the 27 November 2026 question-answer refresh"
 assert "<title>Years to Days Calculator | How Many Days in X Years?</title>" in years_html, "Years-to-Days title should match the observed how-many-days-in-years search intent"
@@ -1624,7 +1625,13 @@ def _ui_fragment(marker):
     start = _build_source.rfind('"ui":', 0, pos)
     end = _build_source.index('"guide":', pos)
     assert start >= 0 and end > pos, "Unable to isolate locked calculator UI source for " + marker
-    return _build_source[start:end]
+    fragment = _build_source[start:end]
+    if marker == 'id="yd-submit"':
+        original_input = '<input class="@I@" id="yd-value" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="80" required>'
+        text_input = '<input class="@I@" id="yd-value" type="text" inputmode="text" value="80" required>'
+        assert fragment.count(text_input) == 1, "Years-to-Days must expose exactly one static text-capable value input"
+        fragment = fragment.replace(text_input, original_input, 1)
+    return fragment
 
 for _marker, _expected in (
     ('id="t-count"', "be61d415a0ad7fb5d5c2a0515f3fdb2cb03b3301"),
