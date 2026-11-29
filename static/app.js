@@ -1884,8 +1884,8 @@
         return
       }
       if (direction.value === "years-to-days" &&
-          /\\byears?\\b/.test(normalizedQuestion) &&
-          /\\bmonths?\\b/.test(normalizedQuestion)) {
+          /\byears?\b/.test(normalizedQuestion) &&
+          /\bmonths?\b/.test(normalizedQuestion)) {
         say("yd-result", "This input combines years and months. Exact calendar-day conversion needs a start date. No partial years-only conversion was made.")
         return
       }
