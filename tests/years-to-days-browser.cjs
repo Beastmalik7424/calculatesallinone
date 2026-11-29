@@ -81,7 +81,7 @@ const viewports = [
       }
       await value.fill("5 years");
       await submit();
-      assert.match(await result.innerText(), /1,826\\.2125 days for 5 years/,
+      assert.match(await result.innerText(), /1,826\.2125 days for 5 years/,
         "short phrases must be parsed in the same input");
       await value.fill("How many days are in 5 years?");
       await submit();
@@ -152,6 +152,14 @@ const viewports = [
       await value.fill("1000000");
       await submit();
       assert.match(await result.innerText(), /1,000,000 days = 2,737\.907/);
+      await value.fill("4,745 days to years");
+      await submit();
+      assert.match(await result.innerText(), /4,745 days =/,
+        "reverse direction must accept a day phrase in the same input");
+      await value.fill("How many years are in 4,745 days?");
+      await submit();
+      assert.match(await result.innerText(), /4,745 days =/,
+        "reverse direction must accept a complete question");
       await value.fill("1188");
       await submit();
       assert.match(await result.innerText(), /Approximate breakdown: 3 years, 3 months and 0\.96 days/);
