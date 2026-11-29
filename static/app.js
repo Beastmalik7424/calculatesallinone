@@ -1886,7 +1886,7 @@
       if (direction.value === "years-to-days" &&
           /\byears?\b/.test(normalizedQuestion) &&
           /\bmonths?\b/.test(normalizedQuestion)) {
-        say("yd-result", "This input combines years and months. Exact calendar-day conversion needs a start date. No partial years-only conversion was made.")
+        say("yd-result", "This input combines years and months. Use the Date Difference Calculator with explicit start and end dates for an exact calendar-day count; no partial years-only conversion was made.")
         return
       }
       var value = parseTimeConversionInput(valueInput.value, direction.value)
