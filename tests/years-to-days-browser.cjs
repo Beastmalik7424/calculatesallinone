@@ -129,6 +129,20 @@ const viewports = [
       await value.fill("How many weeks are in 5 years?");
       await submit();
       assert.match(await result.innerText(), /260\.71428571 weeks/, "weeks questions must expose the calculated weeks");
+      for (const [phrase, expected] of [
+        ["five years in days", /1,825 days for 5 years/],
+        ["14 thousand days to years", /14,000 days = .* years/],
+        ["21k days to years", /21,000 days = .* years/],
+        ["1 million days to years", /1,000,000 days = .* years/]
+      ]) {
+        await value.fill(phrase);
+        await submit();
+        assert.match(await result.innerText(), expected, "spoken or scaled quantities must be normalized safely: " + phrase);
+      }
+      await value.fill("1.3 million days to years");
+      await submit();
+      assert.match(await result.innerText(), /Enter a number of days from 0 to 1,000,000/,
+        "scaled values above the supported limit must be rejected");
       await value.fill("2 years and 10 months in days");
       await submit();
       assert.match(await result.innerText(), /one number and one years unit/i,
