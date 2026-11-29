@@ -372,6 +372,7 @@ def check_years_quick_reference():
         "20": ["7,300", "7,305", "7,304.85"],
         "21": ["7,665", "7,670.25", "7,670.0925"],
         "23": ["8,395", "8,400.75", "8,400.5775"],
+        "24": ["8,760", "8,766", "8,765.82"],
         "28": ["10,220", "10,227", "10,226.79"],
         "30": ["10,950", "10,957.5", "10,957.275"],
         "60": ["21,900", "21,915", "21,914.55"],
@@ -383,7 +384,7 @@ def check_years_quick_reference():
     full_match = re.search(r"<table\b[^>]*>(.*?)</table>", full_reference, re.S | re.I)
     assert full_match, "Expanded years-to-days reference table is missing"
     full_rows = table_rows(full_match.group(1))
-    assert len(full_rows) == 63, f"Expanded reference must contain 63 calculated examples, got {len(full_rows)}"
+    assert len(full_rows) == 64, f"Expanded reference must contain 64 calculated examples, got {len(full_rows)}"
     assert set(expected_years).issubset({year for year, _ in full_rows}), "Quick-reference rows must remain in the expanded table"
     assert "19" in {year for year, _ in full_rows}, "The 19-year conversion row must remain in the expanded reference"
     expected_additional_year_rows = {
