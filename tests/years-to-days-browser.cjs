@@ -132,6 +132,20 @@ const viewports = [
         assert.match(await result.innerText(), /2 years and 10 months = 1,034\.85375 days/,
           "compound year/month questions must include both quantities: " + phrase);
       }
+      // Multi-target month and compound inputs must return every requested unit.
+      await method.selectOption("365.2425");
+      await value.fill("24 months in weeks and hours");
+      await submit();
+      assert.match(await result.innerText(), /730\.485 days/);
+      assert.match(await result.innerText(), /104\.355 weeks/);
+      assert.match(await result.innerText(), /17,531\.64 hours/,
+        "month conversions must expose derived weeks and hours, not only days");
+      await value.fill("2 years and 10 months in weeks and hours");
+      await submit();
+      assert.match(await result.innerText(), /1,034\.85375 days/);
+      assert.match(await result.innerText(), /147\.83625 weeks/);
+      assert.match(await result.innerText(), /24,836\.49 hours/,
+        "compound conversions must expose derived weeks and hours, not only days");
       // Calendar mode must count real elapsed days from the visible start date.
       await method.selectOption("calendar");
       await page.locator("#yd-start-date").fill("2024-01-01");
