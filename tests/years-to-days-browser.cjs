@@ -189,8 +189,8 @@ const viewports = [
         "scaled values above the supported limit must be rejected");
       await value.fill("2 years and 10 months in days");
       await submit();
-      assert.match(await result.innerText(), /combines years and months.*start and end dates.*no partial years-only conversion/i,
-        "mixed years/months must be rejected with a clear date-based alternative");
+      assert.match(await result.innerText(), /2 years and 10 months = 1,034\.85375 days/,
+        "mixed years/months must include both quantities in the average conversion");
       await value.fill("How many years are in 4,745 days?");
       await submit();
       assert.equal(await direction.inputValue(), "days-to-years",
