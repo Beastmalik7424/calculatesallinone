@@ -83,7 +83,7 @@ function submit(form) {
 function setValues(values) { for (const [id, value] of Object.entries(values)) elements[id].value = String(value); }
 
 // Years to days and days to years: both directions, method switching and validation.
-assert.equal(elements["yd-value-label"].textContent, "Number of years");
+assert.equal(elements["yd-value-label"].textContent, "Years or question");
 assert.equal(elements["yd-submit"].textContent, "Convert Years");
 assert.equal(elements["yd-exact-fields"].hidden, true);
 assert.equal(elements["yd-start-date"].disabled, true);
@@ -107,7 +107,7 @@ assert.equal(elements["yd-method"].value, "365.2425", "reverse mode must replace
 assert.equal(elements["yd-calendar-option"].disabled, true);
 assert.equal(elements["yd-exact-fields"].hidden, true);
 assert.equal(elements["yd-start-date"].disabled, true);
-assert.equal(elements["yd-value-label"].textContent, "Number of days");
+assert.equal(elements["yd-value-label"].textContent, "Days or question");
 assert.equal(elements["yd-submit"].textContent, "Convert Days");
 setValues({"yd-value":1009}); submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /1,009 days = 2\.76254817 years/);
@@ -131,7 +131,7 @@ assert.match(elements["yd-result"].textContent, /choose a 365-day year, 365\.25-
 elements["yd-direction"].value = "years-to-days";
 elements["yd-direction"]._handlers.change();
 assert.equal(elements["yd-calendar-option"].disabled, false);
-assert.equal(elements["yd-value-label"].textContent, "Number of years");
+assert.equal(elements["yd-value-label"].textContent, "Years or question");
 assert.equal(elements["yd-submit"].textContent, "Convert Years");
 
 // Zakat: reject invalid negative input before the representative outcomes.
