@@ -1828,7 +1828,7 @@
       if (direction.value === "days-to-years") {
         var reverseFactor = Number(method.value)
         if (value === null || (reverseFactor !== 365 && reverseFactor !== 365.25 && reverseFactor !== 365.2425)) {
-          say("yd-result", "Enter days as a number, e.g. 1,825 days, or ask How many years are in 1,825 days? Use one number from 0 to 1,000,000 and one days unit.")
+          say("yd-result", "Enter a number of days from 0 to 1,000,000. For a sentence, use one number and one days unit, e.g. How many years are in 1,825 days.")
           return
         }
         var decimalYears = value / reverseFactor
@@ -1853,7 +1853,7 @@
       }
       if (method.value === "calendar") {
         if (value === null || !Number.isSafeInteger(value)) {
-          say("yd-result", "Exact calendar mode needs one whole-number year value from 0 to 1,000,000, e.g. 5, 5 years, or How many days are in 5 years?")
+          say("yd-result", "Enter a whole number of years from 0 to 1,000,000 for exact calendar calculation. You can type 5, 5 years, or How many days are in 5 years.")
           return
         }
         var result = exactCalendarYearDays(dateInput.value, value)
@@ -1875,7 +1875,7 @@
       }
       var factor = Number(method.value)
       if (value === null || (factor !== 365 && factor !== 365.25 && factor !== 365.2425)) {
-        say("yd-result", "Enter years as a number, e.g. 5 years, or ask How many days are in 5 years? Use one number from 0 to 1,000,000 and one years unit.")
+        say("yd-result", "Enter a number from 0 to 1,000,000 years. For sentences, use one number and one years unit, e.g. 5 years or How many days are in 5 years.")
         return
       }
       var days = value * factor
