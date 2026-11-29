@@ -85,11 +85,11 @@ const viewports = [
         "short phrases must be parsed in the same input");
       await value.fill("How many days are in 5 years?");
       await submit();
-      assert.match(await result.innerText(), /1,826\\.2125 days for 5 years/,
+      assert.match(await result.innerText(), /1,826\.2125 days for 5 years/,
         "complete questions must be parsed in the same input");
       await value.fill("5");
       await submit();
-      assert.match(await result.innerText(), /1,826\\.2125 days for 5 years/,
+      assert.match(await result.innerText(), /1,826\.2125 days for 5 years/,
         "digits alone must remain supported");
       await value.fill("2.5");
       await submit();
