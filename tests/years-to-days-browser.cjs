@@ -58,8 +58,8 @@ const viewports = [
       assert.equal(layout.inputVisible, true, "Value input must be visible");
       assert.equal(await page.locator("#yd-value").getAttribute("type"), "text",
         "the existing value field must accept natural-language sentences");
-      assert.equal(await page.locator("#yd-value").getAttribute("inputmode"), "decimal",
-        "the existing field must retain a decimal-friendly mobile keyboard");
+      assert.equal(await page.locator("#yd-value").getAttribute("inputmode"), "text",
+        "the existing field must keep a text keyboard for complete questions");
       assert.equal(layout.submitVisible, true, "Submit button must be visible");
 
       const form = page.locator("#years-days-form");
