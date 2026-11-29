@@ -1747,7 +1747,7 @@
       return character
     }).join("")
     return text
-      .replace(/سالوں?|سنوات?/g, " years ")
+      .replace(/سال(?:وں)?|سنوات?|سنة/g, " years ")
       .replace(/مہینے|مہینہ|مہینوں|أشهر|شهر/g, " months ")
       .replace(/دن|أيام|يوم/g, " days ")
       .replace(/کتنے|کتنی|کتنا|كم عدد|كم/g, " how many ")
