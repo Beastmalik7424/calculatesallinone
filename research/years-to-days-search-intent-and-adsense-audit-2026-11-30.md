@@ -29,7 +29,7 @@ These are low-volume, short-window observations. They are not long-term rankings
 
 ## Changes implemented
 
-1. Added 1, 2.5, 6 and 17 years to the compact reference table because those exact year values appear in the observed GSC query set.
+1. Added 1, 2.5, 6 and 17 years to the compact reference table because those exact year values appear in the observed GSC query set. The 2.5-year example is also present in the expanded reference, which now contains 65 rows.
 2. Added a visible answer immediately after the existing calculator for the query “How many days in 5 years?” It gives the 365-day, 365.25-day and 365.2425-day answers and a 10-year Gregorian-average example.
 3. Added a natural explanation that the existing form also works as a days-to-years calculator.
 4. Shortened the meta description to 150 characters while retaining the primary query family, both directions and the three day-per-year conventions.
@@ -54,7 +54,7 @@ Current public search results and page reviews show these competing approaches:
 - DQYDJ: two-way converter, 365/365.25 toggle, short common-year table and reverse examples. https://dqydj.com/years-to-days-calculator/
 - Calculator Junction: Gregorian 365.2425 method, bidirectional conversion, formula, unit breakdown and date-calculator distinction. https://calculatorjunction.com/time-unit-converter/years-to-days
 - Days.to: simple 365.25 converter and a broad conversion table. https://days.to/convert/years-to-days
-- OmniCalc: instant 365.25 conversion, worked 5-year example and reference table. https://www.omnicalculator.com/conversion/days-to-years
+- OmniCalc: instant 365.25 conversion, worked 5-year example and reference table. https://www.omnicalc.ge/en/convert/time/year-to-day
 - pGento: Gregorian 365.2425 converter, reverse direction, quick examples and visible maintainer information. https://pgento.com/convert-years-to-days
 
 This is a feature comparison from public pages and a search sample, not a verified fixed top-five ranking across all countries, devices or users. Earlier feature benchmarking also reviewed Calculator.net, CalculatorSoup, GigaCalculator and Math Tools. The target page's differentiation remains its selectable 365, 365.25 and 365.2425 methods, exact Gregorian anniversary mode, reverse conversion and explicit leap-day boundary explanations.
