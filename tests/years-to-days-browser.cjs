@@ -63,6 +63,13 @@ const viewports = [
       const method = page.locator("#yd-method");
       const value = page.locator("#yd-value");
       const result = page.locator("#yd-result");
+      assert.equal(await value.getAttribute("type"), "number",
+        "the static input markup must retain its original numeric type");
+      await value.focus();
+      assert.equal(await value.getAttribute("type"), "text",
+        "focusing the same input must enable natural-language typing");
+      assert.equal(await value.getAttribute("inputmode"), "text",
+        "the focused input must provide a text-capable mobile keyboard");
       const submit = () => form.locator('button[type="submit"]').click();
 
       // Forward conversion: Gregorian average and fixed Julian year.
@@ -77,6 +84,20 @@ const viewports = [
         await value.fill(years);
         await submit();
         assert.match(await result.innerText(), expected, years + " years must use the Gregorian mean");
+        if (years === "5") {
+          for (const phrase of ["5 years", "How many days are in 5 years?"]) {
+            await value.fill(phrase);
+            await submit();
+            assert.match(await result.innerText(), /1,826\.2125 days for 5 years/,
+              "the same field must accept this natural-language input: " + phrase);
+          }
+          for (const ambiguous of ["5 years and 2 years", "How many days are in 5 years and 2 months?", "5 years in 2026", "5 years and a half", "5 years from today"]) {
+            await value.fill(ambiguous);
+            await submit();
+            assert.match(await result.innerText(), /use one number and one years unit|Enter a valid years-to-days input/i,
+              "ambiguous or mixed-unit input must be rejected: " + ambiguous);
+          }
+        }
       }
       await value.fill("2.5");
       await submit();
@@ -98,17 +119,17 @@ const viewports = [
       await value.fill("1000001");
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/, "values above the supported maximum must be rejected");
-      for (const invalid of ["-1", "1000000000000", ""]) {
+      for (const invalid of ["-1", "-5 years", "1000000000000", ""]) {
         await value.fill(invalid);
         await submit();
         assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/,
           "invalid, negative, empty and 1e12 year inputs must be rejected: " + invalid);
       }
-      await value.evaluate(element => { element.type = "text"; element.value = "not-a-number"; });
+      await value.fill("not-a-number");
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/,
         "non-numeric year input must be rejected without NaN or Infinity");
-      await value.evaluate(element => { element.type = "number"; element.value = "10"; });
+      await value.fill("10");
       await submit();
       assert.match(await result.innerText(), /3,652\.425 days for 10 years/,
         "calculator must recover cleanly after invalid input");
@@ -133,6 +154,14 @@ const viewports = [
       await value.fill("0");
       await submit();
       assert.match(await result.innerText(), /0 days = 0 years/);
+      await method.selectOption("365");
+      for (const phrase of ["1,825 days", "How many years are in 1,825 days?"]) {
+        await value.fill(phrase);
+        await submit();
+        assert.match(await result.innerText(), /1,825 days = 5 years/,
+          "the same field must accept this reverse conversion phrase: " + phrase);
+      }
+      await method.selectOption("365.2425");
       await value.fill("1000000");
       await submit();
       assert.match(await result.innerText(), /1,000,000 days = 2,737\.907/);
