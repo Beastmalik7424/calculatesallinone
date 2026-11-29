@@ -123,7 +123,7 @@ const viewports = [
       await value.fill("1000001");
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/, "values above the supported maximum must be rejected");
-      for (const invalid of ["-1", "1000000000000", ""]) {
+      for (const invalid of ["-1", "-5 years", "1000000000000", ""]) {
         await value.fill(invalid);
         await submit();
         assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/,
