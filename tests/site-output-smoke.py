@@ -341,6 +341,32 @@ assert all(value in years_html for value in ("1,460", "1,461", "1,460.97", "4,01
 assert years_html.count("<summary") == 20, "The page must have eighteen concise FAQs plus two collapsible reference tables"
 for question in ("Which year-length methods can I use?", "Does exact calendar mode include leap days?", "Can I convert days to years?", "Can exact calendar mode use decimal years?", "How many days are in 13 years?"):
     assert question in years_html, f"Missing behavior-accurate FAQ: {question}"
+# GSC 24–26 Nov 2026 exposed direct queries for 1, 2.5, 6 and 17 years.
+# Keep those exact answers visible in the compact reference, not only the collapsed table.
+_quick_start = years_html.index("Quick reference: years to days")
+_quick_end = years_html.index('<details id="years-days-full-reference"', _quick_start)
+_quick_html = years_html[_quick_start:_quick_end]
+_gsc_quick_rows = {
+    "1": ("365", "365.25", "365.2425"),
+    "2.5": ("912.5", "913.125", "913.10625"),
+    "6": ("2,190", "2,191.5", "2,191.455"),
+    "17": ("6,205", "6,209.25", "6,209.1225"),
+}
+for _years, (_simple, _julian, _average) in _gsc_quick_rows.items():
+    _row = (
+        '<tr><th scope="row" class="border-b p-3">' + _years + '</th>'
+        '<td class="border-b p-3">' + _simple + '</td>'
+        '<td class="border-b p-3">' + _julian + '</td>'
+        '<td class="border-b p-3">' + _average + '</td></tr>'
+    )
+    assert _row in _quick_html, f"Missing compact GSC-aligned quick-reference row for {_years} years"
+    assert Decimal(_years) * Decimal("365") == Decimal(_simple.replace(",", "")), _years
+    assert Decimal(_years) * Decimal("365.25") == Decimal(_julian.replace(",", "")), _years
+    assert Decimal(_years) * Decimal("365.2425") == Decimal(_average.replace(",", "")), _years
+# Lock the calculator-first DOM order and core controls while SEO copy/table data evolves.
+assert years_html.index('id="years-days-form"') < years_html.index('id="yd-value"') < years_html.index('id="yd-submit"') < years_html.index('id="yd-result"') < _quick_start
+assert 'id="yd-direction"' in years_html and 'id="yd-method"' in years_html and 'id="yd-start-date"' in years_html
+
 # Keep the reference table useful for common year counts, and verify each value with Decimal.
 _year_reference_expected = {
     "1.5": ("547.5", "547.875", "547.86375"),
