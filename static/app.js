@@ -1761,8 +1761,20 @@
       .replace(/\b(\d+(?:\.\d+)?)\s*million\b/gi, function (match, amount) {
         return String(Number(amount) * 1000000)
       })
+      .replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[ -]+(one|two|three|four|five|six|seven|eight|nine)\b/g, function (match, tens, units) {
+        return String(Number(spokenNumbers[tens]) + Number(spokenNumbers[units]))
+      })
       .replace(/\b(zero|oh|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/g, function (word) {
         return spokenNumbers[word]
+      })
+      .replace(/\b(\d+(?:\.\d+)?)\s*hundred\b/gi, function (match, amount) {
+        return String(Number(amount) * 100)
+      })
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:thousand|k)\b/gi, function (match, amount) {
+        return String(Number(amount) * 1000)
+      })
+      .replace(/\b(\d+(?:\.\d+)?)\s*million\b/gi, function (match, amount) {
+        return String(Number(amount) * 1000000)
       })
       .replace(/سال(?:وں)?|سنوات?|سنة/g, " years ")
       .replace(/مہینے|مہینہ|مہینوں|أشهر|شهر/g, " months ")
