@@ -1748,7 +1748,7 @@
       .replace(/\b(?:kitnay|kitne|kitna)\b/g, "how many")
       .replace(/\b(?:mn|mein|me)\b/g, "in")
       .replace(/\b(?:hoty|hote|hota|hotay|hain|hn|hai|hy)\b/g, " ")
-      .replace(/[؟?،,]/g, " ")
+      .replace(/[؟?،]/g, " ")
       .replace(/\s+/g, " ").trim()
   }
 
