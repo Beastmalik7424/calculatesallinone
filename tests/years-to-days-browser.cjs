@@ -99,10 +99,16 @@ const viewports = [
       await value.fill("2.5");
       await submit();
       assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/, "fractional years must preserve the Gregorian mean");
-      await value.fill("How many days are in 2 years and 10 months?");
+      await value.fill("How many days are in 2.5 years?");
       await submit();
-      assert.match(await result.innerText(), /combines years and months.*start date.*no partial conversion/i,
-        "mixed years and months must be rejected explicitly rather than returning a partial years-only result");
+      assert.match(await result.innerText(), /913\\.10625 days for 2\\.5 years/,
+        "the full GSC fractional-years question must be accepted");
+      for (const mixed of ["2 years and 10 months", "How many days are in 2 years and 10 months?"]) {
+        await value.fill(mixed);
+        await submit();
+        assert.match(await result.innerText(), /combines years and months.*start and end dates.*no partial years-only conversion/i,
+          "mixed years and months must be rejected explicitly rather than returning a partial years-only result: " + mixed);
+      }
       // GSC question variants, Roman Urdu and Urdu-script inputs use the same field.
       await method.selectOption("365");
       for (const [phrase, expected] of [
