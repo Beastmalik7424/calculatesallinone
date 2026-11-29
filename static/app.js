@@ -1755,13 +1755,13 @@
       seventy: "70", eighty: "80", ninety: "90"
     }
     return text
-      .replace(/\\b(\\d+(?:\\.\\d+)?)\\s*(?:thousand|k)\\b/gi, function (match, amount) {
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:thousand|k)\b/gi, function (match, amount) {
         return String(Number(amount) * 1000)
       })
-      .replace(/\\b(\\d+(?:\\.\\d+)?)\\s*million\\b/gi, function (match, amount) {
+      .replace(/\b(\d+(?:\.\d+)?)\s*million\b/gi, function (match, amount) {
         return String(Number(amount) * 1000000)
       })
-      .replace(/\\b(zero|oh|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\\b/g, function (word) {
+      .replace(/\b(zero|oh|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/g, function (word) {
         return spokenNumbers[word]
       })
       .replace(/سال(?:وں)?|سنوات?|سنة/g, " years ")
