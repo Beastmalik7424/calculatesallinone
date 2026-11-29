@@ -86,6 +86,24 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /1,825 days for 5 years \(365-day year\)/,
         "five years must show the complete readable sentence and selected method");
+      // The same field must accept numeric input, a unit phrase and a complete
+      // question without requiring a second input or changing calculator layout.
+      for (const [phrase, expected] of [
+        ["5", /1,825 days for 5 years/],
+        ["5 years", /1,825 days for 5 years/],
+        ["How many days are in 5 years?", /1,825 days for 5 years/]
+      ]) {
+        await value.fill(phrase);
+        await submit();
+        assert.match(await result.innerText(), expected,
+          "the same input must parse this supported years-to-days format: " + phrase);
+      }
+      for (const ambiguous of ["5 years and 2 years", "How many days are in 5 years and 2 months?", "5 years in 2026"]) {
+        await value.fill(ambiguous);
+        await submit();
+        assert.match(await result.innerText(), /Use one number and one years unit|Enter a valid years-to-days input/,
+          "ambiguous or mixed-unit natural language must be rejected: " + ambiguous);
+      }
       await value.fill("10");
       await submit();
       assert.match(await result.innerText(), /3,650 days for 10 years/, "fixed 365-day years must remain available");
