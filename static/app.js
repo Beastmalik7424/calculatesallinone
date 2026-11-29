@@ -2007,8 +2007,10 @@
       var sourceQuantityUnit = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(years?|days?)\b/)
       var hasMonthSource = /(?:^|[^\w.])\d+(?:,\d{3})*(?:\.\d+)?\s*months?\b/.test(normalizedQuestion)
       if (sourceQuantityUnit || hasMonthSource) {
-        var inferredDirection = sourceQuantityUnit && /^days?$/i.test(sourceQuantityUnit[2])
-          ? "days-to-years" : "years-to-days"
+        var inferredDirection = hasMonthSource
+          ? "years-to-days"
+          : sourceQuantityUnit && /^days?$/i.test(sourceQuantityUnit[2])
+            ? "days-to-years" : "years-to-days"
         if (direction.value !== inferredDirection) {
           direction.value = inferredDirection
           setDirection()
