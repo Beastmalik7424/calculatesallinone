@@ -1772,10 +1772,12 @@
     }).join("").replace(/[،٬]/g, ",").replace(/[٫]/g, ".")
     var numeric = "(\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?"
     var patterns = direction === "days-to-years" ? [
+      new RegExp("^(" + numeric + ")$"),
       new RegExp("^(" + numeric + ")\\s*days?\\s*$"),
       new RegExp("^(" + numeric + ")\\s*days?\\s+(?:to|in)\\s+years?[?.!]*$"),
       new RegExp("^(?:how many years (?:are )?in|how many years is)\\s+(" + numeric + ")\\s*days?[?.!]*$")
     ] : [
+      new RegExp("^(" + numeric + ")$"),
       new RegExp("^(" + numeric + ")\\s*years?\\s*$"),
       new RegExp("^(" + numeric + ")\\s*years?\\s+(?:to|in)\\s+days[?.!]*$"),
       new RegExp("^(" + numeric + ")\\s*years?\\s+how many days[?.!]*$"),
@@ -1810,7 +1812,7 @@
       var reverse = direction.value === "days-to-years"
       calendarOption.disabled = reverse
       if (reverse && method.value === "calendar") method.value = "365.2425"
-      valueLabel.textContent = reverse ? "Number of days" : "Number of years"
+      valueLabel.textContent = reverse ? "Days or question" : "Years or question"
       submitButton.textContent = reverse ? "Convert Days" : "Convert Years"
       setDateVisibility()
     }
