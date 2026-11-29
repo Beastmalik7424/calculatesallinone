@@ -1272,9 +1272,9 @@ TOOLS.extend([
     {
         "slug": "years-to-days-calculator", "category": "time",
         "name": "Years to Days Calculator", "app": "UtilitiesApplication",
-        "description": "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with fixed or Gregorian averages, or count exact days from a start date.",
+        "description": "Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Enter a start date to count exact calendar days, including leap days.",
         "h1": "Years to Days Calculator",
-        "lead": "Years to days calculator for both directions, using fixed, Gregorian-average or exact-date methods.",
+        "lead": "Convert years to days or days to years. Choose a 365-day, Julian (365.25-day) or Gregorian-average (365.2425-day) year. Enter a start date for an exact calendar-day count.",
         "ui": (
             '<form id="years-days-form" class="space-y-3" novalidate>'
             '<div class="grid grid-cols-2 gap-3">'
@@ -1294,7 +1294,7 @@ TOOLS.extend([
         "guide": [
             ("Quick answers to common years-to-days questions", [
                 "How many days in 5 years? Using the 365.2425-day Gregorian mean, 5 years = 1,826.2125 days using the Gregorian average. The 365-day method gives 1,825 days, while the 365.25-day Julian average gives 1,826.25 days.",
-                "Common question wordings such as “5 years how many days”, “5 years is how many days”, “how many days are in 5 years”, and “5 years to days” express the same conversion intent. The 5-year row in the reference table answers all of these wordings. The same is true of “10 years in days”, “10 years is how many days”, and “how many days are in 10 years”. Other useful examples include 2, 13, 19 and 30 years, with wording such as “How many days are in 13 years?”, “How many days in 19 years?” and “How many days is 30 years?”. Use the matching year row rather than treating each wording as a different calculation.",
+                "For a quick estimate, multiply the number of years by the selected year length. For the reverse conversion, divide days by that same value. For example, 10 years is 3,652.425 days using the Gregorian mean. An exact anniversary interval can contain a different whole number of days because its start date determines which leap days are included.",
                 "Reverse questions such as “How many years are in 2,555 days?”, “2,555 days in years”, “14 thousand days to years”, “21k days in years” and “1.3k days in years” use the same day-to-year conversion. The reverse reference table provides additional worked day-count examples using the same conversion methods. Each row is an illustrative calculation, not a claim about search volume or ranking.",
                 "How many days are in 5 and a half years? For a fixed 5.5-year duration, the 365-day method gives 2,007.5 days, the 365.25-day Julian average gives 2,008.875 days, and the 365.2425-day Gregorian average gives 2,008.83375 days. These are average-duration conversions, not exact counts between two calendar dates.",
                 "How many days are in 5 years and 4 months? Five years and four months equals 5 + 4/12 = 5.333333... average years. The 365-day method gives about 1,946.6667 days, the 365.25-day Julian average gives 1,948 days, and the 365.2425-day Gregorian average gives 1,947.96 days. This is an average-duration estimate because calendar months vary from 28 to 31 days. For an exact count, enter the actual start and end dates in the Date Difference Calculator.",
@@ -1312,7 +1312,7 @@ TOOLS.extend([
                 "The Gregorian rule adds 97 leap days in each 400-year cycle, which produces the 365.2425-day average. The <a class='" + LINK + "' href='https://aa.usno.navy.mil/faq/leap_years' target='_blank' rel='noopener noreferrer'>U.S. Naval Observatory leap-year explanation</a> describes the rule and states that 97 leap days in each 400-year cycle produce an average Gregorian year of 365.2425 days.",
                 "Years to months is an exact unit conversion: multiply the year count by 12. For example, 24 years = 288 months. This does not imply a fixed number of days per month; Gregorian calendar months contain 28, 29, 30 or 31 days.",
                 "For weeks, divide the selected day estimate by 7. Using the Gregorian mean, years × 365.2425 ÷ 7 gives an average week count; one mean Gregorian year is about 52.1775 weeks. Exact complete weeks and remaining days depend on the actual date interval.",
-                "Natural-language searches such as “24 years in days”, “24 years how many days”, “24 years mein kitne days hote hain”, “24 years mein kitne months hote hain” and “convert 24 years to months” describe related but distinct conversions. State the year-length assumption for days; the month answer is 288 because every year has 12 calendar months.",
+                "To convert years to months, multiply by 12. For example, 24 years equals 288 months. Months do not have a fixed number of days, so a months-to-days estimate needs an average-month assumption or actual calendar dates.",
                 "A 365-day year is a fixed common-year convention. A Julian year is exactly 365.25 days by definition. The Gregorian mean is 365.2425 days because the Gregorian calendar has 97 leap days in 400 years. Neither average is the exact day count for every anniversary interval."
             ])
         ],
@@ -1324,6 +1324,8 @@ TOOLS.extend([
             ("How many days in 2 years?", "Using the 365.2425-day Gregorian average, 2 years = 730.485 days. The 365-day method gives 730 days, while the 365.25-day Julian average gives 730.5 days. Exact calendar days depend on the start date."),
             ("How many days in 3 years?", "Using the 365.2425-day Gregorian average, 3 years = 1,095.7275 days. The 365-day method gives 1,095 days, while the 365.25-day Julian average gives 1,095.75 days. Exact calendar days depend on the start date."),
             ("How many days in 4 years?", "Using the 365.2425-day Gregorian average, 4 years = 1,460.97 days. The 365-day method gives 1,460 days, while the 365.25-day Julian average gives 1,461 days. Exact calendar days depend on the start date."),
+            ("How many days in 5 years?", "Five years is 1,825 days using a fixed 365-day year, 1,826.25 days using the 365.25-day Julian average, or 1,826.2125 days using the 365.2425-day Gregorian mean. The exact number of days between two five-year anniversaries depends on the start date and leap days."),
+            ("How many days in 20 years?", "Twenty years is 7,300 days using a fixed 365-day year, 7,305 days using the 365.25-day Julian average, or 7,304.85 days using the 365.2425-day Gregorian mean. The exact calendar count depends on the start date and leap days."),
             ("How many days in 10 years?", "Ten years is 3,650 days using a fixed 365-day year, or 3,652.425 days using the Gregorian average. The 365.25-day Julian average gives 3,652.5 days. An exact calendar interval depends on its start date: 1 Jan 2020 to 1 Jan 2030 is 3,653 days; 1 Jan 2021 to 1 Jan 2031 is 3,652 days. Use Exact calendar years with your start date for the actual count."),
             ("How many days are in 13 years?", "Using the 365.2425-day Gregorian average, 13 years is 4,748.1525 days (about 4,748.15 days). The exact count in a calendar interval can differ because leap days depend on the start date. Use Exact calendar years to count an actual 13-year anniversary interval."),
             ("How many days in 19 years?", "Using the 365.2425-day Gregorian average, 19 years = 6,939.6075 days. A fixed 365-day method gives 6,935 days, and the 365.25-day Julian average gives 6,939.75 days. Exact calendar days depend on the start date."),
@@ -2188,7 +2190,7 @@ def tool_page(t):
         sources = t["sources"]
     elif t["slug"] == "years-to-days-calculator":
         title = "Years to Days Calculator | How Many Days in X Years?"
-        desc = "Convert years to days or days to years with 365, 365.25 or 365.2425-day methods. Compare examples and count exact calendar days from a start date."
+        desc = "Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Enter a start date for an exact calendar-day count, including leap days."
         ui = t["ui"]
         guide = t["guide"]
         faqs = t["faq"] + EXTRA[t["slug"]]["faq"]
