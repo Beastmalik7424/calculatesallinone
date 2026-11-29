@@ -8,7 +8,7 @@ const observers = [];
 const insertedShareButtons = [];
 function element(id, value = "") {
   return elements[id] = {
-    id, value, checked: false, disabled: false, hidden: false, textContent: "", options: [], selectedIndex: 0,
+    id, value, type: "number", inputMode: "decimal", checked: false, disabled: false, hidden: false, textContent: "", options: [], selectedIndex: 0,
     attributes: {}, _handlers: {}, parentNode: { insertBefore(node) { insertedShareButtons.push(node); node.parentNode = this; }, appendChild(node) { insertedShareButtons.push(node); node.parentNode = this; } }, classList: {
       _set: new Set(),
       toggle(name, force) { if (force === undefined ? !this._set.has(name) : force) this._set.add(name); else this._set.delete(name); },
@@ -87,6 +87,10 @@ assert.equal(elements["yd-value-label"].textContent, "Number of years");
 assert.equal(elements["yd-submit"].textContent, "Convert Years");
 assert.equal(elements["yd-exact-fields"].hidden, true);
 assert.equal(elements["yd-start-date"].disabled, true);
+assert.equal(elements["yd-value"].type, "number", "generated input keeps its original numeric type before focus");
+elements["yd-value"]._handlers.focus();
+assert.equal(elements["yd-value"].type, "text", "same input must switch to text on focus so natural-language questions can be typed");
+assert.equal(elements["yd-value"].inputMode, "text", "question input must offer a text keyboard on mobile");
 setValues({"yd-value":80,"yd-method":365}); submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /29,200 days for 80 years \(365-day year\)/);
 elements["yd-value"].value = "15 year mn kitnay month hoty hn";
@@ -101,6 +105,24 @@ assert.match(elements["yd-result"].textContent, /2.5 years = 30 months/, "Englis
 elements["yd-value"].value = "15 saal mn kitnay din hoty hn";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /5,475 days for 15 years/, "Roman Urdu years-to-days question must use selected 365-day method");
+elements["yd-value"].value = "15 سال میں کتنے دن ہوتے ہیں؟";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /5,475 days for 15 years/, "Urdu-script years-to-days question must normalize digits and units");
+elements["yd-value"].value = "How many days are in 2.5 years?";
+elements["yd-method"].value = "365.2425";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /913\.10625 days for 2.5 years/, "GSC decimal question query must use the selected Gregorian mean");
+elements["yd-value"].value = "11years in days";
+elements["yd-method"].value = "365";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /4,015 days for 11 years/, "GSC compact no-space query must be accepted");
+elements["yd-value"].value = "5 years is equal to how many days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /1,825 days for 5 years/, "GSC equal-to phrasing must be accepted");
+elements["yd-value"].value = "2 years and 10 months in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /one number and one years unit/i, "mixed years and months must not silently ignore the month quantity");
+
 setValues({"yd-value":80,"yd-method":365.2425}); submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /29,219\.4 days/);
 setValues({"yd-value":80,"yd-method":365.25}); submit("years-days-form");
