@@ -186,7 +186,7 @@ const viewports = [
       assert.match(await result.innerText(), /Enter a whole number of years/, "exact calendar mode must reject decimal years");
       await value.fill("4");
       await submit();
-      assert.match(await result.innerText(), /1,461 days/);
+      assert.match(await result.innerText(), /1,461 days for 4 calendar years from 2024-01-01/);
       assert.match(await result.innerText(), /Leap days included: 1/);
 
       await startDate.fill("2024-02-29");
