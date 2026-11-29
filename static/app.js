@@ -1905,7 +1905,7 @@
       var asksForMonths = /\bmonths?\b/.test(normalizedQuestion)
       var asksForDaysInQuestion = /\bdays?\b/.test(normalizedQuestion)
       var yearMultiSource = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*years?\b/)
-      if (yearMultiSource && durationNumbers.length === 1 && asksForMonths && asksForDaysInQuestion) {
+      if (yearMultiSource && (normalizedQuestion.match(/\d+(?:,\d{3})*(?:\.\d+)?/g) || []).length === 1 && asksForMonths && asksForDaysInQuestion) {
         var multiYearValue = timeConversionNumber(yearMultiSource[1].replace(/,/g, ""))
         if (multiYearValue === null) {
           say("yd-result", "Enter a nonnegative number of years from 0 to 1,000,000.")
