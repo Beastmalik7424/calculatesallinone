@@ -141,7 +141,7 @@ const viewports = [
       assert.match(await result.innerText(), /Start: 2024-01-01/);
       await value.fill("2 years and 10 months in days");
       await submit();
-      assert.match(await result.innerText(), /34 calendar months = 1,034 days/);
+      assert.match(await result.innerText(), /34 calendar months = 1,035 days/);
       // Fractional calendar months are not whole calendar intervals.
       await value.fill("2.5 months in days");
       await submit();
