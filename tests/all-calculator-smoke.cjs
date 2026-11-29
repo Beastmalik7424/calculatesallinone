@@ -105,9 +105,12 @@ assert.match(elements["yd-result"].textContent, /2.5 years = 30 months/, "source
 elements["yd-value"].value = "15 saal mn kitnay din hoty hn";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /5,475 days for 15 years/, "Roman Urdu years-to-days question must use selected 365-day method");
-elements["yd-value"].value = "15 سال میں کتنے دن ہوتے ہیں؟";
+elements["yd-value"].value = "۱۵ سال میں کتنے دن ہوتے ہیں؟";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /5,475 days for 15 years/, "Urdu-script years-to-days question must normalize digits and units");
+elements["yd-value"].value = "۱۵ سال میں کتنے مہینے ہوتے ہیں؟";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /15 years = 180 months/, "Urdu-script years-to-months question must return exact months");
 elements["yd-value"].value = "How many days are in 2.5 years?";
 elements["yd-method"].value = "365.2425";
 submit("years-days-form");
