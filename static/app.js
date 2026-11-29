@@ -1738,7 +1738,7 @@
   }
 
   function normalizeYearsDaysQuestion (raw) {
-    var digitSets = ["٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹"]
+    var digitSets = ["٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹", "०१२३४५६७८९"]
     var text = Array.from(String(raw || "").toLowerCase()).map(function (character) {
       for (var index = 0; index < digitSets.length; index++) {
         var digit = digitSets[index].indexOf(character)
@@ -1779,6 +1779,13 @@
       .replace(/سال(?:وں)?|سنوات?|سنة/g, " years ")
       .replace(/مہینے|مہینہ|مہینوں|أشهر|شهر/g, " months ")
       .replace(/دن|أيام|يوم/g, " days ")
+      .replace(/साल|वर्ष/g, " years ")
+      .replace(/महीने|महीना|महीनों/g, " months ")
+      .replace(/दिन/g, " days ")
+      .replace(/में/g, " in ")
+      .replace(/कितने|कितनी|कितना/g, " how many ")
+      .replace(/और/g, " and ")
+      .replace(/होते हैं|होते|होती|होता है|हैं|है/g, " ")
       .replace(/کتنے|کتنی|کتنا|كم عدد|كم/g, " how many ")
       .replace(/میں|في/g, " in ")
       .replace(/اور/g, " and ")
