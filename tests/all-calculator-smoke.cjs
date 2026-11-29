@@ -322,7 +322,7 @@ for (const [phrase, expected] of [
   ["How many days have I been alive?", /Age Calculator/i],
   ["When will I be 10,000 days old?", /Age Calculator/i],
   ["How many leap years in 80 years?", /defined start year and end year/i],
-  ["2 light years in days", /light-year is a distance unit/i],
+  ["2 light years in days", /light-year is a unit of distance/i],
   ["hours to years months days calculator", /Query Calculator/i],
   ["800000/365", /arithmetic expression.*Query Calculator/i],
   ["years to days excel", /Excel formula or spreadsheet/i],
