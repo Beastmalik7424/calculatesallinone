@@ -241,6 +241,7 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /Enter a number of days from 0 to 1,000,000/,
         "scaled values above the supported limit must be rejected");
+      await method.selectOption("365.2425");
       await value.fill("2 years and 10 months in days");
       await submit();
       assert.match(await result.innerText(), /2 years and 10 months = 1,034\.85375 days/,
