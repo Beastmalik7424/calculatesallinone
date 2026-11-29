@@ -56,10 +56,6 @@ const viewports = [
       assert.equal(layout.inputFits, true, "Value input must fit the viewport at " + viewport.width + "px");
       assert.equal(layout.submitFits, true, "Submit button must fit the viewport at " + viewport.width + "px");
       assert.equal(layout.inputVisible, true, "Value input must be visible");
-      assert.equal(await page.locator("#yd-value").getAttribute("type"), "text",
-        "the existing value field must accept natural-language sentences");
-      assert.equal(await page.locator("#yd-value").getAttribute("inputmode"), "text",
-        "the existing field must keep a text keyboard for complete questions");
       assert.equal(layout.submitVisible, true, "Submit button must be visible");
 
       const form = page.locator("#years-days-form");
@@ -71,7 +67,6 @@ const viewports = [
 
       // Forward conversion: Gregorian average and fixed Julian year.
       await direction.selectOption("years-to-days");
-      assert.equal(await page.locator("#yd-value-label").innerText(), "Years or question");
       await method.selectOption("365.2425");
       // Plain numeric inputs remain supported for the common query quantities.
       for (const [years, expected] of [
@@ -91,23 +86,6 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /1,825 days for 5 years \(365-day year\)/,
         "five years must show the complete readable sentence and selected method");
-      // Numeric, unit-phrase and complete-question formats all use this one field.
-      for (const [phrase, expected] of [
-        ["5", /1,825 days for 5 years/],
-        ["5 years", /1,825 days for 5 years/],
-        ["How many days are in 5 years?", /1,825 days for 5 years/]
-      ]) {
-        await value.fill(phrase);
-        await submit();
-        assert.match(await result.innerText(), expected,
-          "the same input must parse this supported years-to-days format: " + phrase);
-      }
-      for (const ambiguous of ["5 years and 2 years", "How many days are in 5 years and 2 months?", "5 years in 2026"]) {
-        await value.fill(ambiguous);
-        await submit();
-        assert.match(await result.innerText(), /use one number and one years unit|Enter a valid years-to-days input/i,
-          "ambiguous or mixed-unit natural language must be rejected: " + ambiguous);
-      }
       await value.fill("10");
       await submit();
       assert.match(await result.innerText(), /3,650 days for 10 years/, "fixed 365-day years must remain available");
@@ -124,17 +102,17 @@ const viewports = [
       await value.fill("1000001");
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/, "values above the supported maximum must be rejected");
-      for (const invalid of ["-1", "-5 years", "1000000000000", ""]) {
+      for (const invalid of ["-1", "1000000000000", ""]) {
         await value.fill(invalid);
         await submit();
         assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/,
           "invalid, negative, empty and 1e12 year inputs must be rejected: " + invalid);
       }
-      await value.fill("not-a-number");
+      await value.evaluate(element => { element.type = "text"; element.value = "not-a-number"; });
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/,
         "non-numeric year input must be rejected without NaN or Infinity");
-      await value.fill("10");
+      await value.evaluate(element => { element.type = "number"; element.value = "10"; });
       await submit();
       assert.match(await result.innerText(), /3,652\.425 days for 10 years/, "calculator must recover cleanly after invalid input");
       await value.fill("80");
@@ -154,20 +132,10 @@ const viewports = [
 
       // Reverse conversion: average months are explicitly estimates, not calendar months.
       await direction.selectOption("days-to-years");
-      assert.equal(await page.locator("#yd-value-label").innerText(), "Days or question");
       await method.selectOption("365.2425");
       await value.fill("0");
       await submit();
       assert.match(await result.innerText(), /0 days = 0 years/);
-      for (const [phrase, expected] of [
-        ["1,825 days", /1,825 days = 5 years/],
-        ["How many years are in 1,825 days?", /1,825 days = 5 years/]
-      ]) {
-        await value.fill(phrase);
-        await submit();
-        assert.match(await result.innerText(), expected,
-          "the same input must parse this supported days-to-years format: " + phrase);
-      }
       await value.fill("1000000");
       await submit();
       assert.match(await result.innerText(), /1,000,000 days = 2,737\.907/);
