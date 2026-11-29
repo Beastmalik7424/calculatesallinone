@@ -270,3 +270,29 @@ The Google Search Console connection is limited to the latest three days (24–2
 ### Scope decision
 
 Only the existing Years to Days page title/description and input behavior are updated. No new pages, keyword-stuffed paragraphs, extra input controls, CSS changes, or generated public/ edits are included. Keyword phrases are not treated as evidence of search volume or rankings.
+
+
+## Top-five competitor benchmark (public pages checked 29 November 2026)
+
+This is a feature and methodology comparison, not a claim about competitor traffic, rankings or conversion rates.
+
+| Competitor | Verified public capability relevant to time conversion | Implication for this page |
+|---|---|---|
+| Calculator.net | Its Date Calculator supports date differences and adding or subtracting years, months, weeks and days, with business-day and holiday settings. Source: https://www.calculator.net/date-calculator.html | Keep the existing exact start-date mode clear about anniversary boundaries and leap days. Do not pretend a fixed-year average is an exact date span. |
+| Omni Calculator | Its Days to Years calculator uses a 365.25-day average; its Time Unit Converter supports converting among milliseconds, seconds, minutes, hours, days, weeks, months and years. Sources: https://www.omnicalculator.com/conversion/days-to-years and https://www.omnicalculator.com/conversion/time-unit-converter | Preserve selectable year conventions and label average-based outputs as estimates. Multi-unit conversions are a broader product feature, not a reason to overload this focused page. |
+| CalculatorSoup | Its Date Calculator supports calendar-day and business-day calculations and explicitly notes leap-year handling; its sitemap lists Date Difference and Date ± Calendar Units tools. Sources: https://www.calculatorsoup.com/calculators/time/date-day.php and https://www.calculatorsoup.com/sitemap.php | Keep exact calendar calculations separate from fixed 365-day arithmetic. Avoid adding business-day or holiday intent to this page. |
+| GigaCalculator | Its Days Calculator handles date spans, leap years, calendar days, weekdays and working days, with inclusive/exclusive end-date choice; its Birthday Calculator returns age in years, months, weeks and days. Sources: https://www.gigacalculator.com/calculators/days-between-dates-calculator.php and https://www.gigacalculator.com/calculators/birthday-calculator.php | Clearly distinguish duration conversion from age/date-difference calculations. A start date is required for exact calendar duration. |
+| Math Tools | Publishes a year-to-day conversion table for whole years 1–200 and larger round values up to 10,000, plus a reverse day-to-year table. Source: https://math.tools/table/unit/time/yr-to-d | Retain the quick-reference table as a useful companion, but make the selected conversion convention explicit because table values are not a substitute for a chosen calendar span. |
+
+### Competitive position and scoped response
+
+The page already has a meaningful accuracy distinction: users can choose 365 days, the 365.25-day Julian average, the 365.2425-day Gregorian average, or exact Gregorian anniversary counting from a supplied start date. It also supports both conversion directions and explains derived weeks/hours/minutes/seconds. The user-reported issue showed that natural-language input did not reliably cover Roman Urdu and month questions. The in-scope improvement therefore focuses on a single input field, deterministic English/Roman Urdu/Urdu-script normalization, source-unit direction inference for year/day questions, exact years-to-months arithmetic (12 months per year), and rejection of mixed-unit questions that cannot be answered by the selected method without a date.
+
+The comparison does **not** justify copying every competitor feature into this URL. Date differences, age calculation, business-day calendars, holidays, light-years, Excel formulas and arbitrary multi-unit conversions are distinct intents and should remain separate tools/pages if separately researched and approved. No calculator layout, CSS, existing URL, canonical, or generated `public/` file is changed by this benchmark.
+
+### Evidence boundaries
+
+- The benchmark records only capabilities visible on the linked public pages on the research date. It does not establish a competitor's complete feature set, traffic, conversion rate, authority, or current ranking.
+- The available GSC rows cover 24–26 November 2026 only (126 impressions, 0 clicks) and are subject to privacy filtering. They are not lifetime or 28-day totals.
+- The Google autocomplete service returned suggestion strings, not keyword volume or trend metrics. No CPC, volume, competition score, trend direction or ranking guarantee is inferred.
+- Roman Urdu and Urdu-script examples are parser coverage decisions based on the user's supplied query and the supported language behavior. They are not claimed as observed GSC queries.
