@@ -102,6 +102,50 @@ const viewports = [
       await value.fill("2.5");
       await submit();
       assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/, "fractional years must preserve the Gregorian mean");
+      // GSC question variants, Roman Urdu and Urdu-script inputs use the same field.
+      await method.selectOption("365");
+      for (const [phrase, expected] of [
+        ["11years in days", /4,015 days for 11 years/],
+        ["5 years is equal to how many days", /1,825 days for 5 years/],
+        ["15 saal mn kitnay din hoty hn", /5,475 days for 15 years/],
+        ["۱۵ سال میں کتنے دن ہوتے ہیں؟", /5,475 days for 15 years/]
+      ]) {
+        await value.fill(phrase);
+        await submit();
+        assert.match(await result.innerText(), expected, "supported question input must return a grounded conversion: " + phrase);
+      }
+      for (const [phrase, expected] of [
+        ["15 year mn kitnay month hoty hn", /15 years = 180 months/],
+        ["How many months are in 2.5 years?", /2.5 years = 30 months/],
+        ["۱۵ سال میں کتنے مہینے ہوتے ہیں؟", /15 years = 180 months/]
+      ]) {
+        await value.fill(phrase);
+        await submit();
+        assert.match(await result.innerText(), expected, "years-to-months questions must use exact 12-month calendar arithmetic: " + phrase);
+      }
+      await value.fill("How many hours are in 5 years?");
+      await submit();
+      assert.match(await result.innerText(), /43,800 hours/, "hours questions must expose the calculated hours");
+      await value.fill("How many weeks are in 5 years?");
+      await submit();
+      assert.match(await result.innerText(), /260\.71428571 weeks/, "weeks questions must expose the calculated weeks");
+      await value.fill("2 years and 10 months in days");
+      await submit();
+      assert.match(await result.innerText(), /one number and one years unit/i,
+        "mixed years/months must be rejected instead of silently ignoring months");
+      await value.fill("How many years are in 4,745 days?");
+      await submit();
+      assert.equal(await direction.inputValue(), "days-to-years",
+        "source-unit inference must switch the direction for a reverse question");
+      assert.match(await result.innerText(), /4,745 days = .* years/,
+        "reverse natural-language question must return years");
+      await value.fill("How many hours are in 4,745 days?");
+      await submit();
+      assert.match(await result.innerText(), /113,880 hours/,
+        "reverse derived-unit question must return exact hours from whole days");
+      await direction.selectOption("years-to-days");
+      await method.selectOption("365.2425");
+
       await method.selectOption("365");
       await value.fill("10");
       await submit();
