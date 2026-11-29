@@ -116,7 +116,7 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/,
         "non-numeric year input must be rejected without NaN or Infinity");
-      await value.evaluate(element => { element.type = "text"; element.value = "10"; });
+      await value.evaluate(element => { element.type = "number"; element.value = "10"; });
       await submit();
       assert.match(await result.innerText(), /3,652\.425 days for 10 years/, "calculator must recover cleanly after invalid input");
       await value.fill("80");
