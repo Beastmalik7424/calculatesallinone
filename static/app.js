@@ -1738,15 +1738,28 @@
   }
 
   function normalizeYearsDaysQuestion (raw) {
-    return String(raw || "").toLowerCase()
-      .replace(/[۰-۹]/g, function (digit) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(digit) })
-      .replace(/\b(?:saal|sal)\b/g, "years")
-      .replace(/\b(?:mahine|mahinay|mahina|mahinon|maheene)\b/g, "months")
-      .replace(/\b(?:din)\b/g, "days")
-      .replace(/\b(?:haftay|hafta)\b/g, "weeks")
-      .replace(/\b(?:ghantay|ghanta)\b/g, "hours")
-      .replace(/\b(?:kitnay|kitne|kitna)\b/g, "how many")
-      .replace(/\b(?:mn|mein|me)\b/g, "in")
+    var digitSets = ["٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹"]
+    var text = Array.from(String(raw || "").toLowerCase()).map(function (character) {
+      for (var index = 0; index < digitSets.length; index++) {
+        var digit = digitSets[index].indexOf(character)
+        if (digit !== -1) return String(digit)
+      }
+      return character
+    }).join("")
+    return text
+      .replace(/سالوں?|سنوات?/g, " years ")
+      .replace(/مہینے|مہینہ|مہینوں|أشهر|شهر/g, " months ")
+      .replace(/دن|أيام|يوم/g, " days ")
+      .replace(/کتنے|کتنی|کتنا|كم عدد|كم/g, " how many ")
+      .replace(/میں|في/g, " in ")
+      .replace(/ہوتے ہیں|ہوتے|ہوتی|ہوتا ہے|ہیں|ہے/g, " ")
+      .replace(/\b(?:saal|sal)\b/g, " years ")
+      .replace(/\b(?:mahine|mahinay|mahina|mahinon|maheene|mahinay)\b/g, " months ")
+      .replace(/\b(?:din)\b/g, " days ")
+      .replace(/\b(?:haftay|hafta)\b/g, " weeks ")
+      .replace(/\b(?:ghantay|ghanta)\b/g, " hours ")
+      .replace(/\b(?:kitnay|kitne|kitni|kitna)\b/g, " how many ")
+      .replace(/\b(?:mn|mein|me)\b/g, " in ")
       .replace(/\b(?:hoty|hote|hota|hotay|hain|hn|hai|hy)\b/g, " ")
       .replace(/[؟?،]/g, " ")
       .replace(/\s+/g, " ").trim()
@@ -1769,7 +1782,7 @@
     var sourceUnit = forward ? "years?" : "days?"
     var sourceMatches = text.match(new RegExp("\\b" + sourceUnit + "\\b", "g")) || []
     if (sourceMatches.length !== 1) return null
-    if (/\b(?:weeks?|hours?|minutes?|seconds?)\b/.test(text)) return null
+    if (/\b(?:months?|weeks?|hours?|minutes?|seconds?)\b/.test(text)) return null
     if (/\b(?:half|quarter|plus|minus|more|less|between|from|after|before|until|since|ago|later|today|tomorrow|yesterday)\b/.test(text)) return null
     var escapedToken = token.replace(/\./g, "\\.")
     var quantityAndUnit = new RegExp("(?:^|[^\\w.])" + escapedToken + "\\s*" + sourceUnit + "\\b")
@@ -1841,6 +1854,14 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault()
       var normalizedQuestion = normalizeYearsDaysQuestion(valueInput.value)
+      var sourceQuantityUnit = normalizedQuestion.match(/(?:^|[^\\w.])(\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\s*(years?|days?)\\b/)
+      if (sourceQuantityUnit) {
+        var inferredDirection = /^days?$/i.test(sourceQuantityUnit[2]) ? "days-to-years" : "years-to-days"
+        if (direction.value !== inferredDirection) {
+          direction.value = inferredDirection
+          setDirection()
+        }
+      }
       var monthQuestion = normalizedQuestion.match(/^(?:how many )?(\d+(?:,\d{3})*(?:\.\d+)?)\s+years?\s+in\s+(?:how many )?months?$/) || normalizedQuestion.match(/^how many months? (?:are )?in (\d+(?:,\d{3})*(?:\.\d+)?)\s+years?$/)
       if (monthQuestion) {
         var yearQuantity = timeConversionNumber(monthQuestion[1].replace(/,/g, ""))
