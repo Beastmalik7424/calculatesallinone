@@ -325,7 +325,7 @@ for (const [phrase, expected] of [
   ["2 light years in days", /light-year is a unit of distance/i],
   ["hours to years months days calculator", /Query Calculator/i],
   ["800000/365", /arithmetic expression.*Query Calculator/i],
-  ["years to days excel", /Excel formula or spreadsheet/i],
+  ["years to days excel", /Excel or spreadsheet-formula/i],
   ["years to days equation", /conversion formula is days = years/i],
   ["year month day addition calculator", /date-based interval or a future\/past date/i],
   ["years to bc calculator", /historical year-numbering systems/i],
