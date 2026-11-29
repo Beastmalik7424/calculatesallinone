@@ -163,7 +163,7 @@ assert.match(elements["yd-result"].textContent, /2 years and 10 months = 1,034\.
 
 elements["yd-value"].value = "24 months mn kitnay days hoty hn";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days.*30-day accounting month gives 720 days/, "Roman Urdu month questions must show the selected Gregorian average and separate accounting convention");
+assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days.*30-day-per-month estimate gives 720 days/, "Roman Urdu month questions must show the selected Gregorian average and separate accounting convention");
 elements["yd-value"].value = "۲۴ مہینے میں کتنے دن ہوتے ہیں؟";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days/, "Urdu-script month questions must normalize digits and units");
