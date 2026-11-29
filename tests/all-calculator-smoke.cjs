@@ -321,7 +321,7 @@ for (const [phrase, expected] of [
   ["1995 se 2026 kitne saal hue", /date-based interval or a future\/past date/i],
   ["How many days have I been alive?", /Age Calculator/i],
   ["When will I be 10,000 days old?", /Age Calculator/i],
-  ["How many leap years in 80 years?", /start and end calendar years/i],
+  ["How many leap years in 80 years?", /defined start year and end year/i],
   ["2 light years in days", /light-year is a distance unit/i],
   ["hours to years months days calculator", /Query Calculator/i],
   ["800000/365", /arithmetic expression.*Query Calculator/i],
