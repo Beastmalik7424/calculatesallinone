@@ -1272,7 +1272,7 @@ TOOLS.extend([
     {
         "slug": "years-to-days-calculator", "category": "time",
         "name": "Years to Days Calculator", "app": "UtilitiesApplication",
-        "description": "Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Enter a start date to count exact calendar days, including leap days.",
+        "description": "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with fixed or Gregorian averages, or count exact days from a start date.",
         "h1": "Years to Days Calculator",
         "lead": "Convert years to days or days to years. Choose a 365-day, Julian (365.25-day) or Gregorian-average (365.2425-day) year. Enter a start date for an exact calendar-day count.",
         "ui": (
@@ -1300,7 +1300,7 @@ TOOLS.extend([
                 "How many days are in 5 years and 4 months? Five years and four months equals 5 + 4/12 = 5.333333... average years. The 365-day method gives about 1,946.6667 days, the 365.25-day Julian average gives 1,948 days, and the 365.2425-day Gregorian average gives 1,947.96 days. This is an average-duration estimate because calendar months vary from 28 to 31 days. For an exact count, enter the actual start and end dates in the Date Difference Calculator.",
                 "How many days in 10 years? Using the 365.2425-day Gregorian mean, 10 years = 3,652.425 days. The 365-day method gives 3,650 days, while the 365.25-day Julian average gives 3,652.5 days. The <a class='" + LINK + "' href='https://aa.usno.navy.mil/faq/leap_years' target='_blank' rel='noopener noreferrer'>U.S. Naval Observatory</a> explains the Gregorian leap-year rule and gives the mean Gregorian year. This is an average conversion, not an exact count between two calendar dates.",
                 "How many days in 19 years? Using the 365.2425-day Gregorian mean, 19 years = 6,939.6075 days. The 365-day method gives 6,935 days, while the 365.25-day Julian average gives 6,939.75 days. This is an average conversion, not an exact count between two calendar dates.",
-                "How many days in 30 years? Using the 365.2425-day Gregorian mean, 30 years = 10,957.275 days. The 365-day method gives 10,950 days, while the 365.25-day Julian average gives 10,957.5 days.",
+                "How many days in 30 years? Using the 365.2425-day Gregorian mean, 30 years = 10,957.275 days. The 365-day method gives 10,950 days, while the 365.25-day Julian average gives 10,957.5 days. The same result answers “How many days is 30 years?”.",
                 "For the reverse question, 70,000 days ÷ 365.2425 = 191.6535 years using the Gregorian mean. This is a decimal-year estimate, not an exact calendar age.",
                 "Exact calendar days depend on the start date because the actual Gregorian interval may include leap days. Enter the start date and a whole number of years in Exact calendar years when you need the elapsed day count for a specific anniversary.",
                 "Choosing a year-length method: use 365 days when a rule or agreement explicitly defines a year as 365 days, 365.25 days for the Julian-year average, and 365.2425 days for a mean Gregorian calendar-year conversion. These are different conventions, so none should be presented as the exact answer for every date range.",
@@ -2190,7 +2190,7 @@ def tool_page(t):
         sources = t["sources"]
     elif t["slug"] == "years-to-days-calculator":
         title = "Years to Days Calculator | How Many Days in X Years?"
-        desc = "Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Enter a start date for an exact calendar-day count, including leap days."
+        desc = "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with fixed or Gregorian averages, or count exact days from a start date."
         ui = t["ui"]
         guide = t["guide"]
         faqs = t["faq"] + EXTRA[t["slug"]]["faq"]
