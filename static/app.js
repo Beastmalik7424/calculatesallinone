@@ -1769,13 +1769,16 @@
       .replace(/دن|أيام|يوم/g, " days ")
       .replace(/کتنے|کتنی|کتنا|كم عدد|كم/g, " how many ")
       .replace(/میں|في/g, " in ")
+      .replace(/اور/g, " and ")
       .replace(/ہوتے ہیں|ہوتے|ہوتی|ہوتا ہے|ہیں|ہے/g, " ")
-      .replace(/\b(?:saal|sal)\b/g, " years ")
-      .replace(/\b(?:mahine|mahinay|mahina|mahinon|maheene|mahinay)\b/g, " months ")
+      .replace(/\b(?:saal|sal|yrs?|yr)\b/g, " years ")
+      .replace(/\b(?:mahine|mahinay|mahina|mahinon|maheene|mahino)\b/g, " months ")
+      .replace(/\b(?:mos?|mo)\b/g, " months ")
       .replace(/\b(?:din)\b/g, " days ")
       .replace(/\b(?:haftay|hafta)\b/g, " weeks ")
       .replace(/\b(?:ghantay|ghanta)\b/g, " hours ")
-      .replace(/\b(?:kitnay|kitne|kitni|kitna)\b/g, " how many ")
+      .replace(/\b(?:kitnay|kitny|kitne|kitni|kitna)\b/g, " how many ")
+      .replace(/\b(?:aur)\b/g, " and ")
       .replace(/\b(?:mn|mein|me)\b/g, " in ")
       .replace(/\b(?:hoty|hote|hota|hotay|hain|hn|hai|hy)\b/g, " ")
       .replace(/[؟?،]/g, " ")
@@ -1829,6 +1832,32 @@
     return { days: days, leapDays: days - years * 365, endDate: end.toISOString().slice(0, 10) }
   }
 
+  function exactCalendarMonthDays (startValue, months) {
+    if (typeof startValue !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(startValue) ||
+        !Number.isSafeInteger(months) || months < 0) return null
+    var parts = startValue.split("-").map(Number)
+    var year = parts[0], month = parts[1], day = parts[2]
+    if (year < 1 || year > 9999) return null
+    var start = new Date(0)
+    start.setUTCHours(0, 0, 0, 0)
+    start.setUTCFullYear(year, month - 1, day)
+    if (start.getUTCFullYear() !== year || start.getUTCMonth() !== month - 1 ||
+        start.getUTCDate() !== day) return null
+    var targetMonthIndex = year * 12 + (month - 1) + months
+    var targetYear = Math.floor(targetMonthIndex / 12)
+    var targetMonth = targetMonthIndex % 12
+    if (targetYear > 9999) return null
+    var lastDay = new Date(0)
+    lastDay.setUTCHours(0, 0, 0, 0)
+    lastDay.setUTCFullYear(targetYear, targetMonth + 1, 0)
+    var targetDay = Math.min(day, lastDay.getUTCDate())
+    var end = new Date(0)
+    end.setUTCHours(0, 0, 0, 0)
+    end.setUTCFullYear(targetYear, targetMonth, targetDay)
+    var days = Math.round((end.getTime() - start.getTime()) / 86400000)
+    return { days: days, endDate: end.toISOString().slice(0, 10) }
+  }
+
   function initYearsDays () {
     var form = $("years-days-form")
     if (!form) return
@@ -1864,8 +1893,10 @@
       event.preventDefault()
       var normalizedQuestion = normalizeYearsDaysQuestion(valueInput.value)
       var sourceQuantityUnit = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(years?|days?)\b/)
-      if (sourceQuantityUnit) {
-        var inferredDirection = /^days?$/i.test(sourceQuantityUnit[2]) ? "days-to-years" : "years-to-days"
+      var hasMonthSource = /(?:^|[^\w.])\d+(?:,\d{3})*(?:\.\d+)?\s*months?\b/.test(normalizedQuestion)
+      if (sourceQuantityUnit || hasMonthSource) {
+        var inferredDirection = sourceQuantityUnit && /^days?$/i.test(sourceQuantityUnit[2])
+          ? "days-to-years" : "years-to-days"
         if (direction.value !== inferredDirection) {
           direction.value = inferredDirection
           setDirection()
@@ -1883,10 +1914,99 @@
           timeConversionFormat(monthTotal) + " months. Uses the exact calendar-unit relationship of 12 months per year; this is a unit conversion, not a count of days.")
         return
       }
-      if (direction.value === "years-to-days" &&
-          /\byears?\b/.test(normalizedQuestion) &&
-          /\bmonths?\b/.test(normalizedQuestion)) {
-        say("yd-result", "This input combines years and months. Use the Date Difference Calculator with explicit start and end dates for an exact calendar-day count; no partial years-only conversion was made.")
+      // Parse month-only and compound durations before the years-only parser.
+      // Never discard one component of a compound input.
+      var durationNumbers = normalizedQuestion.match(/\d+(?:,\d{3})*(?:\.\d+)?/g) || []
+      var compoundDuration = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*years?\s*(?:and\s*)?(\d+(?:,\d{3})*(?:\.\d+)?)\s*months?\b/)
+      var reverseCompoundDuration = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*months?\s*(?:and\s*)?(\d+(?:,\d{3})*(?:\.\d+)?)\s*years?\b/)
+      if (!compoundDuration && reverseCompoundDuration) {
+        compoundDuration = [reverseCompoundDuration[0], reverseCompoundDuration[2], reverseCompoundDuration[1]]
+      }
+      var monthOnlyDuration = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*months?\b/)
+      var asksForDays = /\bdays?\b/.test(normalizedQuestion)
+      var asksForYears = /\byears?\b/.test(normalizedQuestion) && !compoundDuration
+      var hasDateRelativeIntent = /\b(?:from|starting|since|ago|later|today|tomorrow|yesterday|until|after|before)\b/.test(normalizedQuestion)
+      if (compoundDuration && durationNumbers.length === 2 && !hasDateRelativeIntent) {
+        var compoundYearValue = timeConversionNumber(compoundDuration[1].replace(/,/g, ""))
+        var compoundMonthValue = timeConversionNumber(compoundDuration[2].replace(/,/g, ""))
+        if (compoundYearValue === null || compoundMonthValue === null) {
+          say("yd-result", "Enter nonnegative years and months, each from 0 to 1,000,000.")
+          return
+        }
+        var compoundTotalMonths = compoundYearValue * 12 + compoundMonthValue
+        if (method.value === "calendar") {
+          if (!Number.isSafeInteger(compoundTotalMonths)) {
+            say("yd-result", "Exact calendar mode requires a whole number of months. Choose an average method for fractional durations.")
+            return
+          }
+          var compoundCalendar = exactCalendarMonthDays(dateInput.value, compoundTotalMonths)
+          if (!compoundCalendar) {
+            say("yd-result", "Enter a valid start date and a duration that ends in Gregorian year 9999 or earlier.")
+            return
+          }
+          say("yd-result", timeConversionFormat(compoundTotalMonths) + " calendar months = " +
+            timeConversionFormat(compoundCalendar.days) + " days. Start: " + dateInput.value +
+            ". End (exclusive): " + compoundCalendar.endDate +
+            ". If the target month is shorter, the date is clipped to that month's final day.")
+          return
+        }
+        var compoundFactor = Number(method.value)
+        if ([365, 365.25, 365.2425].indexOf(compoundFactor) === -1) {
+          say("yd-result", "Choose a supported year-length method before converting this duration.")
+          return
+        }
+        var compoundDays = compoundTotalMonths * compoundFactor / 12
+        say("yd-result", timeConversionFormat(compoundYearValue) + " years and " +
+          timeConversionFormat(compoundMonthValue) + " months = " +
+          timeConversionFormat(compoundDays) + " days. Uses " + compoundFactor +
+          " days per year (" + timeConversionFormat(compoundFactor / 12) +
+          " average days per month). Calendar months vary, so this is an average estimate.")
+        return
+      }
+      if (monthOnlyDuration && durationNumbers.length === 1 && !hasDateRelativeIntent) {
+        var monthValue = timeConversionNumber(monthOnlyDuration[1].replace(/,/g, ""))
+        if (monthValue === null) {
+          say("yd-result", "Enter a nonnegative number of months from 0 to 1,000,000.")
+          return
+        }
+        if (asksForYears && !asksForDays) {
+          say("yd-result", timeConversionFormat(monthValue) + " months = " +
+            timeConversionFormat(monthValue / 12) + " years. Uses the exact relationship of 12 months per year.")
+          return
+        }
+        if (method.value === "calendar") {
+          if (!Number.isSafeInteger(monthValue)) {
+            say("yd-result", "Exact calendar mode requires a whole number of months. Choose an average method for fractional durations.")
+            return
+          }
+          var monthCalendar = exactCalendarMonthDays(dateInput.value, monthValue)
+          if (!monthCalendar) {
+            say("yd-result", "Enter a valid start date and a duration that ends in Gregorian year 9999 or earlier.")
+            return
+          }
+          say("yd-result", timeConversionFormat(monthValue) + " calendar months = " +
+            timeConversionFormat(monthCalendar.days) + " days. Start: " + dateInput.value +
+            ". End (exclusive): " + monthCalendar.endDate +
+            ". If the target month is shorter, the date is clipped to that month's final day.")
+          return
+        }
+        var monthFactor = Number(method.value)
+        if ([365, 365.25, 365.2425].indexOf(monthFactor) === -1) {
+          say("yd-result", "Choose a supported year-length method before converting months.")
+          return
+        }
+        var monthDays = monthValue * monthFactor / 12
+        var thirtyDayDays = monthValue * 30
+        say("yd-result", timeConversionFormat(monthValue) + " months = " +
+          timeConversionFormat(monthDays) + " days using " + monthFactor +
+          " days per year (" + timeConversionFormat(monthFactor / 12) +
+          " average days per month). A fixed 30-day accounting month gives " +
+          timeConversionFormat(thirtyDayDays) +
+          " days. Actual calendar months vary from 28 to 31 days; select Exact calendar years and enter a start date for a date-specific count.")
+        return
+      }
+      if (/\bmonths?\b/.test(normalizedQuestion)) {
+        say("yd-result", "I could not safely identify one unambiguous month duration. Enter one month quantity, or a clear combination such as 2 years and 10 months. For a date-relative question, provide the actual start date.")
         return
       }
       var value = parseTimeConversionInput(valueInput.value, direction.value)
