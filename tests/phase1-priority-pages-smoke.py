@@ -251,7 +251,7 @@ def check_targeted_content():
 
     expected_dates = {
         "tasbih-counter": "2026-11-27",
-        "years-to-days-calculator": "2026-11-27",
+        "years-to-days-calculator": "2026-11-29",
         "unit-converter": "2026-11-21",
         "profit-loss-calculator": "2026-11-21",
         "query-calculator": "2026-11-27",
@@ -345,7 +345,7 @@ def check_years_quick_reference():
             parsed.append((html.unescape(re.sub(r"<[^>]+>", "", year)).strip(), cells))
         return parsed
 
-    expected_years = ["2", "3", "4", "5", "7", "9", "10", "11", "12", "13", "14", "15", "16", "18", "19", "20", "21", "23", "28", "30", "60", "80"]
+    expected_years = ["2", "3", "4", "5", "7", "9", "10", "11", "12", "13", "14", "15", "16", "18", "19", "20", "21", "23", "24", "28", "30", "60", "80"]
     quick_rows = table_rows(quick_match.group(1))
     actual_years = [year for year, _ in quick_rows]
     assert actual_years == expected_years, (
@@ -372,6 +372,7 @@ def check_years_quick_reference():
         "20": ["7,300", "7,305", "7,304.85"],
         "21": ["7,665", "7,670.25", "7,670.0925"],
         "23": ["8,395", "8,400.75", "8,400.5775"],
+        "24": ["8,760", "8,766", "8,765.82"],
         "28": ["10,220", "10,227", "10,226.79"],
         "30": ["10,950", "10,957.5", "10,957.275"],
         "60": ["21,900", "21,915", "21,914.55"],
@@ -383,7 +384,7 @@ def check_years_quick_reference():
     full_match = re.search(r"<table\b[^>]*>(.*?)</table>", full_reference, re.S | re.I)
     assert full_match, "Expanded years-to-days reference table is missing"
     full_rows = table_rows(full_match.group(1))
-    assert len(full_rows) == 63, f"Expanded reference must contain 63 calculated examples, got {len(full_rows)}"
+    assert len(full_rows) == 64, f"Expanded reference must contain 64 calculated examples, got {len(full_rows)}"
     assert set(expected_years).issubset({year for year, _ in full_rows}), "Quick-reference rows must remain in the expanded table"
     assert "19" in {year for year, _ in full_rows}, "The 19-year conversion row must remain in the expanded reference"
     expected_additional_year_rows = {
@@ -410,15 +411,17 @@ def check_years_quick_reference():
         ("How many days are in 13 years?", "4,748.1525 days"),
         ("How many days in 19 years?", "6,939.6075 days"),
         ("How many days in 30 years?", "10,957.275 days"),
+        ("How many days are in 24 years?", "8,765.82 days"),
+        ("How many months are in 24 years?", "288 months"),
     )
     for question, answer in common_query_answers:
         assert question in visible and answer in visible, (
             "Years-to-Days content must directly answer common question examples with verified values: " + question
         )
-    assert "Last updated: 2026-11-27" in visible, "Visible update date must match the question-led answer and snippet refresh"
+    assert "Last updated: 2026-11-29" in visible, "Visible update date must match the 29 November content refresh"
     schemas = jsonld_documents(source, "years-to-days-calculator")
     webpage = next((item for item in schemas if item.get("@type") == "WebPage"), None)
-    assert webpage and webpage.get("dateModified") == "2026-11-27", "Structured dateModified must match the visible update date"
+    assert webpage and webpage.get("dateModified") == "2026-11-29", "Structured dateModified must match the visible update date"
 
 
 
