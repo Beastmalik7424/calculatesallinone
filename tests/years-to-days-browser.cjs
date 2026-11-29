@@ -63,13 +63,10 @@ const viewports = [
       const method = page.locator("#yd-method");
       const value = page.locator("#yd-value");
       const result = page.locator("#yd-result");
-      assert.equal(await value.getAttribute("type"), "number",
-        "the static input markup must retain its original numeric type");
-      await value.focus();
       assert.equal(await value.getAttribute("type"), "text",
-        "focusing the same input must enable natural-language typing");
+        "the generated input must be text-capable before focus");
       assert.equal(await value.getAttribute("inputmode"), "text",
-        "the focused input must provide a text-capable mobile keyboard");
+        "the generated input must offer a text-capable mobile keyboard before focus");
       const submit = () => form.locator('button[type="submit"]').click();
 
       // Forward conversion: Gregorian average and fixed Julian year.
@@ -91,7 +88,7 @@ const viewports = [
             assert.match(await result.innerText(), /1,826\.2125 days for 5 years/,
               "the same field must accept this natural-language input: " + phrase);
           }
-          for (const ambiguous of ["5 years and 2 years", "How many days are in 5 years and 2 months?", "5 years in 2026", "5 years and a half", "5 years from today"]) {
+          for (const ambiguous of ["5 years and 2 years", "5 years in 2026", "5 years and a half", "5 years from today"]) {
             await value.fill(ambiguous);
             await submit();
             assert.match(await result.innerText(), /use one number and one years unit|Enter a valid years-to-days input/i,
@@ -102,6 +99,10 @@ const viewports = [
       await value.fill("2.5");
       await submit();
       assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/, "fractional years must preserve the Gregorian mean");
+      await value.fill("How many days are in 2 years and 10 months?");
+      await submit();
+      assert.match(await result.innerText(), /combines years and months.*start date.*no partial conversion/i,
+        "mixed years and months must be rejected explicitly rather than returning a partial years-only result");
       // GSC question variants, Roman Urdu and Urdu-script inputs use the same field.
       await method.selectOption("365");
       for (const [phrase, expected] of [
@@ -220,6 +221,10 @@ const viewports = [
           "the same field must accept this reverse conversion phrase: " + phrase);
       }
       await method.selectOption("365.2425");
+      await value.fill("4745 days to years");
+      await submit();
+      assert.match(await result.innerText(), /4,745 days = 12\.99136875 years/,
+        "GSC reverse query must use the complete day count");
       await value.fill("1000000");
       await submit();
       assert.match(await result.innerText(), /1,000,000 days = 2,737\.907/);
