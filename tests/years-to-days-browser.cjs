@@ -103,12 +103,49 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/,
         "the full GSC fractional-years question must be accepted");
-      for (const mixed of ["2 years and 10 months", "How many days are in 2 years and 10 months?"]) {
-        await value.fill(mixed);
+      // Month-only and compound duration questions must be converted, not rejected
+      // or silently reduced to the year component.
+      await method.selectOption("365.2425");
+      for (const phrase of [
+        "24 months in days",
+        "How many days are in 24 months?",
+        "24 months mn kitnay days hoty hn",
+        "24 mahine mein kitne din hote hain",
+        "۲۴ مہینے میں کتنے دن ہوتے ہیں؟",
+        "24 mo to days"
+      ]) {
+        await value.fill(phrase);
         await submit();
-        assert.match(await result.innerText(), /combines years and months.*start and end dates.*no partial years-only conversion/i,
-          "mixed years and months must be rejected explicitly rather than returning a partial years-only result: " + mixed);
+        assert.match(await result.innerText(), /24 months = 730\.485 days/,
+          "month-to-day questions must use the selected Gregorian average: " + phrase);
+        assert.match(await result.innerText(), /30-day month.*720 days/i,
+          "month conversion must disclose the alternative 30-day convention: " + phrase);
       }
+      for (const phrase of [
+        "2 years and 10 months in days",
+        "2 years 10 months to days",
+        "2 saal aur 10 mahine mn kitnay din hoty hn",
+        "۲ سال اور ۱۰ مہینے میں کتنے دن ہوتے ہیں؟"
+      ]) {
+        await value.fill(phrase);
+        await submit();
+        assert.match(await result.innerText(), /2 years and 10 months = 1,034\.85375 days/,
+          "compound year/month questions must include both quantities: " + phrase);
+      }
+      // Calendar mode must count real elapsed days from the visible start date.
+      await method.selectOption("calendar");
+      await page.locator("#yd-start-date").fill("2024-01-01");
+      await value.fill("24 months in days");
+      await submit();
+      assert.match(await result.innerText(), /24 calendar months = 731 days/);
+      assert.match(await result.innerText(), /Start: 2024-01-01/);
+      await value.fill("2 years and 10 months in days");
+      await submit();
+      assert.match(await result.innerText(), /34 calendar months = 1,034 days/);
+      // Fractional calendar months are not whole calendar intervals.
+      await value.fill("2.5 months in days");
+      await submit();
+      assert.match(await result.innerText(), /whole number of months.*average method/i);
       // GSC question variants, Roman Urdu and Urdu-script inputs use the same field.
       await method.selectOption("365");
       for (const [phrase, expected] of [
