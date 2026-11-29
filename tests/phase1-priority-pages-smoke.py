@@ -251,7 +251,7 @@ def check_targeted_content():
 
     expected_dates = {
         "tasbih-counter": "2026-11-27",
-        "years-to-days-calculator": "2026-11-29",
+        "years-to-days-calculator": "2026-11-30",
         "unit-converter": "2026-11-21",
         "profit-loss-calculator": "2026-11-21",
         "query-calculator": "2026-11-27",
