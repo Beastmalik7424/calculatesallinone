@@ -1970,6 +1970,18 @@
         say("yd-result", "This is an Excel or spreadsheet-formula request, not only a numeric conversion. This calculator returns duration results, not spreadsheet formulas.")
         return
       }
+      if (/\b(?:bc|bce|ad|ce)\b/.test(normalizedQuestion)) {
+        say("yd-result", "BC, BCE, AD and CE are historical year-numbering systems. This calculator converts elapsed calendar durations, not historical year labels.")
+        return
+      }
+      if (/\b(?:salary|payroll|zodiac|work years?)\b/.test(normalizedQuestion)) {
+        say("yd-result", "This is a salary, work-year or zodiac query, not a calendar-duration conversion. Use the calculator designed for that specific task.")
+        return
+      }
+      if (/[*/]/.test(normalizedQuestion) || /\b(?:plus|minus|times|divided by|multiplied by)\b/.test(normalizedQuestion)) {
+        say("yd-result", "This input contains an arithmetic expression. Use the Standard Calculator or Query Calculator for expression evaluation; this page converts one duration at a time.")
+        return
+      }
       if (/\b(?:from today|from now|from date|to today|to date|between|since|ago|later|today|tomorrow|yesterday|until|after|before|prior to|date calculator|date addition)\b/.test(normalizedQuestion) ||
           /\b\d{4}\s+(?:to|se)\s+\d{4}\b/.test(normalizedQuestion) ||
           /\b\d{4}\s+سے\s+\d{4}\b/.test(valueInput.value)) {
