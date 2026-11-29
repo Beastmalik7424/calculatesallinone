@@ -1287,7 +1287,7 @@ TOOLS.extend([
             '<input class="@I@" id="yd-value" type="text" inputmode="text" value="80" required>'
             '<div id="yd-exact-fields" hidden><label class="@L@" for="yd-start-date">Start date (Gregorian calendar)</label>'
             '<input class="@I@" id="yd-start-date" type="date" min="0001-01-01" max="9999-12-31" disabled>'
-            '<p class="mt-2 text-sm">Exact mode accepts whole years and counts actual days from the start date up to, but not including, the anniversary. For 29 February, a non-leap anniversary uses 1 March.</p></div>'
+            '<p class="mt-2 text-sm">Exact mode accepts whole years or whole months and counts elapsed days from the start date up to, but not including, the resulting date. Whole-month intervals use end-of-month clipping when the target month is shorter.</p></div>'
             '<button id="yd-submit" class="@B@" type="submit">Convert Years</button></form>'
             '<div id="yd-result" class="@R@" role="status" aria-live="polite"></div>'
         ),
