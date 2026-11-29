@@ -193,7 +193,7 @@ submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /14,000 days = 38\.3307 years/, "spoken magnitude phrases must not be truncated to their leading number");
 elements["yd-value"].value = "twenty five years and ten months in days";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /25 years and 10 months = 9,435\.21625 days/, "spoken compound durations must preserve both complete quantities");
+assert.match(elements["yd-result"].textContent, /25 years and 10 months = 9,435\.43125 days/, "spoken compound durations must preserve both complete quantities");
 elements["yd-value"].value = "5 years in months and weeks";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /5 years = .*60 months.*260\.71428571 weeks/, "years-to-months plus derived week targets must return both requested units");
