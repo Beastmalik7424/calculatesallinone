@@ -152,12 +152,20 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /2 years and 10 months = 1,034\.85375 days/,
         "reverse-order compound durations must preserve both source quantities");
-      for (const phrase of ["-24 months in days", "minus 24 months in days", "2 years and 10 months and 5 days"]) {
+      for (const phrase of ["-24 months in days", "minus 24 months in days"]) {
         await value.fill(phrase);
         await submit();
-        assert.doesNotMatch(await result.innerText(), /24 months =|2 years and 10 months =/,
-          "negative, operation-like or three-component inputs must never be converted as a positive partial duration: " + phrase);
+        assert.doesNotMatch(await result.innerText(), /24 months =/,
+          "negative month inputs must never be converted as a positive duration: " + phrase);
       }
+      await value.fill("2 years and 10 months and 5 days in days");
+      await submit();
+      assert.match(await result.innerText(), /2 years, 10 months and 5 days = 1,039\.85375 days/,
+        "three-component durations must include years, months and days");
+      await value.fill("13 months and 15 days to years and days");
+      await submit();
+      assert.match(await result.innerText(), /13 months and 15 days = 410\.679375 days.*1\.12440194 average years/,
+        "month/day autocomplete intent must return a labeled average result");
       // Calendar mode must count real elapsed days from the visible start date.
       await method.selectOption("calendar");
       await page.locator("#yd-start-date").fill("2024-01-01");
@@ -172,6 +180,14 @@ const viewports = [
       await value.fill("2.5 months in days");
       await submit();
       assert.match(await result.innerText(), /whole number of months.*average method/i);
+      await value.fill("1 month and 1 day in days");
+      await submit();
+      assert.match(await result.innerText(), /1 calendar months and 1 days = 30 calendar days.*End \(exclusive\): 2024-03-01/,
+        "exact month-plus-day intervals must apply calendar month clipping before adding elapsed days");
+      await value.fill("2 years and 10 months and 5 days in days");
+      await submit();
+      assert.match(await result.innerText(), /2 years, 10 months and 5 days = 1,040 calendar days.*End \(exclusive\): 2026-11-06/,
+        "exact three-component durations must count actual Gregorian days from the start date");
       // GSC question variants, Roman Urdu and Urdu-script inputs use the same field.
       await method.selectOption("365");
       for (const [phrase, expected] of [
