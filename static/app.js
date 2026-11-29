@@ -1761,6 +1761,12 @@
       .replace(/\b(\d+(?:\.\d+)?)\s*million\b/gi, function (match, amount) {
         return String(Number(amount) * 1000000)
       })
+      .replace(/\b(\d+(?:\.\d+)?)\s*billion\b/gi, function (match, amount) {
+        return String(Number(amount) * 1000000000)
+      })
+      .replace(/\b(\d+(?:\.\d+)?)\s*trillion\b/gi, function (match, amount) {
+        return String(Number(amount) * 1000000000000)
+      })
       .replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[ -]+(one|two|three|four|five|six|seven|eight|nine)\b/g, function (match, tens, units) {
         return String(Number(spokenNumbers[tens]) + Number(spokenNumbers[units]))
       })
