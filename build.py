@@ -32,7 +32,7 @@ SITE_DESCRIPTION = "Free browser-based calculators for adult BMI, Zakat, EMI, pr
 # Visible dates reflect the latest substantive content update for each page.
 LASTMOD = {
     "/zakat-calculator/": "2026-11-25",
-    "/years-to-days-calculator/": "2026-11-29",
+    "/years-to-days-calculator/": "2026-11-30",
     "/unit-converter/": "2026-11-21",
     "/tasbih-counter/": "2026-11-27",
     "/profit-loss-calculator/": "2026-11-21",
@@ -1272,7 +1272,7 @@ TOOLS.extend([
     {
         "slug": "years-to-days-calculator", "category": "time",
         "name": "Years to Days Calculator", "app": "UtilitiesApplication",
-        "description": "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with fixed or Gregorian averages, or count exact days from a start date.",
+        "description": "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25 or 365.2425-day averages, or count exact days.",
         "h1": "Years to Days Calculator",
         "lead": "Years to days calculator for both directions, using fixed, Gregorian-average or exact-date methods.",
         "ui": (
@@ -1938,7 +1938,7 @@ def write(path, content):
 def years_to_days_reference_html():
     years_values = [0.2, 1, 1.5, 2, 2.6, 3, 3.5, 3.75, 4, 4.16667, 5, 5.5, 6, 6.66667, 6.83333, 7, 7.83333, 8, 8.5, 8.83333, 9, 9.25, 10, 11, 11.16667, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 29.4, 30, 31, 32, 34, 36, 40, 41, 43, 47, 48, 50, 59, 60, 65, 74, 75, 78, 80, 83, 90, 100, 10000]
     # Include common numeric year quantities in the expandable reference table.
-    quick_values = [2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 23, 24, 28, 30, 60, 80]
+    quick_values = [1, 2, 2.5, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 28, 30, 60, 80]
     def formatted(value):
         return format(value, ",.5f").rstrip("0").rstrip(".")
     def table_rows(values):
@@ -2071,7 +2071,7 @@ ANSWER_BLOCKS = {
         "ur": 'ہر دبانے سے گنتی میں ٹھیک ایک کا اضافہ ہوتا ہے، اس لیے صفر سے شروع کر کے 33 بار دبانے پر گنتی 33 ہو گی۔'
     },
     "years-to-days-calculator": {
-        "en": '<section class="mt-5 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 p-4" aria-labelledby="years-days-quick-answer"><h2 id="years-days-quick-answer" class="text-lg font-bold text-stone-900 dark:text-stone-100">Quick answer: years to days and months</h2><p class="mt-2 text-base leading-relaxed text-stone-900 dark:text-stone-100"><strong>24 years = 8,760 days</strong> using 365 days per year, <strong>8,766 days</strong> using the 365.25-day Julian average, or <strong>8,765.82 days</strong> using the 365.2425-day Gregorian mean. <strong>24 years = exactly 288 months</strong> (24 × 12). These day totals are fixed-average conversions; an exact calendar interval depends on its start date and leap days. Roman Urdu: 24 years mein 288 months hote hain.</p></section>',
+        "en": '<section class="mt-5 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 p-4" aria-labelledby="years-days-quick-answer"><h2 id="years-days-quick-answer" class="text-lg font-bold text-stone-900 dark:text-stone-100">How many days in 5 years? Quick answer and examples</h2><p class="mt-2 text-base leading-relaxed text-stone-900 dark:text-stone-100"><strong>5 years = 1,825 days</strong> using a fixed 365-day year, <strong>1,826.25 days</strong> using the 365.25-day Julian average, or <strong>1,826.2125 days</strong> using the 365.2425-day Gregorian mean. For 10 years, the Gregorian mean gives 3,652.425 days. The same form works as a days to years calculator: enter a day count and choose Days to years. <strong>24 years = exactly 288 months</strong> (24 × 12). These fixed-average totals are estimates; an exact calendar interval depends on its start date and leap days. Roman Urdu: 24 years mein 288 months hote hain.</p></section>',
         "ur": ""
     },
     "stopwatch": {
@@ -2188,7 +2188,7 @@ def tool_page(t):
         sources = t["sources"]
     elif t["slug"] == "years-to-days-calculator":
         title = "Years to Days Calculator | How Many Days in X Years?"
-        desc = "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with fixed or Gregorian averages, or count exact days from a start date."
+        desc = "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25 or 365.2425-day averages, or count exact days."
         ui = t["ui"]
         guide = t["guide"]
         faqs = t["faq"] + EXTRA[t["slug"]]["faq"]
