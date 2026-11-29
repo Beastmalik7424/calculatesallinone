@@ -63,6 +63,13 @@ const viewports = [
       const method = page.locator("#yd-method");
       const value = page.locator("#yd-value");
       const result = page.locator("#yd-result");
+      assert.equal(await value.getAttribute("type"), "number",
+        "the static input markup must retain its original numeric type");
+      await value.focus();
+      assert.equal(await value.getAttribute("type"), "text",
+        "focusing the same input must enable natural-language typing");
+      assert.equal(await value.getAttribute("inputmode"), "text",
+        "the focused input must provide a text-capable mobile keyboard");
       const submit = () => form.locator('button[type="submit"]').click();
 
       // Forward conversion: Gregorian average and fixed Julian year.
@@ -86,6 +93,18 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /1,825 days for 5 years \(365-day year\)/,
         "five years must show the complete readable sentence and selected method");
+      for (const phrase of ["5 years", "How many days are in 5 years?"]) {
+        await value.fill(phrase);
+        await submit();
+        assert.match(await result.innerText(), /1,825 days for 5 years/,
+          "the same field must accept this complete input: " + phrase);
+      }
+      for (const ambiguous of ["5 years and 2 years", "How many days are in 5 years and 2 months?", "5 years in 2026"]) {
+        await value.fill(ambiguous);
+        await submit();
+        assert.match(await result.innerText(), /use one number and one years unit|Enter a valid years-to-days input/i,
+          "ambiguous or mixed-unit input must be rejected: " + ambiguous);
+      }
       await value.fill("10");
       await submit();
       assert.match(await result.innerText(), /3,650 days for 10 years/, "fixed 365-day years must remain available");
@@ -102,7 +121,7 @@ const viewports = [
       await value.fill("1000001");
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/, "values above the supported maximum must be rejected");
-      for (const invalid of ["-1", "1000000000000", ""]) {
+      for (const invalid of ["-1", "-5 years", "1000000000000", ""]) {
         await value.fill(invalid);
         await submit();
         assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/,
