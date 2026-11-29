@@ -1740,7 +1740,7 @@
   function parseTimeConversionInput (raw, direction) {
     if (typeof raw !== "string") return null
     var text = raw.trim().toLowerCase()
-    if (!text || /-(?=\\s*\\d)/.test(text)) return null
+    if (!text || /-(?=\s*\d)/.test(text)) return null
 
     // Plain numeric values remain supported. Commas are valid only as
     // thousands separators, never as decimal separators.
