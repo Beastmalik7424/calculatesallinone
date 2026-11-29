@@ -95,7 +95,7 @@ const viewports = [
       assert.match(await result.innerText(), /0 days for 0 years/, "zero years must convert to zero days");
       await value.fill("0.5");
       await submit();
-      assert.match(await result.innerText(), /0.182\.62125 days for 5 years/, "decimal years must retain the selected Gregorian mean");
+      assert.match(await result.innerText(), /182\\.62125 days for 0\\.5 years/, "decimal years must retain the selected Gregorian mean");
       await value.fill("1000000");
       await submit();
       assert.match(await result.innerText(), /365,242,500 days for 1,000,000 years/, "maximum supported year input must remain finite and accurate");
@@ -231,7 +231,7 @@ const viewports = [
               value.value = String(years);
               expected = years * factor;
               form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-              match = result.textContent.match(/ years = ([\d,]+(?:\.\d+)?) days;/);
+              match = result.textContent.match(/ days for ([\\d,]+(?:\\.\\d+)?) years/);
             } else {
               const days = Math.round(random() * 100000000) / 100;
               direction.value = "days-to-years";
