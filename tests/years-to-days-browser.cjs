@@ -115,7 +115,7 @@ const viewports = [
       await value.evaluate(element => { element.type = "number"; element.value = "10"; });
       await submit();
       assert.match(await result.innerText(), /3,652\.425 days for 10 years/,
-      assert.match(await result.innerText(), /3,652\.425 days for 10 years/, "calculator must recover cleanly after invalid input");
+        "calculator must recover cleanly after invalid input");
       await value.fill("80");
       await submit();
       assert.match(await result.innerText(), /29,219\.4 days for 80 years/);
