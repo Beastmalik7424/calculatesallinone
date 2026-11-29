@@ -202,7 +202,7 @@ submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /25 years and 10 months = 9,435\.43125 days/, "spoken compound durations must preserve both complete quantities");
 elements["yd-value"].value = "5 years in months and weeks";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /5 years = .*60 months.*260\.71428571 weeks/, "years-to-months plus derived week targets must return both requested units");
+assert.match(elements["yd-result"].textContent, /5 years = .*60 months.*260\.8875 weeks/, "years-to-months plus derived week targets must return both requested units");
 elements["yd-value"].value = "24 months in years and weeks";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /24 months = 2 years.*104\.355 weeks/, "month input with years and weeks targets must return both requested units");
