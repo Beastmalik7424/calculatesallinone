@@ -88,12 +88,16 @@ const viewports = [
             assert.match(await result.innerText(), /1,826\.2125 days for 5 years/,
               "the same field must accept this natural-language input: " + phrase);
           }
-          for (const ambiguous of ["5 years and 2 years", "5 years in 2026", "5 years and a half", "5 years from today"]) {
+          for (const ambiguous of ["5 years and 2 years", "5 years in 2026", "5 years and a half"]) {
             await value.fill(ambiguous);
             await submit();
             assert.match(await result.innerText(), /use one number and one years unit|Enter a valid years-to-days input/i,
               "ambiguous or mixed-unit input must be rejected: " + ambiguous);
           }
+          await value.fill("5 years from today");
+          await submit();
+          assert.match(await result.innerText(), /date-based interval or a future\/past date/i,
+            "date-relative input must be routed away from a fixed-duration conversion");
         }
       }
       await value.fill("2.5");
