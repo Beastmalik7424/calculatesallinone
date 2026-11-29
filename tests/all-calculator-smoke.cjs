@@ -133,6 +133,9 @@ assert.match(elements["yd-result"].textContent, /1,000,000 days = .* years/, "mi
 elements["yd-value"].value = "1.3 million days to years";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /Enter a number of days from 0 to 1,000,000/, "scaled quantities above the supported maximum must be rejected");
+elements["yd-value"].value = "one billion years in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /Enter a number from 0 to 1,000,000/, "unsupported large spoken magnitudes must be rejected rather than truncated to one year");
 elements["yd-value"].value = "11years in days";
 elements["yd-method"].value = "365";
 submit("years-days-form");
@@ -146,7 +149,7 @@ submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /4,745 days = 12\.99136875 years/, "GSC reverse-conversion query must parse the complete day quantity");
 elements["yd-value"].value = "How many days are in 2 years and 10 months?";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /combines years and months.*start and end dates.*no partial years-only conversion/i, "mixed-unit questions must be explicitly rejected without dropping the month quantity");
+assert.match(elements["yd-result"].textContent, /2 years and 10 months = 1,034\.85375 days/, "compound durations must include both years and months under the selected 365-day convention");
 elements["yd-value"].value = "How many years are in 4,745 days?";
 submit("years-days-form");
 assert.equal(elements["yd-direction"].value, "days-to-years", "question source units must select the matching conversion direction");
@@ -156,7 +159,88 @@ submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /113,880 hours/, "reverse direction must expose exact hours from whole days");
 elements["yd-value"].value = "2 years and 10 months in days";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /combines years and months.*start and end dates.*no partial years-only conversion/i, "mixed years and months must be rejected explicitly without returning a partial years-only result");
+assert.match(elements["yd-result"].textContent, /2 years and 10 months = 1,034\.85375 days/, "compound durations must include both components under the selected Gregorian convention");
+
+elements["yd-value"].value = "24 months mn kitnay days hoty hn";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days.*30-day-per-month estimate gives 720 days/, "Roman Urdu month questions must show the selected Gregorian average and separate accounting convention");
+elements["yd-value"].value = "۲۴ مہینے میں کتنے دن ہوتے ہیں؟";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days/, "Urdu-script month questions must normalize digits and units");
+elements["yd-value"].value = "24 شهر في كم يوم";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days/, "Arabic month-to-day questions must normalize Arabic units and question words");
+elements["yd-value"].value = "२४ महीने में कितने दिन होते हैं";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days/, "Hindi Devanagari month-to-day questions must normalize digits and units");
+elements["yd-value"].value = "24 mo to days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days/, "abbreviated month units must be normalized");
+elements["yd-value"].value = "24 months in years and days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 2 years and 730\.485 days/, "month input with multiple targets must return both years and days");
+elements["yd-value"].value = "24 mahine mn kitnay saal aur din hoty hn";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 2 years and 730\.485 days/, "Roman Urdu multiple-target month questions must return both requested units");
+elements["yd-value"].value = "۲۴ مہینے میں کتنے سال اور دن ہوتے ہیں؟";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 2 years and 730\.485 days/, "Urdu-script multiple-target month questions must return both requested units");
+elements["yd-value"].value = "5 years in days and months";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /5 years = 1,826\.2125 days and 60 months/, "years input with multiple targets must return days and months");
+elements["yd-value"].value = "5 years to months";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /5 years = 60 months/, "years-to-months phrasing with 'to' must be recognized");
+elements["yd-value"].value = "twenty five years in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /9,131\.0625 days for 25 years/, "compound spoken tens must be combined rather than partially parsed");
+elements["yd-value"].value = "one hundred years in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /36,524\.25 days for 100 years/, "spoken hundreds must be parsed as the full quantity");
+elements["yd-value"].value = "fourteen thousand days to years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /14,000 days = 38\.3306981 years/, "spoken magnitude phrases must not be truncated to their leading number");
+elements["yd-value"].value = "twenty five years and ten months in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /25 years and 10 months = 9,435\.43125 days/, "spoken compound durations must preserve both complete quantities");
+elements["yd-value"].value = "5 years in months and weeks";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /5 years = .*60 months.*260\.8875 weeks/, "years-to-months plus derived week targets must return both requested units");
+elements["yd-value"].value = "24 months in years and weeks";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 2 years.*104\.355 weeks/, "month input with years and weeks targets must return both requested units");
+elements["yd-value"].value = "2 years and 10 months in years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /2 years and 10 months = 1,034\.85375 days.*34 months.*2\.83333333 average years/, "compound duration must expose its total months and equivalent average years");
+elements["yd-value"].value = "How many months and days are in 5 years?";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /5 years = 1,826\.2125 days and 60 months/, "target-first multiple-unit questions must return the same complete result");
+elements["yd-value"].value = "2 saal aur 10 mahine mn kitnay din hoty hn";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /2 years and 10 months = 1,034\.85375 days/, "Roman Urdu compound durations must include both source quantities");
+elements["yd-value"].value = "۲ سال اور ۱۰ مہینے میں کتنے دن ہوتے ہیں؟";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /2 years and 10 months = 1,034\.85375 days/, "Urdu-script compound durations must include both source quantities");
+elements["yd-value"].value = "2 years 10 months to days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /2 years and 10 months = 1,034\.85375 days/, "compound duration phrasing without 'and' must be parsed safely");
+elements["yd-method"].value = "calendar";
+elements["yd-start-date"].value = "2024-01-01";
+elements["yd-method"]._handlers.change();
+elements["yd-value"].value = "24 months in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 calendar months = 731 days/, "exact month conversion must count the leap day in a real date interval");
+elements["yd-start-date"].value = "2024-01-31";
+elements["yd-value"].value = "1 month in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /1 calendar months = 29 days.*End \(exclusive\): 2024-02-29/, "calendar month addition must clip to the target month's last valid day");
+elements["yd-value"].value = "2.5 months in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /whole number of months.*average method/i, "fractional calendar months must be rejected rather than rounded");
+elements["yd-direction"].value = "years-to-days";
+elements["yd-direction"]._handlers.change();
+elements["yd-method"].value = "365.2425";
+elements["yd-method"]._handlers.change();
 
 setValues({"yd-value":80,"yd-method":365.2425}); submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /29,219\.4 days/);
@@ -203,6 +287,56 @@ assert.equal(elements["yd-calendar-option"].disabled, false);
 assert.equal(elements["yd-value-label"].textContent, "Number of years");
 assert.equal(elements["yd-submit"].textContent, "Convert Years");
 
+// GSC and autocomplete query coverage: exact intent, date/age routing, large grouped values and mixed calendar durations.
+elements["yd-direction"].value = "years-to-days";
+elements["yd-direction"]._handlers.change();
+elements["yd-method"].value = "365.2425";
+elements["yd-method"]._handlers.change();
+elements["yd-value"].value = "How many days are in 80 years?";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /29,219\.4 days for 80 years/, "verified GSC 80-year question must return the Gregorian average");
+elements["yd-value"].value = "365.2425";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /365\.2425 days is the Gregorian mean length of a year/, "GSC year-length query must explain the Gregorian mean rather than treat it as a duration");
+elements["yd-value"].value = "5 years = how many days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /1,826\.2125 days for 5 years/, "autocomplete equals-style query must be parsed without losing the source quantity");
+elements["yd-direction"].value = "days-to-years";
+elements["yd-direction"]._handlers.change();
+elements["yd-value"].value = "19 912 days to years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /19,912 days = .* years/, "space-grouped thousands from autocomplete must be normalized as one quantity");
+elements["yd-direction"].value = "years-to-days";
+elements["yd-direction"]._handlers.change();
+elements["yd-value"].value = "13 months and 15 days to years and days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /13 months and 15 days = 410\.679375 days.*1\.12440194 average years/, "month-plus-day autocomplete duration must include both quantities and state its average basis");
+elements["yd-value"].value = "2 years and 10 months and 5 days in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /2 years, 10 months and 5 days = 1,039\.85375 days/, "three-part year/month/day durations must not drop the final day component");
+for (const [phrase, expected] of [
+  ["How many days are in exactly 5 years?", /exact calendar-day answer depends on the start date/i],
+  ["How many days are in 5 years leap year?", /exact calendar-day answer depends on the start date/i],
+  ["5 years from today in days", /date-based interval or a future\/past date/i],
+  ["1995 se 2026 kitne saal hue", /date-based interval or a future\/past date/i],
+  ["How many days have I been alive?", /Age Calculator/i],
+  ["When will I be 10,000 days old?", /Age Calculator/i],
+  ["How many leap years in 80 years?", /defined start year and end year/i],
+  ["2 light years in days", /light-year is a unit of distance/i],
+  ["hours to years months days calculator", /Query Calculator/i],
+  ["800000/365", /arithmetic expression.*Query Calculator/i],
+  ["years to days excel", /Excel or spreadsheet-formula/i],
+  ["years to days equation", /conversion formula is days = years/i],
+  ["year month day addition calculator", /date-based interval or a future\/past date/i],
+  ["years to bc calculator", /historical year-numbering systems/i],
+  ["year to day salary calculator", /salary, work-year or zodiac query/i],
+  ["zodiac years calculator", /salary, work-year or zodiac query/i],
+  ["5 years + 10 days", /arithmetic expression/i]
+]) {
+  elements["yd-value"].value = phrase;
+  submit("years-days-form");
+  assert.match(elements["yd-result"].textContent, expected, "unsupported or distinct intent must be routed safely: " + phrase);
+}
 // Zakat: reject invalid negative input before the representative outcomes.
 setValues({"z-cash":-1,"z-silverprice":1}); submit("zakat-form");
 assert.match(elements["zakat-result"].textContent, /zero or greater/i, "negative zakatable amounts must be rejected");

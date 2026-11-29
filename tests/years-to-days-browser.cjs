@@ -88,12 +88,16 @@ const viewports = [
             assert.match(await result.innerText(), /1,826\.2125 days for 5 years/,
               "the same field must accept this natural-language input: " + phrase);
           }
-          for (const ambiguous of ["5 years and 2 years", "5 years in 2026", "5 years and a half", "5 years from today"]) {
+          for (const ambiguous of ["5 years and 2 years", "5 years in 2026", "5 years and a half"]) {
             await value.fill(ambiguous);
             await submit();
             assert.match(await result.innerText(), /use one number and one years unit|Enter a valid years-to-days input/i,
               "ambiguous or mixed-unit input must be rejected: " + ambiguous);
           }
+          await value.fill("5 years from today");
+          await submit();
+          assert.match(await result.innerText(), /date-based interval or a future\/past date/i,
+            "date-relative input must be routed away from a fixed-duration conversion");
         }
       }
       await value.fill("2.5");
@@ -103,12 +107,99 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/,
         "the full GSC fractional-years question must be accepted");
-      for (const mixed of ["2 years and 10 months", "How many days are in 2 years and 10 months?"]) {
-        await value.fill(mixed);
+      // Month-only and compound duration questions must be converted, not rejected
+      // or silently reduced to the year component.
+      await method.selectOption("365.2425");
+      for (const phrase of [
+        "24 months in days",
+        "How many days are in 24 months?",
+        "24 months mn kitnay days hoty hn",
+        "24 mahine mein kitne din hote hain",
+        "۲۴ مہینے میں کتنے دن ہوتے ہیں؟",
+        "24 mo to days"
+      ]) {
+        await value.fill(phrase);
         await submit();
-        assert.match(await result.innerText(), /combines years and months.*start and end dates.*no partial years-only conversion/i,
-          "mixed years and months must be rejected explicitly rather than returning a partial years-only result: " + mixed);
+        assert.match(await result.innerText(), /24 months = 730\.485 days/,
+          "month-to-day questions must use the selected Gregorian average: " + phrase);
+        assert.match(await result.innerText(), /30-day-per-month estimate gives 720 days/i,
+          "month conversion must disclose the alternative 30-day convention: " + phrase);
       }
+      for (const phrase of [
+        "2 years and 10 months in days",
+        "2 years 10 months to days",
+        "2 saal aur 10 mahine mn kitnay din hoty hn",
+        "۲ سال اور ۱۰ مہینے میں کتنے دن ہوتے ہیں؟"
+      ]) {
+        await value.fill(phrase);
+        await submit();
+        assert.match(await result.innerText(), /2 years and 10 months = 1,034\.85375 days/,
+          "compound year/month questions must include both quantities: " + phrase);
+      }
+      // Multi-target month and compound inputs must return every requested unit.
+      await method.selectOption("365.2425");
+      await value.fill("24 months in weeks and hours");
+      await submit();
+      assert.match(await result.innerText(), /730\.485 days/);
+      assert.match(await result.innerText(), /104\.355 weeks/);
+      assert.match(await result.innerText(), /17,531\.64 hours/,
+        "month conversions must expose derived weeks and hours, not only days");
+      await value.fill("2 years and 10 months in weeks and hours");
+      await submit();
+      assert.match(await result.innerText(), /1,034\.85375 days/);
+      assert.match(await result.innerText(), /147\.83625 weeks/);
+      assert.match(await result.innerText(), /24,836\.49 hours/,
+        "compound conversions must expose derived weeks and hours, not only days");
+      // Reverse-order compounds and unsafe signed/ambiguous inputs.
+      await method.selectOption("365.2425");
+      await value.fill("10 months and 2 years in days");
+      await submit();
+      assert.match(await result.innerText(), /2 years and 10 months = 1,034\.85375 days/,
+        "reverse-order compound durations must preserve both source quantities");
+      for (const phrase of ["-24 months in days", "minus 24 months in days"]) {
+        await value.fill(phrase);
+        await submit();
+        assert.doesNotMatch(await result.innerText(), /24 months =/,
+          "negative month inputs must never be converted as a positive duration: " + phrase);
+      }
+      await value.fill("2 years and 10 months and 5 days in days");
+      await submit();
+      assert.match(await result.innerText(), /2 years, 10 months and 5 days = 1,039\.85375 days/,
+        "three-component durations must include years, months and days");
+      await value.fill("13 months and 15 days to years and days");
+      await submit();
+      assert.match(await result.innerText(), /13 months and 15 days = 410\.679375 days.*1\.12440194 average years/,
+        "month/day autocomplete intent must return a labeled average result");
+      // Calendar mode must count real elapsed days from the visible start date.
+      await method.selectOption("calendar");
+      await page.locator("#yd-start-date").fill("2024-01-01");
+      await value.fill("24 months in days");
+      await submit();
+      assert.match(await result.innerText(), /24 calendar months = 731 days/);
+      assert.match(await result.innerText(), /Start: 2024-01-01/);
+      await value.fill("2 years and 10 months in days");
+      await submit();
+      assert.match(await result.innerText(), /34 calendar months = 1,035 days/);
+      // Fractional calendar months are not whole calendar intervals.
+      await value.fill("2.5 months in days");
+      await submit();
+      assert.match(await result.innerText(), /whole number of months.*average method/i);
+      await page.locator("#yd-start-date").fill("2024-01-31");
+      await value.fill("1 month and 1 day in days");
+      await submit();
+      assert.match(await result.innerText(), /1 calendar months and 1 days = 30 calendar days.*End \(exclusive\): 2024-03-01/,
+        "exact month-plus-day intervals must apply calendar month clipping before adding elapsed days");
+      await value.fill("1 day and 1 month in days");
+      await submit();
+      assert.match(await result.innerText(), /1 calendar months and 1 days = 30 calendar days.*End \(exclusive\): 2024-03-01/,
+        "reverse-order month/day inputs must preserve exact calendar mode and both components");
+      assert.equal(await page.locator("#yd-direction").inputValue(), "years-to-days",
+        "a month/day compound must remain in forward mode even when its day component appears first");
+      await page.locator("#yd-start-date").fill("2024-01-01");
+      await value.fill("2 years and 10 months and 5 days in days");
+      await submit();
+      assert.match(await result.innerText(), /2 years, 10 months and 5 days = 1,040 calendar days.*End \(exclusive\): 2026-11-06/,
+        "exact three-component durations must count actual Gregorian days from the start date");
       // GSC question variants, Roman Urdu and Urdu-script inputs use the same field.
       await method.selectOption("365");
       for (const [phrase, expected] of [
@@ -150,10 +241,11 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /Enter a number of days from 0 to 1,000,000/,
         "scaled values above the supported limit must be rejected");
+      await method.selectOption("365.2425");
       await value.fill("2 years and 10 months in days");
       await submit();
-      assert.match(await result.innerText(), /combines years and months.*start and end dates.*no partial years-only conversion/i,
-        "mixed years/months must be rejected with a clear date-based alternative");
+      assert.match(await result.innerText(), /2 years and 10 months = 1,034\.85375 days/,
+        "mixed years/months must include both quantities in the average conversion");
       await value.fill("How many years are in 4,745 days?");
       await submit();
       assert.equal(await direction.inputValue(), "days-to-years",
