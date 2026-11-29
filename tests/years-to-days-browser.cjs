@@ -63,6 +63,13 @@ const viewports = [
       const method = page.locator("#yd-method");
       const value = page.locator("#yd-value");
       const result = page.locator("#yd-result");
+      assert.equal(await value.getAttribute("type"), "number",
+        "the static input markup must retain its original numeric type");
+      await value.focus();
+      assert.equal(await value.getAttribute("type"), "text",
+        "focusing the same input must enable natural-language typing");
+      assert.equal(await value.getAttribute("inputmode"), "text",
+        "the focused input must provide a text-capable mobile keyboard");
       const submit = () => form.locator('button[type="submit"]').click();
 
       // Forward conversion: Gregorian average and fixed Julian year.
@@ -70,62 +77,76 @@ const viewports = [
       await method.selectOption("365.2425");
       // Plain numeric inputs remain supported for the common query quantities.
       for (const [years, expected] of [
-        ["5", /5 years = 1,826\.2125 days/],
-        ["10", /10 years = 3,652\.425 days/],
-        ["13", /13 years = 4,748\.1525 days/]
+        ["5", /1,826\.2125 days for 5 years/],
+        ["10", /3,652\.425 days for 10 years/],
+        ["13", /4,748\.1525 days for 13 years/]
       ]) {
         await value.fill(years);
         await submit();
         assert.match(await result.innerText(), expected, years + " years must use the Gregorian mean");
+        if (years === "5") {
+          for (const phrase of ["5 years", "How many days are in 5 years?"]) {
+            await value.fill(phrase);
+            await submit();
+            assert.match(await result.innerText(), /1,826\.2125 days for 5 years/,
+              "the same field must accept this natural-language input: " + phrase);
+          }
+          for (const ambiguous of ["5 years and 2 years", "How many days are in 5 years and 2 months?", "5 years in 2026", "5 years and a half", "5 years from today"]) {
+            await value.fill(ambiguous);
+            await submit();
+            assert.match(await result.innerText(), /use one number and one years unit|Enter a valid years-to-days input/i,
+              "ambiguous or mixed-unit input must be rejected: " + ambiguous);
+          }
+        }
       }
       await value.fill("2.5");
       await submit();
-      assert.match(await result.innerText(), /2\.5 years = 913\.10625 days/, "fractional years must preserve the Gregorian mean");
+      assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/, "fractional years must preserve the Gregorian mean");
       await method.selectOption("365");
       await value.fill("10");
       await submit();
-      assert.match(await result.innerText(), /10 years = 3,650 days/, "fixed 365-day years must remain available");
+      assert.match(await result.innerText(), /3,650 days for 10 years/, "fixed 365-day years must remain available");
       await method.selectOption("365.2425");
       await value.fill("0");
       await submit();
-      assert.match(await result.innerText(), /0 years = 0 days/, "zero years must convert to zero days");
+      assert.match(await result.innerText(), /0 days for 0 years/, "zero years must convert to zero days");
       await value.fill("0.5");
       await submit();
-      assert.match(await result.innerText(), /0.5 years = 182\.62125 days/, "decimal years must retain the selected Gregorian mean");
+      assert.match(await result.innerText(), /182\.62125 days for 0\.5 years/, "decimal years must retain the selected Gregorian mean");
       await value.fill("1000000");
       await submit();
-      assert.match(await result.innerText(), /1,000,000 years = 365,242,500 days/, "maximum supported year input must remain finite and accurate");
+      assert.match(await result.innerText(), /365,242,500 days for 1,000,000 years/, "maximum supported year input must remain finite and accurate");
       await value.fill("1000001");
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/, "values above the supported maximum must be rejected");
-      for (const invalid of ["-1", "1000000000000", ""]) {
+      for (const invalid of ["-1", "-5 years", "1000000000000", ""]) {
         await value.fill(invalid);
         await submit();
         assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/,
           "invalid, negative, empty and 1e12 year inputs must be rejected: " + invalid);
       }
-      await value.evaluate(element => { element.type = "text"; element.value = "not-a-number"; });
+      await value.fill("not-a-number");
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/,
         "non-numeric year input must be rejected without NaN or Infinity");
-      await value.evaluate(element => { element.type = "number"; element.value = "10"; });
+      await value.fill("10");
       await submit();
-      assert.match(await result.innerText(), /10 years = 3,652\.425 days/,
+      assert.match(await result.innerText(), /3,652\.425 days for 10 years/,
         "calculator must recover cleanly after invalid input");
       await value.fill("80");
       await submit();
-      assert.match(await result.innerText(), /80 years = 29,219\.4 days/);
+      assert.match(await result.innerText(), /29,219\.4 days for 80 years/);
       await value.fill("19");
       await submit();
-      assert.match(await result.innerText(), /19 years = 6,939\.6075 days/);
+      assert.match(await result.innerText(), /6,939\.6075 days for 19 years/);
       await value.fill("30");
       await submit();
-      assert.match(await result.innerText(), /30 years = 10,957\.275 days/);
+      assert.match(await result.innerText(), /10,957\.275 days for 30 years/);
 
       await value.fill("80");
       await method.selectOption("365.25");
       await submit();
-      assert.match(await result.innerText(), /80 years = 29,220 days/);
+      assert.match(await result.innerText(), /29,220 days for 80 years/);
 
       // Reverse conversion: average months are explicitly estimates, not calendar months.
       await direction.selectOption("days-to-years");
@@ -133,6 +154,14 @@ const viewports = [
       await value.fill("0");
       await submit();
       assert.match(await result.innerText(), /0 days = 0 years/);
+      await method.selectOption("365");
+      for (const phrase of ["1,825 days", "How many years are in 1,825 days?"]) {
+        await value.fill(phrase);
+        await submit();
+        assert.match(await result.innerText(), /1,825 days = 5 years/,
+          "the same field must accept this reverse conversion phrase: " + phrase);
+      }
+      await method.selectOption("365.2425");
       await value.fill("1000000");
       await submit();
       assert.match(await result.innerText(), /1,000,000 days = 2,737\.907/);
@@ -227,7 +256,7 @@ const viewports = [
               value.value = String(years);
               expected = years * factor;
               form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-              match = result.textContent.match(/ years = ([\d,]+(?:\.\d+)?) days;/);
+              match = result.textContent.match(/([\d,]+(?:\.\d+)?) days for /);
             } else {
               const days = Math.round(random() * 100000000) / 100;
               direction.value = "days-to-years";
