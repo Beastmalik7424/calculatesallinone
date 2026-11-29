@@ -82,6 +82,10 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /2\.5 years = 913\.10625 days/, "fractional years must preserve the Gregorian mean");
       await method.selectOption("365");
+      await value.fill("5");
+      await submit();
+      assert.match(await result.innerText(), /1,825 days for 5 years \\(365-day year\\)/,
+        "fixed-year result must include a readable sentence identifying the day total, input years and selected method");
       await value.fill("10");
       await submit();
       assert.match(await result.innerText(), /10 years = 3,650 days/, "fixed 365-day years must remain available");
