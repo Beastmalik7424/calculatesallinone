@@ -1980,8 +1980,9 @@
         say("yd-result", "An exact calendar-day answer depends on the start date and leap-day placement. Select Exact calendar years and enter or confirm the start date; the other methods are averages.")
         return
       }
-      if (!/\b(?:years?|days?|months?)\b/.test(normalizedQuestion) &&
-          /\b(?:weeks?|hours?|minutes?|seconds?)\b/.test(normalizedQuestion)) {
+      var otherTimeSource = normalizedQuestion.match(/(?:^|[^\w.])\d+(?:,\d{3})*(?:\.\d+)?\s*(weeks?|hours?|minutes?|seconds?)\b/)
+      var beginsWithOtherTimeSource = /^(?:convert\s+)?(?:weeks?|hours?|minutes?|seconds?)\b/.test(normalizedQuestion)
+      if (otherTimeSource || beginsWithOtherTimeSource) {
         say("yd-result", "This question starts with weeks, hours, minutes or seconds. Use the Query Calculator for these other source units; this page is focused on years, days and months.")
         return
       }
