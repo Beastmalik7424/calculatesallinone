@@ -70,9 +70,9 @@ const viewports = [
       await method.selectOption("365.2425");
       // Plain numeric inputs remain supported for the common query quantities.
       for (const [years, expected] of [
-        ["5", /5 years = 1,826\.2125 days/],
-        ["10", /10 years = 3,652\.425 days/],
-        ["13", /13 years = 4,748\.1525 days/]
+        ["5", /1,826\.2125 days for 5 years/],
+        ["10", /3,652\.425 days for 10 years/],
+        ["13", /4,748\.1525 days for 13 years/]
       ]) {
         await value.fill(years);
         await submit();
@@ -80,7 +80,7 @@ const viewports = [
       }
       await value.fill("2.5");
       await submit();
-      assert.match(await result.innerText(), /2\.5 years = 913\.10625 days/, "fractional years must preserve the Gregorian mean");
+      assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/, "fractional years must preserve the Gregorian mean");
       await method.selectOption("365");
       await value.fill("10");
       await submit();
@@ -91,7 +91,7 @@ const viewports = [
       assert.match(await result.innerText(), /0 days for 0 years/, "zero years must convert to zero days");
       await value.fill("0.5");
       await submit();
-      assert.match(await result.innerText(), /0.5 years = 182\.62125 days/, "decimal years must retain the selected Gregorian mean");
+      assert.match(await result.innerText(), /0.182\.62125 days for 5 years/, "decimal years must retain the selected Gregorian mean");
       await value.fill("1000000");
       await submit();
       assert.match(await result.innerText(), /365,242,500 days for 1,000,000 years/, "maximum supported year input must remain finite and accurate");
@@ -110,17 +110,17 @@ const viewports = [
         "non-numeric year input must be rejected without NaN or Infinity");
       await value.evaluate(element => { element.type = "number"; element.value = "10"; });
       await submit();
-      assert.match(await result.innerText(), /10 years = 3,652\.425 days/,
+      assert.match(await result.innerText(), /3,652\.425 days for 10 years/,
         "calculator must recover cleanly after invalid input");
       await value.fill("80");
       await submit();
-      assert.match(await result.innerText(), /80 years = 29,219\.4 days/);
+      assert.match(await result.innerText(), /29,219\.4 days for 80 years/);
       await value.fill("19");
       await submit();
-      assert.match(await result.innerText(), /19 years = 6,939\.6075 days/);
+      assert.match(await result.innerText(), /6,939\.6075 days for 19 years/);
       await value.fill("30");
       await submit();
-      assert.match(await result.innerText(), /30 years = 10,957\.275 days/);
+      assert.match(await result.innerText(), /10,957\.275 days for 30 years/);
 
       await value.fill("80");
       await method.selectOption("365.25");
