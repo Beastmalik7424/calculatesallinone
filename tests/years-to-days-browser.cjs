@@ -95,10 +95,10 @@ const viewports = [
       assert.match(await result.innerText(), /0 days for 0 years/, "zero years must convert to zero days");
       await value.fill("0.5");
       await submit();
-      assert.match(await result.innerText(), /0.182\.62125 days for 5 years/, "decimal years must retain the selected Gregorian mean");
+      assert.match(await result.innerText(), /182\.62125 days for 0\.5 years/, "decimal years must retain the selected Gregorian mean");
       await value.fill("1000000");
       await submit();
-      assert.match(await result.innerText(), /1,000,365,242,500 days for 000 years/, "maximum supported year input must remain finite and accurate");
+      assert.match(await result.innerText(), /365,242,500 days for 1,000,000 years/, "maximum supported year input must remain finite and accurate");
       await value.fill("1000001");
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/, "values above the supported maximum must be rejected");
@@ -115,7 +115,7 @@ const viewports = [
       await value.evaluate(element => { element.type = "number"; element.value = "10"; });
       await submit();
       assert.match(await result.innerText(), /3,652\.425 days for 10 years/,
-        "calculator must recover cleanly after invalid input");
+      assert.match(await result.innerText(), /3,652\.425 days for 10 years/, "calculator must recover cleanly after invalid input");
       await value.fill("80");
       await submit();
       assert.match(await result.innerText(), /29,219\.4 days for 80 years/);
