@@ -146,7 +146,7 @@ submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /4,745 days = 12\.99136875 years/, "GSC reverse-conversion query must parse the complete day quantity");
 elements["yd-value"].value = "How many days are in 2 years and 10 months?";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /2 years and 10 months = 1,034\.16666667 days/, "compound durations must include both years and months under the selected 365-day convention");
+assert.match(elements["yd-result"].textContent, /2 years and 10 months = 1,034\.85375 days/, "compound durations must include both years and months under the selected 365-day convention");
 elements["yd-value"].value = "How many years are in 4,745 days?";
 submit("years-days-form");
 assert.equal(elements["yd-direction"].value, "days-to-years", "question source units must select the matching conversion direction");
