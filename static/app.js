@@ -1811,7 +1811,7 @@
       var reverse = direction.value === "days-to-years"
       calendarOption.disabled = reverse
       if (reverse && method.value === "calendar") method.value = "365.2425"
-      valueLabel.textContent = reverse ? "Number of days" : "Number of years"
+      valueLabel.textContent = reverse ? "Days or question" : "Years or question"
       submitButton.textContent = reverse ? "Convert Days" : "Convert Years"
       setDateVisibility()
     }
