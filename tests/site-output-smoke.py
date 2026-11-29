@@ -859,8 +859,8 @@ for url in urls:
                     "Urdu BMI dateModified must match the search-intent explanation."
                 )
             elif url == SITE + "/years-to-days-calculator/":
-                assert item.get("dateModified") == "2026-11-27", (
-                    "Years-to-Days dateModified must match the question-answer refresh."
+                assert item.get("dateModified") == "2026-11-29", (
+                    "Years-to-Days dateModified must match the 29 November content refresh."
                 )
             elif url == SITE + "/unit-converter/":
                 assert item.get("dateModified") == "2026-11-21", (
