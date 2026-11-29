@@ -1274,7 +1274,7 @@ TOOLS.extend([
         "name": "Years to Days Calculator", "app": "UtilitiesApplication",
         "description": "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with fixed or Gregorian averages, or count exact days from a start date.",
         "h1": "Years to Days Calculator",
-        "lead": "Convert years to days or days to years. Choose a 365-day, Julian (365.25-day) or Gregorian-average (365.2425-day) year. Enter a start date for an exact calendar-day count.",
+        "lead": "Years to days calculator for both directions, using fixed, Gregorian-average or exact-date methods.",
         "ui": (
             '<form id="years-days-form" class="space-y-3" novalidate>'
             '<div class="grid grid-cols-2 gap-3">'
