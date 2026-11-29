@@ -295,6 +295,9 @@ elements["yd-method"]._handlers.change();
 elements["yd-value"].value = "How many days are in 80 years?";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /29,219\.4 days for 80 years/, "verified GSC 80-year question must return the Gregorian average");
+elements["yd-value"].value = "365.2425";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /365\.2425 days is the Gregorian mean length of a year/, "GSC year-length query must explain the Gregorian mean rather than treat it as a duration");
 elements["yd-value"].value = "5 years = how many days";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /1,826\.2125 days for 5 years/, "autocomplete equals-style query must be parsed without losing the source quantity");
@@ -323,6 +326,8 @@ for (const [phrase, expected] of [
   ["hours to years months days calculator", /Query Calculator/i],
   ["800000/365", /arithmetic expression.*Query Calculator/i],
   ["years to days excel", /Excel formula or spreadsheet/i],
+  ["years to days equation", /conversion formula is days = years/i],
+  ["year month day addition calculator", /date-based interval or future\/past date/i],
   ["years to bc calculator", /historical year-numbering systems/i],
   ["year to day salary calculator", /salary, work-year or zodiac query/i],
   ["zodiac years calculator", /salary, work-year or zodiac query/i],
