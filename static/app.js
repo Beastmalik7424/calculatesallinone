@@ -1854,7 +1854,7 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault()
       var normalizedQuestion = normalizeYearsDaysQuestion(valueInput.value)
-      var sourceQuantityUnit = normalizedQuestion.match(/(?:^|[^\\w.])(\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\s*(years?|days?)\\b/)
+      var sourceQuantityUnit = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(years?|days?)\b/)
       if (sourceQuantityUnit) {
         var inferredDirection = /^days?$/i.test(sourceQuantityUnit[2]) ? "days-to-years" : "years-to-days"
         if (direction.value !== inferredDirection) {
