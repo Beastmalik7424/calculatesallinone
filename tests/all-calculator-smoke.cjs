@@ -119,6 +119,10 @@ assert.match(elements["yd-result"].textContent, /4,015 days for 11 years/, "GSC 
 elements["yd-value"].value = "5 years is equal to how many days";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /1,825 days for 5 years/, "GSC equal-to phrasing must be accepted");
+elements["yd-value"].value = "How many years are in 4,745 days?";
+submit("years-days-form");
+assert.equal(elements["yd-direction"].value, "days-to-years", "question source units must select the matching conversion direction");
+assert.match(elements["yd-result"].textContent, /4,745 days = .* years/, "GSC reverse-conversion question must return a years result");
 elements["yd-value"].value = "2 years and 10 months in days";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /one number and one years unit/i, "mixed years and months must not silently ignore the month quantity");
