@@ -164,6 +164,12 @@ assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days.*30-d
 elements["yd-value"].value = "۲۴ مہینے میں کتنے دن ہوتے ہیں؟";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days/, "Urdu-script month questions must normalize digits and units");
+elements["yd-value"].value = "24 شهر في كم يوم";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days/, "Arabic month-to-day questions must normalize Arabic units and question words");
+elements["yd-value"].value = "२४ महीने में कितने दिन होते हैं";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days/, "Hindi Devanagari month-to-day questions must normalize digits and units");
 elements["yd-value"].value = "24 mo to days";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /24 months = 730\.485 days/, "abbreviated month units must be normalized");
