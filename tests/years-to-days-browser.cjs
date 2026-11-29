@@ -180,10 +180,12 @@ const viewports = [
       await value.fill("2.5 months in days");
       await submit();
       assert.match(await result.innerText(), /whole number of months.*average method/i);
+      await page.locator("#yd-start-date").fill("2024-01-31");
       await value.fill("1 month and 1 day in days");
       await submit();
       assert.match(await result.innerText(), /1 calendar months and 1 days = 30 calendar days.*End \(exclusive\): 2024-03-01/,
         "exact month-plus-day intervals must apply calendar month clipping before adding elapsed days");
+      await page.locator("#yd-start-date").fill("2024-01-01");
       await value.fill("2 years and 10 months and 5 days in days");
       await submit();
       assert.match(await result.innerText(), /2 years, 10 months and 5 days = 1,040 calendar days.*End \(exclusive\): 2026-11-06/,
