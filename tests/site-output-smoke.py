@@ -264,7 +264,11 @@ assert query_html.index('id="qt-question"') < query_html.index("Calculate Answer
 years_html = output_for_url(SITE + "/years-to-days-calculator/").read_text(encoding="utf-8")
 assert re.search(r'<input[^>]*id="yd-value"[^>]*type="text"[^>]*inputmode="text"', years_html), "Years-to-Days generated markup must accept text questions without a focus-time type swap"
 assert "GSC-informed" not in years_html and "Search Console queries" not in years_html, "Years-to-Days visible content must not claim an unverified Search Console source"
-assert "Last updated: 2026-11-27" in years_html, "Years-to-days visible update date must match the 27 November 2026 question-answer refresh"
+assert "Last updated: 2026-11-29" in years_html, "Years-to-days visible update date must match the 29 November 2026 content refresh"
+assert "Quick answer: years to days and months" in years_html, "Years-to-days page must expose the direct answer immediately after the calculator"
+assert "8,760 days" in years_html and "8,766 days" in years_html and "8,765.82 days" in years_html, "24-year reference must show all three documented day conventions"
+assert "24 years = exactly 288 months" in years_html and "24 years mein bilkul 288 months" in years_html, "24-year month conversion must be explicit in English and Roman Urdu"
+assert "Years to months: quick reference" in years_html, "Years-to-days page must include the months conversion reference table"
 assert "<title>Years to Days Calculator | How Many Days in X Years?</title>" in years_html, "Years-to-Days title should match the observed how-many-days-in-years search intent"
 _years_snippet = "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with fixed or Gregorian averages, or count exact days from a start date."
 assert f'<meta name="description" content="{_years_snippet}">' in years_html, "Years-to-Days search snippet must surface useful 5-, 10-, 13-, 19- and 30-year examples"
