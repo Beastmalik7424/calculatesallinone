@@ -179,6 +179,18 @@ assert.match(elements["yd-result"].textContent, /24 months = 2 years and 730\.48
 elements["yd-value"].value = "5 years in days and months";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /5 years = 1,826\.2125 days and 60 months/, "years input with multiple targets must return days and months");
+elements["yd-value"].value = "5 years to months";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /5 years = 60 months/, "years-to-months phrasing with 'to' must be recognized");
+elements["yd-value"].value = "5 years in months and weeks";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /5 years = .*60 months.*260\.71428571 weeks/, "years-to-months plus derived week targets must return both requested units");
+elements["yd-value"].value = "24 months in years and weeks";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /24 months = 2 years.*104\.355 weeks/, "month input with years and weeks targets must return both requested units");
+elements["yd-value"].value = "2 years and 10 months in years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /2 years and 10 months = 1,034\.85375 days.*34 months.*2\.83333333 years/, "compound duration must expose its total months and equivalent average years");
 elements["yd-value"].value = "How many months and days are in 5 years?";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /5 years = 1,826\.2125 days and 60 months/, "target-first multiple-unit questions must return the same complete result");
