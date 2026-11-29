@@ -1950,6 +1950,15 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault()
       var normalizedQuestion = normalizeYearsDaysQuestion(valueInput.value)
+      if (normalizedQuestion === "365.2425") {
+        say("yd-result", "365.2425 days is the Gregorian mean length of a year. It is an average that accounts for the 400-year leap-year cycle, not the exact length of every calendar year. Enter a duration with a unit to convert it.")
+        return
+      }
+      if (/\b(?:formula|equation)\b/.test(normalizedQuestion) &&
+          !/\d+(?:,\d{3})*(?:\.\d+)?/.test(normalizedQuestion)) {
+        say("yd-result", "The conversion formula is days = years × selected days per year. Use 365 for a fixed-year estimate, 365.25 for a Julian average, 365.2425 for a Gregorian mean, or Exact calendar years with a start date for an actual anniversary span.")
+        return
+      }
       if (/\b(?:age|birthday|birth date|date of birth|dob|born|alive|old)\b/.test(normalizedQuestion)) {
         say("yd-result", "This is an age or birthday question. Use the Age Calculator with the actual date of birth; this duration converter cannot infer a birth date.")
         return
@@ -1982,7 +1991,7 @@
         say("yd-result", "This input contains an arithmetic expression. Use the Standard Calculator or Query Calculator for expression evaluation; this page converts one duration at a time.")
         return
       }
-      if (/\b(?:from today|from now|from date|to today|to date|between|since|ago|later|today|tomorrow|yesterday|until|after|before|prior to|date calculator|date addition)\b/.test(normalizedQuestion) ||
+      if (/\b(?:from today|from now|from date|to today|to date|between|since|ago|later|today|tomorrow|yesterday|until|after|before|prior to|date calculator|date addition|addition calculator|year month day)\b/.test(normalizedQuestion) ||
           /\b\d{4}\s+(?:to|se)\s+\d{4}\b/.test(normalizedQuestion) ||
           /\b\d{4}\s+سے\s+\d{4}\b/.test(valueInput.value)) {
         say("yd-result", "This asks for a date-based interval or a future/past date. Use the Date Difference Calculator with the actual calendar dates; a fixed-year conversion cannot determine an exact date span.")
