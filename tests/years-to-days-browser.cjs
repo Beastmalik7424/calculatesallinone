@@ -63,6 +63,7 @@ const viewports = [
       const method = page.locator("#yd-method");
       const value = page.locator("#yd-value");
       const result = page.locator("#yd-result");
+      assert.equal(await value.getAttribute("type"), "text", "the single input must accept text and numeric values");
       const submit = () => form.locator('button[type="submit"]').click();
 
       // Forward conversion: Gregorian average and fixed Julian year.
@@ -78,6 +79,18 @@ const viewports = [
         await submit();
         assert.match(await result.innerText(), expected, years + " years must use the Gregorian mean");
       }
+      await value.fill("5 years");
+      await submit();
+      assert.match(await result.innerText(), /1,826\\.2125 days for 5 years/,
+        "short phrases must be parsed in the same input");
+      await value.fill("How many days are in 5 years?");
+      await submit();
+      assert.match(await result.innerText(), /1,826\\.2125 days for 5 years/,
+        "complete questions must be parsed in the same input");
+      await value.fill("5");
+      await submit();
+      assert.match(await result.innerText(), /1,826\\.2125 days for 5 years/,
+        "digits alone must remain supported");
       await value.fill("2.5");
       await submit();
       assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/, "fractional years must preserve the Gregorian mean");
@@ -102,7 +115,7 @@ const viewports = [
       await value.fill("1000001");
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/, "values above the supported maximum must be rejected");
-      for (const invalid of ["-1", "1000000000000", ""]) {
+      for (const invalid of ["-1", "1000000000000", "", "5 months", "5 years and 3 months", "How many days are in 5 years and 3 months?"]) {
         await value.fill(invalid);
         await submit();
         assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/,
