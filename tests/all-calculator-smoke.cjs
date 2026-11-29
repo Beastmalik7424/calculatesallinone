@@ -287,6 +287,46 @@ assert.equal(elements["yd-calendar-option"].disabled, false);
 assert.equal(elements["yd-value-label"].textContent, "Number of years");
 assert.equal(elements["yd-submit"].textContent, "Convert Years");
 
+// GSC and autocomplete query coverage: exact intent, date/age routing, large grouped values and mixed calendar durations.
+elements["yd-direction"].value = "years-to-days";
+elements["yd-direction"]._handlers.change();
+elements["yd-method"].value = "365.2425";
+elements["yd-method"]._handlers.change();
+elements["yd-value"].value = "How many days are in 80 years?";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /29,219\.4 days for 80 years/, "verified GSC 80-year question must return the Gregorian average");
+elements["yd-value"].value = "5 years = how many days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /1,826\.2125 days for 5 years/, "autocomplete equals-style query must be parsed without losing the source quantity");
+elements["yd-direction"].value = "days-to-years";
+elements["yd-direction"]._handlers.change();
+elements["yd-value"].value = "19 912 days to years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /19,912 days = .* years/, "space-grouped thousands from autocomplete must be normalized as one quantity");
+elements["yd-direction"].value = "years-to-days";
+elements["yd-direction"]._handlers.change();
+elements["yd-value"].value = "13 months and 15 days to years and days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /13 months and 15 days = 410\.679375 days.*1\.12440194 average years/, "month-plus-day autocomplete duration must include both quantities and state its average basis");
+elements["yd-value"].value = "2 years and 10 months and 5 days in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /2 years, 10 months and 5 days = 1,039\.85375 days/, "three-part year/month/day durations must not drop the final day component");
+for (const [phrase, expected] of [
+  ["How many days are in exactly 5 years?", /exact calendar-day answer depends on the start date/i],
+  ["How many days are in 5 years leap year?", /exact calendar-day answer depends on the start date/i],
+  ["5 years from today in days", /date-based interval or future\/past date/i],
+  ["1995 se 2026 kitne saal hue", /date-based interval or future\/past date/i],
+  ["How many days have I been alive?", /Age Calculator/i],
+  ["When will I be 10,000 days old?", /Age Calculator/i],
+  ["How many leap years in 80 years?", /start and end calendar years/i],
+  ["2 light years in days", /light-year is a distance unit/i],
+  ["hours to years months days calculator", /Query Calculator/i],
+  ["years to days excel", /Excel formula or spreadsheet/i]
+]) {
+  elements["yd-value"].value = phrase;
+  submit("years-days-form");
+  assert.match(elements["yd-result"].textContent, expected, "unsupported or distinct intent must be routed safely: " + phrase);
+}
 // Zakat: reject invalid negative input before the representative outcomes.
 setValues({"z-cash":-1,"z-silverprice":1}); submit("zakat-form");
 assert.match(elements["zakat-result"].textContent, /zero or greater/i, "negative zakatable amounts must be rejected");
