@@ -1846,12 +1846,16 @@
         return
       }
       var days = value * factor
-      say("yd-result", timeConversionFormat(value) + " years = " +
-        timeConversionFormat(days) + " days; " +
+      var inputYearLabel = value === 1 ? "year" : "years"
+      var readableResult = timeConversionFormat(days) + " days for " +
+        timeConversionFormat(value) + " " + inputYearLabel +
+        " (" + factor + "-day year)."
+      say("yd-result", readableResult + " " +
         timeConversionFormat(days / 7) + " weeks; " +
         timeConversionFormat(days * 24) + " hours; " +
         timeConversionFormat(days * 1440) + " minutes; " +
-        timeConversionFormat(days * 86400) + " seconds. Method: " + factor + " days per year.")
+        timeConversionFormat(days * 86400) + " seconds. " +
+        "Conversion method: " + factor + " days per year.")
     })
   }
 
