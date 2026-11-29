@@ -1857,14 +1857,6 @@
     dateInput.value = String(today.getFullYear()).padStart(4, "0") + "-" +
       String(today.getMonth() + 1).padStart(2, "0") + "-" +
       String(today.getDate()).padStart(2, "0")
-    // Keep the original numeric input markup and layout. Switch this same
-    // field to text on focus so desktop and mobile users can type a question.
-    valueInput.addEventListener("focus", function () {
-      if (valueInput.type !== "text") {
-        valueInput.type = "text"
-        valueInput.inputMode = "text"
-      }
-    })
     direction.addEventListener("change", setDirection)
     method.addEventListener("change", setDateVisibility)
     setDirection()
@@ -1889,6 +1881,12 @@
         var monthTotal = yearQuantity * 12
         say("yd-result", timeConversionFormat(yearQuantity) + " years = " +
           timeConversionFormat(monthTotal) + " months. Uses the exact calendar-unit relationship of 12 months per year; this is a unit conversion, not a count of days.")
+        return
+      }
+      if (direction.value === "years-to-days" &&
+          /\\byears?\\b/.test(normalizedQuestion) &&
+          /\\bmonths?\\b/.test(normalizedQuestion)) {
+        say("yd-result", "This input combines years and months. Exact calendar-day conversion needs a start date. No partial years-only conversion was made.")
         return
       }
       var value = parseTimeConversionInput(valueInput.value, direction.value)
