@@ -1782,6 +1782,12 @@
       .replace(/\b(\d+(?:\.\d+)?)\s*million\b/gi, function (match, amount) {
         return String(Number(amount) * 1000000)
       })
+      .replace(/\b(\d+(?:\.\d+)?)\s*billion\b/gi, function (match, amount) {
+        return String(Number(amount) * 1000000000)
+      })
+      .replace(/\b(\d+(?:\.\d+)?)\s*trillion\b/gi, function (match, amount) {
+        return String(Number(amount) * 1000000000000)
+      })
       .replace(/سال(?:وں)?|سنوات?|سنة/g, " years ")
       .replace(/مہینے|مہینہ|مہینوں|أشهر|شهر/g, " months ")
       .replace(/دن|أيام|يوم/g, " days ")
