@@ -185,6 +185,12 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /1 calendar months and 1 days = 30 calendar days.*End \(exclusive\): 2024-03-01/,
         "exact month-plus-day intervals must apply calendar month clipping before adding elapsed days");
+      await value.fill("1 day and 1 month in days");
+      await submit();
+      assert.match(await result.innerText(), /1 calendar months and 1 days = 30 calendar days.*End \(exclusive\): 2024-03-01/,
+        "reverse-order month/day inputs must preserve exact calendar mode and both components");
+      assert.equal(await page.locator("#yd-direction").inputValue(), "years-to-days",
+        "a month/day compound must remain in forward mode even when its day component appears first");
       await page.locator("#yd-start-date").fill("2024-01-01");
       await value.fill("2 years and 10 months and 5 days in days");
       await submit();
