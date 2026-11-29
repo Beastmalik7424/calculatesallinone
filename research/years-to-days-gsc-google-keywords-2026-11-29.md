@@ -228,3 +228,45 @@ The title remains unchanged. The existing lead and meta description now use the 
 - Search Console query rows are subject to Google's privacy thresholds and the connected account's three-day access cap.
 - Google autocomplete is a query-suggestion source, not measured search volume. No search-volume values are inferred from suggestion order.
 - Guest keyword metrics are gated. No CPC, volume, trend or competition figures are claimed for rows without those fields.
+
+
+## Intent clusters and implementation priorities (29 November 2026)
+
+The page's query set is concentrated on one task: converting a stated number of years into days, with a smaller reverse-conversion cluster. The on-page metadata therefore targets the calculator intent and the question phrasing that appears in GSC, rather than adding unrelated calculator topics.
+
+| Priority | Query cluster | Evidence from the available data | Action |
+|---|---|---|---|
+| 1 | Years to days calculator | Core page topic and Google autocomplete seed; GSC includes multiple direct conversion queries | Keep this as the primary page intent and retain the calculator-first experience |
+| 1 | How many days are in X years | GSC includes 5 years (3 impressions), 10 years (3), 19 years (1), and other year values; autocomplete confirms question variants | Use natural question input examples and concise snippet wording |
+| 2 | X years in days / X years to days | GSC includes 5 years in days (3 impressions), 19 years in days (4), and several exact conversion forms | Keep the years-to-days language visible without repeating variants unnaturally |
+| 2 | Days to years calculator / X days to years | GSC includes 4745 days to years at average position 11; autocomplete includes reverse conversion variants | Retain the existing reverse direction and accept natural-language input there too |
+| 3 | Fixed-year and Gregorian average methods | GSC includes 365.2425 (1 impression); current calculator already exposes 365, 365.25 and 365.2425-day methods | Explain the selected method in the result, not by adding new controls |
+
+### Curated Google autocomplete phrases relevant to the existing calculator
+
+- how many days are in 5 years
+- how long is 5 years in days
+- 5 years = how many days
+- how many days are there in 5 years
+- how many days in 5 years
+- 5 years in days
+- how many days are in exactly 5 years
+- how many days are in 5 years leap year
+- how many days is 3 years
+- how many days are in 10 years
+- how many days in 6 years
+- what is 9 years in days
+- how many years are in 5,000 days
+- days to years calculator
+
+The second autocomplete seed returned 194 suggestions across two pages. These phrases were selected because they match the calculator's supported year/day conversion intent. Suggestions about school days, business days, dates from today, months-only conversions, birthdays, light-years, unrelated products or medical questions were excluded from page targeting because they require different calculation rules or describe a different task.
+
+### Trend-data verification boundary
+
+A live Google Trends series was requested for the core calculator terms, but the connected Trends research integration denied access on the current account plan. The public Google Trends Explore page was also not readable through the available web reader. Therefore this report does not label any term as rising, trending, seasonal or declining, and does not invent a trend percentage or search volume. Google's own documentation describes Trends values as sampled, relative interest and recommends checking whether a trend fits the audience before adding content: https://developers.google.com/search/docs/monitor-debug/trends-start
+
+The Google Search Console connection is limited to the latest three days (24–26 November 2026). Its query table is also subject to Google's anonymized-query and row-limit rules. The 126 impressions and returned query rows are a short-window signal, not a 28-day or long-term trend. Google's documentation explains the privacy filtering and reporting limits: https://developers.google.com/search/blog/2022/10/performance-data-deep-dive
+
+### Scope decision
+
+Only the existing Years to Days page title/description and input behavior are updated. No new pages, keyword-stuffed paragraphs, extra input controls, CSS changes, or generated public/ edits are included. Keyword phrases are not treated as evidence of search volume or rankings.
