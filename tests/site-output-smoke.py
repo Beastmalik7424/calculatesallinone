@@ -265,12 +265,12 @@ years_html = output_for_url(SITE + "/years-to-days-calculator/").read_text(encod
 assert re.search(r'<input[^>]*id="yd-value"[^>]*type="text"[^>]*inputmode="text"', years_html), "Years-to-Days generated markup must accept text questions without a focus-time type swap"
 assert "GSC-informed" not in years_html and "Search Console queries" not in years_html, "Years-to-Days visible content must not claim an unverified Search Console source"
 assert "Last updated: 2026-11-29" in years_html, "Years-to-days visible update date must match the 29 November 2026 content refresh"
-assert "Quick answer: years to days and months" in years_html, "Years-to-days page must expose the direct answer immediately after the calculator"
+assert "How many days in 5 years? Quick answer and examples" in years_html, "Years-to-days page must answer a real GSC question immediately after the calculator"
 assert "8,760 days" in years_html and "8,766 days" in years_html and "8,765.82 days" in years_html, "24-year reference must show all three documented day conventions"
 assert "24 years = exactly 288 months" in years_html and "24 years mein bilkul 288 months" in years_html, "24-year month conversion must be explicit in English and Roman Urdu"
 assert "Years to months: quick reference" in years_html, "Years-to-days page must include the months conversion reference table"
 assert "<title>Years to Days Calculator | How Many Days in X Years?</title>" in years_html, "Years-to-Days title should match the observed how-many-days-in-years search intent"
-_years_snippet = "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with fixed or Gregorian averages, or count exact days from a start date."
+_years_snippet = "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25 or 365.2425-day averages, or count exact days."
 assert f'<meta name="description" content="{_years_snippet}">' in years_html, "Years-to-Days search snippet must surface useful 5-, 10-, 13-, 19- and 30-year examples"
 assert f'<meta property="og:description" content="{_years_snippet}">' in years_html, "Years-to-Days Open Graph description must match the search snippet"
 assert f'<meta name="twitter:description" content="{_years_snippet}">' in years_html, "Years-to-Days Twitter description must match the search snippet"
@@ -287,7 +287,7 @@ for phrase in (
     "10,000",
 ):
     assert phrase in years_html, "Years-to-Days page is missing a common question example: " + phrase
-assert years_html.count('scope="row" class="border-b p-3"') == 159, "All 23 quick, 64 year, 14 month and 58 reverse-day reference rows must be present"
+assert years_html.count('scope="row" class="border-b p-3"') == 163, "All 27 quick, 64 year, 14 month and 58 reverse-day reference rows must be present"
 assert 'id="days-years-full-reference"' in years_html, "Reverse day-to-years reference must be collapsible rather than exposing all 58 rows by default"
 assert "Show 45 additional day-to-years examples" in years_html, "Expanded reverse reference should disclose the 45 additional examples"
 
