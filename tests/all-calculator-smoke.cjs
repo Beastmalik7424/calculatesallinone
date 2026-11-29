@@ -321,7 +321,12 @@ for (const [phrase, expected] of [
   ["How many leap years in 80 years?", /start and end calendar years/i],
   ["2 light years in days", /light-year is a distance unit/i],
   ["hours to years months days calculator", /Query Calculator/i],
-  ["years to days excel", /Excel formula or spreadsheet/i]
+  ["800000/365", /arithmetic expression.*Query Calculator/i],
+  ["years to days excel", /Excel formula or spreadsheet/i],
+  ["years to bc calculator", /historical year-numbering systems/i],
+  ["year to day salary calculator", /salary, work-year or zodiac query/i],
+  ["zodiac years calculator", /salary, work-year or zodiac query/i],
+  ["5 years + 10 days", /arithmetic expression/i]
 ]) {
   elements["yd-value"].value = phrase;
   submit("years-days-form");
