@@ -199,7 +199,7 @@ submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /36,524\.25 days for 100 years/, "spoken hundreds must be parsed as the full quantity");
 elements["yd-value"].value = "fourteen thousand days to years";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /14,000 days = 38\.3307 years/, "spoken magnitude phrases must not be truncated to their leading number");
+assert.match(elements["yd-result"].textContent, /14,000 days = 38\.3306981 years/, "spoken magnitude phrases must not be truncated to their leading number");
 elements["yd-value"].value = "twenty five years and ten months in days";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /25 years and 10 months = 9,435\.43125 days/, "spoken compound durations must preserve both complete quantities");
