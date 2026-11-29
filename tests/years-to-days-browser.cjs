@@ -99,7 +99,7 @@ const viewports = [
         assert.match(await result.innerText(), /1,825 days for 5 years/,
           "the same field must accept this complete input: " + phrase);
       }
-      for (const ambiguous of ["5 years and 2 years", "How many days are in 5 years and 2 months?", "5 years in 2026"]) {
+      for (const ambiguous of ["5 years and 2 years", "How many days are in 5 years and 2 months?", "5 years in 2026", "5 years and a half", "5 years from today"]) {
         await value.fill(ambiguous);
         await submit();
         assert.match(await result.innerText(), /use one number and one years unit|Enter a valid years-to-days input/i,
