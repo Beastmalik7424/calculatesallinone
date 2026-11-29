@@ -1782,7 +1782,7 @@
     var sourceUnit = forward ? "years?" : "days?"
     var sourceMatches = text.match(new RegExp(sourceUnit + "\\b", "g")) || []
     if (sourceMatches.length !== 1) return null
-    if (/\b(?:months?|weeks?|hours?|minutes?|seconds?)\b/.test(text)) return null
+    if (/\bmonths?\b/.test(text)) return null
     if (/\b(?:half|quarter|plus|minus|more|less|between|from|after|before|until|since|ago|later|today|tomorrow|yesterday)\b/.test(text)) return null
     var escapedToken = token.replace(/\./g, "\\.")
     var quantityAndUnit = new RegExp("(?:^|[^\\w.])" + escapedToken + "\\s*" + sourceUnit + "\\b")
@@ -1898,7 +1898,10 @@
           breakdownYears + " " + yearLabel + ", " + breakdownMonths + " " +
           monthLabel + " and " + timeConversionFormat(roundedRemainingDays) +
           " " + dayLabel + " (average month: " + timeConversionFormat(averageMonthDays) +
-          " days). This is an estimate, not an exact calendar age. Exact calendar months require a start date.")
+          " days). Equivalent to " + timeConversionFormat(value / 7) + " weeks, " +
+          timeConversionFormat(value * 24) + " hours, " + timeConversionFormat(value * 1440) +
+          " minutes and " + timeConversionFormat(value * 86400) +
+          " seconds. This is an estimate, not an exact calendar age. Exact calendar months require a start date.")
         return
       }
       if (method.value === "calendar") {
