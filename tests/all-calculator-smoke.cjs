@@ -99,9 +99,9 @@ assert.match(elements["yd-result"].textContent, /15 years = 180 months/, "Roman 
 elements["yd-value"].value = "How many months are in 2.5 years?";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /2.5 years = 30 months/, "English question phrasing must return an exact month count");
-elements["yd-value"].value = "How many months are in 2.5 years?";
+elements["yd-value"].value = "2.5 years in how many months";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /2.5 years = 30 months/, "English target-first question phrasing must return an exact month count");
+assert.match(elements["yd-result"].textContent, /2.5 years = 30 months/, "source-first question phrasing must return an exact month count");
 elements["yd-value"].value = "15 saal mn kitnay din hoty hn";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /5,475 days for 15 years/, "Roman Urdu years-to-days question must use selected 365-day method");
