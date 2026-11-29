@@ -146,6 +146,18 @@ const viewports = [
       assert.match(await result.innerText(), /147\.83625 weeks/);
       assert.match(await result.innerText(), /24,836\.49 hours/,
         "compound conversions must expose derived weeks and hours, not only days");
+      // Reverse-order compounds and unsafe signed/ambiguous inputs.
+      await method.selectOption("365.2425");
+      await value.fill("10 months and 2 years in days");
+      await submit();
+      assert.match(await result.innerText(), /2 years and 10 months = 1,034\.85375 days/,
+        "reverse-order compound durations must preserve both source quantities");
+      for (const phrase of ["-24 months in days", "minus 24 months in days", "2 years and 10 months and 5 days"]) {
+        await value.fill(phrase);
+        await submit();
+        assert.doesNotMatch(await result.innerText(), /24 months =|2 years and 10 months =/,
+          "negative, operation-like or three-component inputs must never be converted as a positive partial duration: " + phrase);
+      }
       // Calendar mode must count real elapsed days from the visible start date.
       await method.selectOption("calendar");
       await page.locator("#yd-start-date").fill("2024-01-01");
