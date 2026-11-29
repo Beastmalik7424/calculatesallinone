@@ -423,7 +423,8 @@ def check_years_quick_reference():
         assert question in visible and answer in visible, (
             "Years-to-Days content must directly answer common question examples with verified values: " + question
         )
-    assert "Last updated: 2026-11-30" in visible, "Visible update date must match the 29 November content refresh"
+    assert "Last updated: 2026-11-30" in visible, "Visible update date must match the 30 November content refresh"
+    assert "4,745 days = 13.0000 years" in visible and "12.9911 years" in visible and "12.9914 years" in visible, "The observed 4,745-day reverse query must distinguish all three year conventions"
     schemas = jsonld_documents(source, "years-to-days-calculator")
     webpage = next((item for item in schemas if item.get("@type") == "WebPage"), None)
     assert webpage and webpage.get("dateModified") == "2026-11-30", "Structured dateModified must match the visible update date"
