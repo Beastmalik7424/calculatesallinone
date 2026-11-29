@@ -133,6 +133,9 @@ assert.match(elements["yd-result"].textContent, /1,000,000 days = .* years/, "mi
 elements["yd-value"].value = "1.3 million days to years";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /Enter a number of days from 0 to 1,000,000/, "scaled quantities above the supported maximum must be rejected");
+elements["yd-value"].value = "one billion years in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /Enter a number from 0 to 1,000,000/, "unsupported large spoken magnitudes must be rejected rather than truncated to one year");
 elements["yd-value"].value = "11years in days";
 elements["yd-method"].value = "365";
 submit("years-days-form");
