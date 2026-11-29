@@ -101,7 +101,7 @@ const viewports = [
       assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/, "fractional years must preserve the Gregorian mean");
       await value.fill("How many days are in 2.5 years?");
       await submit();
-      assert.match(await result.innerText(), /913\\.10625 days for 2\\.5 years/,
+      assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/,
         "the full GSC fractional-years question must be accepted");
       for (const mixed of ["2 years and 10 months", "How many days are in 2 years and 10 months?"]) {
         await value.fill(mixed);
