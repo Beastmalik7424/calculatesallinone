@@ -1833,7 +1833,7 @@
       if (direction.value === "days-to-years") {
         var reverseFactor = Number(method.value)
         if (value === null || (reverseFactor !== 365 && reverseFactor !== 365.25 && reverseFactor !== 365.2425)) {
-          say("yd-result", "Enter a number of days from 0 to 1,000,000. For a sentence, use one number and one days unit, e.g. How many years are in 1,825 days.")
+          say("yd-result", "Enter a number of days from 0 to 1,000,000 and choose a 365-day year, 365.25-day Julian average or Gregorian-average year. For sentences, use one number and one days unit, e.g. How many years are in 1,825 days.")
           return
         }
         var decimalYears = value / reverseFactor
