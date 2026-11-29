@@ -1781,6 +1781,8 @@
       .replace(/\b(?:aur)\b/g, " and ")
       .replace(/\b(?:mn|mein|me)\b/g, " in ")
       .replace(/\b(?:hoty|hote|hota|hotay|hain|hn|hai|hy)\b/g, " ")
+      .replace(/منفی|سالب/g, " minus ")
+      .replace(/[−–—]/g, "-")
       .replace(/[؟?،]/g, " ")
       .replace(/\s+/g, " ").trim()
   }
@@ -1899,6 +1901,11 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault()
       var normalizedQuestion = normalizeYearsDaysQuestion(valueInput.value)
+      if (/(?:^|[^\w.])[-−]\s*\d/.test(normalizedQuestion) ||
+          /\b(?:half|quarter|plus|minus|more|less|between|from|after|before|until|since|ago|later|today|tomorrow|yesterday)\b/.test(normalizedQuestion)) {
+        say("yd-result", "This calculator converts one nonnegative duration at a time. Enter a positive or zero quantity with its unit; use the Date Difference Calculator for date-relative intervals or the Query Calculator for arithmetic expressions.")
+        return
+      }
       var sourceQuantityUnit = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(years?|days?)\b/)
       var hasMonthSource = /(?:^|[^\w.])\d+(?:,\d{3})*(?:\.\d+)?\s*months?\b/.test(normalizedQuestion)
       if (sourceQuantityUnit || hasMonthSource) {
