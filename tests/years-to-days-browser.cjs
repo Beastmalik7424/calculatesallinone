@@ -118,7 +118,7 @@ const viewports = [
         await submit();
         assert.match(await result.innerText(), /24 months = 730\.485 days/,
           "month-to-day questions must use the selected Gregorian average: " + phrase);
-        assert.match(await result.innerText(), /30-day accounting month gives 720 days/i,
+        assert.match(await result.innerText(), /30-day-per-month estimate gives 720 days/i,
           "month conversion must disclose the alternative 30-day convention: " + phrase);
       }
       for (const phrase of [
