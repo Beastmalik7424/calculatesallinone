@@ -1758,6 +1758,7 @@
     var sourceMatches = text.match(new RegExp("\\b" + sourceUnit + "\\b", "g")) || []
     if (sourceMatches.length !== 1) return null
     if (/\b(?:months?|weeks?|hours?|minutes?|seconds?)\b/.test(text)) return null
+    if (/\b(?:half|quarter|plus|minus|more|less|between|from|after|before|until|since|ago|later|today|tomorrow|yesterday)\b/.test(text)) return null
 
     var escapedToken = token.replace(/\./g, "\\.")
     var quantityAndUnit = new RegExp("(?:^|[^\\w.])" + escapedToken + "\\s*" + sourceUnit + "\\b")
