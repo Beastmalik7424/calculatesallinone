@@ -1978,7 +1978,7 @@
         say("yd-result", "This is a salary, work-year or zodiac query, not a calendar-duration conversion. Use the calculator designed for that specific task.")
         return
       }
-      if (/[*/]/.test(normalizedQuestion) || /\b(?:plus|minus|times|divided by|multiplied by)\b/.test(normalizedQuestion)) {
+      if (/[+*/×÷]/.test(normalizedQuestion) || /\b(?:plus|minus|times|divided by|multiplied by)\b/.test(normalizedQuestion)) {
         say("yd-result", "This input contains an arithmetic expression. Use the Standard Calculator or Query Calculator for expression evaluation; this page converts one duration at a time.")
         return
       }
