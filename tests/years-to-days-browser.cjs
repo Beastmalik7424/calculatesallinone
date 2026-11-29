@@ -74,6 +74,7 @@ const viewports = [
 
       // Forward conversion: Gregorian average and fixed Julian year.
       await direction.selectOption("years-to-days");
+      assert.equal(await page.locator("#yd-value-label").innerText(), "Years or question");
       await method.selectOption("365.2425");
       // Plain numeric inputs remain supported for the common query quantities.
       for (const [years, expected] of [
