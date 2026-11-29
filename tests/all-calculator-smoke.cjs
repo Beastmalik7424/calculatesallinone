@@ -146,7 +146,7 @@ submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /4,745 days = 12\.99136875 years/, "GSC reverse-conversion query must parse the complete day quantity");
 elements["yd-value"].value = "How many days are in 2 years and 10 months?";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /combines years and months.*start date.*no partial conversion/i, "mixed-unit questions must be explicitly rejected without dropping the month quantity");
+assert.match(elements["yd-result"].textContent, /combines years and months.*start and end dates.*no partial years-only conversion/i, "mixed-unit questions must be explicitly rejected without dropping the month quantity");
 elements["yd-value"].value = "How many years are in 4,745 days?";
 submit("years-days-form");
 assert.equal(elements["yd-direction"].value, "days-to-years", "question source units must select the matching conversion direction");
@@ -156,7 +156,7 @@ submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /113,880 hours/, "reverse direction must expose exact hours from whole days");
 elements["yd-value"].value = "2 years and 10 months in days";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /combines years and months.*start date.*no partial conversion/i, "mixed years and months must be rejected explicitly without returning a partial years-only result");
+assert.match(elements["yd-result"].textContent, /combines years and months.*start and end dates.*no partial years-only conversion/i, "mixed years and months must be rejected explicitly without returning a partial years-only result");
 
 setValues({"yd-value":80,"yd-method":365.2425}); submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /29,219\.4 days/);
