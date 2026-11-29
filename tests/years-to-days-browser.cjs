@@ -230,7 +230,7 @@ const viewports = [
               value.value = String(years);
               expected = years * factor;
               form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-              match = result.textContent.match(/ days for ([\d,]+(?:\.\d+)?) years/);
+              match = result.textContent.match(/([\d,]+(?:\.\d+)?) days for /);
             } else {
               const days = Math.round(random() * 100000000) / 100;
               direction.value = "days-to-years";
