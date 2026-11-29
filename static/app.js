@@ -1967,7 +1967,8 @@
           }
           say("yd-result", timeConversionFormat(multiYearValue) + " calendar years = " +
             timeConversionFormat(multiYearCalendar.days) + " days and " +
-            timeConversionFormat(multiYearValue * 12) + " months. Start: " + dateInput.value +
+            timeConversionFormat(multiYearValue * 12) + " months; " +
+            timeConversionDerivedUnitsFromDays(multiYearCalendar.days) + " Start: " + dateInput.value +
             ". End (exclusive): " + multiYearCalendar.endDate +
             ". Leap days included: " + multiYearCalendar.leapDays + ".")
           return
@@ -1980,7 +1981,8 @@
         var multiYearDays = multiYearValue * multiYearFactor
         say("yd-result", timeConversionFormat(multiYearValue) + " years = " +
           timeConversionFormat(multiYearDays) + " days and " +
-          timeConversionFormat(multiYearValue * 12) + " months. Uses " +
+          timeConversionFormat(multiYearValue * 12) + " months; " +
+          timeConversionDerivedUnitsFromDays(multiYearDays) + " Uses " +
           multiYearFactor + " days per year. The month count uses 12 months per year.")
         return
       }
