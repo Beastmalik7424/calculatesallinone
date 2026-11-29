@@ -1863,8 +1863,8 @@
           return
         }
         var days = result.days
-        say("yd-result", timeConversionFormat(value) + " calendar years = " +
-          timeConversionFormat(days) + " days; " +
+        say("yd-result", timeConversionFormat(days) + " days for " +
+          timeConversionFormat(value) + " calendar years from " + dateInput.value + ". " +
           timeConversionFormat(Math.floor(days / 7)) + " weeks and " + (days % 7) + " days; " +
           timeConversionFormat(days * 24) + " hours; " +
           timeConversionFormat(days * 1440) + " minutes; " +
