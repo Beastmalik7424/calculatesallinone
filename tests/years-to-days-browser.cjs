@@ -84,17 +84,17 @@ const viewports = [
       await method.selectOption("365");
       await value.fill("10");
       await submit();
-      assert.match(await result.innerText(), /10 years = 3,650 days/, "fixed 365-day years must remain available");
+      assert.match(await result.innerText(), /3,650 days for 10 years/, "fixed 365-day years must remain available");
       await method.selectOption("365.2425");
       await value.fill("0");
       await submit();
-      assert.match(await result.innerText(), /0 years = 0 days/, "zero years must convert to zero days");
+      assert.match(await result.innerText(), /0 days for 0 years/, "zero years must convert to zero days");
       await value.fill("0.5");
       await submit();
       assert.match(await result.innerText(), /0.5 years = 182\.62125 days/, "decimal years must retain the selected Gregorian mean");
       await value.fill("1000000");
       await submit();
-      assert.match(await result.innerText(), /1,000,000 years = 365,242,500 days/, "maximum supported year input must remain finite and accurate");
+      assert.match(await result.innerText(), /365,242,500 days for 1,000,000 years/, "maximum supported year input must remain finite and accurate");
       await value.fill("1000001");
       await submit();
       assert.match(await result.innerText(), /Enter a number from 0 to 1,000,000/, "values above the supported maximum must be rejected");
@@ -125,7 +125,7 @@ const viewports = [
       await value.fill("80");
       await method.selectOption("365.25");
       await submit();
-      assert.match(await result.innerText(), /80 years = 29,220 days/);
+      assert.match(await result.innerText(), /29,220 days for 80 years/);
 
       // Reverse conversion: average months are explicitly estimates, not calendar months.
       await direction.selectOption("days-to-years");
