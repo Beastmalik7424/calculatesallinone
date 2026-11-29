@@ -1919,8 +1919,12 @@
       }
       var asksForMonths = /\bmonths?\b/.test(normalizedQuestion)
       var asksForDaysInQuestion = /\bdays?\b/.test(normalizedQuestion)
+      var asksForWeeks = /\bweeks?\b/.test(normalizedQuestion)
+      var asksForHours = /\bhours?\b/.test(normalizedQuestion)
+      var asksForSmallerUnits = /\b(?:minutes?|seconds?)\b/.test(normalizedQuestion)
+      var hasAdditionalTimeTarget = asksForDaysInQuestion || asksForWeeks || asksForHours || asksForSmallerUnits
       var yearMultiSource = normalizedQuestion.match(/(?:^|[^\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*years?\b/)
-      if (yearMultiSource && (normalizedQuestion.match(/\d+(?:,\d{3})*(?:\.\d+)?/g) || []).length === 1 && asksForMonths && asksForDaysInQuestion) {
+      if (yearMultiSource && (normalizedQuestion.match(/\d+(?:,\d{3})*(?:\.\d+)?/g) || []).length === 1 && asksForMonths && hasAdditionalTimeTarget) {
         var multiYearValue = timeConversionNumber(yearMultiSource[1].replace(/,/g, ""))
         if (multiYearValue === null) {
           say("yd-result", "Enter a nonnegative number of years from 0 to 1,000,000.")
@@ -1955,7 +1959,7 @@
           multiYearFactor + " days per year. The month count uses 12 months per year.")
         return
       }
-      var monthQuestion = normalizedQuestion.match(/^(?:how many )?(\d+(?:,\d{3})*(?:\.\d+)?)\s+years?\s+in\s+(?:how many )?months?$/) || normalizedQuestion.match(/^how many months? (?:are )?in (\d+(?:,\d{3})*(?:\.\d+)?)\s+years?$/)
+      var monthQuestion = normalizedQuestion.match(/^(?:how many )?(\d+(?:,\d{3})*(?:\.\d+)?)\s+years?\s+(?:in|to|into)\s+(?:how many )?months?$/) || normalizedQuestion.match(/^how many months? (?:are )?in (\d+(?:,\d{3})*(?:\.\d+)?)\s+years?$/)
       if (monthQuestion) {
         var yearQuantity = timeConversionNumber(monthQuestion[1].replace(/,/g, ""))
         if (yearQuantity === null) {
@@ -1998,7 +2002,9 @@
             return
           }
           say("yd-result", timeConversionFormat(compoundTotalMonths) + " calendar months = " +
-            timeConversionFormat(compoundCalendar.days) + " days; " +
+            timeConversionFormat(compoundCalendar.days) + " days; equivalent to " +
+            timeConversionFormat(compoundYearValue) + " years and " +
+            timeConversionFormat(compoundMonthValue) + " months; " +
             timeConversionDerivedUnitsFromDays(compoundCalendar.days) + " Start: " + dateInput.value +
             ". End (exclusive): " + compoundCalendar.endDate +
             ". If the target month is shorter, the date is clipped to that month's final day.")
@@ -2012,7 +2018,9 @@
         var compoundDays = compoundTotalMonths * compoundFactor / 12
         say("yd-result", timeConversionFormat(compoundYearValue) + " years and " +
           timeConversionFormat(compoundMonthValue) + " months = " +
-          timeConversionFormat(compoundDays) + " days; " +
+          timeConversionFormat(compoundDays) + " days; equivalent to " +
+          timeConversionFormat(compoundTotalMonths) + " months or " +
+          timeConversionFormat(compoundTotalMonths / 12) + " average years; " +
           timeConversionDerivedUnitsFromDays(compoundDays) + " Uses " + compoundFactor +
           " days per year (" + timeConversionFormat(compoundFactor / 12) +
           " average days per month). Calendar months vary, so this is an average estimate.")
@@ -2024,7 +2032,7 @@
           say("yd-result", "Enter a nonnegative number of months from 0 to 1,000,000.")
           return
         }
-        if (asksForYears && asksForDays) {
+        if (asksForYears && hasAdditionalTimeTarget) {
           if (method.value === "calendar") {
             if (!Number.isSafeInteger(monthValue)) {
               say("yd-result", "Exact calendar mode requires a whole number of months. Choose an average method for fractional durations.")
