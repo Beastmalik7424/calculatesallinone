@@ -32,7 +32,7 @@ SITE_DESCRIPTION = "Free browser-based calculators for adult BMI, Zakat, EMI, pr
 # Visible dates reflect the latest substantive content update for each page.
 LASTMOD = {
     "/zakat-calculator/": "2026-11-25",
-    "/years-to-days-calculator/": "2026-11-27",
+    "/years-to-days-calculator/": "2026-11-29",
     "/unit-converter/": "2026-11-21",
     "/tasbih-counter/": "2026-11-27",
     "/profit-loss-calculator/": "2026-11-21",
@@ -1309,7 +1309,11 @@ TOOLS.extend([
                 "Contract example: check the wording before converting a contract term. If it explicitly defines a year as 365 days, use the 365-day method. If it says calendar year or anniversary, count from the effective date and apply the contract's date and end-of-month clauses; the 365.2425 mean alone cannot determine a legal deadline.",
                 "Project timeline example: a five-year planning estimate is 1,825 days under a fixed 365-day convention and 1,826.2125 days using the Gregorian mean. For a committed start and end date, use exact calendar years. These figures are calendar-day estimates and do not subtract weekends, public holidays or business shutdowns.",
                 "For an exact interval, enter the start date and whole number of years in Exact calendar years. For example, 1 January 2020 to 1 January 2030 spans 3,653 days, while 1 January 2021 to 1 January 2031 spans 3,652 days. The Gregorian-average estimate for ten years is 3,652.425 days; it is an average, not a promise that every ten-year date interval contains that many whole days.",
-                "The Gregorian rule adds 97 leap days in each 400-year cycle, which produces the 365.2425-day average. The <a class='" + LINK + "' href='https://aa.usno.navy.mil/faq/leap_years' target='_blank' rel='noopener noreferrer'>U.S. Naval Observatory leap-year explanation</a> describes the rule and states that 97 leap days in each 400-year cycle produce an average Gregorian year of 365.2425 days."
+                "The Gregorian rule adds 97 leap days in each 400-year cycle, which produces the 365.2425-day average. The <a class='" + LINK + "' href='https://aa.usno.navy.mil/faq/leap_years' target='_blank' rel='noopener noreferrer'>U.S. Naval Observatory leap-year explanation</a> describes the rule and states that 97 leap days in each 400-year cycle produce an average Gregorian year of 365.2425 days.",
+                "Years to months is an exact unit conversion: multiply the year count by 12. For example, 24 years = 288 months. This does not imply a fixed number of days per month; Gregorian calendar months contain 28, 29, 30 or 31 days.",
+                "For weeks, divide the selected day estimate by 7. Using the Gregorian mean, years × 365.2425 ÷ 7 gives an average week count; one mean Gregorian year is about 52.1775 weeks. Exact complete weeks and remaining days depend on the actual date interval.",
+                "Natural-language searches such as “24 years in days”, “24 years how many days”, “24 years mein kitne days hote hain”, “24 years mein kitne months hote hain” and “convert 24 years to months” describe related but distinct conversions. State the year-length assumption for days; the month answer is 288 because every year has 12 calendar months.",
+                "A 365-day year is a fixed common-year convention. A Julian year is exactly 365.25 days by definition. The Gregorian mean is 365.2425 days because the Gregorian calendar has 97 leap days in 400 years. Neither average is the exact day count for every anniversary interval."
             ])
         ],
         "faq": [
@@ -1324,6 +1328,13 @@ TOOLS.extend([
             ("How many days are in 13 years?", "Using the 365.2425-day Gregorian average, 13 years is 4,748.1525 days (about 4,748.15 days). The exact count in a calendar interval can differ because leap days depend on the start date. Use Exact calendar years to count an actual 13-year anniversary interval."),
             ("How many days in 19 years?", "Using the 365.2425-day Gregorian average, 19 years = 6,939.6075 days. A fixed 365-day method gives 6,935 days, and the 365.25-day Julian average gives 6,939.75 days. Exact calendar days depend on the start date."),
             ("How many days in 30 years?", "Using the 365.2425-day Gregorian average, 30 years = 10,957.275 days. A fixed 365-day method gives 10,950 days, and the 365.25-day Julian average gives 10,957.5 days. Exact calendar days depend on the start date."),
+            ("How many days are in 24 years?", "24 years equals 8,760 days using a fixed 365-day year, 8,766 days using the 365.25-day Julian average, or 8,765.82 days using the 365.2425-day Gregorian mean. An exact 24-year calendar interval depends on its start date and leap days."),
+            ("How many months are in 24 years?", "24 years contain exactly 288 calendar months because 24 × 12 = 288. This is a unit count and does not depend on month lengths."),
+            ("How many months are in X years?", "Multiply the number of years by 12. For example, 5 years = 60 months and 24 years = 288 months. Calendar months vary in days, but 12 months make one calendar year."),
+            ("How many weeks are in X years?", "For an average conversion, multiply years by 365.2425 and divide by 7. One mean Gregorian year is about 52.1775 weeks. Exact complete weeks and remaining days depend on the start and end dates."),
+            ("How do I convert days to years?", "Divide the day count by the selected year length: 365, 365.25 or 365.2425. The result is a decimal-year estimate. Use actual dates when you need an exact calendar age or anniversary interval."),
+            ("X years mein kitne days hote hain?", "365-day method ke mutabiq years ko 365 se multiply karein. Gregorian average ke liye 365.2425 se multiply karein. Misal ke taur par 24 years = 8,760 days (365 method) ya 8,765.82 days (Gregorian average)."),
+            ("24 years mein kitne months hote hain?", "24 years mein bilkul 288 months hote hain, kyun ke 24 × 12 = 288."),
         ],
         "sources": 'Julian year: exactly 365.25 days (<a class="' + LINK + '" href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener noreferrer">NASA/JPL astrodynamic parameters</a>). Gregorian mean year: 365.2425 days over the 400-year cycle (<a class="' + LINK + '" href="https://aa.usno.navy.mil/faq/leap_years" target="_blank" rel="noopener noreferrer">U.S. Naval Observatory leap-year guidance</a>).'
     },
@@ -1925,9 +1936,9 @@ def write(path, content):
 
 
 def years_to_days_reference_html():
-    years_values = [0.2, 1, 1.5, 2, 2.6, 3, 3.5, 3.75, 4, 4.16667, 5, 5.5, 6, 6.66667, 6.83333, 7, 7.83333, 8, 8.5, 8.83333, 9, 9.25, 10, 11, 11.16667, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 28, 29, 29.4, 30, 31, 32, 34, 36, 40, 41, 43, 47, 48, 50, 59, 60, 65, 74, 75, 78, 80, 83, 90, 100, 10000]
+    years_values = [0.2, 1, 1.5, 2, 2.6, 3, 3.5, 3.75, 4, 4.16667, 5, 5.5, 6, 6.66667, 6.83333, 7, 7.83333, 8, 8.5, 8.83333, 9, 9.25, 10, 11, 11.16667, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 29.4, 30, 31, 32, 34, 36, 40, 41, 43, 47, 48, 50, 59, 60, 65, 74, 75, 78, 80, 83, 90, 100, 10000]
     # Include common numeric year quantities in the expandable reference table.
-    quick_values = [2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 23, 28, 30, 60, 80]
+    quick_values = [2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 23, 24, 28, 30, 60, 80]
     def formatted(value):
         return format(value, ",.5f").rstrip("0").rstrip(".")
     def table_rows(values):
@@ -1946,10 +1957,31 @@ def years_to_days_reference_html():
            '<p class="' + P + '">A short comparison for common examples. Fixed-year methods are estimates; exact calendar totals depend on the start date.</p>'
            + table_start + table_rows(quick_values) + table_end
            + '<details id="years-days-full-reference" class="mt-4 rounded-lg border border-stone-300 dark:border-stone-700 p-4">'
-           '<summary class="cursor-pointer font-medium min-h-[44px] flex items-center">Show all 63 years-to-days reference examples</summary>'
+           '<summary class="cursor-pointer font-medium min-h-[44px] flex items-center">Show the complete years-to-days reference table</summary>'
            + table_start + table_rows(years_values) + table_end
-           + '</details><p class="' + P + '">For exact elapsed days between calendar dates, use Exact calendar years in the calculator above. The expanded table is a duration reference, not a substitute for a date-specific count.</p></section>')
+           + '</details><p class="' + P + '">For exact elapsed days between calendar dates, use Exact calendar years in the calculator above. The expanded table is a duration reference, not a substitute for a date-specific count.</p>' + years_to_months_reference_html() + '</section>')
     return out
+
+
+
+def years_to_months_reference_html():
+    years_values = [1, 2, 3, 4, 5, 10, 12, 15, 20, 24, 25, 30, 50, 100]
+    rows = "".join(
+        '<tr><th scope="row" class="border-b p-3">' + format(years, ",") + '</th>'
+        '<td class="border-b p-3">' + format(years * 12, ",") + '</td></tr>'
+        for years in years_values
+    )
+    return (
+        '<section class="mt-8" aria-labelledby="years-to-months-reference">'
+        '<h2 id="years-to-months-reference" class="' + H2 + '">Years to months: quick reference</h2>'
+        '<p class="' + P + '">There are exactly 12 calendar months in one year. Multiply years by 12; unlike a days conversion, this month count does not need a leap-year average.</p>'
+        '<div class="mt-4 overflow-x-auto"><table class="w-full border-collapse text-left text-sm">'
+        '<caption class="sr-only">Years converted to exact calendar months by multiplying by twelve</caption>'
+        '<thead><tr><th scope="col" class="border-b p-3">Years</th><th scope="col" class="border-b p-3">Months</th></tr></thead>'
+        '<tbody>' + rows + '</tbody></table></div>'
+        '<p class="' + P + '">Example: 24 years × 12 months per year = 288 months. Month lengths still vary from 28 to 31 days.</p>'
+        '</section>'
+    )
 
 
 def days_to_years_reference_html():
@@ -2038,6 +2070,10 @@ ANSWER_BLOCKS = {
         "en": 'Each tap adds exactly one to the count, so starting from zero, 33 taps show 33. The target, undo and reset controls never change a count without a tap or your confirmation.',
         "ur": 'ہر دبانے سے گنتی میں ٹھیک ایک کا اضافہ ہوتا ہے، اس لیے صفر سے شروع کر کے 33 بار دبانے پر گنتی 33 ہو گی۔'
     },
+    "years-to-days-calculator": {
+        "en": '<section class="mt-5 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 p-4" aria-labelledby="years-days-quick-answer"><h2 id="years-days-quick-answer" class="text-lg font-bold text-stone-900 dark:text-stone-100">Quick answer: years to days and months</h2><p class="mt-2 text-base leading-relaxed text-stone-900 dark:text-stone-100"><strong>24 years = 8,760 days</strong> using 365 days per year, <strong>8,766 days</strong> using the 365.25-day Julian average, or <strong>8,765.82 days</strong> using the 365.2425-day Gregorian mean. <strong>24 years = exactly 288 months</strong> (24 × 12). These day totals are fixed-average conversions; an exact calendar interval depends on its start date and leap days. Roman Urdu: 24 years mein 288 months hote hain.</p></section>',
+        "ur": ""
+    },
     "stopwatch": {
         "en": 'One second contains 1,000 milliseconds, the unit commonly used for sub-second timing displays. Source: <a class="' + LINK + '" href="https://www.nist.gov/pml/owm/metric-si/si-units" target="_blank" rel="noopener noreferrer">NIST SI units</a>.',
         "ur": 'ایک سیکنڈ میں 1,000 ملی سیکنڈ ہوتے ہیں، جو ایک سیکنڈ سے کم وقت دکھانے کے لیے استعمال ہوتے ہیں۔ ماخذ: <a class="' + LINK + '" href="https://www.nist.gov/pml/owm/metric-si/si-units" target="_blank" rel="noopener noreferrer">NIST کی SI اکائیاں</a>۔'
@@ -2048,7 +2084,7 @@ def answer_block(slug, lang="en"):
     text = ANSWER_BLOCKS.get(slug, {}).get(lang)
     if not text:
         return ""
-    label = "ماخذ پر مبنی وضاحت" if lang == "ur" else "Evidence-based note"
+    label = "ماخذ پر مبنی وضاحت" if lang == "ur" else ("Quick answer" if slug == "years-to-days-calculator" else "Evidence-based note")
     return '<p class="mt-5 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 p-4 text-base leading-relaxed"><strong>' + label + '.</strong> ' + text + '</p>'
 
 
