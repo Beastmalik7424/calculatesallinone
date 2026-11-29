@@ -33,7 +33,8 @@ These are low-volume, short-window observations. They are not long-term rankings
 2. Added a visible answer immediately after the existing calculator for the query “How many days in 5 years?” It gives the 365-day, 365.25-day and 365.2425-day answers and a 10-year Gregorian-average example.
 3. Added a natural explanation that the existing form also works as a days-to-years calculator.
 4. Shortened the meta description to 150 characters while retaining the primary query family, both directions and the three day-per-year conventions.
-5. Updated the verified content date to 2026-11-30.
+5. Added the GSC-observed 4,745-days-to-years query to the compact reverse-conversion reference and the visible answer, with results for all three year conventions.
+6. Updated the verified content date to 2026-11-30.
 
 No new controls, pages, CSS, layout containers, calculator formulas, result logic or URL changes were made. The generated public directory is not edited manually.
 
