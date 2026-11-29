@@ -1737,6 +1737,35 @@
     return value.trim() !== "" && Number.isFinite(n) && n >= 0 && n <= 1000000 ? n : null
   }
 
+  function parseTimeConversionInput (raw, direction) {
+    if (typeof raw !== "string") return null
+    var text = raw.trim().toLowerCase()
+    if (!text || /-(?=\s*\d)/.test(text)) return null
+
+    var plain = text.replace(/,/g, "")
+    if (/^\d+(?:\.\d+)?$/.test(plain) &&
+        /^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(text)) {
+      return timeConversionNumber(plain)
+    }
+
+    var numbers = text.match(/\d+(?:,\d{3})*(?:\.\d+)?/g) || []
+    if (numbers.length !== 1) return null
+    var token = numbers[0]
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(token)) return null
+
+    var forward = direction === "years-to-days"
+    var sourceUnit = forward ? "years?" : "days?"
+    var sourceMatches = text.match(new RegExp("\\b" + sourceUnit + "\\b", "g")) || []
+    if (sourceMatches.length !== 1) return null
+    if (/\b(?:months?|weeks?|hours?|minutes?|seconds?)\b/.test(text)) return null
+
+    var escapedToken = token.replace(/\./g, "\\.")
+    var quantityAndUnit = new RegExp("(?:^|[^\\w.])" + escapedToken + "\\s*" + sourceUnit + "\\b")
+    if (!quantityAndUnit.test(text)) return null
+
+    return timeConversionNumber(token.replace(/,/g, ""))
+  }
+
   function timeConversionFormat (value) {
     if (!Number.isFinite(value)) return "Out of range"
     return value.toLocaleString("en-US", { maximumFractionDigits: 8 })
@@ -1766,6 +1795,7 @@
     var method = $("yd-method")
     var calendarOption = $("yd-calendar-option")
     var valueLabel = $("yd-value-label")
+    var valueInput = $("yd-value")
     var submitButton = $("yd-submit")
     var dateInput = $("yd-start-date")
     var dateFields = $("yd-exact-fields")
@@ -1778,7 +1808,7 @@
       var reverse = direction.value === "days-to-years"
       calendarOption.disabled = reverse
       if (reverse && method.value === "calendar") method.value = "365.2425"
-      valueLabel.textContent = reverse ? "Number of days" : "Number of years"
+      valueLabel.textContent = reverse ? "Days or question" : "Years or question"
       submitButton.textContent = reverse ? "Convert Days" : "Convert Years"
       setDateVisibility()
     }
@@ -1786,16 +1816,24 @@
     dateInput.value = String(today.getFullYear()).padStart(4, "0") + "-" +
       String(today.getMonth() + 1).padStart(2, "0") + "-" +
       String(today.getDate()).padStart(2, "0")
+    // Keep the original number input markup for layout/positioning stability.
+    // On focus, switch this same control to text so desktop and mobile users can type a question.
+    valueInput.addEventListener("focus", function () {
+      if (valueInput.type !== "text") {
+        valueInput.type = "text"
+        valueInput.inputMode = "text"
+      }
+    })
     direction.addEventListener("change", setDirection)
     method.addEventListener("change", setDateVisibility)
     setDirection()
     form.addEventListener("submit", function (event) {
       event.preventDefault()
-      var value = timeConversionNumber($("yd-value").value)
+      var value = parseTimeConversionInput(valueInput.value, direction.value)
       if (direction.value === "days-to-years") {
         var reverseFactor = Number(method.value)
         if (value === null || (reverseFactor !== 365 && reverseFactor !== 365.25 && reverseFactor !== 365.2425)) {
-          say("yd-result", "Enter a number of days from 0 to 1,000,000 and choose a 365-day year, 365.25-day Julian average or Gregorian-average year.")
+          say("yd-result", "Enter a number of days from 0 to 1,000,000. For a sentence, use one number and one days unit, e.g. How many years are in 1,825 days.")
           return
         }
         var decimalYears = value / reverseFactor
@@ -1820,7 +1858,7 @@
       }
       if (method.value === "calendar") {
         if (value === null || !Number.isSafeInteger(value)) {
-          say("yd-result", "Enter a whole number of years from 0 to 1,000,000 for exact calendar calculation.")
+          say("yd-result", "Enter a whole number of years from 0 to 1,000,000 for exact calendar calculation. You can type 5, 5 years, or How many days are in 5 years.")
           return
         }
         var result = exactCalendarYearDays(dateInput.value, value)
@@ -1842,7 +1880,7 @@
       }
       var factor = Number(method.value)
       if (value === null || (factor !== 365 && factor !== 365.25 && factor !== 365.2425)) {
-        say("yd-result", "Enter a number from 0 to 1,000,000 and choose a conversion method.")
+        say("yd-result", "Enter a number from 0 to 1,000,000 years. For sentences, use one number and one years unit, e.g. 5 years or How many days are in 5 years.")
         return
       }
       var days = value * factor
