@@ -1780,7 +1780,7 @@
     if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(token)) return null
     var forward = direction === "years-to-days"
     var sourceUnit = forward ? "years?" : "days?"
-    var sourceMatches = text.match(new RegExp("\\b" + sourceUnit + "\\b", "g")) || []
+    var sourceMatches = text.match(new RegExp(sourceUnit + "\\b", "g")) || []
     if (sourceMatches.length !== 1) return null
     if (/\b(?:months?|weeks?|hours?|minutes?|seconds?)\b/.test(text)) return null
     if (/\b(?:half|quarter|plus|minus|more|less|between|from|after|before|until|since|ago|later|today|tomorrow|yesterday)\b/.test(text)) return null
