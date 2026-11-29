@@ -2084,7 +2084,9 @@ def answer_block(slug, lang="en"):
     text = ANSWER_BLOCKS.get(slug, {}).get(lang)
     if not text:
         return ""
-    label = "ماخذ پر مبنی وضاحت" if lang == "ur" else ("Quick answer" if slug == "years-to-days-calculator" else "Evidence-based note")
+    if slug == "years-to-days-calculator" and lang == "en":
+        return text
+    label = "ماخذ پر مبنی وضاحت" if lang == "ur" else "Evidence-based note"
     return '<p class="mt-5 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 p-4 text-base leading-relaxed"><strong>' + label + '.</strong> ' + text + '</p>'
 
 
