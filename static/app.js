@@ -1815,6 +1815,13 @@
     return value.toLocaleString("en-US", { maximumFractionDigits: 8 })
   }
 
+  function timeConversionDerivedUnitsFromDays (days) {
+    return timeConversionFormat(days / 7) + " weeks; " +
+      timeConversionFormat(days * 24) + " hours; " +
+      timeConversionFormat(days * 1440) + " minutes; " +
+      timeConversionFormat(days * 86400) + " seconds."
+  }
+
   function exactCalendarYearDays (startValue, years) {
     if (typeof startValue !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(startValue) ||
         !Number.isSafeInteger(years) || years < 0) return null
@@ -1983,7 +1990,8 @@
             return
           }
           say("yd-result", timeConversionFormat(compoundTotalMonths) + " calendar months = " +
-            timeConversionFormat(compoundCalendar.days) + " days. Start: " + dateInput.value +
+            timeConversionFormat(compoundCalendar.days) + " days; " +
+            timeConversionDerivedUnitsFromDays(compoundCalendar.days) + " Start: " + dateInput.value +
             ". End (exclusive): " + compoundCalendar.endDate +
             ". If the target month is shorter, the date is clipped to that month's final day.")
           return
@@ -1996,7 +2004,8 @@
         var compoundDays = compoundTotalMonths * compoundFactor / 12
         say("yd-result", timeConversionFormat(compoundYearValue) + " years and " +
           timeConversionFormat(compoundMonthValue) + " months = " +
-          timeConversionFormat(compoundDays) + " days. Uses " + compoundFactor +
+          timeConversionFormat(compoundDays) + " days; " +
+          timeConversionDerivedUnitsFromDays(compoundDays) + " Uses " + compoundFactor +
           " days per year (" + timeConversionFormat(compoundFactor / 12) +
           " average days per month). Calendar months vary, so this is an average estimate.")
         return
@@ -2020,7 +2029,8 @@
             }
             say("yd-result", timeConversionFormat(monthValue) + " calendar months = " +
               timeConversionFormat(monthCalendarMulti.days) + " days and " +
-              timeConversionFormat(monthValue / 12) + " years. Start: " + dateInput.value +
+              timeConversionFormat(monthValue / 12) + " years; " +
+              timeConversionDerivedUnitsFromDays(monthCalendarMulti.days) + " Start: " + dateInput.value +
               ". End (exclusive): " + monthCalendarMulti.endDate +
               ". If the target month is shorter, the date is clipped to that month's final day.")
             return
@@ -2033,7 +2043,8 @@
           var monthMultiDays = monthValue * monthMultiFactor / 12
           say("yd-result", timeConversionFormat(monthValue) + " months = " +
             timeConversionFormat(monthValue / 12) + " years and " +
-            timeConversionFormat(monthMultiDays) + " days. Uses " +
+            timeConversionFormat(monthMultiDays) + " days; " +
+            timeConversionDerivedUnitsFromDays(monthMultiDays) + " Uses " +
             monthMultiFactor + " days per year (" +
             timeConversionFormat(monthMultiFactor / 12) + " average days per month).")
           return
@@ -2054,7 +2065,8 @@
             return
           }
           say("yd-result", timeConversionFormat(monthValue) + " calendar months = " +
-            timeConversionFormat(monthCalendar.days) + " days. Start: " + dateInput.value +
+            timeConversionFormat(monthCalendar.days) + " days; " +
+            timeConversionDerivedUnitsFromDays(monthCalendar.days) + " Start: " + dateInput.value +
             ". End (exclusive): " + monthCalendar.endDate +
             ". If the target month is shorter, the date is clipped to that month's final day.")
           return
@@ -2067,7 +2079,8 @@
         var monthDays = monthValue * monthFactor / 12
         var thirtyDayDays = monthValue * 30
         say("yd-result", timeConversionFormat(monthValue) + " months = " +
-          timeConversionFormat(monthDays) + " days using " + monthFactor +
+          timeConversionFormat(monthDays) + " days; " +
+          timeConversionDerivedUnitsFromDays(monthDays) + " Uses " + monthFactor +
           " days per year (" + timeConversionFormat(monthFactor / 12) +
           " average days per month). A fixed 30-day accounting month gives " +
           timeConversionFormat(thirtyDayDays) +
