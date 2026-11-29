@@ -202,6 +202,16 @@ for source_path, raw in pages.items():
             candidate = candidate / "index.html"
         check(candidate.exists(), source_path + ": broken internal link " + href)
 
+# BMI South Asia action points must be attributed to the WHO Expert Consultation.
+bmi_page = read(ROOT / "bmi-calculator" / "index.html")
+bmi_text = visible_main(bmi_page)
+check('href="https://pubmed.ncbi.nlm.nih.gov/14726171/"' in bmi_page,
+      "BMI South Asia note must cite the WHO Expert Consultation for Asian-population action points")
+for threshold in ("23.0", "27.5", "32.5", "37.5"):
+    check(threshold in bmi_text, "BMI South Asia note must explain WHO action point " + threshold)
+check("WHO Expert Consultation" in bmi_text,
+      "BMI South Asia note must identify the WHO Expert Consultation")
+
 if errors:
     print("SEO SEVEN-PAGE AUDIT: FAIL")
     for error in errors:
