@@ -1759,6 +1759,38 @@
     return { days: days, leapDays: days - years * 365, endDate: end.toISOString().slice(0, 10) }
   }
 
+  function parseYearsDaysInput (raw, direction) {
+    if (typeof raw !== "string") return null
+    var text = raw.trim().toLowerCase()
+    var digitSets = ["٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹", "०१२३४५६७८९"]
+    text = Array.from(text).map(function (character) {
+      for (var i = 0; i < digitSets.length; i++) {
+        var digit = digitSets[i].indexOf(character)
+        if (digit !== -1) return String(digit)
+      }
+      return character
+    }).join("").replace(/[،٬]/g, ",").replace(/[٫]/g, ".")
+    var numeric = "(\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?"
+    var patterns = direction === "days-to-years" ? [
+      new RegExp("^(" + numeric + ")\\s*days?\\s*$"),
+      new RegExp("^(" + numeric + ")\\s*days?\\s+(?:to|in)\\s+years?[?.!]*$"),
+      new RegExp("^(?:how many years (?:are )?in|how many years is)\\s+(" + numeric + ")\\s*days?[?.!]*$")
+    ] : [
+      new RegExp("^(" + numeric + ")\\s*years?\\s*$"),
+      new RegExp("^(" + numeric + ")\\s*years?\\s+(?:to|in)\\s+days[?.!]*$"),
+      new RegExp("^(" + numeric + ")\\s*years?\\s+how many days[?.!]*$"),
+      new RegExp("^(?:how many days (?:are )?in|how many days is|how long is)\\s+(" + numeric + ")\\s*years?(?:\\s+in\\s+days)?[?.!]*$")
+    ]
+    var match = null
+    for (var p = 0; p < patterns.length; p++) {
+      match = text.match(patterns[p])
+      if (match) break
+    }
+    if (!match) return null
+    var value = Number(match[1].replace(/,/g, ""))
+    return Number.isFinite(value) && value >= 0 && value <= 1000000 ? value : null
+  }
+
   function initYearsDays () {
     var form = $("years-days-form")
     if (!form) return
@@ -1791,7 +1823,7 @@
     setDirection()
     form.addEventListener("submit", function (event) {
       event.preventDefault()
-      var value = timeConversionNumber($("yd-value").value)
+      var value = parseYearsDaysInput($("yd-value").value, direction.value)
       if (direction.value === "days-to-years") {
         var reverseFactor = Number(method.value)
         if (value === null || (reverseFactor !== 365 && reverseFactor !== 365.25 && reverseFactor !== 365.2425)) {
