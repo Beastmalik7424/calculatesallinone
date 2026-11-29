@@ -140,6 +140,7 @@ assert.match(elements["yd-result"].textContent, /4,015 days for 11 years/, "GSC 
 elements["yd-value"].value = "5 years is equal to how many days";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /1,825 days for 5 years/, "GSC equal-to phrasing must preserve the full year quantity");
+elements["yd-method"].value = "365.2425";
 elements["yd-value"].value = "4745 days to years";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /4,745 days = 12\\.99136875 years/, "GSC reverse-conversion query must parse the complete day quantity");
