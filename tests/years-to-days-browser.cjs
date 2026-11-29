@@ -136,6 +136,14 @@ const viewports = [
       await value.fill("0");
       await submit();
       assert.match(await result.innerText(), /0 days = 0 years/);
+      await method.selectOption("365");
+      for (const phrase of ["1,825 days", "How many years are in 1,825 days?"]) {
+        await value.fill(phrase);
+        await submit();
+        assert.match(await result.innerText(), /1,825 days = 5 years/,
+          "the same field must accept this reverse conversion phrase: " + phrase);
+      }
+      await method.selectOption("365.2425");
       await value.fill("1000000");
       await submit();
       assert.match(await result.innerText(), /1,000,000 days = 2,737\.907/);
