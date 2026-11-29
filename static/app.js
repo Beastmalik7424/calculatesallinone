@@ -1746,7 +1746,24 @@
       }
       return character
     }).join("")
+    var spokenNumbers = {
+      zero: "0", oh: "0", a: "1", an: "1", one: "1", two: "2", three: "3",
+      four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9",
+      ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14",
+      fifteen: "15", sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19",
+      twenty: "20", thirty: "30", forty: "40", fifty: "50", sixty: "60",
+      seventy: "70", eighty: "80", ninety: "90"
+    }
     return text
+      .replace(/\\b(\\d+(?:\\.\\d+)?)\\s*(?:thousand|k)\\b/gi, function (match, amount) {
+        return String(Number(amount) * 1000)
+      })
+      .replace(/\\b(\\d+(?:\\.\\d+)?)\\s*million\\b/gi, function (match, amount) {
+        return String(Number(amount) * 1000000)
+      })
+      .replace(/\\b(zero|oh|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\\b/g, function (word) {
+        return spokenNumbers[word]
+      })
       .replace(/سال(?:وں)?|سنوات?|سنة/g, " years ")
       .replace(/مہینے|مہینہ|مہینوں|أشهر|شهر/g, " months ")
       .replace(/دن|أيام|يوم/g, " days ")
