@@ -117,7 +117,7 @@ submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /43,800 hours/, "derived-hour questions must return the hours already calculated by the page");
 elements["yd-value"].value = "How many weeks are in 5 years?";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /260\.8875 weeks/, "derived-week questions must return the weeks already calculated by the page");
+assert.match(elements["yd-result"].textContent, /260\.71428571 weeks/, "derived-week questions must return the weeks already calculated by the page");
 elements["yd-value"].value = "five years in days";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /1,825 days for 5 years/, "spoken single-number questions must be parsed");
