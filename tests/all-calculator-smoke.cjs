@@ -182,6 +182,18 @@ assert.match(elements["yd-result"].textContent, /5 years = 1,826\.2125 days and 
 elements["yd-value"].value = "5 years to months";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /5 years = 60 months/, "years-to-months phrasing with 'to' must be recognized");
+elements["yd-value"].value = "twenty five years in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /25 years = 9,131\.0625 days/, "compound spoken tens must be combined rather than partially parsed");
+elements["yd-value"].value = "one hundred years in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /100 years = 36,524\.25 days/, "spoken hundreds must be parsed as the full quantity");
+elements["yd-value"].value = "fourteen thousand days to years";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /14,000 days = 38\.3307 years/, "spoken magnitude phrases must not be truncated to their leading number");
+elements["yd-value"].value = "twenty five years and ten months in days";
+submit("years-days-form");
+assert.match(elements["yd-result"].textContent, /25 years and 10 months = 9,435\.21625 days/, "spoken compound durations must preserve both complete quantities");
 elements["yd-value"].value = "5 years in months and weeks";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /5 years = .*60 months.*260\.71428571 weeks/, "years-to-months plus derived week targets must return both requested units");
