@@ -2125,7 +2125,7 @@
           timeConversionFormat(monthDays) + " days; " +
           timeConversionDerivedUnitsFromDays(monthDays) + " Uses " + monthFactor +
           " days per year (" + timeConversionFormat(monthFactor / 12) +
-          " average days per month). A fixed 30-day accounting month gives " +
+          " average days per month). A simplified 30-day-per-month estimate gives " +
           timeConversionFormat(thirtyDayDays) +
           " days. Actual calendar months vary from 28 to 31 days; select Exact calendar years and enter a start date for a date-specific count.")
         return
