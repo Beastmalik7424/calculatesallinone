@@ -273,7 +273,7 @@ assert "8,760 days" in years_html and "8,766 days" in years_html and "8,765.82 d
 assert "24 years = exactly 288 months" in years_html and "24 years mein bilkul 288 months" in years_html, "24-year month conversion must be explicit in English and Roman Urdu"
 assert "Years to months: quick reference" in years_html, "Years-to-days page must include the months conversion reference table"
 assert "<title>Years to Days Calculator | How Many Days in X Years?</title>" in years_html, "Years-to-Days title should match the observed how-many-days-in-years search intent"
-_years_snippet = "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25 or 365.2425-day averages, or count exact days."
+_years_snippet = "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25, 365.2425 or exact dates."
 assert f'<meta name="description" content="{_years_snippet}">' in years_html, "Years-to-Days search snippet must surface useful 5-, 10-, 13-, 19- and 30-year examples"
 assert f'<meta property="og:description" content="{_years_snippet}">' in years_html, "Years-to-Days Open Graph description must match the search snippet"
 assert f'<meta name="twitter:description" content="{_years_snippet}">' in years_html, "Years-to-Days Twitter description must match the search snippet"
@@ -459,7 +459,7 @@ for url in urls:
         assert html_lib.unescape(title_match.group(1)) == "Tasbih Calculator Online | Dhikr Counter | CalculatesAll", (
             "Tasbih title must reflect relevant user search intent without keyword stuffing."
         )
-        assert desc_match.group(1) == "Free Tasbih calculator and digital Tasbih counter for Zikr, Dhikr or Tasbeeh. Set 33, 99, 100 or custom targets, undo taps and save on-device when available.", (
+        assert desc_match.group(1) == "Free Tasbih calculator and digital Tasbih counter for Zikr, Dhikr or Tasbeeh. Set 33, 99, 100, undo taps, save on-device when available.", (
             "Tasbih description must be specific, useful and aligned with the page."
         )
     if url == SITE + "/age-calculator/":

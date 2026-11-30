@@ -173,6 +173,58 @@ for route in indexable:
     check(len(page_entities) == 1,
           route + ": expected exactly one page-level WebPage/AboutPage entity")
 
+# High-impression priority snippets: live audits measured desktop-width truncation.
+# Keep descriptions concise while retaining the actual Search Console intent.
+snippet_policies = {
+    "/years-to-days-calculator/": {
+        "required": ("How many days", "years to days", "days to years"),
+    },
+    "/tasbih-counter/": {
+        "required": ("Tasbih calculator", "digital Tasbih counter", "Zikr"),
+    },
+    "/emi-calculator/": {
+        "required": ("EMI calculator Pakistan", "PKR", "repayment schedules"),
+    },
+    "/profit-loss-calculator/": {
+        "required": ("profit or loss", "margin", "PKR examples"),
+    },
+}
+for route, policy in snippet_policies.items():
+    description = descriptions.get(route, "")
+    check(bool(description), route + ": missing priority meta description")
+    check(len(description) <= 140,
+          route + ": priority meta description exceeds the 140-character snippet budget (" + str(len(description)) + ")")
+    for phrase in policy["required"]:
+        check(phrase.casefold() in description.casefold(),
+              route + ": priority meta description is missing evidence-backed phrase " + repr(phrase))
+
+check("EMI Calculator Pakistan" in titles.get("/emi-calculator/", ""),
+      "/emi-calculator/ title must reflect the verified Pakistan EMI search intent.")
+
+for route in snippet_policies:
+    raw = read_text(output_path(route))
+    page_schema = []
+    for block in re.findall(
+        r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+        raw, re.S | re.I
+    ):
+        try:
+            parsed = json.loads(block)
+        except json.JSONDecodeError:
+            continue
+        nodes = parsed if isinstance(parsed, list) else [parsed]
+        page_schema.extend(
+            node for node in nodes
+            if isinstance(node, dict) and node.get("@type") in ("WebPage", "AboutPage", "ProfilePage")
+        )
+    check(len(page_schema) == 1, route + ": expected one page entity for snippet consistency")
+    if len(page_schema) == 1:
+        check(page_schema[0].get("name") == titles.get(route),
+              route + ": WebPage schema name must match the visible page title")
+        check(page_schema[0].get("description") == descriptions.get(route),
+              route + ": WebPage schema description must match the search snippet")
+
+
 check(len(set(titles.values())) == len(titles), "duplicate titles across indexable pages")
 check(len(set(descriptions.values())) == len(descriptions), "duplicate descriptions across indexable pages")
 

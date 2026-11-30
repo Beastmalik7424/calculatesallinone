@@ -87,7 +87,7 @@ years_to_days = (Path("public") / "years-to-days-calculator" / "index.html").rea
 title_line = next((line for line in years_to_days.splitlines() if "<title>" in line), "")
 assert "<title>Years to Days Calculator | How Many Days in X Years?</title>" in title_line, "Years-to-days title should name both supported conversion directions"
 description_line = next((line for line in years_to_days.splitlines() if '<meta name="description"' in line), "")
-assert 'How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25 or 365.2425-day averages, or count exact days.' in description_line, "Years-to-days metadata must cover GSC question variants, both conversion directions and exact-date intent"
+assert 'How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25, 365.2425 or exact dates.' in description_line, "Years-to-days metadata must cover GSC question variants, both conversion directions and exact-date intent"
 assert "Years to days calculator for both directions, using fixed, Gregorian-average or exact-date methods." in years_to_days, "Years-to-days lead must align with the primary keyword without expanding the first-screen copy"
 assert len("Years to days calculator for both directions, using fixed, Gregorian-average or exact-date methods.") <= 110, "Years-to-days lead must remain within the original first-screen text budget"
 assert "Exact calendar years (years to days only)" in years_to_days, "Years-to-days UI must keep the exact-mode direction limitation visible"
