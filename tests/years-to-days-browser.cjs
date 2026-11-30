@@ -110,7 +110,7 @@ const viewports = [
       await method.selectOption("365");
       await value.fill("5");
       await submit();
-      assert.match(await result.innerText(), /1,825 days for 5 years \\(365-day year\\)/,
+      assert.ok((await result.innerText()).includes("1,825 days for 5 years (365-day year)"),
         "fixed-year result must include a readable sentence identifying the day total, input years and selected method");
       // Month-only and compound duration questions must be converted, not rejected
       // or silently reduced to the year component.
