@@ -251,7 +251,7 @@ def check_targeted_content():
 
     expected_dates = {
         "tasbih-counter": "2026-11-27",
-        "years-to-days-calculator": "2026-11-29",
+        "years-to-days-calculator": "2026-11-30",
         "unit-converter": "2026-11-21",
         "profit-loss-calculator": "2026-11-21",
         "query-calculator": "2026-11-27",
@@ -418,10 +418,10 @@ def check_years_quick_reference():
         assert question in visible and answer in visible, (
             "Years-to-Days content must directly answer common question examples with verified values: " + question
         )
-    assert "Last updated: 2026-11-29" in visible, "Visible update date must match the 29 November content refresh"
+    assert "Last updated: 2026-11-30" in visible, "Visible update date must match the 30 November content refresh"
     schemas = jsonld_documents(source, "years-to-days-calculator")
     webpage = next((item for item in schemas if item.get("@type") == "WebPage"), None)
-    assert webpage and webpage.get("dateModified") == "2026-11-29", "Structured dateModified must match the visible update date"
+    assert webpage and webpage.get("dateModified") == "2026-11-30", "Structured dateModified must match the visible update date"
 
 
 
