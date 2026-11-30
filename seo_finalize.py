@@ -240,7 +240,7 @@ def normalize_meta(raw, path, lang):
 }
     desc = description_overrides.get(path, urdu_description_overrides.get(path, desc))
     if path == "/tasbih-counter/":
-        desc = "Free Tasbih calculator and digital Tasbih counter for Zikr, Dhikr or Tasbeeh. Set 33, 99, 100, undo taps, save on-device when supported."
+        desc = "Free Tasbih calculator and digital Tasbih counter for Zikr, Dhikr or Tasbeeh. Set 33, 99, 100, undo taps, save on-device when available."
     if path == "/age-calculator/":
         desc = "Age calculator by date of birth: calculate exact years, months and days, plus total days lived as of today, with leap-year rules explained."
     if path == "/unit-converter/":
