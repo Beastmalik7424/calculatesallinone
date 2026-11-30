@@ -1985,8 +1985,8 @@ def years_to_months_reference_html():
 
 
 def days_to_years_reference_html():
-    day_counts = [1, 7, 30, 300, 336, 365, 504, 571, 724, 854, 1009, 1068, 1125, 1145, 1188, 1297, 1300, 1392, 1412, 1460, 1476, 1599, 1719, 1833, 1879, 2000, 2092, 2104, 2141, 2255, 2392, 2436, 2504, 2555, 2600, 3113, 4015, 5000, 7200, 7300, 10000, 10949, 10957, 11574, 12000, 13000, 13800, 14000, 19710, 21000, 21900, 27375, 28000, 36500, 42069, 70000, 500000, 800000]
-    quick_day_counts = [724, 1068, 1145, 1188, 1297, 1476, 2436, 2504, 2600, 7200, 27375, 28000, 42069]
+    day_counts = [1, 7, 30, 300, 336, 365, 504, 571, 724, 854, 1009, 1068, 1125, 1145, 1188, 1297, 1300, 1392, 1412, 1460, 1476, 1599, 1719, 1833, 1879, 2000, 2092, 2104, 2141, 2255, 2392, 2436, 2504, 2555, 2600, 3113, 4015, 4745, 5000, 7200, 7300, 10000, 10949, 10957, 11574, 12000, 13000, 13800, 14000, 19710, 21000, 21900, 27375, 28000, 36500, 42069, 70000, 500000, 800000]
+    quick_day_counts = [724, 1068, 1145, 1188, 1297, 1476, 2436, 2504, 2600, 4745, 7200, 27375, 28000, 42069]
     additional_day_counts = [days for days in day_counts if days not in quick_day_counts]
     def table_rows(values):
         rows = ""
@@ -2071,7 +2071,7 @@ ANSWER_BLOCKS = {
         "ur": 'ہر دبانے سے گنتی میں ٹھیک ایک کا اضافہ ہوتا ہے، اس لیے صفر سے شروع کر کے 33 بار دبانے پر گنتی 33 ہو گی۔'
     },
     "years-to-days-calculator": {
-        "en": '<section class="mt-5 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 p-4" aria-labelledby="years-days-quick-answer"><h2 id="years-days-quick-answer" class="text-lg font-bold text-stone-900 dark:text-stone-100">How many days in 5 years? Quick answer and examples</h2><p class="mt-2 text-base leading-relaxed text-stone-900 dark:text-stone-100"><strong>5 years = 1,825 days</strong> using a fixed 365-day year, <strong>1,826.25 days</strong> using the 365.25-day Julian average, or <strong>1,826.2125 days</strong> using the 365.2425-day Gregorian mean. For 10 years, the Gregorian mean gives 3,652.425 days. The same form works as a days to years calculator: enter a day count and choose Days to years. <strong>24 years = exactly 288 months</strong> (24 × 12). These fixed-average totals are estimates; an exact calendar interval depends on its start date and leap days. Roman Urdu: 24 years mein 288 months hote hain.</p></section>',
+        "en": '<section class="mt-5 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 p-4" aria-labelledby="years-days-quick-answer"><h2 id="years-days-quick-answer" class="text-lg font-bold text-stone-900 dark:text-stone-100">How many days in 5 years? Quick answer and examples</h2><p class="mt-2 text-base leading-relaxed text-stone-900 dark:text-stone-100"><strong>5 years = 1,825 days</strong> using a fixed 365-day year, <strong>1,826.25 days</strong> using the 365.25-day Julian average, or <strong>1,826.2125 days</strong> using the 365.2425-day Gregorian mean. For 10 years, the Gregorian mean gives 3,652.425 days. The same form works as a days to years calculator: enter a day count and choose Days to years. <strong>4,745 days = 13.0000 years</strong> with the 365-day method, 12.9911 years with 365.25, or 12.9914 years with 365.2425. <strong>24 years = exactly 288 months</strong> (24 × 12). These fixed-average totals are estimates; an exact calendar interval depends on its start date and leap days. Roman Urdu: 24 years mein 288 months hote hain.</p></section>',
         "ur": ""
     },
     "stopwatch": {
