@@ -290,14 +290,14 @@ for phrase in (
     "10,000",
 ):
     assert phrase in years_html, "Years-to-Days page is missing a common question example: " + phrase
-assert years_html.count('scope="row" class="border-b p-3"') == 164, "All 27 quick, 64 year, 14 month and 59 reverse-day reference rows must be present"
+assert years_html.count('scope="row" class="border-b p-3"') == 165, "All 27 quick, 65 year, 14 month and 59 reverse-day reference rows must be present"
 assert 'id="days-years-full-reference"' in years_html, "Reverse day-to-years reference must be collapsible rather than exposing all 58 rows by default"
 assert "Show 45 additional day-to-years examples" in years_html, "Expanded reverse reference should disclose the 45 additional examples"
 _reverse_4745_row = '<tr><th scope="row" class="border-b p-3">4,745</th><td class="border-b p-3">13.0000</td><td class="border-b p-3">12.9911</td><td class="border-b p-3">12.9914</td></tr>'
-assert _reverse_4745_row in years_html, "The GSC-observed 4,745-day reverse conversion must appear in the compact reference"
-assert "4,745 days = 13.0000 years" in years_html and "12.9911 years" in years_html and "12.9914 years" in years_html, "The visible reverse answer must distinguish all three year conventions"
+assert _reverse_4745_row in years_html, "The GSC-observed 4,745-day reverse-conversion answer must be in the compact reference"
+assert "4,745 days = 13.0000 years" in years_html and "12.9911 years" in years_html and "12.9914 years" in years_html, "The visible answer must distinguish all three reverse-conversion methods"
 
-assert "Show all 64 years-to-days reference examples" in years_html, "The expanded reference must advertise all 64 calculated year examples"
+assert "Show all 65 years-to-days reference examples" in years_html, "The expanded reference must advertise all 65 calculated year examples"
 assert '<tr><th scope="row" class="border-b p-3">12</th><td class="border-b p-3">4,380</td><td class="border-b p-3">4,383</td><td class="border-b p-3">4,382.91</td></tr>' in years_html, "The 12-year row must show all three year conventions"
 # Keep the expanded reference values independently reproducible from the three conversion formulas.
 _year_4_row = '<tr><th scope="row" class="border-b p-3">4</th><td class="border-b p-3">1,460</td><td class="border-b p-3">1,461</td><td class="border-b p-3">1,460.97</td></tr>'
@@ -318,7 +318,7 @@ years_faq_html = years_html.split("Common questions", 1)[1]
 assert "How many days in 10 years?" in years_faq_html and "3,652.425 days" in years_faq_html and "1 Jan 2020 to 1 Jan 2030 is 3,653 days" in years_faq_html, "The 10-year question must be answered in the visible FAQ, not only guide prose"
 assert "For exact calendar dates, this calculator counts whole calendar days between anniversaries." in years_html, "Exact calendar explanation must use the approved wording"
 assert "For this calculator’s date-only anniversary method" not in years_html, "Obsolete date-only anniversary wording must be removed"
-assert years_html.index('id="years-days-form"') < years_html.index("Quick reference: years to days") < years_html.index("Show all 64 years-to-days reference examples"), "Calculator and short reference must precede the expanded table"
+assert years_html.index('id="years-days-form"') < years_html.index("Quick reference: years to days") < years_html.index("Show all 65 years-to-days reference examples"), "Calculator and short reference must precede the expanded table"
 for phrase in (
     "Choose a conversion method",
     "Days = Years × Selected days per year.",

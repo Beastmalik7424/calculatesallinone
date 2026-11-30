@@ -388,14 +388,11 @@ def check_years_quick_reference():
     full_match = re.search(r"<table\b[^>]*>(.*?)</table>", full_reference, re.S | re.I)
     assert full_match, "Expanded years-to-days reference table is missing"
     full_rows = table_rows(full_match.group(1))
-    assert len(full_rows) == 64, f"Expanded reference must contain 64 calculated examples, got {len(full_rows)}"
-    full_reference_years = {year for year, _ in full_rows}
-    # The 2.5-year GSC query is deliberately added to the compact table only.
-    assert (set(expected_years) - {"2.5"}).issubset(full_reference_years), (
-        "Quick-reference rows must remain in the expanded table, except the compact-only 2.5-year row"
-    )
+    assert len(full_rows) == 65, f"Expanded reference must contain 65 calculated examples, got {len(full_rows)}"
+    assert set(expected_years).issubset({year for year, _ in full_rows}), "Quick-reference rows must remain in the expanded table"
     assert "19" in {year for year, _ in full_rows}, "The 19-year conversion row must remain in the expanded reference"
     expected_additional_year_rows = {
+        "2.5": ["912.5", "913.125", "913.10625"],
         "8": ["2,920", "2,922", "2,921.94"],
         "17": ["6,205", "6,209.25", "6,209.1225"],
         "18": ["6,570", "6,574.5", "6,574.365"],
@@ -427,6 +424,7 @@ def check_years_quick_reference():
             "Years-to-Days content must directly answer common question examples with verified values: " + question
         )
     assert "Last updated: 2026-11-30" in visible, "Visible update date must match the 30 November content refresh"
+    assert "4,745 days = 13.0000 years" in visible and "12.9911 years" in visible and "12.9914 years" in visible, "The observed 4,745-day reverse query must distinguish all three year conventions"
     schemas = jsonld_documents(source, "years-to-days-calculator")
     webpage = next((item for item in schemas if item.get("@type") == "WebPage"), None)
     assert webpage and webpage.get("dateModified") == "2026-11-30", "Structured dateModified must match the visible update date"
