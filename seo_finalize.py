@@ -179,6 +179,7 @@ def normalize_meta(raw, path, lang):
     title = html.unescape(title_match.group(1).strip())
     title_overrides = {
         "/about/": "About CalculatesAll | Project, Methods & Privacy",
+        "/emi-calculator/": "EMI Calculator Pakistan | Monthly Installment & Schedule",
         "/zakat-calculator/": "Pakistan Zakat Calculator | Hanafi & Sistani Ja'fari",
         "/ur/zakat-calculator/": "آن لائن زکوٰۃ کیلکولیٹر | حنفی اور سیستانی جعفری نصاب",
         "/query-calculator/": "Time & Date Query Calculator | CalculatesAll",
@@ -212,6 +213,7 @@ def normalize_meta(raw, path, lang):
     desc = html.unescape(desc_match.group(1).strip())
     description_overrides = {
     "/about/": "Meet the CalculatesAll maintainer, explore free browser calculators, and review methods, privacy and contact information.",
+    "/emi-calculator/": "EMI calculator Pakistan: estimate PKR payments, interest and repayment schedules. Compare loans and test prepayments before a lender quote.",
     "/affiliate-disclosure/": "Learn how CalculatesAll is funded, how advertisements are labelled, and how future affiliate links will be disclosed without influencing calculator results.",
     "/compound-interest-calculator/": "Estimate compound interest from your starting balance, annual rate, time and compounding frequency. Review the formula and see how growth accumulates.",
     "/contact/": "Contact CalculatesAll to report a calculator error, accessibility issue or translation problem. Include the page URL, inputs and expected result for review.",
@@ -220,8 +222,8 @@ def normalize_meta(raw, path, lang):
     "/query-calculator/": "Convert years, months, weeks and hours, calculate Gregorian age, and solve simple arithmetic in plain language. See supported methods and limits.",
     "/fraction-calculator/": "Add, subtract, multiply or divide two fractions and get a simplified result. The calculator keeps a positive denominator and explains the arithmetic steps.",
     "/stopwatch/": "Use a free online stopwatch in your browser with start, stop and reset controls. Measure elapsed time to hundredths of a second without installing an app.",
-    "/years-to-days-calculator/": "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25 or 365.2425-day averages, or count exact days.",
-    "/profit-loss-calculator/": "Calculate product profit, business operating profit, loss, markup and margin from revenue, costs and expenses. Includes clear formulas and PKR examples.",
+    "/years-to-days-calculator/": "How many days are in 5 or 10 years? Convert years to days or days to years using 365, 365.25 or 365.2425-day averages, or exact dates.",
+    "/profit-loss-calculator/": "Calculate product and business profit or loss, markup and margin from revenue, costs and expenses. Includes formulas and PKR examples.",
     "/worship/": "Use a browser-based tasbih counter for dhikr, set a target and keep your count on this device. The page explains local storage and reset behaviour.",
     "/zakat-calculator/": "Estimate Zakat in PKR or other currencies with Hanafi or Sayyid Sistani's limited Ja'fari method. Add cash, wallets, gold, silver and eligible debts."
 }
@@ -238,7 +240,7 @@ def normalize_meta(raw, path, lang):
 }
     desc = description_overrides.get(path, urdu_description_overrides.get(path, desc))
     if path == "/tasbih-counter/":
-        desc = "Free Tasbih calculator and digital Tasbih counter for Zikr, Dhikr or Tasbeeh. Set 33, 99, 100 or custom targets, undo taps and save on-device when available."
+        desc = "Free Tasbih calculator and digital Tasbih counter for Zikr, Dhikr or Tasbeeh. Set 33, 99, 100, undo taps, save on-device when supported."
     if path == "/age-calculator/":
         desc = "Age calculator by date of birth: calculate exact years, months and days, plus total days lived as of today, with leap-year rules explained."
     if path == "/unit-converter/":
@@ -392,6 +394,7 @@ def main():
             # are the same object that gets serialized, without duplicating a page entity.
             schemas[matching_page_index] = web_page
         web_page["name"] = title
+        web_page["description"] = desc
         web_page["url"] = canonical
         # Keep dateModified only for pages with an explicit, page-specific substantive update.
         verified_date = VERIFIED_PAGE_UPDATE_DATES.get(path)
