@@ -389,7 +389,11 @@ def check_years_quick_reference():
     assert full_match, "Expanded years-to-days reference table is missing"
     full_rows = table_rows(full_match.group(1))
     assert len(full_rows) == 64, f"Expanded reference must contain 64 calculated examples, got {len(full_rows)}"
-    assert set(expected_years).issubset({year for year, _ in full_rows}), "Quick-reference rows must remain in the expanded table"
+    full_reference_years = {year for year, _ in full_rows}
+    # The 2.5-year GSC query is deliberately added to the compact table only.
+    assert (set(expected_years) - {"2.5"}).issubset(full_reference_years), (
+        "Quick-reference rows must remain in the expanded table, except the compact-only 2.5-year row"
+    )
     assert "19" in {year for year, _ in full_rows}, "The 19-year conversion row must remain in the expanded reference"
     expected_additional_year_rows = {
         "8": ["2,920", "2,922", "2,921.94"],
