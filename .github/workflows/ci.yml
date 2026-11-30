@@ -126,7 +126,8 @@ jobs:
           npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/bmi-calculator/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=seo --output=json --output-path=/tmp/lighthouse-bmi.json
           npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/zakat-calculator/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=seo --output=json --output-path=/tmp/lighthouse-zakat.json
           npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/calorie-calculator/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=seo --output=json --output-path=/tmp/lighthouse-calorie.json
-          node -e 'const fs=require("node:fs"); for (const name of ["home","bmi","zakat","calorie"]) { const r=JSON.parse(fs.readFileSync("/tmp/lighthouse-"+name+".json","utf8")); const score=r.categories.seo.score; console.log("Lighthouse SEO "+name+": "+Math.round(score*100)+"/100"); if (score !== 1) process.exitCode=1; }'
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/years-to-days-calculator/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=seo --output=json --output-path=/tmp/lighthouse-years-to-days.json
+          node -e 'const fs=require("node:fs"); for (const name of ["home","bmi","zakat","calorie","years-to-days"]) { const r=JSON.parse(fs.readFileSync("/tmp/lighthouse-"+name+".json","utf8")); const score=r.categories.seo.score; console.log("Lighthouse SEO "+name+": "+Math.round(score*100)+"/100"); if (score !== 1) process.exitCode=1; }'
       - name: Lighthouse SEO audit for ten scoped pages
         run: |
           python3 -m http.server 4175 --directory public >/tmp/calculateall-http-ten.log 2>&1 &
