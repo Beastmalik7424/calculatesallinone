@@ -205,7 +205,7 @@ for route in snippet_policies:
     raw = read_text(output_path(route))
     page_schema = []
     for block in re.findall(
-        r'<script\\b[^>]*type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>',
+        r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
         raw, re.S | re.I
     ):
         try:
