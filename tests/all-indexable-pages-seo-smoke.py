@@ -201,6 +201,30 @@ for route, policy in snippet_policies.items():
 check("EMI Calculator Pakistan" in titles.get("/emi-calculator/", ""),
       "/emi-calculator/ title must reflect the verified Pakistan EMI search intent.")
 
+for route in snippet_policies:
+    raw = read_text(output_path(route))
+    page_schema = []
+    for block in re.findall(
+        r'<script\\b[^>]*type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>',
+        raw, re.S | re.I
+    ):
+        try:
+            parsed = json.loads(block)
+        except json.JSONDecodeError:
+            continue
+        nodes = parsed if isinstance(parsed, list) else [parsed]
+        page_schema.extend(
+            node for node in nodes
+            if isinstance(node, dict) and node.get("@type") in ("WebPage", "AboutPage", "ProfilePage")
+        )
+    check(len(page_schema) == 1, route + ": expected one page entity for snippet consistency")
+    if len(page_schema) == 1:
+        check(page_schema[0].get("name") == titles.get(route),
+              route + ": WebPage schema name must match the visible page title")
+        check(page_schema[0].get("description") == descriptions.get(route),
+              route + ": WebPage schema description must match the search snippet")
+
+
 check(len(set(titles.values())) == len(titles), "duplicate titles across indexable pages")
 check(len(set(descriptions.values())) == len(descriptions), "duplicate descriptions across indexable pages")
 
