@@ -34,7 +34,7 @@ CASES = {
     },
     "years-to-days-calculator": {
         "title": "Years to Days Calculator | How Many Days in X Years?",
-        "description": "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with fixed or Gregorian averages, or count exact days from a start date.",
+        "description": "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25 or 365.2425-day averages, or count exact days.",
         "form": 'id="years-days-form"',
         "category": "/time/",
         "related": ["/date-calculator/", "/age-calculator/", "/query-calculator/", "/unit-converter/"],
@@ -251,7 +251,7 @@ def check_targeted_content():
 
     expected_dates = {
         "tasbih-counter": "2026-11-27",
-        "years-to-days-calculator": "2026-11-29",
+        "years-to-days-calculator": "2026-11-30",
         "unit-converter": "2026-11-21",
         "profit-loss-calculator": "2026-11-21",
         "query-calculator": "2026-11-27",
@@ -345,7 +345,7 @@ def check_years_quick_reference():
             parsed.append((html.unescape(re.sub(r"<[^>]+>", "", year)).strip(), cells))
         return parsed
 
-    expected_years = ["2", "3", "4", "5", "7", "9", "10", "11", "12", "13", "14", "15", "16", "18", "19", "20", "21", "23", "24", "28", "30", "60", "80"]
+    expected_years = ["1", "2", "2.5", "3", "4", "5", "6", "7", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "23", "24", "28", "30", "60", "80"]
     quick_rows = table_rows(quick_match.group(1))
     actual_years = [year for year, _ in quick_rows]
     assert actual_years == expected_years, (
@@ -354,10 +354,13 @@ def check_years_quick_reference():
     )
 
     expected_values = {
+        "1": ["365", "365.25", "365.2425"],
         "2": ["730", "730.5", "730.485"],
+        "2.5": ["912.5", "913.125", "913.10625"],
         "3": ["1,095", "1,095.75", "1,095.7275"],
         "4": ["1,460", "1,461", "1,460.97"],
         "5": ["1,825", "1,826.25", "1,826.2125"],
+        "6": ["2,190", "2,191.5", "2,191.455"],
         "7": ["2,555", "2,556.75", "2,556.6975"],
         "9": ["3,285", "3,287.25", "3,287.1825"],
         "10": ["3,650", "3,652.5", "3,652.425"],
@@ -367,6 +370,7 @@ def check_years_quick_reference():
         "14": ["5,110", "5,113.5", "5,113.395"],
         "15": ["5,475", "5,478.75", "5,478.6375"],
         "16": ["5,840", "5,844", "5,843.88"],
+        "17": ["6,205", "6,209.25", "6,209.1225"],
         "18": ["6,570", "6,574.5", "6,574.365"],
         "19": ["6,935", "6,939.75", "6,939.6075"],
         "20": ["7,300", "7,305", "7,304.85"],
@@ -385,7 +389,11 @@ def check_years_quick_reference():
     assert full_match, "Expanded years-to-days reference table is missing"
     full_rows = table_rows(full_match.group(1))
     assert len(full_rows) == 64, f"Expanded reference must contain 64 calculated examples, got {len(full_rows)}"
-    assert set(expected_years).issubset({year for year, _ in full_rows}), "Quick-reference rows must remain in the expanded table"
+    full_reference_years = {year for year, _ in full_rows}
+    # The 2.5-year GSC query is deliberately added to the compact table only.
+    assert (set(expected_years) - {"2.5"}).issubset(full_reference_years), (
+        "Quick-reference rows must remain in the expanded table, except the compact-only 2.5-year row"
+    )
     assert "19" in {year for year, _ in full_rows}, "The 19-year conversion row must remain in the expanded reference"
     expected_additional_year_rows = {
         "8": ["2,920", "2,922", "2,921.94"],
@@ -418,10 +426,10 @@ def check_years_quick_reference():
         assert question in visible and answer in visible, (
             "Years-to-Days content must directly answer common question examples with verified values: " + question
         )
-    assert "Last updated: 2026-11-29" in visible, "Visible update date must match the 29 November content refresh"
+    assert "Last updated: 2026-11-30" in visible, "Visible update date must match the 30 November content refresh"
     schemas = jsonld_documents(source, "years-to-days-calculator")
     webpage = next((item for item in schemas if item.get("@type") == "WebPage"), None)
-    assert webpage and webpage.get("dateModified") == "2026-11-29", "Structured dateModified must match the visible update date"
+    assert webpage and webpage.get("dateModified") == "2026-11-30", "Structured dateModified must match the visible update date"
 
 
 
