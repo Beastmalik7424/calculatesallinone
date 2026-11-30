@@ -78,7 +78,7 @@ def check_english_page(slug, spec):
     description = re.search(r'<meta name="description" content="([^"]*)"', source)
     assert description and description.group(1) == spec["description"], f"Meta description mismatch: {slug}: got {description.group(1) if description else None!r}, expected {spec['description']!r}"
     if slug == "tasbih-counter":
-        assert len(description.group(1)) <= 160 and "when available" in description.group(1), "Tasbih meta description must qualify local saving because browser storage may be unavailable"
+        assert len(description.group(1)) <= 160 and "when supported" in description.group(1), "Tasbih meta description must qualify local saving because browser storage may be unavailable"
     assert f'<link rel="canonical" href="{SITE}/{slug}/">' in source, f"Canonical changed: {slug}"
     assert '<meta name="robots" content="index, follow">' in source, f"Unexpected robots directive: {slug}"
     assert source.count("<h1") == 1 and spec["h1"] in source, f"Expected one clear H1: {slug}"
