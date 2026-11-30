@@ -173,6 +173,34 @@ for route in indexable:
     check(len(page_entities) == 1,
           route + ": expected exactly one page-level WebPage/AboutPage entity")
 
+# High-impression priority snippets: live audits measured desktop-width truncation.
+# Keep descriptions concise while retaining the actual Search Console intent.
+snippet_policies = {
+    "/years-to-days-calculator/": {
+        "required": ("How many days", "years to days", "days to years"),
+    },
+    "/tasbih-counter/": {
+        "required": ("Tasbih calculator", "digital Tasbih counter", "Zikr"),
+    },
+    "/emi-calculator/": {
+        "required": ("EMI calculator Pakistan", "PKR", "repayment schedules"),
+    },
+    "/profit-loss-calculator/": {
+        "required": ("profit or loss", "margin", "PKR examples"),
+    },
+}
+for route, policy in snippet_policies.items():
+    description = descriptions.get(route, "")
+    check(bool(description), route + ": missing priority meta description")
+    check(len(description) <= 140,
+          route + ": priority meta description exceeds the 140-character snippet budget (" + str(len(description)) + ")")
+    for phrase in policy["required"]:
+        check(phrase.casefold() in description.casefold(),
+              route + ": priority meta description is missing evidence-backed phrase " + repr(phrase))
+
+check("EMI Calculator Pakistan" in titles.get("/emi-calculator/", ""),
+      "/emi-calculator/ title must reflect the verified Pakistan EMI search intent.")
+
 check(len(set(titles.values())) == len(titles), "duplicate titles across indexable pages")
 check(len(set(descriptions.values())) == len(descriptions), "duplicate descriptions across indexable pages")
 
