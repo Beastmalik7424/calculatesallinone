@@ -107,6 +107,11 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /913\.10625 days for 2\.5 years/,
         "the full GSC fractional-years question must be accepted");
+      await method.selectOption("365");
+      await value.fill("5");
+      await submit();
+      assert.ok((await result.innerText()).includes("1,825 days for 5 years (365-day year)"),
+        "fixed-year result must include a readable sentence identifying the day total, input years and selected method");
       // Month-only and compound duration questions must be converted, not rejected
       // or silently reduced to the year component.
       await method.selectOption("365.2425");
