@@ -1,4 +1,3 @@
-import datetime
 import html
 import json
 import re
@@ -130,6 +129,7 @@ def extract_faq_items(raw):
 def word_count(value):
     return len(strip_tags(value).split())
 
+
 def remove_ineligible_software_app_from_html(raw, path):
     """Strip WebApplication nodes from JSON-LD on pages excluded from normal SEO finalization."""
     pattern = r'<script\b[^>]*type="application/ld\+json"[^>]*>(.*?)</script>'
@@ -164,7 +164,7 @@ def remove_ineligible_software_app(node, keep_web_application=False):
             return node if keep_web_application else None
         cleaned = {}
         for key, value in node.items():
-            cleaned_value = remove_ineligible_software_app(value)
+            cleaned_value = remove_ineligible_software_app(value, keep_web_application=keep_web_application)
             if cleaned_value is not None:
                 cleaned[key] = cleaned_value
         return cleaned
@@ -190,6 +190,7 @@ def normalize_meta(raw, path, lang):
         "/years-to-days-calculator/": "Years to Days Calculator | How Many Days in X Years?",
         "/money/": "Money Calculators: EMI, Zakat, Profit | CalculatesAll",
         "/math/": "Math Calculators and Unit Converters | CalculatesAll",
+        "/worship/": "Tasbih and Dhikr Counter | CalculatesAll",
         "/contact/": "Contact CalculatesAll | Help and Feedback",
         "/health/": "Health Calculators and BMI Guide | CalculatesAll",
         "/calorie-calculator/": "Calorie Calculator | TDEE & 3 Formulas | CalculatesAll",
@@ -273,6 +274,7 @@ def normalize_meta(raw, path, lang):
             raise SystemExit("Missing or duplicate social meta tag: " + path + " " + name)
     return raw, title, desc
 
+
 def main():
     files = sorted(ROOT.rglob("index.html"))
     if not files:
@@ -300,7 +302,6 @@ def main():
         raw = file.read_text(encoding="utf-8")
         if re.search(r'<meta name="robots" content="noindex', raw):
             noindex.add(path)
-    results = {}
     titles, descriptions = {}, {}
     for path, file in paths.items():
         raw = file.read_text(encoding="utf-8")
@@ -413,7 +414,6 @@ def main():
         schema_html = "".join('<script type="application/ld+json">' + json.dumps(s, ensure_ascii=False, separators=(",", ":")) + '</script>\n' for s in schemas)
         raw = raw.replace("</head>", schema_html + "</head>", 1)
         file.write_text(raw, encoding="utf-8")
-        results[path] = raw
     if len(set(titles.values())) != len(titles):
         raise SystemExit("Duplicate titles among indexable pages")
     if len(set(descriptions.values())) != len(descriptions):
