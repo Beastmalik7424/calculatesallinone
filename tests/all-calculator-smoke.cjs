@@ -233,7 +233,7 @@ assert.match(elements["yd-result"].textContent, /24 calendar months = 731 days/,
 elements["yd-start-date"].value = "2024-01-31";
 elements["yd-value"].value = "1 month in days";
 submit("years-days-form");
-assert.match(elements["yd-result"].textContent, /1 calendar months = 29 days.*End \(exclusive\): 2024-02-29/, "calendar month addition must clip to the target month's last valid day");
+assert.match(elements["yd-result"].textContent, /1 calendar month = 29 days.*End \(exclusive\): 2024-02-29/, "calendar month addition must clip to the target month's last valid day and use a singular unit label");
 elements["yd-value"].value = "2.5 months in days";
 submit("years-days-form");
 assert.match(elements["yd-result"].textContent, /whole number of months.*average method/i, "fractional calendar months must be rejected rather than rounded");
