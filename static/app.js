@@ -1852,7 +1852,9 @@
   }
 
   function timeConversionUnit (value, singular, plural) {
-    return timeConversionFormat(value) + " " + (value === 1 ? singular : plural)
+    var formatted = timeConversionFormat(value)
+    var displayedValue = Number(formatted.replace(/,/g, ""))
+    return formatted + " " + (displayedValue === 1 ? singular : plural)
   }
 
   function timeConversionDerivedUnitsFromDays (days) {
