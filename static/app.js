@@ -1851,11 +1851,17 @@
     return value.toLocaleString("en-US", { maximumFractionDigits: 8 })
   }
 
+  function timeConversionUnit (value, singular, plural) {
+    var formatted = timeConversionFormat(value)
+    var displayedValue = Number(formatted.replace(/,/g, ""))
+    return formatted + " " + (displayedValue === 1 ? singular : plural)
+  }
+
   function timeConversionDerivedUnitsFromDays (days) {
-    return timeConversionFormat(days / 7) + " weeks; " +
-      timeConversionFormat(days * 24) + " hours; " +
-      timeConversionFormat(days * 1440) + " minutes; " +
-      timeConversionFormat(days * 86400) + " seconds."
+    return timeConversionUnit(days / 7, "week", "weeks") + "; " +
+      timeConversionUnit(days * 24, "hour", "hours") + "; " +
+      timeConversionUnit(days * 1440, "minute", "minutes") + "; " +
+      timeConversionUnit(days * 86400, "second", "seconds") + "."
   }
 
   function exactCalendarYearDays (startValue, years) {
@@ -2048,9 +2054,9 @@
             say("yd-result", "Enter a valid start date and a duration that ends in Gregorian year 9999 or earlier.")
             return
           }
-          say("yd-result", timeConversionFormat(multiYearValue) + " calendar years = " +
-            timeConversionFormat(multiYearCalendar.days) + " days and " +
-            timeConversionFormat(multiYearValue * 12) + " months; " +
+          say("yd-result", timeConversionUnit(multiYearValue, "calendar year", "calendar years") + " = " +
+            timeConversionUnit(multiYearCalendar.days, "day", "days") + " and " +
+            timeConversionUnit(multiYearValue * 12, "month", "months") + "; " +
             timeConversionDerivedUnitsFromDays(multiYearCalendar.days) + " Start: " + dateInput.value +
             ". End (exclusive): " + multiYearCalendar.endDate +
             ". Leap days included: " + multiYearCalendar.leapDays + ".")
@@ -2062,9 +2068,9 @@
           return
         }
         var multiYearDays = multiYearValue * multiYearFactor
-        say("yd-result", timeConversionFormat(multiYearValue) + " years = " +
-          timeConversionFormat(multiYearDays) + " days and " +
-          timeConversionFormat(multiYearValue * 12) + " months; " +
+        say("yd-result", timeConversionUnit(multiYearValue, "year", "years") + " = " +
+          timeConversionUnit(multiYearDays, "day", "days") + " and " +
+          timeConversionUnit(multiYearValue * 12, "month", "months") + "; " +
           timeConversionDerivedUnitsFromDays(multiYearDays) + " Uses " +
           multiYearFactor + " days per year. The month count uses 12 months per year.")
         return
@@ -2077,8 +2083,8 @@
           return
         }
         var monthTotal = yearQuantity * 12
-        say("yd-result", timeConversionFormat(yearQuantity) + " years = " +
-          timeConversionFormat(monthTotal) + " months. Uses the exact calendar-unit relationship of 12 months per year; this is a unit conversion, not a count of days.")
+        say("yd-result", timeConversionUnit(yearQuantity, "year", "years") + " = " +
+          timeConversionUnit(monthTotal, "month", "months") + ". Uses the exact calendar-unit relationship of 12 months per year; this is a unit conversion, not a count of days.")
         return
       }
       // Parse month-only and compound durations before the years-only parser.
@@ -2111,10 +2117,10 @@
             return
           }
           var threePartCalendarDays = threePartCalendarMonths.days + threePartDays
-          say("yd-result", timeConversionFormat(threePartYears) + " years, " +
-            timeConversionFormat(threePartMonths) + " months and " +
-            timeConversionFormat(threePartDays) + " days = " +
-            timeConversionFormat(threePartCalendarDays) + " calendar days; " +
+          say("yd-result", timeConversionUnit(threePartYears, "year", "years") + ", " +
+            timeConversionUnit(threePartMonths, "month", "months") + " and " +
+            timeConversionUnit(threePartDays, "day", "days") + " = " +
+            timeConversionUnit(threePartCalendarDays, "calendar day", "calendar days") + "; " +
             timeConversionDerivedUnitsFromDays(threePartCalendarDays) + " Start: " +
             dateInput.value + ". End (exclusive): " + threePartCalendarEnd.endDate + ".")
           return
@@ -2125,11 +2131,11 @@
           return
         }
         var threePartTotalDays = threePartTotalMonths * threePartFactor / 12 + threePartDays
-        say("yd-result", timeConversionFormat(threePartYears) + " years, " +
-          timeConversionFormat(threePartMonths) + " months and " +
-          timeConversionFormat(threePartDays) + " days = " +
-          timeConversionFormat(threePartTotalDays) + " days; equivalent to " +
-          timeConversionFormat(threePartTotalDays / threePartFactor) + " average years; " +
+        say("yd-result", timeConversionUnit(threePartYears, "year", "years") + ", " +
+          timeConversionUnit(threePartMonths, "month", "months") + " and " +
+          timeConversionUnit(threePartDays, "day", "days") + " = " +
+          timeConversionUnit(threePartTotalDays, "day", "days") + "; equivalent to " +
+          timeConversionUnit(threePartTotalDays / threePartFactor, "average year", "average years") + "; " +
           timeConversionDerivedUnitsFromDays(threePartTotalDays) + " Uses " +
           threePartFactor + " days per year and " +
           timeConversionFormat(threePartFactor / 12) + " average days per month.")
@@ -2154,9 +2160,9 @@
             return
           }
           var monthDayCalendarTotal = monthDayCalendarMonths.days + monthDayDays
-          say("yd-result", timeConversionFormat(monthDayMonths) + " calendar months and " +
-            timeConversionFormat(monthDayDays) + " days = " +
-            timeConversionFormat(monthDayCalendarTotal) + " calendar days; " +
+          say("yd-result", timeConversionUnit(monthDayMonths, "calendar month", "calendar months") + " and " +
+            timeConversionUnit(monthDayDays, "day", "days") + " = " +
+            timeConversionUnit(monthDayCalendarTotal, "calendar day", "calendar days") + "; " +
             timeConversionDerivedUnitsFromDays(monthDayCalendarTotal) + " Start: " +
             dateInput.value + ". End (exclusive): " + monthDayCalendarEnd.endDate + ".")
           return
@@ -2167,10 +2173,10 @@
           return
         }
         var monthDayTotal = monthDayMonths * monthDayFactor / 12 + monthDayDays
-        say("yd-result", timeConversionFormat(monthDayMonths) + " months and " +
-          timeConversionFormat(monthDayDays) + " days = " +
-          timeConversionFormat(monthDayTotal) + " days; equivalent to " +
-          timeConversionFormat(monthDayTotal / monthDayFactor) + " average years; " +
+        say("yd-result", timeConversionUnit(monthDayMonths, "month", "months") + " and " +
+          timeConversionUnit(monthDayDays, "day", "days") + " = " +
+          timeConversionUnit(monthDayTotal, "day", "days") + "; equivalent to " +
+          timeConversionUnit(monthDayTotal / monthDayFactor, "average year", "average years") + "; " +
           timeConversionDerivedUnitsFromDays(monthDayTotal) + " Uses " +
           monthDayFactor + " days per year and " +
           timeConversionFormat(monthDayFactor / 12) + " average days per month. Calendar months vary, so this is an average estimate.")
@@ -2203,10 +2209,10 @@
             say("yd-result", "Enter a valid start date and a duration that ends in Gregorian year 9999 or earlier.")
             return
           }
-          say("yd-result", timeConversionFormat(compoundTotalMonths) + " calendar months = " +
-            timeConversionFormat(compoundCalendar.days) + " days; equivalent to " +
-            timeConversionFormat(compoundYearValue) + " years and " +
-            timeConversionFormat(compoundMonthValue) + " months; " +
+          say("yd-result", timeConversionUnit(compoundTotalMonths, "calendar month", "calendar months") + " = " +
+            timeConversionUnit(compoundCalendar.days, "day", "days") + "; equivalent to " +
+            timeConversionUnit(compoundYearValue, "year", "years") + " and " +
+            timeConversionUnit(compoundMonthValue, "month", "months") + "; " +
             timeConversionDerivedUnitsFromDays(compoundCalendar.days) + " Start: " + dateInput.value +
             ". End (exclusive): " + compoundCalendar.endDate +
             ". If the target month is shorter, the date is clipped to that month's final day.")
@@ -2218,11 +2224,11 @@
           return
         }
         var compoundDays = compoundTotalMonths * compoundFactor / 12
-        say("yd-result", timeConversionFormat(compoundYearValue) + " years and " +
-          timeConversionFormat(compoundMonthValue) + " months = " +
-          timeConversionFormat(compoundDays) + " days; equivalent to " +
-          timeConversionFormat(compoundTotalMonths) + " months or " +
-          timeConversionFormat(compoundTotalMonths / 12) + " average years; " +
+        say("yd-result", timeConversionUnit(compoundYearValue, "year", "years") + " and " +
+          timeConversionUnit(compoundMonthValue, "month", "months") + " = " +
+          timeConversionUnit(compoundDays, "day", "days") + "; equivalent to " +
+          timeConversionUnit(compoundTotalMonths, "month", "months") + " or " +
+          timeConversionUnit(compoundTotalMonths / 12, "average year", "average years") + "; " +
           timeConversionDerivedUnitsFromDays(compoundDays) + " Uses " + compoundFactor +
           " days per year (" + timeConversionFormat(compoundFactor / 12) +
           " average days per month). Calendar months vary, so this is an average estimate.")
@@ -2245,9 +2251,9 @@
               say("yd-result", "Enter a valid start date and a duration that ends in Gregorian year 9999 or earlier.")
               return
             }
-            say("yd-result", timeConversionFormat(monthValue) + " calendar months = " +
-              timeConversionFormat(monthCalendarMulti.days) + " days and " +
-              timeConversionFormat(monthValue / 12) + " years; " +
+            say("yd-result", timeConversionUnit(monthValue, "calendar month", "calendar months") + " = " +
+              timeConversionUnit(monthCalendarMulti.days, "day", "days") + " and " +
+              timeConversionUnit(monthValue / 12, "year", "years") + "; " +
               timeConversionDerivedUnitsFromDays(monthCalendarMulti.days) + " Start: " + dateInput.value +
               ". End (exclusive): " + monthCalendarMulti.endDate +
               ". If the target month is shorter, the date is clipped to that month's final day.")
@@ -2259,17 +2265,17 @@
             return
           }
           var monthMultiDays = monthValue * monthMultiFactor / 12
-          say("yd-result", timeConversionFormat(monthValue) + " months = " +
-            timeConversionFormat(monthValue / 12) + " years and " +
-            timeConversionFormat(monthMultiDays) + " days; " +
+          say("yd-result", timeConversionUnit(monthValue, "month", "months") + " = " +
+            timeConversionUnit(monthValue / 12, "year", "years") + " and " +
+            timeConversionUnit(monthMultiDays, "day", "days") + "; " +
             timeConversionDerivedUnitsFromDays(monthMultiDays) + " Uses " +
             monthMultiFactor + " days per year (" +
             timeConversionFormat(monthMultiFactor / 12) + " average days per month).")
           return
         }
         if (asksForYears && !asksForDays) {
-          say("yd-result", timeConversionFormat(monthValue) + " months = " +
-            timeConversionFormat(monthValue / 12) + " years. Uses the exact relationship of 12 months per year.")
+          say("yd-result", timeConversionUnit(monthValue, "month", "months") + " = " +
+            timeConversionUnit(monthValue / 12, "year", "years") + ". Uses the exact relationship of 12 months per year.")
           return
         }
         if (method.value === "calendar") {
@@ -2282,8 +2288,8 @@
             say("yd-result", "Enter a valid start date and a duration that ends in Gregorian year 9999 or earlier.")
             return
           }
-          say("yd-result", timeConversionFormat(monthValue) + " calendar months = " +
-            timeConversionFormat(monthCalendar.days) + " days; " +
+          say("yd-result", timeConversionUnit(monthValue, "calendar month", "calendar months") + " = " +
+            timeConversionUnit(monthCalendar.days, "day", "days") + "; " +
             timeConversionDerivedUnitsFromDays(monthCalendar.days) + " Start: " + dateInput.value +
             ". End (exclusive): " + monthCalendar.endDate +
             ". If the target month is shorter, the date is clipped to that month's final day.")
@@ -2296,13 +2302,13 @@
         }
         var monthDays = monthValue * monthFactor / 12
         var thirtyDayDays = monthValue * 30
-        say("yd-result", timeConversionFormat(monthValue) + " months = " +
-          timeConversionFormat(monthDays) + " days; " +
+        say("yd-result", timeConversionUnit(monthValue, "month", "months") + " = " +
+          timeConversionUnit(monthDays, "day", "days") + "; " +
           timeConversionDerivedUnitsFromDays(monthDays) + " Uses " + monthFactor +
           " days per year (" + timeConversionFormat(monthFactor / 12) +
           " average days per month). A simplified 30-day-per-month estimate gives " +
-          timeConversionFormat(thirtyDayDays) +
-          " days. Actual calendar months vary from 28 to 31 days; select Exact calendar years and enter a start date for a date-specific count.")
+          timeConversionUnit(thirtyDayDays, "day", "days") +
+          ". Actual calendar months vary from 28 to 31 days; select Exact calendar years and enter a start date for a date-specific count.")
         return
       }
       if (/\bmonths?\b/.test(normalizedQuestion)) {
@@ -2324,19 +2330,16 @@
         var remainingDays = value - breakdownYears * reverseFactor - breakdownMonths * averageMonthDays
         if (remainingDays < 1e-10) remainingDays = 0
         var roundedRemainingDays = Math.round(remainingDays * 100) / 100
-        var yearLabel = breakdownYears === 1 ? "year" : "years"
-        var monthLabel = breakdownMonths === 1 ? "month" : "months"
-        var dayLabel = roundedRemainingDays === 1 ? "day" : "days"
-        say("yd-result", timeConversionFormat(value) + " days = " +
-          timeConversionFormat(decimalYears) + " years. Method: " +
+        say("yd-result", timeConversionUnit(value, "day", "days") + " = " +
+          timeConversionUnit(decimalYears, "year", "years") + ". Method: " +
           reverseFactor + " days per year. Approximate breakdown: " +
-          breakdownYears + " " + yearLabel + ", " + breakdownMonths + " " +
-          monthLabel + " and " + timeConversionFormat(roundedRemainingDays) +
-          " " + dayLabel + " (average month: " + timeConversionFormat(averageMonthDays) +
-          " days). Equivalent to " + timeConversionFormat(value / 7) + " weeks, " +
-          timeConversionFormat(value * 24) + " hours, " + timeConversionFormat(value * 1440) +
-          " minutes and " + timeConversionFormat(value * 86400) +
-          " seconds. This is an estimate, not an exact calendar age. Exact calendar months require a start date.")
+          timeConversionUnit(breakdownYears, "year", "years") + ", " +
+          timeConversionUnit(breakdownMonths, "month", "months") + " and " +
+          timeConversionUnit(roundedRemainingDays, "day", "days") + " (average month: " + timeConversionFormat(averageMonthDays) +
+          " days). Equivalent to " + timeConversionUnit(value / 7, "week", "weeks") + ", " +
+          timeConversionUnit(value * 24, "hour", "hours") + ", " + timeConversionUnit(value * 1440, "minute", "minutes") +
+          " and " + timeConversionUnit(value * 86400, "second", "seconds") +
+          ". This is an estimate, not an exact calendar age. Exact calendar months require a start date.")
         return
       }
       if (method.value === "calendar") {
@@ -2350,12 +2353,13 @@
           return
         }
         var days = result.days
-        say("yd-result", timeConversionFormat(value) + " calendar years = " +
-          timeConversionFormat(days) + " days; " +
-          timeConversionFormat(Math.floor(days / 7)) + " weeks and " + (days % 7) + " days; " +
-          timeConversionFormat(days * 24) + " hours; " +
-          timeConversionFormat(days * 1440) + " minutes; " +
-          timeConversionFormat(days * 86400) + " seconds. " +
+        say("yd-result", timeConversionUnit(value, "calendar year", "calendar years") + " = " +
+          timeConversionUnit(days, "day", "days") + "; " +
+          timeConversionUnit(Math.floor(days / 7), "week", "weeks") + " and " +
+          timeConversionUnit(days % 7, "day", "days") + "; " +
+          timeConversionUnit(days * 24, "hour", "hours") + "; " +
+          timeConversionUnit(days * 1440, "minute", "minutes") + "; " +
+          timeConversionUnit(days * 86400, "second", "seconds") + ". " +
           "Start: " + dateInput.value + ". End (exclusive): " + result.endDate +
           ". Leap days included: " + result.leapDays +
           ". For a February 29 start, a non-leap anniversary uses March 1.")
@@ -2367,9 +2371,8 @@
         return
       }
       var days = value * factor
-      var inputYearLabel = value === 1 ? "year" : "years"
-      var readableResult = timeConversionFormat(days) + " days for " +
-        timeConversionFormat(value) + " " + inputYearLabel +
+      var readableResult = timeConversionUnit(days, "day", "days") + " for " +
+        timeConversionUnit(value, "year", "years") +
         " (" + factor + "-day year)."
       say("yd-result", readableResult + " " +
         timeConversionFormat(days / 7) + " weeks; " +
