@@ -423,7 +423,7 @@ const viewports = [
             startDate.value = String(year).padStart(4, "0") + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
             value.value = String(years);
             form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-            match = result.textContent.match(/calendar years = ([\d,]+(?:\.\d+)?) days;/);
+            match = result.textContent.match(/calendar years? = ([\d,]+(?:\.\d+)?) days;/);
           } else {
             const factor = factors[Math.floor(random() * factors.length)];
             if (mode === 0) {
