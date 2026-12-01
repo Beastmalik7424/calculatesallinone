@@ -2375,10 +2375,7 @@
         timeConversionUnit(value, "year", "years") +
         " (" + factor + "-day year)."
       say("yd-result", readableResult + " " +
-        timeConversionFormat(days / 7) + " weeks; " +
-        timeConversionFormat(days * 24) + " hours; " +
-        timeConversionFormat(days * 1440) + " minutes; " +
-        timeConversionFormat(days * 86400) + " seconds. " +
+        timeConversionDerivedUnitsFromDays(days) + " " +
         "Conversion method: " + factor + " days per year.")
     })
   }
