@@ -192,11 +192,11 @@ const viewports = [
       await page.locator("#yd-start-date").fill("2024-01-31");
       await value.fill("1 month and 1 day in days");
       await submit();
-      assert.match(await result.innerText(), /1 calendar months and 1 days = 30 calendar days.*End \(exclusive\): 2024-03-01/,
-        "exact month-plus-day intervals must apply calendar month clipping before adding elapsed days");
+      assert.match(await result.innerText(), /1 calendar month and 1 day = 30 calendar days.*End \(exclusive\): 2024-03-01/,
+        "exact month-plus-day intervals must apply calendar month clipping and singular unit labels");
       await value.fill("1 day and 1 month in days");
       await submit();
-      assert.match(await result.innerText(), /1 calendar months and 1 days = 30 calendar days.*End \(exclusive\): 2024-03-01/,
+      assert.match(await result.innerText(), /1 calendar month and 1 day = 30 calendar days.*End \(exclusive\): 2024-03-01/,
         "reverse-order month/day inputs must preserve exact calendar mode and both components");
       assert.equal(await page.locator("#yd-direction").inputValue(), "years-to-days",
         "a month/day compound must remain in forward mode even when its day component appears first");
@@ -205,6 +205,19 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /2 years, 10 months and 5 days = 1,040 calendar days.*End \(exclusive\): 2026-11-06/,
         "exact three-component durations must count actual Gregorian days from the start date");
+      await value.fill("1 year and 1 month and 1 day in days");
+      await submit();
+      assert.match(await result.innerText(), /1 year, 1 month and 1 day = 398 calendar days/,
+        "exact three-component results must use singular labels when each component equals one");
+      await method.selectOption("365.2425");
+      await value.fill("1 year and 1 month and 1 day in days");
+      await submit();
+      assert.match(await result.innerText(), /1 year, 1 month and 1 day = 396\.679375 days/,
+        "average three-component results must use singular labels when each component equals one");
+      await value.fill("1 month and 1 day in days");
+      await submit();
+      assert.match(await result.innerText(), /1 month and 1 day = 31\.436875 days/,
+        "average month-plus-day results must use singular labels when each component equals one");
       // GSC question variants, Roman Urdu and Urdu-script inputs use the same field.
       await method.selectOption("365");
       for (const [phrase, expected] of [
