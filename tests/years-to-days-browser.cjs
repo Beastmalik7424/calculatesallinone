@@ -288,6 +288,14 @@ const viewports = [
       await value.fill("0.5");
       await submit();
       assert.match(await result.innerText(), /182\.62125 days for 0\.5 years/, "decimal years must retain the selected Gregorian mean");
+      await value.fill("1.000000001");
+      await submit();
+      assert.match(await result.innerText(), /365\.24250037 days for 1 year/,
+        "singular labels must match a quantity rounded to one in the displayed result");
+      await value.fill("1.000000006");
+      await submit();
+      assert.match(await result.innerText(), /365\.24250219 days for 1\.00000001 years/,
+        "quantities displayed above one must retain plural labels");
       await value.fill("1000000");
       await submit();
       assert.match(await result.innerText(), /365,242,500 days for 1,000,000 years/, "maximum supported year input must remain finite and accurate");
@@ -337,6 +345,14 @@ const viewports = [
           "the same field must accept this reverse conversion phrase: " + phrase);
       }
       await method.selectOption("365.2425");
+      await value.fill("1.000000001");
+      await submit();
+      assert.match(await result.innerText(), /^1 day =/,
+        "reverse input labels must match the rounded displayed quantity");
+      await value.fill("6.999999999");
+      await submit();
+      assert.match(await result.innerText(), /Equivalent to 1 week,/,
+        "derived unit labels must match the rounded displayed quantity");
       await value.fill("4745 days to years");
       await submit();
       assert.match(await result.innerText(), /4,745 days = 12\.99136875 years/,
