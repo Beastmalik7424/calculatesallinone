@@ -25,7 +25,10 @@ assert "Results are estimates, not measurements or prescriptions." in page_sourc
 assert "not a measured metabolic rate" in calculator_js
 assert "has not been medically reviewed" in page_source.lower()
 assert "No qualified medical professional has reviewed this calculator or its implementation" in page_source
-assert "does not constitute financial, tax, or medical advice" in page_source
+assert "does not constitute medical or dietary advice" in page_source
+assert "financial, tax" not in page_source
+assert page_source.count("500 + 22 × fat-free mass") == 1
+assert "No. This calculator is for adults aged 18 or older and does not estimate energy needs during pregnancy or breastfeeding." in page_source
 assert '"/calorie-calculator/": "Adult Calorie Calculator | TDEE | CalculatesAll"' in seo_source
 assert '"/calorie-calculator/": "Estimate adult maintenance calories and TDEE with three formulas.' in seo_source
 assert "/calorie-calculator/" in page_source and "calorie-calculator.js" in page_source
