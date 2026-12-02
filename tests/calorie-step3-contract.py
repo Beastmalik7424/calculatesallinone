@@ -21,7 +21,8 @@ assert "cal-pregnancy-weeks" not in page_source and "cal-breastfeeding-stage" no
 assert "not intended for pregnancy or breastfeeding" in page_source.lower()
 assert "adults aged 18 or older" in page_source.lower()
 assert all(t in page_source for t in ("Mifflin–St Jeor","Revised Harris–Benedict","Katch–McArdle"))
-assert "not a measured metabolic rate" in page_source
+assert "Results are estimates, not measurements or prescriptions." in page_source
+assert "not a measured metabolic rate" in calculator_js
 assert "has not been medically reviewed" in page_source.lower()
 assert "No qualified medical professional has reviewed this calculator or its implementation" in page_source
 assert "does not constitute financial, tax, or medical advice" in page_source
