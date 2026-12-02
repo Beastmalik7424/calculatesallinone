@@ -209,7 +209,7 @@ simulate(() => {
   const resting = 10 * weightKg + 6.25 * heightCm - 5 * age + (coefficient === "male" ? 5 : -161);
   const result = calorie.calculateMaintenanceCalories({
     age, weight: weightKg, weightUnit: "kg", heightUnit: "cm", heightCm,
-    coefficient, activityId: activity.id, pregnancyStatus: coefficient === "female" ? "no" : undefined
+    coefficient, activityId: activity.id, 
   });
   close(result.restingKcalPerDay, resting);
   close(result.maintenanceKcalPerDay, resting * activity.multiplier);
@@ -227,7 +227,7 @@ simulate(() => {
   const result = calorie.calculateMaintenanceCalories({
     age, weight: weightKg, weightUnit: "kg", heightUnit: "cm", heightCm,
     coefficient, formula: "harris-benedict", activityId: activity.id,
-    pregnancyStatus: coefficient === "female" ? "no" : undefined
+    
   });
   close(result.restingKcalPerDay, resting);
   close(result.maintenanceKcalPerDay, resting * activity.multiplier);
