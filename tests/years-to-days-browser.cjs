@@ -296,6 +296,10 @@ const viewports = [
       await submit();
       assert.match(await result.innerText(), /365\.24250219 days for 1\.00000001 years/,
         "quantities displayed above one must retain plural labels");
+      await value.fill("0.019165349046181647");
+      await submit();
+      assert.match(await result.innerText(), /1 week;/,
+        "forward derived units must use the singular label when a near-one week count rounds to one");
       await value.fill("1000000");
       await submit();
       assert.match(await result.innerText(), /365,242,500 days for 1,000,000 years/, "maximum supported year input must remain finite and accurate");
