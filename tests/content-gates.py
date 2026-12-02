@@ -47,7 +47,6 @@ CASES = {
         "1,978.5 kcal/day",
         "498 healthy adults aged 19–78",
         "activity multipliers are consumer estimates",
-        "Pregnancy and breastfeeding estimates are available only for ages 19+",
         "has not been medically reviewed",
         "REE is not a universal minimum safe calorie intake",
         "does not implement the NIDDK dynamic weight-change model",
@@ -133,16 +132,16 @@ def main():
         ]:
             if phrase not in home_text:
                 failures.append("Homepage is missing the verified answer-first summary: " + phrase)
-    # Regression: the Health hub must describe the same supported pregnancy and
-    # breastfeeding paths as the Adult Calorie Calculator.
+    # Regression: the Health hub and calculator must consistently describe
+    # the calorie tool as adult-only, without implying it calculates life-stage needs.
     health_path = ROOT / "health" / "index.html"
     calorie_path = ROOT / "calorie-calculator" / "index.html"
     if not health_path.is_file():
         failures.append("/health/ was not generated for the calorie-scope consistency check")
     else:
         health_text = visible_text(health_path)
-        if "The calorie tool is for adults 18 and older and is not intended for pregnancy or breastfeeding." in health_text:
-            failures.append("/health/ incorrectly says the entire calorie tool excludes pregnancy and breastfeeding")
+        if "The calorie tool is for adults 18 and older and is not intended for pregnancy or breastfeeding." not in health_text:
+            failures.append("/health/ must clearly identify the linked calorie tool as adult-only")
         if "Separate National Academies DRI 2023 reference estimates are available for pregnancy and breastfeeding for adults aged 19 and older" not in health_text:
             failures.append("/health/ must explain the separate National Academies DRI 2023 pregnancy and breastfeeding estimates and their 19+ eligibility")
         if "The original Mifflin–St Jeor study included 498 healthy adults aged 19–78" not in health_text:
@@ -157,8 +156,10 @@ def main():
         failures.append("/calorie-calculator/ was not generated for the Health hub consistency check")
     else:
         calorie_text = visible_text(calorie_path)
-        if "separate National Academies 2023 Dietary Reference Intakes for Energy method" not in calorie_text:
-            failures.append("/calorie-calculator/ no longer documents its separate pregnancy and breastfeeding method")
+        if "For adults aged 18 or older only" not in calorie_text or "does not estimate energy needs for those life stages" not in calorie_text:
+            failures.append("/calorie-calculator/ must clearly state its adult-only scope and exclude pregnancy/breastfeeding estimates")
+        if "separate National Academies 2023 Dietary Reference Intakes for Energy method" in calorie_text:
+            failures.append("/calorie-calculator/ must not imply that it implements a separate pregnancy/breastfeeding calculation")
 
     if failures:
         for failure in failures:
