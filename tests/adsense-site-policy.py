@@ -317,9 +317,12 @@ for phrase in (
 # Exact, visible professional-advice disclaimers are required on finance and health tools.
 finance_health_disclaimer = "Disclaimer: This calculator provides mathematical estimates for informational and planning purposes only and does not constitute financial, tax, or medical advice."
 zakat_disclaimer = "Disclaimer: This calculator provides an estimate for planning purposes only and is not a religious ruling (fatwa). Confirm your Zakat obligation with a qualified Islamic scholar."
-for slug in ("emi-calculator", "bmi-calculator", "calorie-calculator"):
+for slug in ("emi-calculator", "bmi-calculator"):
     check(finance_health_disclaimer in page_text(slug),
           f"/{slug}/ must show the exact finance/health informational disclaimer.")
+calorie_disclaimer = "Disclaimer: This calculator provides mathematical estimates for informational and planning purposes only and does not constitute medical or dietary advice."
+check(calorie_disclaimer in page_text("calorie-calculator"),
+      "/calorie-calculator/ must show the exact health informational disclaimer.")
 check(zakat_disclaimer in page_text("zakat-calculator"),
       "/zakat-calculator/ must show the exact religious-guidance disclaimer.")
 
