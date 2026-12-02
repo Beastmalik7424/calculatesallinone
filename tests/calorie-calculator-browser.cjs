@@ -126,6 +126,7 @@ const { chromium } = require("playwright");
       await page.locator("#cal-body-fat").fill("20");
 
       await page.locator("#cal-coefficient").selectOption("harris-benedict-female");
+      await page.locator("#cal-height-cm").fill("175");
       await page.locator("#cal-calculate").click();
       assert.match(await page.locator("#calorie-result").innerText(), /1,507\.1 kcal\/day/);
       assert.match(await page.locator("#calorie-result").innerText(), /1,808\.6 kcal\/day/);
