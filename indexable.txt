@@ -1,5 +1,6 @@
 /
 /about/
+/accessibility/
 /affiliate-disclosure/
 /age-calculator/
 /bmi-calculator/
