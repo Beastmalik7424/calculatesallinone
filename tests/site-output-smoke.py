@@ -1687,7 +1687,7 @@ _category_slugs = re.findall(r'"slug"\s*:\s*"([^"]+)"', _categories_block)
 _static_paths = re.findall(r'\(\s*"(\/[^"]+\/)"', _static_block)
 assert _tool_slugs == ["zakat-calculator", "bmi-calculator", "profit-loss-calculator", "discount-calculator", "age-calculator", "unit-converter", "standard-calculator", "tasbih-counter", "stopwatch"], "Existing calculator URL inventory changed."
 assert _category_slugs == ["money", "health", "time", "math", "worship"], "Existing category URL inventory changed."
-assert _static_paths == ["/about/", "/privacy/", "/methodology/", "/editorial-policy/", "/terms/", "/affiliate-disclosure/", "/contact/"], "Existing static-page URL inventory changed."
+assert _static_paths == ["/about/", "/privacy/", "/methodology/", "/editorial-policy/", "/terms/", "/affiliate-disclosure/", "/accessibility/", "/contact/"], "Static-page URL inventory changed unexpectedly."
 assert _git_blob_sha((_repo / "extra_calculator_pages.py").read_text(encoding="utf-8")) == "96def97450e9a77e46b853fa07b4c77aba8f65c5", "Additional calculator URL generator changed."
 assert _git_blob_sha((_repo / "hub_page.py").read_text(encoding="utf-8")) == "73b734e6c58eee2c50d55b46bb918692d1dae4b9", "Hub URL generator changed."
 print("PASS: PR #366 baseline locks preserve shared/inline CSS, all four calculator UI fragments, Vercel redirects and existing URL inventories.")

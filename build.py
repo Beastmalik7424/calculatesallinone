@@ -1684,10 +1684,10 @@ LANG_LOCALE = {"en": "en_US", "ur": "ur_PK", "ar": "ar_AR", "hi": "hi_IN", "es":
 RTL_LANGS = ("ur", "ar")
 SHELL_EN = {"menu": "All tools", "skip": "Skip to content", "about": "About", "privacy": "Privacy", "contact": "Contact",
             "methodology": "Methodology", "editorial": "Editorial policy", "tag": "© CalculatesAll. Free tools that run in your browser.",
-            "theme": "Dark mode", "calculators": "Calculator shortcuts", "lang": "Languages", "terms": "Terms of use", "main": "Main", "footer": "Footer", "affiliate": "Advertising disclosure", "confidence": "CALCULATE WITH CONFIDENCE", "many": "ONE PLACE, MANY ANSWERS", "free": "FREE", "discount": "Discount Calculator", "health_link": "Health"}
+            "theme": "Dark mode", "calculators": "Calculator shortcuts", "lang": "Languages", "terms": "Terms of use", "main": "Main", "footer": "Footer", "affiliate": "Advertising disclosure", "confidence": "CALCULATE WITH CONFIDENCE", "many": "ONE PLACE, MANY ANSWERS", "free": "FREE", "discount": "Discount Calculator", "health_link": "Health", "accessibility": "Accessibility"}
 SHELL_UR = {"menu": "تمام ٹولز", "skip": "مرکزی مواد پر جائیں", "about": "ہمارے بارے میں", "privacy": "رازداری", "contact": "رابطہ",
             "methodology": "طریقہ کار", "editorial": "ادارتی پالیسی", "tag": "© CalculatesAll۔ مفت ٹولز جو آپ کے براؤزر میں چلتے ہیں۔",
-            "theme": "ڈارک موڈ", "calculators": "کیلکولیٹر منتخب کریں", "lang": "زبانیں", "terms": "شرائط استعمال", "main": "مرکزی نیویگیشن", "footer": "فٹر", "affiliate": "افیلی ایٹ انکشاف", "confidence": "اعتماد کے ساتھ حساب کریں", "many": "ایک جگہ، کئی جواب", "free": "مفت", "discount": "ڈسکاؤنٹ کیلکولیٹر", "health_link": "صحت"}
+            "theme": "ڈارک موڈ", "calculators": "کیلکولیٹر منتخب کریں", "lang": "زبانیں", "terms": "شرائط استعمال", "main": "مرکزی نیویگیشن", "footer": "فٹر", "affiliate": "افیلی ایٹ انکشاف", "confidence": "اعتماد کے ساتھ حساب کریں", "many": "ایک جگہ، کئی جواب", "free": "مفت", "discount": "ڈسکاؤنٹ کیلکولیٹر", "health_link": "صحت", "accessibility": "رسائی کی سہولت"}
 THEME_LABEL = {"ar": "الوضع الداكن", "hi": "डार्क मोड", "es": "Modo oscuro", "fr": "Mode sombre"}
 
 
@@ -1856,7 +1856,7 @@ def shell(main_html, lang="en", current_path=None):
         main_classes += " ca-tool-calorie-calculator"
     return (
         '<body class="min-h-screen bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 antialiased">\n'
-        '<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-white focus:px-3 focus:py-2 focus:rounded">' + s["skip"] + '</a>\n'
+        '<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-white focus:text-slate-900 focus:px-3 focus:py-2 focus:rounded">' + s["skip"] + '</a>\n'
         '<div class="h-1.5 bg-gradient-to-r from-teal-500 via-sky-500 to-indigo-500"></div>'
         '<header class="sticky top-0 z-20 bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-700 shadow-sm">'
         '<nav class="ca-site-nav max-w-screen-2xl mx-auto w-full px-4 py-2 flex flex-col items-stretch gap-2" aria-label="' + s["main"] + '">'
@@ -1881,6 +1881,7 @@ def shell(main_html, lang="en", current_path=None):
         '<a class="' + LINK + ' min-h-[44px] inline-flex items-center" href="/methodology/">' + s["methodology"] + '</a>'
         '<a class="' + LINK + ' min-h-[44px] inline-flex items-center" href="/editorial-policy/">' + s["editorial"] + '</a>'
         '<a class="' + LINK + ' min-h-[44px] inline-flex items-center" href="/terms/">' + s["terms"] + '</a>'
+        '<a class="' + LINK + ' min-h-[44px] inline-flex items-center" href="/accessibility/">' + s["accessibility"] + '</a>'
         '<a class="' + LINK + ' min-h-[44px] inline-flex items-center" href="/affiliate-disclosure/">' + s["affiliate"] + '</a>'
         '</nav></div>'
         + lang_links(lang, s, current_path) +
@@ -1898,7 +1899,7 @@ def home_lang_page(code):
     cards = ""
     for c in CATEGORIES:
         cards += ('<li class="rounded-xl bg-white border border-stone-300 p-5">'
-                  '<a class="text-lg font-semibold text-sky-800 dark:text-sky-300 underline min-h-[44px] inline-flex items-center" href="/' + c["slug"] + '/">' + u["cats"][c["slug"]] + "</a>"
+                  '<a class="text-lg font-semibold text-sky-900 underline min-h-[44px] inline-flex items-center" href="/' + c["slug"] + '/">' + u["cats"][c["slug"]] + "</a>"
                   '<p class="mt-2 text-base text-stone-800">' + u["cat_desc"][c["slug"]] + "</p></li>")
     extra = '<h2 class="' + H2 + '">' + u["heading"] + "</h2>"
     for p in u["paragraphs"]:
@@ -2530,19 +2531,24 @@ def urdu_tool_page(t):
 def category_page(c):
     path = "/" + c["slug"] + "/"
     items = ""
+    category_link_class = (
+        "text-sky-900 dark:text-sky-200 underline"
+        if c["slug"] in {"math", "money", "time"}
+        else "text-sky-800 dark:text-sky-300 underline"
+    )
     for t in TOOLS:
         if t["category"] == c["slug"]:
             items += ('<li class="rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 p-5">'
-                      '<a class="text-lg font-semibold text-sky-800 dark:text-sky-300 underline min-h-[44px] inline-flex items-center" href="/' + t["slug"] + '/">' + t["name"] + "</a>"
+                      '<a class="text-lg font-semibold ' + category_link_class + ' min-h-[44px] inline-flex items-center" href="/' + t["slug"] + '/">' + t["name"] + "</a>"
                       '<p class="mt-2 text-base text-stone-800 dark:text-stone-200">' + t["description"] + "</p></li>")
     if c["slug"] == "money":
         items += ('<li class="rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 p-5">'
-                  '<a class="text-lg font-semibold text-sky-800 dark:text-sky-300 underline min-h-[44px] inline-flex items-center" href="/emi-calculator/">EMI Calculator</a>'
+                  '<a class="text-lg font-semibold ' + category_link_class + ' min-h-[44px] inline-flex items-center" href="/emi-calculator/">EMI Calculator</a>'
                   '<p class="mt-2 text-base text-stone-800 dark:text-stone-200">Estimate monthly loan installments, total interest and a month-by-month repayment schedule. Lender fees and contract terms may change the final quote.</p></li>')
     for slug, label in {"math": [("percentage-calculator", "Percentage Calculator"), ("percentage-difference-calculator", "Percentage Difference Calculator"), ("ratio-calculator", "Ratio Calculator"), ("fraction-calculator", "Fraction Calculator")], "money": [("compound-interest-calculator", "Compound Interest Calculator")], "time": [("date-calculator", "Date Difference Calculator")]}.get(c["slug"], []):
-        items += '<li><a class="text-sky-800 underline" href="/' + slug + '/">' + label + '</a></li>'
+        items += '<li><a class="' + category_link_class + '" href="/' + slug + '/">' + label + '</a></li>'
     related = "".join(
-        '<li><a class="text-sky-800 dark:text-sky-300 underline" href="/'
+        '<li><a class="' + category_link_class + '" href="/'
         + other["slug"] + '/">' + html.escape(other["name"]) + "</a></li>"
         for other in CATEGORIES if other["slug"] != c["slug"]
     )
@@ -3151,6 +3157,18 @@ def main():
             "An advertisement is not an endorsement by CalculatesAll. We do not control the advertiser, its offer or the destination page, so review third-party terms before taking action.",
             'For information about advertising cookies and privacy choices, read the <a class="underline text-sky-800 dark:text-sky-300" href="/privacy/">Privacy Policy</a>. Any future affiliate relationship will be disclosed before or beside the relevant link.',
             'Questions about this disclosure can be sent to <a class="underline text-sky-800 dark:text-sky-300" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.',
+        ]),
+        ("/accessibility/", "Accessibility Statement | CalculatesAll", "Read the accessibility status, known limitations and contact method for reporting barriers on CalculatesAll.", "Accessibility Statement", [
+            "CalculatesAll aims to make its website and calculators usable by as many people as possible, including visitors who use keyboard navigation, screen readers, magnification or other assistive technologies.",
+            "We are working to improve accessibility. Our checks include automated accessibility testing and targeted manual review of representative pages, themes and interactive states. Automated tools can identify some common problems, but they cannot assess every page, browser, assistive technology, content state or way a person uses the site.",
+            "We do not currently claim that this website fully conforms to WCAG 2.2 AA, and it has not been independently certified. Some pages or interactions may still present barriers, and compatibility can vary across browsers, devices and assistive technologies. A passing automated test is evidence only for the pages and states tested.",
+            'If you encounter an accessibility barrier, please email <a class="' + LINK + '" href="mailto:' + html.escape(CONTACT_EMAIL, quote=True) + '">' + html.escape(CONTACT_EMAIL) + '</a>. Include the page URL, a description of the barrier, the browser or assistive technology you used and steps that may help us reproduce it. Please do not include passwords, payment details, medical records or other sensitive information.',
+            "We review accessibility reports and use reproducible information to investigate and prioritise improvements. We do not promise a fixed response time. For other corrections or general questions, use the Contact page.",
+            "Keyboard use: A Skip to content link is provided near the beginning of each generated page. Use Tab and Shift+Tab to move through available links and controls, and Enter or Space to activate a control when its native behaviour supports that key. The visible focus indicator can depend on the browser and the specific component. If focus becomes difficult to locate or a control cannot be reached, please report the page and the control.",
+            "Display and themes: The site offers a dark-mode control. Changing the theme does not change calculator formulas or saved inputs, but it changes the visual presentation. Contrast can vary by text, background, theme and interaction state, so we are checking these combinations rather than assuming one successful page proves every page.",
+            "Screen readers and forms: Calculators use a mixture of text inputs, buttons, selects, result messages and explanatory text. Their names, instructions, validation feedback and dynamically updated results need to remain understandable when read with assistive technology. If a field or result is announced without enough context, include its visible label and the message announced.",
+            "Scope of review: Automated tools can detect many markup and colour problems but cannot decide whether every instruction is understandable, whether reading order is logical, or whether a calculation flow is usable with a screen reader. These areas require manual checks with keyboard-only use and assistive technologies. This statement does not claim that every route has completed that full manual review.",
+            "Alternative access: If a calculator or page is difficult to use, contact us with a brief description of the task you were trying to complete. Where possible, include the exact text or control label and a short description of what happened. We can then investigate the affected page and consider a correction or an alternative way to access the information."
         ]),
         ("/contact/", "Contact CalculatesAll", "Contact CalculatesAll for corrections, feedback or questions about any calculator. We read every message and publish confirmed corrections on the tool page.", "Contact", [
             'For corrections, feedback, accessibility problems, Urdu translation fixes or questions about a calculator, email <a class="' + LINK + '" href="mailto:' + html.escape(CONTACT_EMAIL, quote=True) + '">' + html.escape(CONTACT_EMAIL) + '</a>.',

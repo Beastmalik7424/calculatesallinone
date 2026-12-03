@@ -89,6 +89,8 @@ jobs:
           if grep -Eq 'âŒ«|Ã·|Ã—|âˆ’' public/index.html; then echo 'Corrupted calculator symbols found'; exit 1; fi
       - name: Verify sitemap coverage, locked baseline and internal links
         run: python tests/site-output-smoke.py
+      - name: Verify generated accessibility statement
+        run: python tests/accessibility-statement-contract.py
       - name: Run PR #366 EMI, Zakat and AdSense acceptance contracts
         run: |
           node tests/emi-calculator-smoke.cjs
@@ -106,14 +108,33 @@ jobs:
         run: python tests/vercel-redirect-config-smoke.py
       - name: Prepare Chrome for Lighthouse
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libnss3 libatk-bridge2.0-0 libgbm1 libasound2t64 libx11-xcb1 libxcomposite1 libxdamage1 libxrandr2 libxkbcommon0
           CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
-          test -n "$CHROME_BIN" || { echo "Chrome/Chromium executable missing"; exit 1; }
+          if [ -z "$CHROME_BIN" ]; then
+            npx playwright install chromium
+            CHROME_BIN="$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')"
+          fi
+          test -x "$CHROME_BIN" || { echo "Chrome/Chromium executable missing after Playwright fallback"; exit 1; }
           echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
           "$CHROME_BIN" --version
           env -u DBUS_SESSION_BUS_ADDRESS "$CHROME_BIN" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --dump-dom about:blank >/tmp/chrome-smoke.html
           grep -qi html /tmp/chrome-smoke.html
+          python3 -m http.server 4174 --directory public >/tmp/calculateall-contrast.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4174/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npm install --prefix /tmp/axe-core-4.13.0 --no-save --package-lock=false axe-core@4.13.0
+          BASE_URL=http://127.0.0.1:4174 CHROME_BIN="$CHROME_BIN" node tests/locale-category-link-contrast.cjs
+          AXE_CORE_PATH=/tmp/axe-core-4.13.0/node_modules/axe-core/axe.min.js BASE_URL=http://127.0.0.1:4174 CHROME_BIN="$CHROME_BIN" node tests/accessibility-axe.cjs
+      - name: Google Lighthouse accessibility audit on live production pages
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/calculateall-live-a11y
+          for path in / /contact/ /calorie-calculator/ /zakat-calculator/ /bmi-calculator/; do
+            slug=$(echo "$path" | tr -cd '[:alnum:]')
+            npx --yes lighthouse@12.8.2 "https://calculateallinone.vercel.app$path" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=accessibility --output=json --output-path="/tmp/calculateall-live-a11y/$slug.json"
+          done
+          node -e 'const fs=require("node:fs"); const dir="/tmp/calculateall-live-a11y"; for(const file of fs.readdirSync(dir).filter(x=>x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync(dir+"/"+file,"utf8")); const failed=Object.entries(r.audits).filter(([,a])=>a.score===0 && a.details?.type!=="opportunity").map(([id,a])=>({id,summary:a.description,title:a.title})); console.log("LIVE_LIGHTHOUSE_A11Y "+file+" score="+Math.round(r.categories.accessibility.score*100)+"/100 failed="+JSON.stringify(failed));}'
       - name: Lighthouse SEO audit on built pages
         run: |
           python3 -m http.server 4173 --directory public >/tmp/calculateall-http.log 2>&1 &
