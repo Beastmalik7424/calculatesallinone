@@ -263,7 +263,8 @@ def check_targeted_content():
     assert "https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-frequency-z-x-z" not in years_html, "The removed NIST URL must not be reintroduced after its live 404"
     assert "97 leap days in each 400-year cycle" in years_html and "365.2425 days" in years_html, "The official USNO source must support the 400-year mean Gregorian calculation"
     unit_html = read_page("unit-converter")
-    assert "https://nvlpubs.nist.gov/nistpubs/hb/2026/NIST.HB.44-2026.pdf" in unit_html
+    assert "https://www.nist.gov/publications/nist-handbook-44-specifications-tolerances-and-other-technical-requirements-weighing-18" in unit_html
+    assert "https://nvlpubs.nist.gov/nistpubs/hb/2026/NIST.HB.44-2026.pdf" not in unit_html
     assert "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9" in unit_html
 
 def check_tasbih_content_structure():
