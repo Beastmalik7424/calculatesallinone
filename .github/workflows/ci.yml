@@ -114,6 +114,12 @@ jobs:
           "$CHROME_BIN" --version
           env -u DBUS_SESSION_BUS_ADDRESS "$CHROME_BIN" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --dump-dom about:blank >/tmp/chrome-smoke.html
           grep -qi html /tmp/chrome-smoke.html
+          python3 -m http.server 4174 --directory public >/tmp/calculateall-contrast.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4174/ >/dev/null; then break; fi
+            sleep 1
+          done
+          BASE_URL=http://127.0.0.1:4174 CHROME_BIN="$CHROME_BIN" node tests/locale-category-link-contrast.cjs
       - name: Lighthouse SEO audit on built pages
         run: |
           python3 -m http.server 4173 --directory public >/tmp/calculateall-http.log 2>&1 &
@@ -159,7 +165,6 @@ jobs:
           node tests/all-calculator-layout-browser.cjs
           BASE_URL=http://127.0.0.1:4174 node tests/emi-viewport-audit.cjs
           node tests/tool-pages-contrast-browser.cjs
-          node tests/locale-category-link-contrast.cjs
           node tests/cookie-consent-browser.cjs
       # Protected Vercel previews are verified separately through the authenticated Vercel connector.
       - name: Test safe monetization configuration
