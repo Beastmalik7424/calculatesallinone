@@ -2540,7 +2540,7 @@ def category_page(c):
                   '<a class="text-lg font-semibold text-sky-900 dark:text-sky-200 underline min-h-[44px] inline-flex items-center" href="/emi-calculator/">EMI Calculator</a>'
                   '<p class="mt-2 text-base text-stone-800 dark:text-stone-200">Estimate monthly loan installments, total interest and a month-by-month repayment schedule. Lender fees and contract terms may change the final quote.</p></li>')
     for slug, label in {"math": [("percentage-calculator", "Percentage Calculator"), ("percentage-difference-calculator", "Percentage Difference Calculator"), ("ratio-calculator", "Ratio Calculator"), ("fraction-calculator", "Fraction Calculator")], "money": [("compound-interest-calculator", "Compound Interest Calculator")], "time": [("date-calculator", "Date Difference Calculator")]}.get(c["slug"], []):
-        items += '<li><a class="text-sky-900 underline" href="/' + slug + '/">' + label + '</a></li>'
+        items += '<li><a class="text-sky-900 dark:text-sky-200 underline" href="/' + slug + '/">' + label + '</a></li>'
     related = "".join(
         '<li><a class="text-sky-900 dark:text-sky-200 underline" href="/'
         + other["slug"] + '/">' + html.escape(other["name"]) + "</a></li>"
