@@ -1898,7 +1898,7 @@ def home_lang_page(code):
     cards = ""
     for c in CATEGORIES:
         cards += ('<li class="rounded-xl bg-white border border-stone-300 p-5">'
-                  '<a class="text-lg font-semibold text-sky-800 dark:text-sky-300 underline min-h-[44px] inline-flex items-center" href="/' + c["slug"] + '/">' + u["cats"][c["slug"]] + "</a>"
+                  '<a class="text-lg font-semibold text-sky-900 underline min-h-[44px] inline-flex items-center" href="/' + c["slug"] + '/">' + u["cats"][c["slug"]] + "</a>"
                   '<p class="mt-2 text-base text-stone-800">' + u["cat_desc"][c["slug"]] + "</p></li>")
     extra = '<h2 class="' + H2 + '">' + u["heading"] + "</h2>"
     for p in u["paragraphs"]:
@@ -2530,19 +2530,20 @@ def urdu_tool_page(t):
 def category_page(c):
     path = "/" + c["slug"] + "/"
     items = ""
+    category_link_class = "text-sky-900 dark:text-sky-200 underline"
     for t in TOOLS:
         if t["category"] == c["slug"]:
             items += ('<li class="rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 p-5">'
-                      '<a class="text-lg font-semibold text-sky-800 dark:text-sky-300 underline min-h-[44px] inline-flex items-center" href="/' + t["slug"] + '/">' + t["name"] + "</a>"
+                      '<a class="text-lg font-semibold " + category_link_class + " min-h-[44px] inline-flex items-center" href="/' + t["slug"] + '/">' + t["name"] + "</a>"
                       '<p class="mt-2 text-base text-stone-800 dark:text-stone-200">' + t["description"] + "</p></li>")
     if c["slug"] == "money":
         items += ('<li class="rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 p-5">'
-                  '<a class="text-lg font-semibold text-sky-800 dark:text-sky-300 underline min-h-[44px] inline-flex items-center" href="/emi-calculator/">EMI Calculator</a>'
+                  '<a class="text-lg font-semibold " + category_link_class + " min-h-[44px] inline-flex items-center" href="/emi-calculator/">EMI Calculator</a>'
                   '<p class="mt-2 text-base text-stone-800 dark:text-stone-200">Estimate monthly loan installments, total interest and a month-by-month repayment schedule. Lender fees and contract terms may change the final quote.</p></li>')
     for slug, label in {"math": [("percentage-calculator", "Percentage Calculator"), ("percentage-difference-calculator", "Percentage Difference Calculator"), ("ratio-calculator", "Ratio Calculator"), ("fraction-calculator", "Fraction Calculator")], "money": [("compound-interest-calculator", "Compound Interest Calculator")], "time": [("date-calculator", "Date Difference Calculator")]}.get(c["slug"], []):
-        items += '<li><a class="text-sky-800 underline" href="/' + slug + '/">' + label + '</a></li>'
+        items += '<li><a class="" + category_link_class + "" href="/' + slug + '/">' + label + '</a></li>'
     related = "".join(
-        '<li><a class="text-sky-800 dark:text-sky-300 underline" href="/'
+        '<li><a class="" + category_link_class + "" href="/'
         + other["slug"] + '/">' + html.escape(other["name"]) + "</a></li>"
         for other in CATEGORIES if other["slug"] != c["slug"]
     )
@@ -2556,7 +2557,7 @@ def category_page(c):
     ]
     breadcrumb = (
         '<nav aria-label="Breadcrumb" class="mb-6 text-sm text-stone-800 dark:text-stone-200"><ol class="flex flex-wrap items-center gap-2">'
-        '<li><a class="' + LINK + '" href="/">Home</a></li><li aria-hidden="true">/</li>'
+        '<li><a class="' + category_link_class + '" href="/">Home</a></li><li aria-hidden="true">/</li>'
         '<li aria-current="page">' + html.escape(c["name"]) + '</li></ol></nav>'
     )
     body = (breadcrumb
