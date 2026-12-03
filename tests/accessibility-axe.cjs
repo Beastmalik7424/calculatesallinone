@@ -161,13 +161,13 @@ function summarize(nodes) {
 
           await inspect("default");
           try {
-            await locator.focus({ timeout: 1500 });
+            await locator.focus({ timeout: 400 });
             await inspect("focus");
           } catch (_) {
             // Non-focusable visible labels are covered in their default state.
           }
           try {
-            await locator.hover({ timeout: 1500 });
+            await locator.hover({ timeout: 400 });
             await inspect("hover");
           } catch (_) {
             // Off-screen or non-hoverable controls remain covered by the axe default scan.
