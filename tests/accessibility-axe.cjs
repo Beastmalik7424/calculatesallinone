@@ -173,6 +173,7 @@ function summarize(nodes) {
             await inspect("hover");
           } catch (_) {
             // Controls that cannot be hovered remain covered by the axe default scan.
+          }
         }
         await page.locator("html").evaluate(element => {
           element.querySelectorAll("[data-a11y-audit-index]").forEach(node => node.removeAttribute("data-a11y-audit-index"));
