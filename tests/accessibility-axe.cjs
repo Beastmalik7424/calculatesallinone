@@ -43,7 +43,7 @@ function summarize(nodes) {
   try {
     for (const route of ROUTES) {
       const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
-      const response = await page.goto(BASE_URL + route, { waitUntil: "networkidle", timeout: 30000 });
+      const response = await page.goto(BASE_URL + route, { waitUntil: "load", timeout: 20000 });
       assert.equal(response && response.status(), 200, route + " must return HTTP 200");
       await page.addScriptTag({ path: AXE_CORE_PATH });
 
