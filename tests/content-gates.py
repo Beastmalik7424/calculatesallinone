@@ -161,6 +161,14 @@ def main():
         if "separate National Academies 2023 Dietary Reference Intakes for Energy method" in calorie_text:
             failures.append("/calorie-calculator/ must not imply that it implements a separate pregnancy/breastfeeding calculation")
 
+    # Repository discovery documents must match the calculator's supported adult-only scope.
+    for name in ("README.md", "llms.txt"):
+        document = (ROOT.parent / name).read_text(encoding="utf-8")
+        if "does not calculate pregnancy or breastfeeding energy needs" not in document:
+            failures.append(f"{name} must state that the adult calorie calculator excludes pregnancy and breastfeeding estimates")
+        if re.search(r"pregnancy and breastfeeding use a separate|pregnancy and breastfeeding energy needs.*separate", document, re.I):
+            failures.append(f"{name} incorrectly claims the adult calorie calculator implements a separate pregnancy/breastfeeding method")
+
     if failures:
         for failure in failures:
             print("FAIL:", failure)
