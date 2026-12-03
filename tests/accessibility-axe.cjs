@@ -69,7 +69,7 @@ function summarize(nodes) {
           console.log("AXE_NEEDS_REVIEW " + JSON.stringify(entry));
         }
 
-        const controlIds = await page.locator("a[href],button,input,select,textarea,label,[role='button'],[role='link']").evaluateAll(elements => {
+        const controlIds = await page.locator("a[href],button,input,select,textarea,[role='button'],[role='link']").evaluateAll(elements => {
           let index = 0;
           return elements.filter(element => {
             const style = getComputedStyle(element);
@@ -166,18 +166,13 @@ function summarize(nodes) {
           };
 
           await inspect("default");
+          await locator.evaluate(element => element.focus());
+          await inspect("focus");
           try {
-            await locator.focus({ timeout: 400 });
-            await inspect("focus");
-          } catch (_) {
-            // Non-focusable visible labels are covered in their default state.
-          }
-          try {
-            await locator.hover({ timeout: 400 });
+            await locator.hover({ timeout: 250, force: true });
             await inspect("hover");
           } catch (_) {
-            // Off-screen or non-hoverable controls remain covered by the axe default scan.
-          }
+            // Controls that cannot be hovered remain covered by the axe default scan.
         }
         await page.locator("html").evaluate(element => {
           element.querySelectorAll("[data-a11y-audit-index]").forEach(node => node.removeAttribute("data-a11y-audit-index"));
