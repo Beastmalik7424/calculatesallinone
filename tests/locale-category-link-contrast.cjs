@@ -7,7 +7,7 @@ const BASE_URL = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/+$
 const ROUTES = ["/ar/", "/es/", "/fr/", "/hi/", "/math/", "/money/", "/time/"];
 
 (async () => {
-  const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_BIN || undefined, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const failures = [];
   let checkedLinks = 0;
   try {
