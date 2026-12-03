@@ -4,7 +4,7 @@ import html
 H2 = "mt-10 text-2xl font-semibold text-stone-900 dark:text-stone-100"
 H3 = "mt-6 text-lg font-semibold text-stone-900 dark:text-stone-100"
 P = "mt-4 text-base leading-7 text-stone-800 dark:text-stone-200"
-LINK = "text-sky-800 dark:text-sky-300 underline"
+LINK = "text-sky-900 dark:text-sky-200 underline"
 TH = "border border-stone-300 dark:border-stone-700 p-3 text-left"
 TD = "border border-stone-300 dark:border-stone-700 p-3 align-top"
 
