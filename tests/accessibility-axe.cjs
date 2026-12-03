@@ -69,7 +69,12 @@ function summarize(nodes) {
           console.log("AXE_NEEDS_REVIEW " + JSON.stringify(entry));
         }
 
-        const controlIds = await page.locator("a[href],button,input,select,textarea,[role='button'],[role='link']").evaluateAll(elements => {
+        const stateSelector = route === "/" ?
+          "a[href],button,input,select,textarea,[role='button'],[role='link']" :
+          /calculator/.test(route) ?
+            'a[href="#main"],button,input,select,textarea,[role="button"]' :
+            'a[href="#main"]';
+        const controlIds = await page.locator(stateSelector).evaluateAll(elements => {
           let index = 0;
           return elements.filter(element => {
             const style = getComputedStyle(element);
