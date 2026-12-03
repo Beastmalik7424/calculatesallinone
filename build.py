@@ -1898,7 +1898,7 @@ def home_lang_page(code):
     cards = ""
     for c in CATEGORIES:
         cards += ('<li class="rounded-xl bg-white border border-stone-300 p-5">'
-                  '<a class="text-lg font-semibold text-sky-900 underline min-h-[44px] inline-flex items-center" href="/' + c["slug"] + '/">' + u["cats"][c["slug"]] + "</a>"
+                  '<a class="text-lg font-semibold text-sky-900 dark:text-sky-200 underline min-h-[44px] inline-flex items-center" href="/' + c["slug"] + '/">' + u["cats"][c["slug"]] + "</a>"
                   '<p class="mt-2 text-base text-stone-800">' + u["cat_desc"][c["slug"]] + "</p></li>")
     extra = '<h2 class="' + H2 + '">' + u["heading"] + "</h2>"
     for p in u["paragraphs"]:
