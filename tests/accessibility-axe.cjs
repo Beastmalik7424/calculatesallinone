@@ -120,14 +120,20 @@ function summarize(nodes) {
               for (let node = element; node; node = node.parentElement) chain.unshift(node);
               const dark = document.documentElement.classList.contains("dark");
               let background = dark ? { r: 15, g: 23, b: 42, a: 1 } : { r: 255, g: 255, b: 255, a: 1 };
-              let unresolved = false;
+              let gradientUnresolved = false;
+              let opacityUnresolved = false;
               for (const node of chain) {
                 const style = getComputedStyle(node);
+                const hasBackgroundImage = style.backgroundImage !== "none";
                 const layer = parse(style.backgroundColor);
-                if (style.backgroundImage !== "none") unresolved = true;
-                if (Number(style.opacity) < 0.999) unresolved = true;
-                if (layer && layer.a > 0) background = blend(layer, background);
+                if (hasBackgroundImage) gradientUnresolved = true;
+                if (Number(style.opacity) < 0.999) opacityUnresolved = true;
+                if (layer && layer.a > 0) {
+                  background = blend(layer, background);
+                  if (layer.a >= 0.999 && !hasBackgroundImage) gradientUnresolved = false;
+                }
               }
+              const unresolved = gradientUnresolved || opacityUnresolved;
               const style = getComputedStyle(element);
               const foreground = parse(style.color);
               if (!foreground || unresolved) return {
