@@ -92,9 +92,9 @@ CASES = {
 
 def visible_text(path):
     source = path.read_text(encoding="utf-8")
-    source = re.sub(r"(?is)<(script|style|nav)\b.*?</\1>", " ", source)
+    source = re.sub(r"(?is)<(script|style|nav)\\b.*?</\\1>", " ", source)
     source = re.sub(r"<[^>]+>", " ", source)
-    return re.sub(r"\s+", " ", html.unescape(source)).strip()
+    return re.sub(r"\\s+", " ", html.unescape(source)).strip()
 
 def main():
     failures = []
@@ -109,7 +109,6 @@ def main():
                 failures.append(f"/{slug}/ is missing worked example: {phrase}")
         if "OWNER TO PROVIDE" in text or "REQUIRES OWNER OR COUNSEL REVIEW" in text:
             failures.append(f"/{slug}/ contains an unresolved legal placeholder")
-    # Regression: the generated Query Calculator meta description must match its supported scope.
     query_path = ROOT / "query-calculator" / "index.html"
     if not query_path.is_file():
         failures.append("/query-calculator/ was not generated for the meta-description check")
@@ -132,8 +131,6 @@ def main():
         ]:
             if phrase not in home_text:
                 failures.append("Homepage is missing the verified answer-first summary: " + phrase)
-    # Regression: the Health hub may describe separate life-stage reference
-    # material, but must not imply that the calorie tool calculates those needs.
     health_path = ROOT / "health" / "index.html"
     calorie_path = ROOT / "calorie-calculator" / "index.html"
     if not health_path.is_file():
@@ -160,13 +157,19 @@ def main():
             failures.append("/calorie-calculator/ must clearly state its adult-only scope and exclude pregnancy/breastfeeding estimates")
         if "separate National Academies 2023 Dietary Reference Intakes for Energy method" in calorie_text:
             failures.append("/calorie-calculator/ must not imply that it implements a separate pregnancy/breastfeeding calculation")
-
+    # Repository-facing discovery files must describe the same supported scope.
+    repo_readme = Path("README.md").read_text(encoding="utf-8")
+    llms_index = Path("llms.txt").read_text(encoding="utf-8")
+    for name, document in (("README.md", repo_readme), ("llms.txt", llms_index)):
+        if re.search(r"pregnancy and breastfeeding use a separate|pregnancy and breastfeeding energy needs.*separate", document, re.I):
+            failures.append(f"{name} incorrectly claims the adult calorie calculator supports a separate pregnancy/breastfeeding method")
+        if "does not calculate pregnancy or breastfeeding energy needs" not in document:
+            failures.append(f"{name} must state the adult-only calculator exclusion")
     if failures:
         for failure in failures:
             print("FAIL:", failure)
         return 1
-    print("PASS: query, stopwatch, ratio and years-to-days worked examples are present and checkable")
-    print("PASS: no unresolved legal placeholders in the checked calculator pages")
+    print("PASS: calculator examples, adult-only scope and repository discovery docs are consistent")
     return 0
 
 if __name__ == "__main__":
