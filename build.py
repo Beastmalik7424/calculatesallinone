@@ -3233,6 +3233,12 @@ def main():
     sitemap(entries)
     robots()
     shutil.copytree(STATIC, os.path.join(OUT, "assets"), dirs_exist_ok=True)
+    # Public ownership challenge token for the authorized external exposure audit.
+    # Generate it from source at build time; never edit the generated public/ tree.
+    exposure_proof_dir = os.path.join(OUT, ".well-known")
+    os.makedirs(exposure_proof_dir, exist_ok=True)
+    with open(os.path.join(exposure_proof_dir, "agent-tools-exposure.txt"), "w", encoding="utf-8") as proof:
+        proof.write("8ddbd6294a5606fecdcad41a0eeaa4f2\\n")
     # Publish the standalone EMI calculator through the generated-page pipeline.
     emi_source = "emi-calculator.html"
     if not os.path.isfile(emi_source):
