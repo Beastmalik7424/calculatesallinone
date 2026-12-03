@@ -108,10 +108,12 @@ jobs:
         run: python tests/vercel-redirect-config-smoke.py
       - name: Prepare Chrome for Lighthouse
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libnss3 libatk-bridge2.0-0 libgbm1 libasound2t64 libx11-xcb1 libxcomposite1 libxdamage1 libxrandr2 libxkbcommon0
           CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
-          test -n "$CHROME_BIN" || { echo "Chrome/Chromium executable missing"; exit 1; }
+          if [ -z "$CHROME_BIN" ]; then
+            npx playwright install chromium
+            CHROME_BIN="$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')"
+          fi
+          test -x "$CHROME_BIN" || { echo "Chrome/Chromium executable missing after Playwright fallback"; exit 1; }
           echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
           "$CHROME_BIN" --version
           env -u DBUS_SESSION_BUS_ADDRESS "$CHROME_BIN" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --dump-dom about:blank >/tmp/chrome-smoke.html
