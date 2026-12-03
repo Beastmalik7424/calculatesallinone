@@ -15,6 +15,7 @@ This index helps automated systems discover the site's pages. It is not a replac
 - [About CalculatesAll](https://calculateallinone.vercel.app/about/): Maintainer, purpose, tools, methods, privacy and limitations.
 - [Calculation methodology](https://calculateallinone.vercel.app/methodology/): Formulas, conversion factors, worked examples and assumptions.
 - [Editorial policy](https://calculateallinone.vercel.app/editorial-policy/): How content is researched, checked, corrected and updated.
+- [Accessibility statement](https://calculateallinone.vercel.app/accessibility/): Accessibility status, known limitations and how to report a barrier.
 - [Contact](https://calculateallinone.vercel.app/contact/): Report calculation, accessibility or translation issues.
 - [Privacy policy](https://calculateallinone.vercel.app/privacy/): Browser processing, technical data and advertising disclosures.
 - [Terms of use](https://calculateallinone.vercel.app/terms/): Scope and limitations of the tools.
