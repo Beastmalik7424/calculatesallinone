@@ -89,6 +89,8 @@ jobs:
           if grep -Eq 'âŒ«|Ã·|Ã—|âˆ’' public/index.html; then echo 'Corrupted calculator symbols found'; exit 1; fi
       - name: Verify sitemap coverage, locked baseline and internal links
         run: python tests/site-output-smoke.py
+      - name: Verify generated accessibility statement
+        run: python tests/accessibility-statement-contract.py
       - name: Run PR #366 EMI, Zakat and AdSense acceptance contracts
         run: |
           node tests/emi-calculator-smoke.cjs
@@ -119,7 +121,18 @@ jobs:
             if curl -fsS http://127.0.0.1:4174/ >/dev/null; then break; fi
             sleep 1
           done
+          npm install --prefix /tmp/axe-core-4.13.0 --no-save --package-lock=false axe-core@4.13.0
           BASE_URL=http://127.0.0.1:4174 CHROME_BIN="$CHROME_BIN" node tests/locale-category-link-contrast.cjs
+          AXE_CORE_PATH=/tmp/axe-core-4.13.0/node_modules/axe-core/axe.min.js BASE_URL=http://127.0.0.1:4174 CHROME_BIN="$CHROME_BIN" node tests/accessibility-axe.cjs
+      - name: Google Lighthouse accessibility audit on live production pages
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/calculateall-live-a11y
+          for path in / /contact/ /calorie-calculator/ /zakat-calculator/ /bmi-calculator/; do
+            slug=$(echo "$path" | tr -cd '[:alnum:]')
+            npx --yes lighthouse@12.8.2 "https://calculateallinone.vercel.app$path" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=accessibility --output=json --output-path="/tmp/calculateall-live-a11y/$slug.json"
+          done
+          node -e 'const fs=require("node:fs"); const dir="/tmp/calculateall-live-a11y"; for(const file of fs.readdirSync(dir).filter(x=>x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync(dir+"/"+file,"utf8")); const failed=Object.entries(r.audits).filter(([,a])=>a.score===0 && a.details?.type!=="opportunity").map(([id,a])=>({id,summary:a.description,title:a.title})); console.log("LIVE_LIGHTHOUSE_A11Y "+file+" score="+Math.round(r.categories.accessibility.score*100)+"/100 failed="+JSON.stringify(failed));}'
       - name: Lighthouse SEO audit on built pages
         run: |
           python3 -m http.server 4173 --directory public >/tmp/calculateall-http.log 2>&1 &
