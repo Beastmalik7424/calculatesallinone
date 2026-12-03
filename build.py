@@ -2534,16 +2534,16 @@ def category_page(c):
     for t in TOOLS:
         if t["category"] == c["slug"]:
             items += ('<li class="rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 p-5">'
-                      '<a class="text-lg font-semibold " + category_link_class + " min-h-[44px] inline-flex items-center" href="/' + t["slug"] + '/">' + t["name"] + "</a>"
+                      '<a class="text-lg font-semibold ' + category_link_class + ' min-h-[44px] inline-flex items-center" href="/' + t["slug"] + '/">' + t["name"] + "</a>"
                       '<p class="mt-2 text-base text-stone-800 dark:text-stone-200">' + t["description"] + "</p></li>")
     if c["slug"] == "money":
         items += ('<li class="rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 p-5">'
-                  '<a class="text-lg font-semibold " + category_link_class + " min-h-[44px] inline-flex items-center" href="/emi-calculator/">EMI Calculator</a>'
+                  '<a class="text-lg font-semibold ' + category_link_class + ' min-h-[44px] inline-flex items-center" href="/emi-calculator/">EMI Calculator</a>'
                   '<p class="mt-2 text-base text-stone-800 dark:text-stone-200">Estimate monthly loan installments, total interest and a month-by-month repayment schedule. Lender fees and contract terms may change the final quote.</p></li>')
     for slug, label in {"math": [("percentage-calculator", "Percentage Calculator"), ("percentage-difference-calculator", "Percentage Difference Calculator"), ("ratio-calculator", "Ratio Calculator"), ("fraction-calculator", "Fraction Calculator")], "money": [("compound-interest-calculator", "Compound Interest Calculator")], "time": [("date-calculator", "Date Difference Calculator")]}.get(c["slug"], []):
-        items += '<li><a class="" + category_link_class + "" href="/' + slug + '/">' + label + '</a></li>'
+        items += '<li><a class="' + category_link_class + '" href="/' + slug + '/">' + label + '</a></li>'
     related = "".join(
-        '<li><a class="" + category_link_class + "" href="/'
+        '<li><a class="' + category_link_class + '" href="/'
         + other["slug"] + '/">' + html.escape(other["name"]) + "</a></li>"
         for other in CATEGORIES if other["slug"] != c["slug"]
     )
