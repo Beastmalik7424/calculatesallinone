@@ -2530,7 +2530,11 @@ def urdu_tool_page(t):
 def category_page(c):
     path = "/" + c["slug"] + "/"
     items = ""
-    category_link_class = "text-sky-900 dark:text-sky-200 underline"
+    category_link_class = (
+        "text-sky-900 dark:text-sky-200 underline"
+        if c["slug"] in {"math", "money", "time"}
+        else "text-sky-800 dark:text-sky-300 underline"
+    )
     for t in TOOLS:
         if t["category"] == c["slug"]:
             items += ('<li class="rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 p-5">'
