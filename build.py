@@ -2561,7 +2561,7 @@ def category_page(c):
     ]
     breadcrumb = (
         '<nav aria-label="Breadcrumb" class="mb-6 text-sm text-stone-800 dark:text-stone-200"><ol class="flex flex-wrap items-center gap-2">'
-        '<li><a class="' + category_link_class + '" href="/">Home</a></li><li aria-hidden="true">/</li>'
+        '<li><a class="' + LINK + '" href="/">Home</a></li><li aria-hidden="true">/</li>'
         '<li aria-current="page">' + html.escape(c["name"]) + '</li></ol></nav>'
     )
     body = (breadcrumb
