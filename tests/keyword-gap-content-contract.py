@@ -40,6 +40,16 @@ for slug, required in CASES.items():
         if phrase not in html:
             raise SystemExit(f"Missing keyword-gap content on /{slug}/: {phrase}")
 
+    unique_sections = {
+        "compound-interest-calculator": ["Compound interest formula and worked example"],
+        "date-calculator": ["Date difference: elapsed days and inclusive counting"],
+        "calorie-calculator": ["Maintenance calories: what the estimate means"],
+    }.get(slug, [])
+    for heading in unique_sections:
+        occurrences = html.count(heading)
+        if occurrences != 1:
+            raise SystemExit(f"Expected one visible section on /{slug}/, found {occurrences}: {heading}")
+
 URDU_CASES = {
     "zakat-calculator": [
         "Roman Urdu mein aam sawalat",
