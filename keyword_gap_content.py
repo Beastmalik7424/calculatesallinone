@@ -68,6 +68,8 @@ def inject_keyword_gap_content(output_root):
             faq_markup = '<details class="border-b border-stone-300 dark:border-stone-700 py-4"><summary class="cursor-pointer font-medium text-stone-900 dark:text-stone-100 min-h-[44px] flex items-center">' + html.escape(question) + '</summary><p class="mt-2 text-base text-stone-800 dark:text-stone-200">' + html.escape(answer) + "</p></details>"
             page = page.replace(faq_anchor, faq_anchor + faq_markup, 1)
         page = page.replace("</main>", "".join(markup) + "</main>", 1)
+        with open(page_path, "w", encoding="utf-8") as target:
+            target.write(page)
 
     for slug, questions in ROMAN_URDU_FAQS.items():
         page_path = os.path.join(output_root, "ur", slug, "index.html")
@@ -83,7 +85,5 @@ def inject_keyword_gap_content(output_root):
             markup.append('<p class="mt-2 leading-7 text-stone-800 dark:text-stone-200">' + html.escape(answer) + "</p>")
         markup.append("</section>")
         page = page.replace("</main>", "".join(markup) + "</main>", 1)
-        with open(page_path, "w", encoding="utf-8") as target:
-            target.write(page)
         with open(page_path, "w", encoding="utf-8") as target:
             target.write(page)
