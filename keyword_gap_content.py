@@ -46,10 +46,14 @@ def inject_keyword_gap_content(output_root):
             markup.append('<section class="mt-6"><h2 class="text-xl font-semibold text-stone-900 dark:text-stone-100">' + html.escape(heading) + "</h2>")
             for paragraph in paragraphs:
                 markup.append('<p class="mt-3 leading-7 text-stone-800 dark:text-stone-200">' + html.escape(paragraph) + "</p>")
-            if slug == "date-calculator":
-                question, answer = DATE_FAQ
-                markup.append('<details class="mt-3 border-b border-stone-300 dark:border-stone-700 py-3"><summary class="cursor-pointer font-medium min-h-[44px] flex items-center">' + html.escape(question) + "</summary><p class=\"mt-2 leading-7\">" + html.escape(answer) + "</p></details>")
             markup.append("</section>")
+        if slug == "date-calculator":
+            question, answer = DATE_FAQ
+            faq_anchor = '<h2 class="text-xl font-semibold">Common questions</h2><div class="mt-3">'
+            if page.count(faq_anchor) != 1:
+                raise SystemExit("Expected one existing Common questions block on " + page_path)
+            faq_markup = '<details class="border-b border-stone-300 dark:border-stone-700 py-4"><summary class="cursor-pointer font-medium text-stone-900 dark:text-stone-100 min-h-[44px] flex items-center">' + html.escape(question) + '</summary><p class="mt-2 text-base text-stone-800 dark:text-stone-200">' + html.escape(answer) + "</p></details>"
+            page = page.replace(faq_anchor, faq_anchor + faq_markup, 1)
         page = page.replace("</main>", "".join(markup) + "</main>", 1)
         with open(page_path, "w", encoding="utf-8") as target:
             target.write(page)
