@@ -13,7 +13,7 @@ CASES = {
     ],
     "compound-interest-calculator": [
         "Compound interest formula and worked example",
-        "A = P(1 + r/n)^(nt)",
+        "A = P × (1 + r/n)^(n×t)",
         "PKR 10,000",
         "PKR 10,616.78",
     ],
