@@ -40,4 +40,25 @@ for slug, required in CASES.items():
         if phrase not in html:
             raise SystemExit(f"Missing keyword-gap content on /{slug}/: {phrase}")
 
+URDU_CASES = {
+    "zakat-calculator": [
+        "Roman Urdu mein aam sawalat",
+        "Pakistan mein 2026 bank Zakat deduction ka Nisab kitna tha?",
+        "Zakat ka hisab kaise nikalen?",
+    ],
+    "bmi-calculator": [
+        "Roman Urdu mein aam sawalat",
+        "BMI kaise nikalte hain?",
+        "BMI ka normal range kya hai?",
+    ],
+}
+for slug, required in URDU_CASES.items():
+    page = ROOT / "public" / "ur" / slug / "index.html"
+    if not page.is_file():
+        raise SystemExit(f"Missing generated Urdu page: {page}")
+    html = page.read_text(encoding="utf-8")
+    for phrase in required:
+        if phrase not in html:
+            raise SystemExit(f"Missing Roman Urdu FAQ content on /ur/{slug}/: {phrase}")
+
 print("Keyword-gap content contract: PASS")
