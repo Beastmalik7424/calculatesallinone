@@ -178,21 +178,6 @@ FAQS = {
 }
 
 
-# Evidence-led keyword-gap additions for the existing standalone calculator pages.
-GUIDES["compound-interest-calculator"].append(
-    "For a nominal annual rate compounded n times per year, the future-value formula is A = P × (1 + r/n)^(n×t). P is the starting principal, r is the annual rate as a decimal, n is the number of compounding periods per year, t is time in years, and A is the balance after compounding. Worked example: PKR 10,000 at 6% nominal annual interest compounded monthly for one year gives 10,000 × (1 + 0.06/12)^12 = approximately PKR 10,616.78. The estimated interest is PKR 616.78 before fees or taxes. This assumes one starting amount, a fixed rate and no deposits or withdrawals."
-)
-SECTION_HEADINGS["compound-interest-calculator"].append("Compound interest formula and worked example")
-
-GUIDES["date-calculator"].append(
-    "Elapsed days measure the time from the start date up to, but not including, the end date. Inclusive counting includes both endpoint dates. For example, 1 March to 2 March is 1 elapsed day or 2 inclusive calendar dates. Use elapsed counting for a duration between dates and check the applicable rule for contracts, leave, court filings or other official deadlines because some rules define endpoint, weekend, holiday and time-zone handling separately."
-)
-SECTION_HEADINGS["date-calculator"].append("Date difference: elapsed days and inclusive counting")
-FAQS["date-calculator"].append(
-    ("What is the difference between elapsed and inclusive days?", "Elapsed days exclude the start date and count the duration up to the end date. Inclusive counting includes both the start and end dates. For example, 1 March to 2 March is 1 elapsed day or 2 inclusive calendar dates.")
-)
-
-
 SOURCE_LINKS = {
     "percentage-calculator": [
         ("OpenStax: Percent applications and percent increase", "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent", "Textbook reference for percent applications, increase and decrease calculations."),
