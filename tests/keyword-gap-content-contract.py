@@ -15,7 +15,7 @@ CASES = {
         "Compound interest formula and worked example",
         "A = P(1 + r/n)^(nt)",
         "PKR 10,000",
-        "PKR 10,511.62",
+        "PKR 10,616.78",
     ],
     "bmi-calculator": [
         "BMI formula: metric and imperial examples",
