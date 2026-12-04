@@ -3224,6 +3224,8 @@ def main():
         entries.append((path, []))
     from extra_calculator_pages import build_extra_pages
     entries.extend(build_extra_pages(head, shell, write))
+    from keyword_gap_content import inject_keyword_gap_content
+    inject_keyword_gap_content(OUT)
     from hub_page import build_hub_page
     entries.extend(build_hub_page(head, shell, write))
     entries.append(("/emi-calculator/", []))

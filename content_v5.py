@@ -346,3 +346,54 @@ GUIDE_EXTRA["query-calculator"].append(
         "How many days are in 30 years? Using the mean Gregorian year, 30 × 365.2425 = 10,957.275 days. A 365-day convention gives 10,950 days, while a 365.25-day Julian average gives 10,957.5 days. The Query Calculator uses the Gregorian average for this fixed-unit question.",
     ])
 )
+
+
+# Keyword-gap content additions (2026-12-05).
+# Evidence-led additions to existing canonical calculator pages. No new thin URLs.
+GUIDE_EXTRA.setdefault("zakat-calculator", []).extend([
+    ("Pakistan's 2026 bank-deduction Nisab", [
+        "For Zakat Year 1446–1447 AH (2026), the Government of Pakistan's Ministry of Poverty Alleviation and Social Safety notified Rs 503,529 as the Nisab threshold for Zakat deduction at source from specified savings bank, profit-and-loss sharing and similar accounts (asset code 101). The State Bank of Pakistan circulated the notification to banks on 16 February 2026. The notification says source deduction applies to a qualifying account balance of Rs 503,529 or more on the first day of Ramadan 1447 AH. Read the original <a class=\"underline text-sky-800 dark:text-sky-300\" href=\"https://www.sbp.org.pk/assets/documents/circulars/CL3-Notification_%282%29.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">State Bank of Pakistan circular and government notification</a>.",
+        "This statutory threshold applies to specified bank accounts for deduction at source. It is not a universal personal religious Nisab, does not decide whether an individual's full assets meet the Nisab under their school of thought, and does not replace the calculator's entered gold or silver method. A bank deduction may differ from a person's own Zakat assessment. Check the applicable account rules, the method you follow and qualified religious guidance before making a personal decision.",
+        "The 2026 figure is specific to Zakat Year 1446–1447 AH. Do not carry it forward as the 2027 threshold. A new annual notification is required for a later Zakat year.",
+    ]),
+    ("Bank Zakat deduction in Pakistan: what the threshold covers", [
+        "Pakistan's source-deduction system described in the 2026 notification concerns specified savings bank, profit-and-loss sharing and similar accounts. It does not state that every asset owned by every person is assessed by the same bank-balance threshold. The notification identifies asset code 101 and sets Rs 503,529 for Zakat Year 1446–1447 AH.",
+        "A personal Zakat calculation is a separate question. Depending on the religious method followed, a person may need to consider eligible cash, precious metals, trade goods, qualifying receivables, liabilities and the relevant lunar-year conditions. Do not use the bank's source-deduction threshold as a substitute for the personal Nisab method selected in this calculator.",
+        "If a deduction appears on a bank statement, review the bank's Zakat declaration and exemption process with the bank and the applicable government rules. This page explains the published threshold and calculator arithmetic; it does not issue a fatwa or determine an individual's religious obligation.",
+    ]),
+]);
+
+GUIDE_EXTRA.setdefault("compound-interest-calculator", []).extend([
+    ("Compound interest formula and worked example", [
+        "For a nominal annual interest rate compounded a fixed number of times per year, the standard future-value formula is A = P(1 + r/n)^(nt). P is the starting principal, r is the annual rate written as a decimal, n is the number of compounding periods per year, t is the number of years, and A is the balance after interest is compounded. The interest earned is A − P. This formula assumes a fixed rate and no deposits, withdrawals, fees or taxes.",
+        "Worked example: start with PKR 10,000 at a 6% nominal annual rate, compounded monthly for one year. P = 10,000, r = 0.06, n = 12 and t = 1. A = 10,000 × (1 + 0.06/12)^(12 × 1) = 10,000 × 1.005^12 = approximately PKR 10,616.78. The estimated interest is PKR 616.78 before any fees or taxes. Displayed totals can differ slightly if a calculator rounds intermediate periods rather than only the final result.",
+        "The compounding frequency matters because each period's interest can itself earn interest in later periods. With the same nominal rate and starting principal, monthly compounding generally produces a slightly higher one-year balance than annual compounding. Compare like with like: check whether a quoted rate is nominal annual interest or an effective annual yield (APY), and do not enter an APY as a nominal rate without converting it.",
+    ]),
+    ("Compound interest versus simple interest", [
+        "Simple interest is calculated only on the original principal: A = P(1 + rt). Compound interest adds earned interest to the balance at each compounding period, so later interest can be earned on both the original principal and earlier interest. The difference grows with time, rate and compounding frequency.",
+        "Example using PKR 10,000, a 6% annual rate and one year: simple interest is PKR 600, giving PKR 10,600. With monthly compounding under the nominal-rate assumption, the balance is approximately PKR 10,616.78. The difference is about PKR 16.78 for this one-year example. This comparison excludes deposits, withdrawals, charges, tax and inflation.",
+    ]),
+]);
+
+GUIDE_EXTRA.setdefault("bmi-calculator", []).append(
+    ("BMI formula: metric and imperial examples", [
+        "The metric formula is BMI = weight (kg) / height (m)^2. For example, 70 kg divided by 1.75 m squared is 70 / 3.0625 = 22.86 before display rounding. Convert height from centimetres to metres before squaring it: 175 cm is 1.75 m, not 175 m.",
+        "The imperial formula is BMI = 703 × weight (lb) / height (in)^2. For example, 154 lb at 69 inches gives 703 × 154 / (69 × 69), or approximately 22.74 before display rounding. The 703 factor is a rounded conversion factor, so a small difference can occur compared with converting the same inputs to metric first.",
+        "BMI is a weight-for-height screening measure, not a diagnosis or a direct measurement of body fat. Interpret the result with the age scope and limitations stated on this page, and discuss health decisions with a qualified clinician.",
+    ])
+)
+
+GUIDE_EXTRA.setdefault("date-calculator", []).append(
+    ("Date difference: elapsed days and inclusive counting", [
+        "Elapsed-day counting measures the duration between two dates. For example, the elapsed interval from 1 March to 2 March is one day. Inclusive counting includes both named calendar dates, so the same two-date range contains two calendar dates. These conventions answer different questions and should not be mixed.",
+        "For a deadline, contract, leave balance or legal filing, check the relevant authority's counting rule. Some rules exclude the starting date, include the ending date, move deadlines that fall on weekends or public holidays, or use a specified time zone. This calculator reports calendar arithmetic and does not determine a legal deadline.",
+    ])
+)
+
+GUIDE_EXTRA.setdefault("calorie-calculator", []).append(
+    ("Maintenance calories: what the estimate means", [
+        "Maintenance calories are an estimate of the daily energy intake at which body weight may remain broadly stable over time under the activity assumptions entered. The result is not a measured metabolic rate or a guarantee of future weight change. Actual energy needs vary with health, body composition, activity, sleep, medication and other individual factors.",
+        "This adult-only calculator uses the selected equation, including Mifflin–St Jeor, Revised Harris–Benedict or Katch–McArdle, and then applies the selected activity assumption. Different equations can produce different estimates for the same inputs. Use the result as a planning estimate, not as medical or dietary advice, and consult a qualified clinician or dietitian for individual guidance.",
+        "A maintenance estimate should be interpreted over a trend rather than as an exact daily target. Food-label rounding, portion estimates, changing activity and normal day-to-day body-weight variation can all affect the comparison between estimated intake and observed weight.",
+    ])
+)

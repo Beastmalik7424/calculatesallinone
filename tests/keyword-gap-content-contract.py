@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Regression contract for the approved keyword-gap content additions."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = {
+    "zakat-calculator": [
+        "Pakistan's 2026 bank-deduction Nisab",
+        "Rs 503,529",
+        "This statutory threshold applies to specified bank accounts",
+        "It is not a universal personal religious Nisab",
+        "State Bank of Pakistan",
+    ],
+    "compound-interest-calculator": [
+        "Compound interest formula and worked example",
+        "A = P × (1 + r/n)^(n×t)",
+        "PKR 10,000",
+        "PKR 10,616.78",
+    ],
+    "bmi-calculator": [
+        "BMI formula: metric and imperial examples",
+        "BMI = weight (kg) / height (m)^2",
+    ],
+    "date-calculator": [
+        "Date difference: elapsed days and inclusive counting",
+        "elapsed days",
+    ],
+    "calorie-calculator": [
+        "Maintenance calories: what the estimate means",
+        "Mifflin–St Jeor",
+    ],
+}
+
+for slug, required in CASES.items():
+    page = ROOT / "public" / slug / "index.html"
+    if not page.is_file():
+        raise SystemExit(f"Missing generated page: {page}")
+    html = page.read_text(encoding="utf-8")
+    for phrase in required:
+        if phrase not in html:
+            raise SystemExit(f"Missing keyword-gap content on /{slug}/: {phrase}")
+
+    unique_sections = {
+        "compound-interest-calculator": ["Compound interest formula and worked example"],
+        "date-calculator": ["Date difference: elapsed days and inclusive counting"],
+        "calorie-calculator": ["Maintenance calories: what the estimate means"],
+    }.get(slug, [])
+    for heading in unique_sections:
+        occurrences = html.count(heading)
+        if occurrences != 1:
+            raise SystemExit(f"Expected one visible section on /{slug}/, found {occurrences}: {heading}")
+
+URDU_CASES = {
+    "zakat-calculator": [
+        "Roman Urdu mein aam sawalat",
+        "Pakistan mein 2026 bank Zakat deduction ka Nisab kitna tha?",
+        "Zakat ka hisab kaise nikalen?",
+    ],
+    "bmi-calculator": [
+        "Roman Urdu mein aam sawalat",
+        "BMI kaise nikalte hain?",
+        "BMI ka normal range kya hai?",
+    ],
+}
+for slug, required in URDU_CASES.items():
+    page = ROOT / "public" / "ur" / slug / "index.html"
+    if not page.is_file():
+        raise SystemExit(f"Missing generated Urdu page: {page}")
+    html = page.read_text(encoding="utf-8")
+    for phrase in required:
+        if phrase not in html:
+            raise SystemExit(f"Missing Roman Urdu FAQ content on /ur/{slug}/: {phrase}")
+
+print("Keyword-gap content contract: PASS")
