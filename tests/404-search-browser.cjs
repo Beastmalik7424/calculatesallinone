@@ -33,6 +33,9 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
       const search = page.locator("#calculator-search");
       assert.equal(await search.isVisible(), true);
       assert.equal(await search.getAttribute("aria-label"), "Search calculators");
+      assert.equal(await page.locator('script[src*="404-search.js"]').count(), 1);
+      assert.equal(await page.locator('script[src*="zakat-calculator.js"]').count(), 0);
+      assert.equal(await page.locator('script[src*="calculator-carousel-a11y.js"]').count(), 0);
       assert.ok(await page.locator("#calculator-search-results li[data-calculator-item]").count() >= 15);
       assert.ok(await page.locator("#calculator-category-links a").count() >= 5);
       assert.equal(await page.locator('a[href="/"]').count() > 0, true);
