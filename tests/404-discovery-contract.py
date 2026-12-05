@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Contract tests for the generated custom 404 recovery experience."""
 from pathlib import Path
+from html.parser import HTMLParser
 import re
 import xml.etree.ElementTree as ET
 
@@ -28,11 +29,27 @@ script = asset.read_text(encoding="utf-8")
 assert "calculator-search" in script and "calculator-search-results" in script
 assert "fetch(" not in script and "XMLHttpRequest" not in script, "404 discovery must not make network requests"
 
-result_links = re.findall(
-    r'<li[^>]*data-calculator-item[^>]*>.*?<a[^>]+href="(/[^"]+/)"',
-    html,
-    re.S,
-)
+class CalculatorIndexParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_calculator_item = False
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "li" and "data-calculator-item" in attributes:
+            self.in_calculator_item = True
+        elif tag == "a" and self.in_calculator_item and attributes.get("href"):
+            self.links.append(attributes["href"])
+
+    def handle_endtag(self, tag):
+        if tag == "li" and self.in_calculator_item:
+            self.in_calculator_item = False
+
+
+index_parser = CalculatorIndexParser()
+index_parser.feed(html)
+result_links = index_parser.links
 assert result_links, "404 should render a build-time calculator index with crawlable links"
 assert len(result_links) == len(set(result_links)), "404 calculator index must not duplicate tool routes"
 
