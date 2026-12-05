@@ -39,6 +39,11 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
       assert.ok(await page.locator("#calculator-search-results li[data-calculator-item]").count() >= 15);
       assert.ok(await page.locator("#calculator-category-links a").count() >= 5);
       assert.equal(await page.locator('a[href="/"]').count() > 0, true);
+      await page.keyboard.press("Tab");
+      const skipLink = page.locator('a[href="#main"]').first();
+      assert.equal(await skipLink.evaluate(el => document.activeElement === el), true,
+        "first keyboard stop must be the visible skip link");
+      assert.equal(await skipLink.isVisible(), true, "skip link must become visible on focus");
       assert.ok(await page.locator('a[href="/contact/"]').count() >= 1);
 
       await search.focus();
