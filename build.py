@@ -2948,6 +2948,16 @@ def not_found():
         '<script src="/assets/404-search.js?v=' + search_asset_version + '" defer></script>'
     )
     doc = head("Page Not Found | CalculatesAll", "This page does not exist. Search the calculator directory or browse categories to find the right tool.", "/404", [], noindex=True) + shell(body)
+    # The 404 has no calculator form or carousel, so omit those page-irrelevant
+    # scripts while retaining app.js for the shared theme/navigation controls.
+    doc = doc.replace(
+        '<script src="/assets/zakat-calculator.js?v=' + ZAKAT_JS_ASSET_VERSION + '" defer></script>\\n',
+        "",
+    )
+    doc = doc.replace(
+        '<script src="/assets/calculator-carousel-a11y.js?v=' + CAROUSEL_A11Y_JS_ASSET_VERSION + '" defer></script>\\n',
+        "",
+    )
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
         f.write(fill(doc))
 
