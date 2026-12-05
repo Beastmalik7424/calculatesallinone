@@ -2955,7 +2955,7 @@ def not_found():
         "",
     )
     doc = doc.replace(
-        '<script src="/assets/calculator-carousel-a11y.js?v=' + CAROUSEL_A11Y_JS_ASSET_VERSION + '" defer></script>\\n',
+        '<script src="/assets/calculator-carousel-a11y.js?v=' + CAROUSEL_A11Y_JS_ASSET_VERSION + '" defer></script>\n',
         "",
     )
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
