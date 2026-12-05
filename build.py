@@ -2951,11 +2951,11 @@ def not_found():
     # The 404 has no calculator form or carousel, so omit those page-irrelevant
     # scripts while retaining app.js for the shared theme/navigation controls.
     doc = doc.replace(
-        '<script src="/assets/zakat-calculator.js?v=' + ZAKAT_JS_ASSET_VERSION + '" defer></script>\n',
+        '<script src="/assets/zakat-calculator.js?v=' + ZAKAT_JS_ASSET_VERSION + '" defer></script>',
         "",
     )
     doc = doc.replace(
-        '<script src="/assets/calculator-carousel-a11y.js?v=' + CAROUSEL_A11Y_JS_ASSET_VERSION + '" defer></script>\n',
+        '<script src="/assets/calculator-carousel-a11y.js?v=' + CAROUSEL_A11Y_JS_ASSET_VERSION + '" defer></script>',
         "",
     )
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
