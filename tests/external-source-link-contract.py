@@ -7,6 +7,8 @@ OLD_DOI = "https://doi.org/10.6028/NIST.HB.44-2026"
 OLD_PDF = "https://nvlpubs.nist.gov/nistpubs/hb/2026/NIST.HB.44-2026.pdf"
 SBP_OFFICIAL = "https://www.sbp.org.pk/assets/document/bprd/2026/CL3-Notification.pdf"
 SBP_OLD = "https://www.sbp.org.pk/assets/documents/circulars/CL3-Notification_%282%29.pdf"
+SINDH_OFFICIAL = "https://www.sindhlaws.gov.pk/Setup/Publications_SindhCode/PUB-16-000006.pdf"
+SINDH_OLD = "https://sindhlaws.gov.pk/Setup/Publications_SindhCode/PUB-16-000006.pdf"
 
 math_html = Path("public/math/index.html").read_text(encoding="utf-8")
 unit_html = Path("public/unit-converter/index.html").read_text(encoding="utf-8")
@@ -17,4 +19,6 @@ assert OFFICIAL in unit_html, "Unit Converter must use the official NIST publica
 assert OLD_PDF not in unit_html, "Unit Converter must not expose the stale direct PDF URL"
 assert SBP_OFFICIAL in zakat_html, "Zakat page must link to the current official SBP notification PDF"
 assert SBP_OLD not in zakat_html, "Zakat page must not expose the outdated SBP notification PDF URL"
+assert SINDH_OFFICIAL in zakat_html, "Zakat page must link to the reachable official Sindh Government weights and measures gazette"
+assert SINDH_OLD not in zakat_html, "Zakat page must not expose the unreachable non-www Sindh Laws URL"
 print("PASS: generated Math and Unit Converter pages use the official NIST Handbook 44 publication page")
