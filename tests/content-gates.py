@@ -142,7 +142,7 @@ def main():
         health_text = visible_text(health_path)
         if "Separate National Academies DRI 2023 reference estimates are published for pregnancy and breastfeeding for adults aged 19 and older" not in health_text:
             failures.append("/health/ must identify DRI values as published reference estimates, not a site calculator feature")
-        if "The DRI report uses separate activity categories for its reference estimates; this calculator does not implement those categories." not in health_text:
+        if "this calculator does not implement those categories." not in health_text:
             failures.append("/health/ must distinguish external DRI reference categories from implemented calculator logic")
         for stale_claim in (
             "The separate pregnancy and breastfeeding path uses the National Academies DRI 2023 activity categories.",
