@@ -18,14 +18,10 @@
 
       var keyboardMode = false;
 
-      // The repeated copy exists only to make the visual marquee loop seamlessly.
-      // It must never create duplicate keyboard or screen-reader stops.
-      duplicate.inert = true;
-      duplicate.setAttribute("aria-hidden", "true");
-
       nav.addEventListener("focusin", function (event) {
         if (!keyboardMode) {
           keyboardMode = true;
+          duplicate.hidden = true;
 
           // Freeze and reset the moving track once, before keyboard focus reaches its links.
           track.style.animation = "none";
