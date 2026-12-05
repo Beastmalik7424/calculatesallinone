@@ -132,24 +132,30 @@ def main():
         ]:
             if phrase not in home_text:
                 failures.append("Homepage is missing the verified answer-first summary: " + phrase)
-    # Regression: the Health hub may describe separate life-stage reference
-    # material, but must not imply that the calorie tool calculates those needs.
+    # Regression: the Health hub may discuss published DRI reference material,
+    # but must never imply that this site implements pregnancy/breastfeeding estimates.
     health_path = ROOT / "health" / "index.html"
     calorie_path = ROOT / "calorie-calculator" / "index.html"
     if not health_path.is_file():
         failures.append("/health/ was not generated for the calorie-scope consistency check")
     else:
         health_text = visible_text(health_path)
-        if "The calorie tool is for adults 18 and older and is not intended for pregnancy or breastfeeding." in health_text:
-            failures.append("/health/ incorrectly says the entire calorie tool excludes pregnancy and breastfeeding")
-        if "Separate National Academies DRI 2023 reference estimates are available for pregnancy and breastfeeding for adults aged 19 and older" not in health_text:
-            failures.append("/health/ must explain the separate National Academies DRI 2023 pregnancy and breastfeeding estimates and their 19+ eligibility")
+        if "Separate National Academies DRI 2023 reference estimates are published for pregnancy and breastfeeding for adults aged 19 and older" not in health_text:
+            failures.append("/health/ must identify DRI values as published reference estimates, not a site calculator feature")
+        if "this calculator does not implement those categories." not in health_text:
+            failures.append("/health/ must distinguish external DRI reference categories from implemented calculator logic")
+        for stale_claim in (
+            "The separate pregnancy and breastfeeding path uses the National Academies DRI 2023 activity categories.",
+            "The pregnancy and breastfeeding path uses the DRI activity categories",
+            "the calculator shows separate estimates",
+            "The calorie tool offers a separate pregnancy and breastfeeding path",
+        ):
+            if stale_claim in health_text:
+                failures.append("/health/ still claims the site calculates pregnancy/breastfeeding estimates: " + stale_claim)
         if "The original Mifflin–St Jeor study included 498 healthy adults aged 19–78" not in health_text:
             failures.append("/health/ must distinguish the calculator's 18+ input eligibility from the original equation study's 19–78 sample")
         if "The calorie tool offers Mifflin–St Jeor, Revised Harris–Benedict and Katch–McArdle" not in health_text:
             failures.append("/health/ must describe all three standard adult calorie formula choices")
-        if "The calorie tool offers a standard Mifflin-St Jeor maintenance estimate" in health_text:
-            failures.append("/health/ must not describe the upgraded calorie tool as Mifflin-only")
         if "Estimate adult maintenance calories with Mifflin–St Jeor, Revised Harris–Benedict or Katch–McArdle. Compare assumptions and TDEE. Results are estimates, not medical advice." not in health_text:
             failures.append("/health/ calculator card description must match the live three-formula calculator")
     if not calorie_path.is_file():
