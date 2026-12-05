@@ -39,7 +39,7 @@ for page in ("zakat-calculator", "stopwatch"):
 for page, slugs in {
     "/": ["percentage-calculator", "fraction-calculator", "compound-interest-calculator", "date-calculator"],
     "/math/": ["percentage-calculator", "percentage-difference-calculator", "ratio-calculator", "fraction-calculator"],
-    "/money/": ["compound-interest-calculator"],
+    "/money/": ["profit-loss-calculator", "discount-calculator", "emi-calculator", "compound-interest-calculator", "zakat-calculator"],
     "/time/": ["date-calculator"],
 }.items():
     html = (Path("public") / page.strip("/") / "index.html").read_text(encoding="utf-8")
