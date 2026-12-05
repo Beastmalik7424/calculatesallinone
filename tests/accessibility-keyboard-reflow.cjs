@@ -67,6 +67,7 @@ const FOCUSABLE = [
       });
 
       const reached = new Set();
+      const navFocusStates = [];
       let firstFocusChecked = false;
       for (let step = 0; step < focusable.length + 2; step += 1) {
         await page.keyboard.press("Tab");
@@ -83,8 +84,38 @@ const FOCUSABLE = [
             boxShadow: style.boxShadow
           };
         });
-        if (!active || active.index === null) continue;
+        if (!active || active.index === null) {
+          const navState = await page.evaluate(() => {
+            const nav = document.querySelector("nav.ca-site-nav");
+            const carousel = nav && nav.querySelector(".ca-calculator-carousel");
+            const track = carousel && carousel.querySelector(".ca-calculator-track");
+            const duplicate = track && track.querySelector('.ca-calculator-group[data-tool-set="duplicate"]');
+            return {
+              focusInNav: !!nav && nav.contains(document.activeElement),
+              inlineAnimation: track && track.style.animation,
+              animationName: track && getComputedStyle(track).animationName,
+              duplicateHidden: duplicate && duplicate.hidden,
+              carouselScrollLeft: carousel && carousel.scrollLeft
+            };
+          });
+          if (navState.focusInNav) navFocusStates.push(navState);
+          continue;
+        }
         reached.add(active.index);
+        const navState = await page.evaluate(() => {
+          const nav = document.querySelector("nav.ca-site-nav");
+          const carousel = nav && nav.querySelector(".ca-calculator-carousel");
+          const track = carousel && carousel.querySelector(".ca-calculator-track");
+          const duplicate = track && track.querySelector('.ca-calculator-group[data-tool-set="duplicate"]');
+          return {
+            focusInNav: !!nav && nav.contains(document.activeElement),
+            inlineAnimation: track && track.style.animation,
+            animationName: track && getComputedStyle(track).animationName,
+            duplicateHidden: duplicate && duplicate.hidden,
+            carouselScrollLeft: carousel && carousel.scrollLeft
+          };
+        });
+        if (navState.focusInNav) navFocusStates.push(navState);
         if (!firstFocusChecked) {
           firstFocusChecked = true;
           const outlineVisible = active.outlineWidth > 0 &&
@@ -96,6 +127,10 @@ const FOCUSABLE = [
         }
       }
 
+      assert.ok(
+        navFocusStates.some(state => state.inlineAnimation === "none" && state.duplicateHidden === true),
+        route + " must pause the shortcut marquee before keyboard navigation reaches its links: " + JSON.stringify(navFocusStates.slice(0, 3))
+      );
       const missing = focusable.filter(index => !reached.has(index));
       if (missing.length) {
         const details = await page.evaluate(indices =>
