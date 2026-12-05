@@ -1,0 +1,132 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+
+const BASE_URL = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/+$/, "");
+const ROUTES = [
+  "/",
+  "/calorie-calculator/",
+  "/zakat-calculator/",
+  "/bmi-calculator/",
+  "/emi-calculator/",
+  "/contact/",
+  "/accessibility/"
+];
+const WIDTHS = [320, 360, 390, 640, 768, 1280];
+const FOCUSABLE = [
+  "a[href]",
+  "button:not([disabled])",
+  'input:not([disabled]):not([type="hidden"])',
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  '[tabindex]:not([tabindex="-1"])'
+].join(",");
+
+(async () => {
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.CHROME_BIN || undefined,
+    args: ["--no-sandbox", "--disable-dev-shm-usage"]
+  });
+  const failures = [];
+
+  try {
+    for (const route of ROUTES) {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+
+      const response = await page.goto(BASE_URL + route, { waitUntil: "domcontentloaded", timeout: 20000 });
+      assert.equal(response && response.status(), 200, route + " must return HTTP 200");
+
+      const focusable = await page.locator(FOCUSABLE).evaluateAll(elements => {
+        let index = 0;
+        return elements.filter(element => {
+          const style = getComputedStyle(element);
+          const visible = element.getClientRects().length > 0 &&
+            style.display !== "none" &&
+            style.visibility !== "hidden" &&
+            Number(style.opacity) > 0;
+          if (!visible) return false;
+          element.setAttribute("data-a11y-keyboard-index", String(index));
+          index += 1;
+          return true;
+        }).map(element => element.getAttribute("data-a11y-keyboard-index"));
+      });
+
+      assert.ok(focusable.length > 0, route + " must expose keyboard-focusable navigation or controls");
+      await page.evaluate(() => {
+        if (document.activeElement && document.activeElement !== document.body) {
+          document.activeElement.blur();
+        }
+        window.scrollTo(0, 0);
+      });
+
+      const reached = new Set();
+      let firstFocusChecked = false;
+      for (let step = 0; step < focusable.length + 2; step += 1) {
+        await page.keyboard.press("Tab");
+        const active = await page.evaluate(() => {
+          const element = document.activeElement;
+          if (!element) return null;
+          const style = getComputedStyle(element);
+          return {
+            index: element.getAttribute("data-a11y-keyboard-index"),
+            focusVisible: element.matches(":focus-visible"),
+            outlineWidth: Number.parseFloat(style.outlineWidth) || 0,
+            outlineStyle: style.outlineStyle,
+            outlineColor: style.outlineColor,
+            boxShadow: style.boxShadow
+          };
+        });
+        if (!active || active.index === null) continue;
+        reached.add(active.index);
+        if (!firstFocusChecked) {
+          firstFocusChecked = true;
+          const outlineVisible = active.outlineWidth > 0 &&
+            active.outlineStyle !== "none" &&
+            active.outlineColor !== "rgba(0, 0, 0, 0)";
+          const shadowVisible = active.boxShadow !== "none";
+          assert.equal(active.focusVisible, true, route + " first keyboard stop must match :focus-visible");
+          assert.ok(outlineVisible || shadowVisible, route + " first keyboard stop must have a visible focus indicator");
+        }
+      }
+
+      const missing = focusable.filter(index => !reached.has(index));
+      assert.deepEqual(missing, [], route + " contains visible focusable elements unreachable by Tab");
+
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 800 });
+        const metrics = await page.evaluate(() => ({
+          viewport: window.innerWidth,
+          document: document.documentElement.scrollWidth,
+          body: document.body.scrollWidth
+        }));
+        if (metrics.document > metrics.viewport + 1 || metrics.body > metrics.viewport + 1) {
+          failures.push({ route, width, metrics });
+        }
+      }
+
+      await page.locator("html").evaluate(element => {
+        element.querySelectorAll("[data-a11y-keyboard-index]").forEach(node => {
+          node.removeAttribute("data-a11y-keyboard-index");
+        });
+      });
+      assert.deepEqual(errors, [], route + " must not produce uncaught browser errors");
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+
+  assert.deepEqual(failures, [], "WCAG reflow widths must not introduce horizontal page overflow: " + JSON.stringify(failures));
+  console.log(
+    "PASS: keyboard Tab reachability and visible focus indicator checked on " +
+    ROUTES.length + " production-equivalent routes; reflow checked at " +
+    WIDTHS.join(", ") + " CSS-pixel widths."
+  );
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
