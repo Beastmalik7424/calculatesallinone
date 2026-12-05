@@ -120,6 +120,7 @@ const FOCUSABLE = [
               inlineAnimation: track && track.style.animation,
               animationName: track && getComputedStyle(track).animationName,
               duplicateHidden: duplicate && duplicate.hidden,
+              carouselOverflowX: carousel && getComputedStyle(carousel).overflowX,
               carouselScrollLeft: carousel && carousel.scrollLeft
             };
           });
@@ -137,6 +138,7 @@ const FOCUSABLE = [
             inlineAnimation: track && track.style.animation,
             animationName: track && getComputedStyle(track).animationName,
             duplicateHidden: duplicate && duplicate.hidden,
+            carouselOverflowX: carousel && getComputedStyle(carousel).overflowX,
             carouselScrollLeft: carousel && carousel.scrollLeft
           };
         });
@@ -153,7 +155,7 @@ const FOCUSABLE = [
       }
 
       assert.ok(
-        navFocusStates.some(state => state.animationName === "none" && state.duplicateHidden === true),
+        navFocusStates.some(state => state.animationName === "none" && state.duplicateHidden === true && state.carouselOverflowX === "auto"),
         route + " must pause the shortcut marquee before keyboard navigation reaches its links: " + JSON.stringify(navFocusStates.slice(0, 3))
       );
       console.log("KEYBOARD_NAV_FOCUS_STATE " + JSON.stringify({ route, navFocusStates: navFocusStates.slice(0, 3) }));
