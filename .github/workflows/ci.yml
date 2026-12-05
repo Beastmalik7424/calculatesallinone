@@ -149,7 +149,8 @@ jobs:
           npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/zakat-calculator/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=seo --output=json --output-path=/tmp/lighthouse-zakat.json
           npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/calorie-calculator/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=seo --output=json --output-path=/tmp/lighthouse-calorie.json
           npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/years-to-days-calculator/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=seo --output=json --output-path=/tmp/lighthouse-years-to-days.json
-          node -e 'const fs=require("node:fs"); for (const name of ["home","bmi","zakat","calorie","years-to-days"]) { const r=JSON.parse(fs.readFileSync("/tmp/lighthouse-"+name+".json","utf8")); const score=r.categories.seo.score; console.log("Lighthouse SEO "+name+": "+Math.round(score*100)+"/100"); if (score !== 1) process.exitCode=1; }'
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/404.html --form-factor=mobile --throttling-method=simulate --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=performance,accessibility,seo --output=json --output-path=/tmp/lighthouse-404.json
+          node -e 'const fs=require("node:fs"); for (const name of ["home","bmi","zakat","calorie","years-to-days"]) { const r=JSON.parse(fs.readFileSync("/tmp/lighthouse-"+name+".json","utf8")); const score=r.categories.seo.score; console.log("Lighthouse SEO "+name+": "+Math.round(score*100)+"/100"); if (score !== 1) process.exitCode=1; } const home=JSON.parse(fs.readFileSync("/tmp/lighthouse-home.json","utf8")); const page=JSON.parse(fs.readFileSync("/tmp/lighthouse-404.json","utf8")); for (const key of ["performance","accessibility","seo"]) console.log("Lighthouse mobile 404 "+key+": "+Math.round(page.categories[key].score*100)+"/100"); const requests=r=>r.audits["network-requests"]?.details?.items || null; const base="http://127.0.0.1:4173"; const homeItems=requests(home); const pageItems=requests(page); if(homeItems && pageItems){const external=r=>r.map(x=>x.url).filter(u=>new URL(u).origin!==base); const homeExternal=new Set(external(homeItems)); const added=external(pageItems).filter(u=>!homeExternal.has(u)); console.log("404 third-party requests not present on homepage: "+JSON.stringify(added)); if(added.length) process.exit(1);} else {console.log("Lighthouse network-requests audit unavailable in this Lighthouse build; Playwright 404-vs-home network comparison is the third-party request gate.");} if(page.categories.seo.score<1) console.log("404 SEO score below 100 is expected because this recovery page is intentionally noindex.");'
       - name: Lighthouse SEO audit for ten scoped pages
         run: |
           python3 -m http.server 4175 --directory public >/tmp/calculateall-http-ten.log 2>&1 &
@@ -182,6 +183,7 @@ jobs:
           BASE_URL=http://127.0.0.1:4174 node tests/emi-viewport-audit.cjs
           node tests/tool-pages-contrast-browser.cjs
           node tests/cookie-consent-browser.cjs
+          node tests/404-search-browser.cjs
       # Protected Vercel previews are verified separately through the authenticated Vercel connector.
       - name: Test safe monetization configuration
         run: python tests/monetization-smoke.py

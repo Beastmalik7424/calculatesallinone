@@ -2888,9 +2888,80 @@ def home_app_page(lang):
 
 
 def not_found():
-    body = ('<h1 class="text-3xl font-semibold text-stone-900 dark:text-stone-100">Page not found</h1>'
-            '<p class="' + P + '">The page you asked for does not exist. Go to the <a class="' + LINK + '" href="/">home page</a> or choose a tool from the menu.</p>')
-    doc = head("Page not found | CalculatesAll", "This page does not exist. Use the menu to choose a calculator, or go to the home page to start calculating.", "/404", [], noindex=True) + shell(body)
+    # Build a crawlable calculator directory from the same source data as the site.
+    # The search enhancement only filters these links locally; it never fetches data.
+    tools_for_404 = list(TOOLS)
+    from extra_calculator_pages import PAGES as EXTRA_CALCULATOR_PAGES
+    for slug, name, description, fields, example in EXTRA_CALCULATOR_PAGES:
+        tools_for_404.append({"slug": slug, "name": name, "category": "math"})
+    tools_for_404.append({
+        "slug": "emi-calculator",
+        "name": "EMI Calculator",
+        "category": "money",
+    })
+    unique_tools = {}
+    for tool in tools_for_404:
+        unique_tools.setdefault(tool["slug"], tool)
+    tools_for_404 = list(unique_tools.values())
+    calculator_items = ""
+    for tool in tools_for_404:
+        slug = html.escape(tool["slug"], quote=True)
+        name = html.escape(tool["name"])
+        search_text = html.escape((tool["name"] + " " + tool["slug"]).lower(), quote=True)
+        calculator_items += (
+            '<li data-calculator-item data-search="' + search_text + '" class="rounded-lg border border-stone-300 dark:border-stone-700 p-3">'
+            '<a class="' + LINK + ' font-semibold min-h-[44px] inline-flex items-center" href="/' + slug + '/">' + name + '</a>'
+            '</li>'
+        )
+
+    category_items = ""
+    for category in CATEGORIES:
+        slug = html.escape(category["slug"], quote=True)
+        name = html.escape(category["name"])
+        category_items += (
+            '<li><a class="' + LINK + ' min-h-[44px] inline-flex items-center" href="/' + slug + '/">' + name + '</a></li>'
+        )
+
+    search_asset_version = static_asset_version("404-search.js")
+    body = (
+        '<section class="max-w-3xl mx-auto space-y-6">'
+        '<h1 class="text-3xl font-semibold text-stone-900 dark:text-stone-100">Page Not Found</h1>'
+        '<p class="' + P + '">The page you requested does not exist or may have moved. Choose a calculator below or return to the home page.</p>'
+        '<p><a class="' + B + ' inline-flex items-center justify-center" href="/">Return to homepage</a></p>'
+        '<section aria-labelledby="not-found-search-heading" class="space-y-3">'
+        '<h2 id="not-found-search-heading" class="text-xl font-semibold">Find a calculator</h2>'
+        '<label class="sr-only" for="calculator-search">Search calculators</label>'
+        '<input id="calculator-search" type="search" aria-label="Search calculators" autocomplete="off" '
+        'placeholder="Search by calculator name..." class="' + I + '">'
+        '<p id="calculator-search-status" class="text-sm text-stone-700 dark:text-stone-300" aria-live="polite">'
+        + str(len(tools_for_404)) + ' calculators available</p>'
+        '<ul id="calculator-search-results" class="grid sm:grid-cols-2 gap-3 list-none p-0">'
+        + calculator_items +
+        '</ul></section>'
+        '<section aria-labelledby="not-found-categories-heading" class="space-y-2">'
+        '<h2 id="not-found-categories-heading" class="text-xl font-semibold">Browse calculator categories</h2>'
+        '<ul id="calculator-category-links" class="flex flex-wrap gap-x-5 gap-y-2 list-none p-0">'
+        + category_items +
+        '</ul></section>'
+        '<p class="' + P + '">Found a broken link? <a class="' + LINK + '" href="/contact/">Contact us</a> and tell us which page you expected.</p>'
+        '</section>'
+        '<script src="/assets/404-search.js?v=' + search_asset_version + '" defer></script>'
+    )
+    doc = head("Page Not Found | CalculatesAll", "This page does not exist. Search the calculator directory or browse categories to find the right tool.", "/404", [], noindex=True) + shell(body)
+    # The 404 has no calculator form or carousel, so omit those page-irrelevant
+    # scripts while retaining app.js for the shared theme/navigation controls.
+    doc = doc.replace(
+        '<script src="/assets/zakat-calculator.js?v=' + ZAKAT_JS_ASSET_VERSION + '" defer></script>',
+        "",
+    )
+    doc = doc.replace(
+        '<script src="/assets/calculator-carousel-a11y.js?v=' + CAROUSEL_A11Y_JS_ASSET_VERSION + '" defer></script>',
+        "",
+    )
+    doc = doc.replace(
+        '<div class="mt-4"><a href="https://fazier.com" target="_blank" rel="noopener nofollow"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge" loading="lazy"></a></div>',
+        "",
+    )
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
         f.write(fill(doc))
 
