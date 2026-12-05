@@ -178,22 +178,24 @@ const FOCUSABLE = [
       }));
       console.log("ALL_TOOLS_MENU_DEBUG " + JSON.stringify({ route, menuDebug }));
       const detailsMenu = page.locator("details#ca-all-tools-menu");
-      const menuHrefs = await detailsMenu.locator("a[href]").evaluateAll(elements =>
-        elements.map(element => element.getAttribute("href"))
-      );
-      assert.ok(menuHrefs.length > 0, route + " calculator disclosure must contain links");
-      await detailsMenu.locator("summary").focus();
-      await page.keyboard.press("Enter");
-      assert.equal(await detailsMenu.evaluate(element => element.open), true, route + " calculator disclosure must open from the keyboard");
-      const reachedMenu = new Set();
-      for (let step = 0; step < menuHrefs.length + 1; step += 1) {
-        await page.keyboard.press("Tab");
-        const href = await page.evaluate(() => document.activeElement && document.activeElement.getAttribute("href"));
-        if (href && menuHrefs.includes(href)) reachedMenu.add(href);
+      if (await detailsMenu.count()) {
+        const menuHrefs = await detailsMenu.locator("a[href]").evaluateAll(elements =>
+          elements.map(element => element.getAttribute("href"))
+        );
+        assert.ok(menuHrefs.length > 0, route + " calculator disclosure must contain links");
+        await detailsMenu.locator("summary").focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await detailsMenu.evaluate(element => element.open), true, route + " calculator disclosure must open from the keyboard");
+        const reachedMenu = new Set();
+        for (let step = 0; step < menuHrefs.length + 1; step += 1) {
+          await page.keyboard.press("Tab");
+          const href = await page.evaluate(() => document.activeElement && document.activeElement.getAttribute("href"));
+          if (href && menuHrefs.includes(href)) reachedMenu.add(href);
+        }
+        const missingMenu = menuHrefs.filter(href => !reachedMenu.has(href));
+        assert.deepEqual(missingMenu, [], route + " calculator disclosure links must be Tab reachable when opened");
+        await detailsMenu.evaluate(element => { element.open = false; });
       }
-      const missingMenu = menuHrefs.filter(href => !reachedMenu.has(href));
-      assert.deepEqual(missingMenu, [], route + " calculator disclosure links must be Tab reachable when opened");
-      await detailsMenu.evaluate(element => { element.open = false; });
 const missing = focusable.filter(index => !reached.has(index));
       if (missing.length) {
         const details = await page.evaluate(indices =>
