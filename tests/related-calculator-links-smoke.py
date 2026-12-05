@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 # Keep internal recommendations tightly related to the task on each calculator page.
 checks = {
@@ -43,6 +44,8 @@ for page, slugs in {
     "/time/": ["date-calculator"],
 }.items():
     html = (Path("public") / page.strip("/") / "index.html").read_text(encoding="utf-8")
+    main = re.search(r"<main\\b[^>]*>(.*?)</main>", html, re.S | re.I)
+    assert main, (page, "missing main content")
     for slug in slugs:
-        assert f'href="/{slug}/"' in html, (page, slug)
+        assert f'href="/{slug}/"' in main.group(1), (page, slug, "link must be in main content, not only global navigation")
 print("Curated related-calculator links and hub journeys verified")
