@@ -20,6 +20,7 @@ const FOCUSABLE = [
   'input:not([disabled]):not([type="hidden"])',
   "select:not([disabled])",
   "textarea:not([disabled])",
+  "summary",
   '[tabindex]:not([tabindex="-1"])'
 ].join(",");
 
@@ -71,7 +72,7 @@ const FOCUSABLE = [
           const style = getComputedStyle(element);
           const hiddenAncestor = element.closest('[aria-hidden="true"],[inert]');
           const decorativeMarqueeClone = element.closest('.ca-calculator-group[data-tool-set="duplicate"]');
-          const closedDetailsAncestor = element.closest("details:not([open])");
+          const closedDetailsAncestor = element.closest("details:not([open])") && !element.matches("summary");
           const disabledByFieldset = element.closest("fieldset[disabled]");
           const visible = !hiddenAncestor && !decorativeMarqueeClone && !closedDetailsAncestor && !disabledByFieldset && element.tabIndex >= 0 &&
             element.getClientRects().length > 0 &&
@@ -197,6 +198,29 @@ const missing = focusable.filter(index => !reached.has(index));
               ariaHidden: element.getAttribute("aria-hidden")
             })), missing);
         assert.deepEqual(missing, [], route + " contains visible focusable elements unreachable by Tab: " + JSON.stringify(details));
+      }
+
+      if (route === "/") {
+        const menu = page.locator("#ca-all-tools-menu");
+        if (await menu.count()) {
+          const summary = menu.locator(":scope > summary");
+          assert.equal(await menu.evaluate(element => element.open), false, "All-tools menu must start collapsed");
+          await summary.focus();
+          await page.keyboard.press("Enter");
+          assert.equal(await menu.evaluate(element => element.open), true, "Keyboard Enter must open the all-tools menu");
+          const expectedMenuLinks = await menu.locator("a[href]").evaluateAll(elements => elements.map(element => element.getAttribute("href")));
+          const reachedMenuLinks = [];
+          for (let index = 0; index < expectedMenuLinks.length; index += 1) {
+            await page.keyboard.press("Tab");
+            reachedMenuLinks.push(await page.evaluate(() => document.activeElement && document.activeElement.getAttribute("href")));
+          }
+          assert.deepEqual(
+            reachedMenuLinks,
+            expectedMenuLinks,
+            "Every all-tools link must be reachable in DOM order after opening the menu with the keyboard"
+          );
+          console.log("ALL_TOOLS_MENU_KEYBOARD_PASS " + JSON.stringify({ route, links: reachedMenuLinks.length }));
+        }
       }
 
       for (const width of WIDTHS) {
