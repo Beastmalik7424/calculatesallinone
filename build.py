@@ -2891,12 +2891,18 @@ def not_found():
     # Build a crawlable calculator directory from the same source data as the site.
     # The search enhancement only filters these links locally; it never fetches data.
     tools_for_404 = list(TOOLS)
-    if not any(tool["slug"] == "emi-calculator" for tool in tools_for_404):
-        tools_for_404.append({
-            "slug": "emi-calculator",
-            "name": "EMI Calculator",
-            "category": "money",
-        })
+    from extra_calculator_pages import PAGES as EXTRA_CALCULATOR_PAGES
+    for slug, name, description, fields, example in EXTRA_CALCULATOR_PAGES:
+        tools_for_404.append({"slug": slug, "name": name, "category": "math"})
+    tools_for_404.append({
+        "slug": "emi-calculator",
+        "name": "EMI Calculator",
+        "category": "money",
+    })
+    unique_tools = {}
+    for tool in tools_for_404:
+        unique_tools.setdefault(tool["slug"], tool)
+    tools_for_404 = list(unique_tools.values())
     calculator_items = ""
     for tool in tools_for_404:
         slug = html.escape(tool["slug"], quote=True)
