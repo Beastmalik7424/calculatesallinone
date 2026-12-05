@@ -166,6 +166,17 @@ const FOCUSABLE = [
       // Links inside a closed <details> disclosure are intentionally absent from
       // the default Tab order. Open the menu with its summary and verify every
       // menu link becomes keyboard reachable.
+      const menuDebug = await page.evaluate(() => ({
+        title: document.title,
+        homeTools: !!document.querySelector(".ca-home-tools"),
+        details: [...document.querySelectorAll("details")].map(element => ({
+          id: element.id,
+          summary: (element.querySelector("summary")?.innerText || "").trim(),
+          links: element.querySelectorAll("a[href]").length,
+          open: element.open
+        }))
+      }));
+      console.log("ALL_TOOLS_MENU_DEBUG " + JSON.stringify({ route, menuDebug }));
       const detailsMenu = page.locator("details#ca-all-tools-menu");
       const menuHrefs = await detailsMenu.locator("a[href]").evaluateAll(elements =>
         elements.map(element => element.getAttribute("href"))
