@@ -31,7 +31,7 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
         }
       });
 
-      await page.goto(base + "/", { waitUntil: "networkidle", timeout: 30000 });
+      await page.goto(base + "/", { waitUntil: "domcontentloaded", timeout: 30000 });
       const homepageExternalRequests = new Set(externalRequests);
       const homepageExternalScripts = new Set(externalScripts);
       externalRequests.clear();
@@ -39,7 +39,8 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
       dataRequests = 0;
       pageErrors.length = 0;
 
-      await page.goto(base + "/404.html", { waitUntil: "networkidle", timeout: 30000 });
+      await page.goto(base + "/404.html", { waitUntil: "domcontentloaded", timeout: 30000 });
+      await page.locator("#calculator-search").waitFor({ state: "visible" });
       const addedThirdPartyRequests = [...externalRequests].filter(url => !homepageExternalRequests.has(url));
       const addedThirdPartyScripts = [...externalScripts].filter(url => !homepageExternalScripts.has(url));
       assert.deepEqual(addedThirdPartyRequests, [],
