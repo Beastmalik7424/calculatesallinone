@@ -35,10 +35,31 @@ const FOCUSABLE = [
     for (const route of ROUTES) {
       const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
       const errors = [];
+      const carouselAssetResponses = [];
       page.on("pageerror", error => errors.push(error.message));
+      page.on("response", response => {
+        if (response.url().includes("calculator-carousel-a11y.js")) {
+          carouselAssetResponses.push({ status: response.status(), url: response.url() });
+        }
+      });
 
       const response = await page.goto(BASE_URL + route, { waitUntil: "domcontentloaded", timeout: 20000 });
       assert.equal(response && response.status(), 200, route + " must return HTTP 200");
+      const navInit = await page.evaluate(() => {
+        const nav = document.querySelector("nav.ca-site-nav");
+        const carousel = nav && nav.querySelector(".ca-calculator-carousel");
+        const track = carousel && carousel.querySelector(".ca-calculator-track");
+        const duplicate = track && track.querySelector('.ca-calculator-group[data-tool-set="duplicate"]');
+        return {
+          scriptTag: [...document.scripts].some(script => script.src.includes("calculator-carousel-a11y.js")),
+          navFound: !!nav,
+          carouselFound: !!carousel,
+          trackFound: !!track,
+          duplicateFound: !!duplicate,
+          primaryLinksInNav: nav ? nav.querySelectorAll('.ca-calculator-group[data-tool-set="primary"] a[href]').length : 0
+        };
+      });
+      console.log("KEYBOARD_NAV_INIT " + JSON.stringify({ route, navInit, carouselAssetResponses }));
 
       const focusable = await page.locator(FOCUSABLE).evaluateAll(elements => {
         let index = 0;
@@ -131,6 +152,7 @@ const FOCUSABLE = [
         navFocusStates.some(state => state.inlineAnimation === "none" && state.duplicateHidden === true),
         route + " must pause the shortcut marquee before keyboard navigation reaches its links: " + JSON.stringify(navFocusStates.slice(0, 3))
       );
+      console.log("KEYBOARD_NAV_FOCUS_STATE " + JSON.stringify({ route, navFocusStates: navFocusStates.slice(0, 3) }));
       const missing = focusable.filter(index => !reached.has(index));
       if (missing.length) {
         const details = await page.evaluate(indices =>
