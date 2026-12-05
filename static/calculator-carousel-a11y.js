@@ -18,17 +18,28 @@
 
       var keyboardMode = false;
 
-      nav.addEventListener("focusin", function () {
-        if (keyboardMode) return;
-        keyboardMode = true;
+      // The repeated copy exists only to make the visual marquee loop seamlessly.
+      // It must never create duplicate keyboard or screen-reader stops.
+      duplicate.inert = true;
+      duplicate.setAttribute("aria-hidden", "true");
 
-        // Freeze and reset the moving track once, before keyboard focus reaches its links.
-        // Do not reset scrollLeft on every focusin: that would prevent Tab from revealing
-        // later links inside the horizontally scrollable carousel.
-        duplicate.hidden = true;
-        track.style.animation = "none";
-        track.style.transform = "none";
-        carousel.scrollLeft = 0;
+      nav.addEventListener("focusin", function (event) {
+        if (!keyboardMode) {
+          keyboardMode = true;
+
+          // Freeze and reset the moving track once, before keyboard focus reaches its links.
+          track.style.animation = "none";
+          track.style.transform = "none";
+          carousel.scrollLeft = 0;
+        }
+
+        // Reveal each horizontally clipped shortcut as keyboard focus advances.
+        var focusedLink = event.target && event.target.closest
+          ? event.target.closest('.ca-calculator-group[data-tool-set="primary"] a[href]')
+          : null;
+        if (focusedLink && carousel.contains(focusedLink)) {
+          focusedLink.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
       });
 
       nav.addEventListener("focusout", function (event) {
