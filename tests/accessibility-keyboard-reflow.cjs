@@ -17,7 +17,8 @@ const WIDTHS = [320, 360, 390, 640, 768, 1280];
 const FOCUSABLE = [
   "a[href]",
   "button:not([disabled])",
-  'input:not([disabled]):not([type="hidden"])',
+  'input:not([disabled]):not([type="hidden"]):not([type="radio"])',
+  'input[type="radio"]:checked:not([disabled])',
   "select:not([disabled])",
   "textarea:not([disabled])",
   "summary",
@@ -67,6 +68,22 @@ const FOCUSABLE = [
       if (navInit.duplicateFound) {
         assert.equal(navInit.duplicateAriaHidden, true, route + " decorative duplicate carousel group must be hidden from assistive technology");
         assert.equal(navInit.duplicateInert, true, route + " decorative duplicate carousel group must be removed from keyboard interaction");
+      }
+
+      if (route === "/bmi-calculator/") {
+        for (const groupName of ["bmi-weight-unit", "bmi-height-unit"]) {
+          const checkedRadio = page.locator('input[type="radio"][name="' + groupName + '"]:checked');
+          const initialValue = await checkedRadio.getAttribute("value");
+          assert.ok(initialValue, groupName + " must have one initially selected radio option");
+          await checkedRadio.focus();
+          await page.keyboard.press("ArrowRight");
+          const nextValue = await page.locator('input[type="radio"][name="' + groupName + '"]:checked').getAttribute("value");
+          assert.notEqual(nextValue, initialValue, groupName + " must move selection with ArrowRight");
+          await page.keyboard.press("ArrowLeft");
+          const restoredValue = await page.locator('input[type="radio"][name="' + groupName + '"]:checked').getAttribute("value");
+          assert.equal(restoredValue, initialValue, groupName + " must restore selection with ArrowLeft");
+        }
+        console.log("BMI_RADIO_KEYBOARD_PASS " + JSON.stringify({ route, groups: 2 }));
       }
 
       const focusable = await page.locator(FOCUSABLE).evaluateAll(elements => {
