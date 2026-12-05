@@ -38,15 +38,18 @@
         }
       });
 
-      nav.addEventListener("focusout", function (event) {
-        if (event.relatedTarget && nav.contains(event.relatedTarget)) return;
-        if (!keyboardMode) return;
+      nav.addEventListener("focusout", function () {
+        // Some browsers report a null relatedTarget while moving between controls.
+        // Defer the boundary check until the next focus target is established.
+        window.setTimeout(function () {
+          if (!keyboardMode || nav.contains(document.activeElement)) return;
 
-        keyboardMode = false;
-        duplicate.hidden = false;
-        track.style.animation = "";
-        track.style.transform = "";
-        carousel.scrollLeft = 0;
+          keyboardMode = false;
+          duplicate.hidden = false;
+          track.style.animation = "";
+          track.style.transform = "";
+          carousel.scrollLeft = 0;
+        }, 0);
       });
     });
   }
