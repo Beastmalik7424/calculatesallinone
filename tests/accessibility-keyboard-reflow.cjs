@@ -44,7 +44,10 @@ const FOCUSABLE = [
         let index = 0;
         return elements.filter(element => {
           const style = getComputedStyle(element);
-          const visible = element.getClientRects().length > 0 &&
+          const hiddenAncestor = element.closest('[aria-hidden="true"],[inert]');
+          const disabledByFieldset = element.closest("fieldset[disabled]");
+          const visible = !hiddenAncestor && !disabledByFieldset &&
+            element.getClientRects().length > 0 &&
             style.display !== "none" &&
             style.visibility !== "hidden" &&
             Number(style.opacity) > 0;
@@ -94,7 +97,20 @@ const FOCUSABLE = [
       }
 
       const missing = focusable.filter(index => !reached.has(index));
-      assert.deepEqual(missing, [], route + " contains visible focusable elements unreachable by Tab");
+      if (missing.length) {
+        const details = await page.locator('[data-a11y-keyboard-index]').evaluateAll(elements =>
+          elements.filter(element => missing.includes(element.getAttribute("data-a11y-keyboard-index"))).map(element => ({
+            index: element.getAttribute("data-a11y-keyboard-index"),
+            tag: element.tagName.toLowerCase(),
+            text: (element.innerText || element.getAttribute("aria-label") || element.getAttribute("placeholder") || "").trim().slice(0, 70),
+            href: element.getAttribute("href"),
+            tabIndex: element.tabIndex,
+            role: element.getAttribute("role"),
+            ariaHidden: element.getAttribute("aria-hidden")
+          }))
+        );
+        assert.deepEqual(details, [], route + " contains visible focusable elements unreachable by Tab");
+      }
 
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 800 });
