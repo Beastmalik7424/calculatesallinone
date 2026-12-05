@@ -193,8 +193,7 @@ const FOCUSABLE = [
         console.log("ALL_TOOLS_MENU_KEYBOARD_PASS " + JSON.stringify({ route, links: reachedMenu.size }));
         await detailsMenu.evaluate(element => { element.open = false; });
       }
-      }
-const missing = focusable.filter(index => !reached.has(index));
+      const missing = focusable.filter(index => !reached.has(index));
       if (missing.length) {
         const details = await page.evaluate(indices =>
           [...document.querySelectorAll("[data-a11y-keyboard-index]")]
@@ -209,29 +208,6 @@ const missing = focusable.filter(index => !reached.has(index));
               ariaHidden: element.getAttribute("aria-hidden")
             })), missing);
         assert.deepEqual(missing, [], route + " contains visible focusable elements unreachable by Tab: " + JSON.stringify(details));
-      }
-
-      if (route === "/") {
-        const menu = page.locator("#ca-all-tools-menu");
-        if (await menu.count()) {
-          const summary = menu.locator(":scope > summary");
-          assert.equal(await menu.evaluate(element => element.open), false, "All-tools menu must start collapsed");
-          await summary.focus();
-          await page.keyboard.press("Enter");
-          assert.equal(await menu.evaluate(element => element.open), true, "Keyboard Enter must open the all-tools menu");
-          const expectedMenuLinks = await menu.locator("a[href]").evaluateAll(elements => elements.map(element => element.getAttribute("href")));
-          const reachedMenuLinks = [];
-          for (let index = 0; index < expectedMenuLinks.length; index += 1) {
-            await page.keyboard.press("Tab");
-            reachedMenuLinks.push(await page.evaluate(() => document.activeElement && document.activeElement.getAttribute("href")));
-          }
-          assert.deepEqual(
-            reachedMenuLinks,
-            expectedMenuLinks,
-            "Every all-tools link must be reachable in DOM order after opening the menu with the keyboard"
-          );
-          console.log("ALL_TOOLS_MENU_KEYBOARD_PASS " + JSON.stringify({ route, links: reachedMenuLinks.length }));
-        }
       }
 
       for (const width of WIDTHS) {
