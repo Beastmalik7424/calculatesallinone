@@ -56,6 +56,7 @@ def css_asset_version():
 CSS_ASSET_VERSION = css_asset_version()
 ZAKAT_JS_ASSET_VERSION = static_asset_version("zakat-calculator.js")
 APP_JS_ASSET_VERSION = static_asset_version("app.js")
+CAROUSEL_A11Y_JS_ASSET_VERSION = static_asset_version("calculator-carousel-a11y.js")
 
 L = "block text-base font-medium text-stone-800 dark:text-stone-200 mb-1"
 I = "w-full rounded-lg border border-stone-400 dark:border-stone-400 bg-white dark:bg-stone-900 px-3 py-3 text-base min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
@@ -1889,6 +1890,7 @@ def shell(main_html, lang="en", current_path=None):
         '</div></footer>\n'
         + '<script src="/assets/zakat-calculator.js?v=' + ZAKAT_JS_ASSET_VERSION + '" defer></script>\n'
         + '<script src="/assets/app.js?v=' + APP_JS_ASSET_VERSION + '" defer></script>\n'
+        + '<script src="/assets/calculator-carousel-a11y.js?v=' + CAROUSEL_A11Y_JS_ASSET_VERSION + '" defer></script>\n'
         + '</body>\n</html>\n'
     )
 
