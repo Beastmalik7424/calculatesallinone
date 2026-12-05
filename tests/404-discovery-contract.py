@@ -28,7 +28,11 @@ script = asset.read_text(encoding="utf-8")
 assert "calculator-search" in script and "calculator-search-results" in script
 assert "fetch(" not in script and "XMLHttpRequest" not in script, "404 discovery must not make network requests"
 
-result_links = re.findall(r'<a[^>]+href="/([a-z0-9-]+)/"[^>]*>', html)
+result_links = re.findall(
+    r'<li[^>]*data-calculator-item[^>]*>.*?<a[^>]+href="(/[^"]+/)"',
+    html,
+    re.S,
+)
 assert result_links, "404 should render a build-time calculator index with crawlable links"
 assert len(result_links) == len(set(result_links)), "404 calculator index must not duplicate tool routes"
 
