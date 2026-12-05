@@ -2958,6 +2958,10 @@ def not_found():
         '<script src="/assets/calculator-carousel-a11y.js?v=' + CAROUSEL_A11Y_JS_ASSET_VERSION + '" defer></script>',
         "",
     )
+    doc = doc.replace(
+        '<div class="mt-4"><a href="https://fazier.com" target="_blank" rel="noopener nofollow"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge" loading="lazy"></a></div>',
+        "",
+    )
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
         f.write(fill(doc))
 
