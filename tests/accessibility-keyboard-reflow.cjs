@@ -46,7 +46,7 @@ const FOCUSABLE = [
           const style = getComputedStyle(element);
           const hiddenAncestor = element.closest('[aria-hidden="true"],[inert]');
           const disabledByFieldset = element.closest("fieldset[disabled]");
-          const visible = !hiddenAncestor && !disabledByFieldset &&
+          const visible = !hiddenAncestor && !disabledByFieldset && element.tabIndex >= 0 &&
             element.getClientRects().length > 0 &&
             style.display !== "none" &&
             style.visibility !== "hidden" &&
