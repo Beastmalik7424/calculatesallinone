@@ -27,7 +27,7 @@ SECTIONS = {
 
 ROMAN_URDU_FAQS = {
     "zakat-calculator": [
-        ("Pakistan mein 2026 bank Zakat deduction ka Nisab kitna tha?", "Zakat Year 1446–1447 AH (2026) ke liye specified savings, PLS aur milte-julte bank accounts par source deduction ka threshold Rs 503,529 tha. Yeh personal religious Nisab ka universal rule nahi hai. Official notification State Bank of Pakistan ke circular mein mojood hai: https://www.sbp.org.pk/assets/documents/circulars/CL3-Notification_%282%29.pdf"),
+        ("Pakistan mein 2026 bank Zakat deduction ka Nisab kitna tha?", "Zakat Year 1446–1447 AH (2026) ke liye specified savings, PLS aur milte-julte bank accounts par source deduction ka threshold Rs 503,529 tha. Yeh personal religious Nisab ka universal rule nahi hai. Official notification State Bank of Pakistan ke circular mein mojood hai: https://www.sbp.org.pk/assets/document/bprd/2026/CL3-Notification.pdf"),
         ("Zakat ka hisab kaise nikalen?", "Apne selected fiqhi method ke mutabiq eligible assets jama karein, sirf woh liabilities minus karein jo us method mein allowed hon, phir net amount ko selected Nisab se compare karein. Hawl aur doosri sharaait poori hon to is calculator ka Hanafi estimate 2.5% use karta hai. Personal ruling ke liye apne qualified scholar se tasdeeq karein."),
         ("Silver Nisab ya gold Nisab kaise choose karen?", "Yeh choice aapke school of thought aur jis qualified scholar ki guidance aap follow karte hain us par depend karti hai. Sirf kam amount nikalne ke liye method select na karein. Calculator mein method aur metal price ki assumptions check karein.")
     ],
