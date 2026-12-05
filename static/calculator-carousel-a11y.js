@@ -11,9 +11,15 @@
 
       if (!carousel || !track || !duplicate) return;
 
+      var keyboardMode = false;
+
       nav.addEventListener("focusin", function () {
-        // Freeze and reset the moving track before keyboard focus reaches its links.
-        // The duplicate group is decorative and already aria-hidden in the source markup.
+        if (keyboardMode) return;
+        keyboardMode = true;
+
+        // Freeze and reset the moving track once, before keyboard focus reaches its links.
+        // Do not reset scrollLeft on every focusin: that would prevent Tab from revealing
+        // later links inside the horizontally scrollable carousel.
         duplicate.hidden = true;
         track.style.animation = "none";
         track.style.transform = "none";
@@ -22,7 +28,9 @@
 
       nav.addEventListener("focusout", function (event) {
         if (event.relatedTarget && nav.contains(event.relatedTarget)) return;
+        if (!keyboardMode) return;
 
+        keyboardMode = false;
         duplicate.hidden = false;
         track.style.animation = "";
         track.style.transform = "";
