@@ -98,18 +98,19 @@ const FOCUSABLE = [
 
       const missing = focusable.filter(index => !reached.has(index));
       if (missing.length) {
-        const details = await page.locator('[data-a11y-keyboard-index]').evaluateAll(elements =>
-          elements.filter(element => missing.includes(element.getAttribute("data-a11y-keyboard-index"))).map(element => ({
-            index: element.getAttribute("data-a11y-keyboard-index"),
-            tag: element.tagName.toLowerCase(),
-            text: (element.innerText || element.getAttribute("aria-label") || element.getAttribute("placeholder") || "").trim().slice(0, 70),
-            href: element.getAttribute("href"),
-            tabIndex: element.tabIndex,
-            role: element.getAttribute("role"),
-            ariaHidden: element.getAttribute("aria-hidden")
-          }))
-        );
-        assert.deepEqual(details, [], route + " contains visible focusable elements unreachable by Tab");
+        const details = await page.evaluate(indices =>
+          [...document.querySelectorAll("[data-a11y-keyboard-index]")]
+            .filter(element => indices.includes(element.getAttribute("data-a11y-keyboard-index")))
+            .map(element => ({
+              index: element.getAttribute("data-a11y-keyboard-index"),
+              tag: element.tagName.toLowerCase(),
+              text: (element.innerText || element.getAttribute("aria-label") || element.getAttribute("placeholder") || "").trim().slice(0, 70),
+              href: element.getAttribute("href"),
+              tabIndex: element.tabIndex,
+              role: element.getAttribute("role"),
+              ariaHidden: element.getAttribute("aria-hidden")
+            })), missing);
+        assert.deepEqual(missing, [], route + " contains visible focusable elements unreachable by Tab: " + JSON.stringify(details));
       }
 
       for (const width of WIDTHS) {
