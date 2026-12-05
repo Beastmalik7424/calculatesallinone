@@ -11,6 +11,11 @@
 
       if (!carousel || !track || !duplicate) return;
 
+      // The duplicated marquee group is visual-only. Keep its links out of the
+      // accessibility tree and sequential keyboard navigation at all times.
+      duplicate.setAttribute("aria-hidden", "true");
+      duplicate.inert = true;
+
       var keyboardMode = false;
 
       nav.addEventListener("focusin", function () {
