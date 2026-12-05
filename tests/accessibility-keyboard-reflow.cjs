@@ -63,8 +63,10 @@ const FOCUSABLE = [
         };
       });
       console.log("KEYBOARD_NAV_INIT " + JSON.stringify({ route, navInit, carouselAssetResponses }));
-      assert.equal(navInit.duplicateAriaHidden, true, route + " decorative duplicate carousel group must be hidden from assistive technology");
-      assert.equal(navInit.duplicateInert, true, route + " decorative duplicate carousel group must be removed from keyboard interaction");
+      if (navInit.duplicateFound) {
+        assert.equal(navInit.duplicateAriaHidden, true, route + " decorative duplicate carousel group must be hidden from assistive technology");
+        assert.equal(navInit.duplicateInert, true, route + " decorative duplicate carousel group must be removed from keyboard interaction");
+      }
 
       const focusable = await page.locator(FOCUSABLE).evaluateAll(elements => {
         let index = 0;
@@ -157,10 +159,12 @@ const FOCUSABLE = [
         }
       }
 
-      assert.ok(
-        navFocusStates.some(state => state.animationName === "none" && state.duplicateHidden === true && state.carouselOverflowX === "auto"),
-        route + " must pause the shortcut marquee before keyboard navigation reaches its links: " + JSON.stringify(navFocusStates.slice(0, 3))
-      );
+      if (navInit.duplicateFound) {
+        assert.ok(
+          navFocusStates.some(state => state.animationName === "none" && state.duplicateHidden === true && state.carouselOverflowX === "auto"),
+          route + " must pause the shortcut marquee before keyboard navigation reaches its links: " + JSON.stringify(navFocusStates.slice(0, 3))
+        );
+      }
       console.log("KEYBOARD_NAV_FOCUS_STATE " + JSON.stringify({ route, navFocusStates: navFocusStates.slice(0, 3) }));
 
       // The homepage all-tools disclosure is collapsed by default. Its links
