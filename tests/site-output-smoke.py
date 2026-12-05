@@ -1533,7 +1533,7 @@ for phrase in (
     "All three standard adult formula paths",
     "National Academies DRI 2023 activity categories",
     "not validated for Pakistan or every population",
-    "does not combine them into one daily target",
+    "does not implement pregnancy or breastfeeding calculations",
     "activity multiplier",
     "not a diagnosis",
     "has not been medically reviewed",
