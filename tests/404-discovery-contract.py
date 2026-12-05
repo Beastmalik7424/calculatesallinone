@@ -21,6 +21,7 @@ assert 'aria-label="Search calculators"' in html, "Search input needs an accessi
 assert 'id="calculator-category-links"' in html, "404 must link to existing calculator categories"
 assert 'href="/contact/"' in html, "404 must offer a way to report broken links"
 assert 'href="/"' in html, "404 must offer a home-page recovery link"
+assert 'href="#main"' in html, "404 must retain the shared keyboard skip link"
 assert "/assets/404-search.js?v=" in html, "404 filter must use the local versioned asset"
 assert "/assets/app.js?v=" in html, "404 must retain shared navigation and theme behavior"
 assert "zakat-calculator.js" not in html, "404 must not load the unrelated Zakat calculator engine"
