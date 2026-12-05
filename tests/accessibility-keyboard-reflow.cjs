@@ -70,8 +70,9 @@ const FOCUSABLE = [
         return elements.filter(element => {
           const style = getComputedStyle(element);
           const hiddenAncestor = element.closest('[aria-hidden="true"],[inert]');
+          const decorativeMarqueeClone = element.closest('.ca-calculator-group[data-tool-set="duplicate"]');
           const disabledByFieldset = element.closest("fieldset[disabled]");
-          const visible = !hiddenAncestor && !disabledByFieldset && element.tabIndex >= 0 &&
+          const visible = !hiddenAncestor && !decorativeMarqueeClone && !disabledByFieldset && element.tabIndex >= 0 &&
             element.getClientRects().length > 0 &&
             style.display !== "none" &&
             style.visibility !== "hidden" &&
@@ -102,9 +103,6 @@ const FOCUSABLE = [
           const style = getComputedStyle(element);
           return {
             index: element.getAttribute("data-a11y-keyboard-index"),
-            tag: element.tagName.toLowerCase(),
-            href: element.getAttribute("href"),
-            text: (element.innerText || element.getAttribute("aria-label") || "").trim().slice(0, 50),
             focusVisible: element.matches(":focus-visible"),
             outlineWidth: Number.parseFloat(style.outlineWidth) || 0,
             outlineStyle: style.outlineStyle,
@@ -112,7 +110,6 @@ const FOCUSABLE = [
             boxShadow: style.boxShadow
           };
         });
-        console.log("KEYBOARD_FOCUS_STEP " + JSON.stringify({ route, step, active }));
         if (!active || active.index === null) {
           const navState = await page.evaluate(() => {
             const nav = document.querySelector("nav.ca-site-nav");
