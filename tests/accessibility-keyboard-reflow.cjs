@@ -102,6 +102,9 @@ const FOCUSABLE = [
           const style = getComputedStyle(element);
           return {
             index: element.getAttribute("data-a11y-keyboard-index"),
+            tag: element.tagName.toLowerCase(),
+            href: element.getAttribute("href"),
+            text: (element.innerText || element.getAttribute("aria-label") || "").trim().slice(0, 50),
             focusVisible: element.matches(":focus-visible"),
             outlineWidth: Number.parseFloat(style.outlineWidth) || 0,
             outlineStyle: style.outlineStyle,
@@ -109,6 +112,7 @@ const FOCUSABLE = [
             boxShadow: style.boxShadow
           };
         });
+        console.log("KEYBOARD_FOCUS_STEP " + JSON.stringify({ route, step, active }));
         if (!active || active.index === null) {
           const navState = await page.evaluate(() => {
             const nav = document.querySelector("nav.ca-site-nav");
