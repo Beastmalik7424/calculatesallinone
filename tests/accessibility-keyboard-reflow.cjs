@@ -71,8 +71,9 @@ const FOCUSABLE = [
           const style = getComputedStyle(element);
           const hiddenAncestor = element.closest('[aria-hidden="true"],[inert]');
           const decorativeMarqueeClone = element.closest('.ca-calculator-group[data-tool-set="duplicate"]');
+          const closedDetailsAncestor = element.closest("details:not([open])");
           const disabledByFieldset = element.closest("fieldset[disabled]");
-          const visible = !hiddenAncestor && !decorativeMarqueeClone && !disabledByFieldset && element.tabIndex >= 0 &&
+          const visible = !hiddenAncestor && !decorativeMarqueeClone && !closedDetailsAncestor && !disabledByFieldset && element.tabIndex >= 0 &&
             element.getClientRects().length > 0 &&
             style.display !== "none" &&
             style.visibility !== "hidden" &&
@@ -160,7 +161,28 @@ const FOCUSABLE = [
         route + " must pause the shortcut marquee before keyboard navigation reaches its links: " + JSON.stringify(navFocusStates.slice(0, 3))
       );
       console.log("KEYBOARD_NAV_FOCUS_STATE " + JSON.stringify({ route, navFocusStates: navFocusStates.slice(0, 3) }));
-      const missing = focusable.filter(index => !reached.has(index));
+
+      // Links inside a closed <details> disclosure are intentionally absent from
+      // the default Tab order. Open the menu with its summary and verify every
+      // menu link becomes keyboard reachable.
+      const detailsMenu = page.locator("nav.ca-site-nav details").first();
+      const menuHrefs = await detailsMenu.locator("a[href]").evaluateAll(elements =>
+        elements.map(element => element.getAttribute("href"))
+      );
+      assert.ok(menuHrefs.length > 0, route + " calculator disclosure must contain links");
+      await detailsMenu.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await detailsMenu.evaluate(element => element.open), true, route + " calculator disclosure must open from the keyboard");
+      const reachedMenu = new Set();
+      for (let step = 0; step < menuHrefs.length + 1; step += 1) {
+        await page.keyboard.press("Tab");
+        const href = await page.evaluate(() => document.activeElement && document.activeElement.getAttribute("href"));
+        if (href && menuHrefs.includes(href)) reachedMenu.add(href);
+      }
+      const missingMenu = menuHrefs.filter(href => !reachedMenu.has(href));
+      assert.deepEqual(missingMenu, [], route + " calculator disclosure links must be Tab reachable when opened");
+      await detailsMenu.evaluate(element => { element.open = false; });
+const missing = focusable.filter(index => !reached.has(index));
       if (missing.length) {
         const details = await page.evaluate(indices =>
           [...document.querySelectorAll("[data-a11y-keyboard-index]")]
