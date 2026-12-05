@@ -163,38 +163,31 @@ const FOCUSABLE = [
       );
       console.log("KEYBOARD_NAV_FOCUS_STATE " + JSON.stringify({ route, navFocusStates: navFocusStates.slice(0, 3) }));
 
-      // Links inside a closed <details> disclosure are intentionally absent from
-      // the default Tab order. Open the menu with its summary and verify every
-      // menu link becomes keyboard reachable.
-      const menuDebug = await page.evaluate(() => ({
-        title: document.title,
-        homeTools: !!document.querySelector(".ca-home-tools"),
-        details: [...document.querySelectorAll("details")].map(element => ({
-          id: element.id,
-          summary: (element.querySelector("summary")?.innerText || "").trim(),
-          links: element.querySelectorAll("a[href]").length,
-          open: element.open
-        }))
-      }));
-      console.log("ALL_TOOLS_MENU_DEBUG " + JSON.stringify({ route, menuDebug }));
-      const detailsMenu = page.locator("details#ca-all-tools-menu");
-      if (await detailsMenu.count()) {
+      // The homepage all-tools disclosure is collapsed by default. Its links
+      // are intentionally absent from the default Tab order until opened.
+      if (route === "/") {
+        const detailsMenu = page.locator("#ca-all-tools-menu");
+        const menuCount = await detailsMenu.count();
         const menuHrefs = await detailsMenu.locator("a[href]").evaluateAll(elements =>
           elements.map(element => element.getAttribute("href"))
         );
-        assert.ok(menuHrefs.length > 0, route + " calculator disclosure must contain links");
-        await detailsMenu.locator("summary").focus();
+        console.log("ALL_TOOLS_MENU_DEBUG " + JSON.stringify({ route, menuCount, menuLinks: menuHrefs.length }));
+        assert.equal(menuCount, 1, "Homepage all-tools disclosure must exist");
+        assert.equal(menuHrefs.length, 17, "Homepage all-tools disclosure must contain all 17 calculator links");
+        await detailsMenu.locator(":scope > summary").focus();
         await page.keyboard.press("Enter");
-        assert.equal(await detailsMenu.evaluate(element => element.open), true, route + " calculator disclosure must open from the keyboard");
+        assert.equal(await detailsMenu.evaluate(element => element.open), true, "Homepage all-tools disclosure must open from the keyboard");
         const reachedMenu = new Set();
-        for (let step = 0; step < menuHrefs.length + 1; step += 1) {
+        for (let step = 0; step < menuHrefs.length; step += 1) {
           await page.keyboard.press("Tab");
           const href = await page.evaluate(() => document.activeElement && document.activeElement.getAttribute("href"));
           if (href && menuHrefs.includes(href)) reachedMenu.add(href);
         }
         const missingMenu = menuHrefs.filter(href => !reachedMenu.has(href));
-        assert.deepEqual(missingMenu, [], route + " calculator disclosure links must be Tab reachable when opened");
+        assert.deepEqual(missingMenu, [], "Homepage all-tools disclosure links must be Tab reachable when opened");
+        console.log("ALL_TOOLS_MENU_KEYBOARD_PASS " + JSON.stringify({ route, links: reachedMenu.size }));
         await detailsMenu.evaluate(element => { element.open = false; });
+      }
       }
 const missing = focusable.filter(index => !reached.has(index));
       if (missing.length) {
