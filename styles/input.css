@@ -1759,6 +1759,20 @@ header nav:has(.ca-site-nav-topline) > div { min-width: 0; }
 body:has(.ca-calculator-group[data-tool-set="duplicate"]) .ca-calculator-track {
   animation: ca-calculator-marquee 48s linear infinite;
 }
+
+/* Keyboard users need a stable, scrollable shortcut list. Pause the marquee as soon as
+   focus enters the main navigation, before focus reaches links that may be clipped. */
+body:has(.ca-calculator-group[data-tool-set="duplicate"]) .site-nav:focus-within .ca-calculator-carousel {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+body:has(.ca-calculator-group[data-tool-set="duplicate"]) .site-nav:focus-within .ca-calculator-track {
+  animation: none;
+  transform: none;
+}
+body:has(.ca-calculator-group[data-tool-set="duplicate"]) .site-nav:focus-within .ca-calculator-group[data-tool-set="duplicate"] {
+  display: none;
+}
 .ca-calculator-group {
   display: flex;
   flex: 0 0 auto;
