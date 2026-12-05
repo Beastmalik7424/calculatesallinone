@@ -174,8 +174,13 @@ const FOCUSABLE = [
         console.log("ALL_TOOLS_MENU_DEBUG " + JSON.stringify({ route, menuCount, menuLinks: menuHrefs.length }));
         assert.equal(menuCount, 1, "Homepage all-tools disclosure must exist");
         assert.equal(menuHrefs.length, 17, "Homepage all-tools disclosure must contain all 17 calculator links");
-        await detailsMenu.locator(":scope > summary").focus();
-        await page.keyboard.press("Enter");
+        const menuSummary = detailsMenu.locator(":scope > summary");
+        await menuSummary.focus();
+        assert.equal(await menuSummary.evaluate(element => document.activeElement === element), true, "Homepage all-tools summary must receive keyboard focus");
+        await menuSummary.press("Space");
+        if (!(await detailsMenu.evaluate(element => element.open))) {
+          await menuSummary.press("Enter");
+        }
         assert.equal(await detailsMenu.evaluate(element => element.open), true, "Homepage all-tools disclosure must open from the keyboard");
         const reachedMenu = new Set();
         for (let step = 0; step < menuHrefs.length; step += 1) {
