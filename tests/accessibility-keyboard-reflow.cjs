@@ -166,7 +166,7 @@ const FOCUSABLE = [
       // Links inside a closed <details> disclosure are intentionally absent from
       // the default Tab order. Open the menu with its summary and verify every
       // menu link becomes keyboard reachable.
-      const detailsMenu = page.locator("nav.ca-site-nav details").first();
+      const detailsMenu = page.locator('details:has(summary:has-text("Choose a free calculator"))').first();
       const menuHrefs = await detailsMenu.locator("a[href]").evaluateAll(elements =>
         elements.map(element => element.getAttribute("href"))
       );
