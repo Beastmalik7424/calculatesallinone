@@ -22,6 +22,9 @@ assert 'id="calculator-category-links"' in html, "404 must link to existing calc
 assert 'href="/contact/"' in html, "404 must offer a way to report broken links"
 assert 'href="/"' in html, "404 must offer a home-page recovery link"
 assert "/assets/404-search.js?v=" in html, "404 filter must use the local versioned asset"
+assert "/assets/app.js?v=" in html, "404 must retain shared navigation and theme behavior"
+assert "zakat-calculator.js" not in html, "404 must not load the unrelated Zakat calculator engine"
+assert "calculator-carousel-a11y.js" not in html, "404 must not load carousel behavior that is not present"
 
 asset = ROOT / "assets" / "404-search.js"
 assert asset.is_file(), "The local 404 search script must be generated with static assets"
