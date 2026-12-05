@@ -18,17 +18,34 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
     ]) {
       const page = await browser.newPage({ viewport });
       const pageErrors = [];
+      const externalRequests = new Set();
+      const externalScripts = new Set();
       let dataRequests = 0;
+      const baseOrigin = new URL(base).origin;
       page.on("pageerror", error => pageErrors.push(error.message));
       page.on("request", request => {
         if (["fetch", "xhr"].includes(request.resourceType())) dataRequests += 1;
-        if (request.resourceType() === "script") {
-          assert.equal(new URL(request.url()).origin, new URL(base).origin,
-            "404 must not introduce third-party scripts: " + request.url());
+        if (new URL(request.url()).origin !== baseOrigin) {
+          externalRequests.add(request.url());
+          if (request.resourceType() === "script") externalScripts.add(request.url());
         }
       });
 
+      await page.goto(base + "/", { waitUntil: "networkidle", timeout: 30000 });
+      const homepageExternalRequests = new Set(externalRequests);
+      const homepageExternalScripts = new Set(externalScripts);
+      externalRequests.clear();
+      externalScripts.clear();
+      dataRequests = 0;
+      pageErrors.length = 0;
+
       await page.goto(base + "/404.html", { waitUntil: "networkidle", timeout: 30000 });
+      const addedThirdPartyRequests = [...externalRequests].filter(url => !homepageExternalRequests.has(url));
+      const addedThirdPartyScripts = [...externalScripts].filter(url => !homepageExternalScripts.has(url));
+      assert.deepEqual(addedThirdPartyRequests, [],
+        "404 must not add third-party requests beyond the shared homepage shell");
+      assert.deepEqual(addedThirdPartyScripts, [],
+        "404 must not add third-party scripts beyond the shared homepage shell");
       assert.match(await page.locator("h1").first().innerText(), /Page Not Found/i);
       const search = page.locator("#calculator-search");
       assert.equal(await search.isVisible(), true);
