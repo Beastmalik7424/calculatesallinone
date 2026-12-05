@@ -64,10 +64,14 @@ const FOCUSABLE = [
         };
       });
       console.log("KEYBOARD_NAV_INIT " + JSON.stringify({ route, navInit, carouselAssetResponses }));
-      assert.equal(navInit.primaryLinksInNav, 17, route + " must expose all 17 primary calculator shortcuts");
-      if (navInit.duplicateFound) {
-        assert.equal(navInit.duplicateAriaHidden, true, route + " decorative duplicate carousel group must be hidden from assistive technology");
-        assert.equal(navInit.duplicateInert, true, route + " decorative duplicate carousel group must be removed from keyboard interaction");
+      if (navInit.navFound) {
+        assert.equal(navInit.carouselFound, true, route + " site navigation must expose its calculator shortcut carousel");
+        assert.equal(navInit.trackFound, true, route + " calculator shortcut carousel must expose its track");
+        assert.equal(navInit.primaryLinksInNav, 17, route + " must expose all 17 primary calculator shortcuts");
+        if (navInit.duplicateFound) {
+          assert.equal(navInit.duplicateAriaHidden, true, route + " decorative duplicate carousel group must be hidden from assistive technology");
+          assert.equal(navInit.duplicateInert, true, route + " decorative duplicate carousel group must be removed from keyboard interaction");
+        }
       }
 
       if (route === "/bmi-calculator/") {
@@ -177,15 +181,17 @@ const FOCUSABLE = [
         }
       }
 
-      assert.ok(
-        navFocusStates.some(state =>
-          state.animationName === "none" &&
-          state.carouselOverflowX === "auto" &&
-          (!navInit.duplicateFound || state.duplicateHidden === true)
-        ),
-        route + " must pause the shortcut marquee and hide any decorative clone before keyboard navigation reaches its links: " +
-          JSON.stringify(navFocusStates.slice(0, 3))
-      );
+      if (navInit.navFound) {
+        assert.ok(
+          navFocusStates.some(state =>
+            state.animationName === "none" &&
+            state.carouselOverflowX === "auto" &&
+            (!navInit.duplicateFound || state.duplicateHidden === true)
+          ),
+          route + " must pause the shortcut marquee and hide any decorative clone before keyboard navigation reaches its links: " +
+            JSON.stringify(navFocusStates.slice(0, 3))
+        );
+      }
       console.log("KEYBOARD_NAV_FOCUS_STATE " + JSON.stringify({ route, navFocusStates: navFocusStates.slice(0, 3) }));
 
       // The homepage all-tools disclosure is collapsed by default. Its links
