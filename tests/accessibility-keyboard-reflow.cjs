@@ -56,10 +56,14 @@ const FOCUSABLE = [
           carouselFound: !!carousel,
           trackFound: !!track,
           duplicateFound: !!duplicate,
+          duplicateAriaHidden: duplicate && duplicate.getAttribute("aria-hidden") === "true",
+          duplicateInert: duplicate && duplicate.inert === true,
           primaryLinksInNav: nav ? nav.querySelectorAll('.ca-calculator-group[data-tool-set="primary"] a[href]').length : 0
         };
       });
       console.log("KEYBOARD_NAV_INIT " + JSON.stringify({ route, navInit, carouselAssetResponses }));
+      assert.equal(navInit.duplicateAriaHidden, true, route + " decorative duplicate carousel group must be hidden from assistive technology");
+      assert.equal(navInit.duplicateInert, true, route + " decorative duplicate carousel group must be removed from keyboard interaction");
 
       const focusable = await page.locator(FOCUSABLE).evaluateAll(elements => {
         let index = 0;
