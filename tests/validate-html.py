@@ -9,6 +9,7 @@ from pathlib import Path
 
 FILES = [
     Path("public/index.html"),
+    Path("public/404.html"),
     Path("public/ar/index.html"),
     Path("public/es/index.html"),
     Path("public/fr/index.html"),
