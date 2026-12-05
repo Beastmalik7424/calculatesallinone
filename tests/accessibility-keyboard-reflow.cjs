@@ -67,7 +67,11 @@ const FOCUSABLE = [
       if (navInit.navFound) {
         assert.equal(navInit.carouselFound, true, route + " site navigation must expose its calculator shortcut carousel");
         assert.equal(navInit.trackFound, true, route + " calculator shortcut carousel must expose its track");
-        assert.equal(navInit.primaryLinksInNav, 17, route + " must expose all 17 primary calculator shortcuts");
+        if (navInit.navFound) {
+        assert.equal(navInit.primaryLinksInNav, 17, route + " pages with the calculator shortcut navigation must expose all 17 primary links");
+      } else {
+        assert.equal(navInit.carouselFound, false, route + " must not report a carousel when the shared navigation is absent");
+      }
         if (navInit.duplicateFound) {
           assert.equal(navInit.duplicateAriaHidden, true, route + " decorative duplicate carousel group must be hidden from assistive technology");
           assert.equal(navInit.duplicateInert, true, route + " decorative duplicate carousel group must be removed from keyboard interaction");
