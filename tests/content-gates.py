@@ -149,6 +149,9 @@ def main():
             "The pregnancy and breastfeeding path uses the DRI activity categories",
             "the calculator shows separate estimates",
             "The calorie tool offers a separate pregnancy and breastfeeding path",
+            "plus separate National Academies DRI 2023 pregnancy and breastfeeding reference estimates",
+            "Pregnancy and breastfeeding use a separate National Academies DRI 2023 life-stage path",
+            "The tool displays separate pregnancy and breastfeeding estimates",
         ):
             if stale_claim in health_text:
                 failures.append("/health/ still claims the site calculates pregnancy/breastfeeding estimates: " + stale_claim)
