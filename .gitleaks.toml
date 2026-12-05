@@ -1,0 +1,14 @@
+title = "CalculateAllInOne secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public Search Console and IndexNow verification asset filenames in build.py are intentionally published for domain ownership verification."
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+paths = ['''^build\.py$''']
+regexes = [
+  '''^\s*google_verification\s*=\s*"[a-z0-9]{20,}\.html"$''',
+  '''^\s*indexnow_key\s*=\s*"[a-z0-9]{20,}\.txt"$''',
+]
