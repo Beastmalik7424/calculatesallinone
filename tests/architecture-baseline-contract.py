@@ -66,7 +66,8 @@ class RepositoryBaselineIntegrationTests(unittest.TestCase):
         noindex = parse_routes_text((ROOT / "noindex.txt").read_text(encoding="utf-8"))
         no_slash = parse_routes_text((ROOT / "no-slash.txt").read_text(encoding="utf-8"), trailing_slash=False)
         validate_route_groups(indexable, noindex, no_slash)
-        self.assertEqual(set(indexable), set(snapshot["indexable"]))
+        self.assertEqual(len(indexable), len(set(indexable)), "generated indexable manifest contains duplicate routes")
+        self.assertEqual(sorted(indexable), snapshot["indexable"])
         self.assertEqual(noindex, snapshot["noindex"])
         self.assertEqual(no_slash, snapshot["no_slash"])
 
@@ -85,6 +86,7 @@ class RepositoryBaselineIntegrationTests(unittest.TestCase):
         routes = snapshot["indexable"]
         self.assertEqual(len(routes), len(set(routes)), "approved route baseline contains duplicates")
         self.assertEqual(routes, sorted(routes), "approved route baseline must use deterministic sorted order")
+
     def test_vercel_static_output_contract_matches_snapshot(self):
         self.assertTrue(BASELINE.is_file(), "approved build baseline is missing")
         snapshot = json.loads(BASELINE.read_text(encoding="utf-8"))
