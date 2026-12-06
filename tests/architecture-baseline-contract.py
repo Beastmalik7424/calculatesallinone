@@ -32,6 +32,7 @@ def validate_route_groups(indexable, noindex, no_slash):
         if route + "/" not in canonical_paths:
             raise ValueError("no-slash exception has no canonical route: " + route)
 
+
 def validate_indexable_snapshot(indexable, expected):
     """Compare generated routes without depending on their output order."""
     if len(indexable) != len(set(indexable)):
@@ -51,9 +52,9 @@ class RouteManifestUnitTests(unittest.TestCase):
     def test_indexable_snapshot_rejects_membership_drift(self):
         with self.assertRaisesRegex(ValueError, "differ"):
             validate_indexable_snapshot(["/a/", "/b/"], ["/a/", "/c/"])
+
     def test_accepts_canonical_root_and_nested_routes(self):
         self.assertEqual(parse_routes_text("/\n/about/\n/ur/bmi-calculator/\n"), ["/", "/about/", "/ur/bmi-calculator/"])
-
     def test_rejects_duplicate_routes(self):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             parse_routes_text("/about/\n/about/\n")
