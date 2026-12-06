@@ -1,10 +1,56 @@
-[stdout cut: the last 4000 of 6187 bytes]
-, "/a/"], ["/a/"])
+#!/usr/bin/env python3
+"""Unit and integration guards for the approved pre-refactor route/build baseline."""
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASELINE = ROOT / "docs" / "architecture" / "baseline" / "routes.json"
+
+
+def parse_routes_text(content, *, trailing_slash=True):
+    routes = [line.strip() for line in content.splitlines() if line.strip()]
+    if len(routes) != len(set(routes)):
+        raise ValueError("duplicate route")
+    for route in routes:
+        if not route.startswith("/") or route.startswith("//") or "?" in route or "#" in route:
+            raise ValueError("invalid route: " + route)
+        if trailing_slash and route != "/" and not route.endswith("/"):
+            raise ValueError("route must end with slash: " + route)
+        if not trailing_slash and route.endswith("/"):
+            raise ValueError("exception route must not end with slash: " + route)
+    return routes
+
+
+def validate_route_groups(indexable, noindex, no_slash):
+    if set(indexable) & set(noindex):
+        raise ValueError("indexable and noindex routes overlap")
+    if len(no_slash) != len(set(no_slash)):
+        raise ValueError("duplicate no-slash exception")
+    canonical_paths = set(indexable) | set(noindex)
+    for route in no_slash:
+        if route + "/" not in canonical_paths:
+            raise ValueError("no-slash exception has no canonical route: " + route)
+
+def validate_indexable_snapshot(indexable, expected):
+    """Compare generated routes without depending on their output order."""
+    if len(indexable) != len(set(indexable)):
+        raise ValueError("generated indexable manifest contains duplicate routes")
+    if sorted(indexable) != expected:
+        raise ValueError("generated indexable routes differ from approved snapshot")
+
+
+class RouteManifestUnitTests(unittest.TestCase):
+    def test_indexable_snapshot_ignores_output_order(self):
+        validate_indexable_snapshot(["/z/", "/a/"], ["/a/", "/z/"])
+
+    def test_indexable_snapshot_rejects_duplicate_generated_routes(self):
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            validate_indexable_snapshot(["/a/", "/a/"], ["/a/"])
 
     def test_indexable_snapshot_rejects_membership_drift(self):
         with self.assertRaisesRegex(ValueError, "differ"):
             validate_indexable_snapshot(["/a/", "/b/"], ["/a/", "/c/"])
-
     def test_accepts_canonical_root_and_nested_routes(self):
         self.assertEqual(parse_routes_text("/\n/about/\n/ur/bmi-calculator/\n"), ["/", "/about/", "/ur/bmi-calculator/"])
 
@@ -23,7 +69,6 @@
     def test_rejects_overlapping_index_and_noindex_groups(self):
         with self.assertRaisesRegex(ValueError, "overlap"):
             validate_route_groups(["/about/"], ["/about/"], [])
-
     def test_rejects_orphaned_no_slash_exception(self):
         with self.assertRaisesRegex(ValueError, "no canonical route"):
             validate_route_groups(["/about/"], [], ["/missing"])
