@@ -70,6 +70,15 @@ class RepositoryBaselineIntegrationTests(unittest.TestCase):
         self.assertEqual(noindex, snapshot["noindex"])
         self.assertEqual(no_slash, snapshot["no_slash"])
 
+    def test_ci_checks_architecture_baseline_before_and_after_build(self):
+        workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        pre_build_step = workflow.index("name: Test architecture baseline contracts")
+        build_step = workflow.index("name: Build the site")
+        post_build_step = workflow.index("name: Recheck architecture baseline after fresh build")
+        self.assertLess(pre_build_step, build_step)
+        self.assertGreater(post_build_step, build_step)
+        self.assertIn("python3 tests/architecture-baseline-contract.py", workflow[pre_build_step:build_step])
+        self.assertIn("python3 tests/architecture-baseline-contract.py", workflow[post_build_step:])
     def test_approved_indexable_snapshot_has_deterministic_sorted_order(self):
         self.assertTrue(BASELINE.is_file(), "approved route baseline is missing")
         snapshot = json.loads(BASELINE.read_text(encoding="utf-8"))
