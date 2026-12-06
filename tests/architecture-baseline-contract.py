@@ -1,39 +1,10 @@
-#!/usr/bin/env python3
-"""Unit and integration guards for the approved pre-refactor route/build baseline."""
-import json
-import unittest
-from pathlib import Path
+[stdout cut: the last 4000 of 6187 bytes]
+, "/a/"], ["/a/"])
 
-ROOT = Path(__file__).resolve().parents[1]
-BASELINE = ROOT / "docs" / "architecture" / "baseline" / "routes.json"
+    def test_indexable_snapshot_rejects_membership_drift(self):
+        with self.assertRaisesRegex(ValueError, "differ"):
+            validate_indexable_snapshot(["/a/", "/b/"], ["/a/", "/c/"])
 
-
-def parse_routes_text(content, *, trailing_slash=True):
-    routes = [line.strip() for line in content.splitlines() if line.strip()]
-    if len(routes) != len(set(routes)):
-        raise ValueError("duplicate route")
-    for route in routes:
-        if not route.startswith("/") or route.startswith("//") or "?" in route or "#" in route:
-            raise ValueError("invalid route: " + route)
-        if trailing_slash and route != "/" and not route.endswith("/"):
-            raise ValueError("route must end with slash: " + route)
-        if not trailing_slash and route.endswith("/"):
-            raise ValueError("exception route must not end with slash: " + route)
-    return routes
-
-
-def validate_route_groups(indexable, noindex, no_slash):
-    if set(indexable) & set(noindex):
-        raise ValueError("indexable and noindex routes overlap")
-    if len(no_slash) != len(set(no_slash)):
-        raise ValueError("duplicate no-slash exception")
-    canonical_paths = set(indexable) | set(noindex)
-    for route in no_slash:
-        if route + "/" not in canonical_paths:
-            raise ValueError("no-slash exception has no canonical route: " + route)
-
-
-class RouteManifestUnitTests(unittest.TestCase):
     def test_accepts_canonical_root_and_nested_routes(self):
         self.assertEqual(parse_routes_text("/\n/about/\n/ur/bmi-calculator/\n"), ["/", "/about/", "/ur/bmi-calculator/"])
 
@@ -66,8 +37,7 @@ class RepositoryBaselineIntegrationTests(unittest.TestCase):
         noindex = parse_routes_text((ROOT / "noindex.txt").read_text(encoding="utf-8"))
         no_slash = parse_routes_text((ROOT / "no-slash.txt").read_text(encoding="utf-8"), trailing_slash=False)
         validate_route_groups(indexable, noindex, no_slash)
-        self.assertEqual(len(indexable), len(set(indexable)), "generated indexable manifest contains duplicate routes")
-        self.assertEqual(sorted(indexable), snapshot["indexable"])
+        validate_indexable_snapshot(indexable, snapshot["indexable"])
         self.assertEqual(noindex, snapshot["noindex"])
         self.assertEqual(no_slash, snapshot["no_slash"])
 
@@ -80,6 +50,7 @@ class RepositoryBaselineIntegrationTests(unittest.TestCase):
         self.assertGreater(post_build_step, build_step)
         self.assertIn("python3 tests/architecture-baseline-contract.py", workflow[pre_build_step:build_step])
         self.assertIn("python3 tests/architecture-baseline-contract.py", workflow[post_build_step:])
+
     def test_approved_indexable_snapshot_has_deterministic_sorted_order(self):
         self.assertTrue(BASELINE.is_file(), "approved route baseline is missing")
         snapshot = json.loads(BASELINE.read_text(encoding="utf-8"))
