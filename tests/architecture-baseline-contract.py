@@ -33,10 +33,28 @@ def validate_route_groups(indexable, noindex, no_slash):
             raise ValueError("no-slash exception has no canonical route: " + route)
 
 
+def validate_indexable_snapshot(indexable, expected):
+    """Compare generated routes without depending on their output order."""
+    if len(indexable) != len(set(indexable)):
+        raise ValueError("generated indexable manifest contains duplicate routes")
+    if sorted(indexable) != expected:
+        raise ValueError("generated indexable routes differ from approved snapshot")
+
+
 class RouteManifestUnitTests(unittest.TestCase):
+    def test_indexable_snapshot_ignores_output_order(self):
+        validate_indexable_snapshot(["/z/", "/a/"], ["/a/", "/z/"])
+
+    def test_indexable_snapshot_rejects_duplicate_generated_routes(self):
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            validate_indexable_snapshot(["/a/", "/a/"], ["/a/"])
+
+    def test_indexable_snapshot_rejects_membership_drift(self):
+        with self.assertRaisesRegex(ValueError, "differ"):
+            validate_indexable_snapshot(["/a/", "/b/"], ["/a/", "/c/"])
+
     def test_accepts_canonical_root_and_nested_routes(self):
         self.assertEqual(parse_routes_text("/\n/about/\n/ur/bmi-calculator/\n"), ["/", "/about/", "/ur/bmi-calculator/"])
-
     def test_rejects_duplicate_routes(self):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             parse_routes_text("/about/\n/about/\n")
@@ -52,7 +70,6 @@ class RouteManifestUnitTests(unittest.TestCase):
     def test_rejects_overlapping_index_and_noindex_groups(self):
         with self.assertRaisesRegex(ValueError, "overlap"):
             validate_route_groups(["/about/"], ["/about/"], [])
-
     def test_rejects_orphaned_no_slash_exception(self):
         with self.assertRaisesRegex(ValueError, "no canonical route"):
             validate_route_groups(["/about/"], [], ["/missing"])
@@ -66,9 +83,26 @@ class RepositoryBaselineIntegrationTests(unittest.TestCase):
         noindex = parse_routes_text((ROOT / "noindex.txt").read_text(encoding="utf-8"))
         no_slash = parse_routes_text((ROOT / "no-slash.txt").read_text(encoding="utf-8"), trailing_slash=False)
         validate_route_groups(indexable, noindex, no_slash)
-        self.assertEqual(indexable, snapshot["indexable"])
+        validate_indexable_snapshot(indexable, snapshot["indexable"])
         self.assertEqual(noindex, snapshot["noindex"])
         self.assertEqual(no_slash, snapshot["no_slash"])
+
+    def test_ci_checks_architecture_baseline_before_and_after_build(self):
+        workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        pre_build_step = workflow.index("name: Test architecture baseline contracts")
+        build_step = workflow.index("name: Build the site")
+        post_build_step = workflow.index("name: Recheck architecture baseline after fresh build")
+        self.assertLess(pre_build_step, build_step)
+        self.assertGreater(post_build_step, build_step)
+        self.assertIn("python3 tests/architecture-baseline-contract.py", workflow[pre_build_step:build_step])
+        self.assertIn("python3 tests/architecture-baseline-contract.py", workflow[post_build_step:])
+
+    def test_approved_indexable_snapshot_has_deterministic_sorted_order(self):
+        self.assertTrue(BASELINE.is_file(), "approved route baseline is missing")
+        snapshot = json.loads(BASELINE.read_text(encoding="utf-8"))
+        routes = snapshot["indexable"]
+        self.assertEqual(len(routes), len(set(routes)), "approved route baseline contains duplicates")
+        self.assertEqual(routes, sorted(routes), "approved route baseline must use deterministic sorted order")
 
     def test_vercel_static_output_contract_matches_snapshot(self):
         self.assertTrue(BASELINE.is_file(), "approved build baseline is missing")
