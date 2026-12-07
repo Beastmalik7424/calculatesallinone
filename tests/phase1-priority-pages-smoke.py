@@ -157,29 +157,19 @@ def check_targeted_content():
     required = {
         "years-to-days-calculator": [
             "Maintained by Muhammad Fayyaz Adeel",
-            "Quick answers to common years-to-days questions",
-            "How many days in 5 years? Using the 365.2425-day Gregorian mean, 5 years = 1,826.2125 days using the Gregorian average",
-            "How many days in 30 years? Using the 365.2425-day Gregorian mean, 30 years = 10,957.275 days",
-            "How many days are in 13 years?",
-            "5 years how many days",
-            "5 years is how many days",
-            "how many days are in 5 years",
-            "5 years to days",
-            "10 years in days",
-            "10 years is how many days",
-            "how many days are in 10 years",
-            "How many days are in 5 and a half years?",
-            "2,007.5 days",
-            "2,008.875 days",
-            "2,008.83375 days",
-            "How many days are in 5 years and 4 months?",
-            "1,946.6667 days",
-            "1,948 days",
-            "1,947.96 days",
-            "4,748.1525 days",
-            "70,000 days ÷ 365.2425 = 191.6535 years",
-            "Exact calendar days depend on the start date",
-            "U.S. Naval Observatory leap-year explanation",
+            "How to use this calculator",
+            "Choose a conversion method",
+            "Formulas and precision",
+            "Worked conversion examples",
+            "Count an exact Gregorian anniversary interval",
+            "Days to years: estimated breakdown",
+            "Months, limits and related tools",
+            "13 × 365.2425 = 4,748.1525 days",
+            "1,009 days ÷ 365.2425 = 2.76254817",
+            "1 January 2024 to 1 January 2028 spans 1,461 days",
+            "29 February 2024 plus one year ends exclusively on 1 March 2025, after 366 days",
+            "Inputs range from 0 to 1,000,000",
+            "U.S. Naval Observatory leap-year guidance",
             "97 leap days in each 400-year cycle",
         ],
         "unit-converter": [
@@ -251,7 +241,7 @@ def check_targeted_content():
 
     expected_dates = {
         "tasbih-counter": "2026-11-27",
-        "years-to-days-calculator": "2026-11-30",
+        "years-to-days-calculator": "2026-12-07",
         "unit-converter": "2026-11-21",
         "profit-loss-calculator": "2026-11-21",
         "query-calculator": "2026-11-27",
@@ -259,6 +249,11 @@ def check_targeted_content():
     for slug, expected_date in expected_dates.items():
         assert f"Last updated: {expected_date}" in visible_text(slug), f"/{slug}/ must display its verified update date"
     years_html = read_page("years-to-days-calculator")
+    assert "Quick answers to common years-to-days questions" not in years_html, "Superseded repeated Years-to-Days guide must be removed"
+    assert "How to use this calculator" in years_html, "Years-to-Days page must include direct usage instructions"
+    for control_id in ("years-days-form", "yd-direction", "yd-method", "yd-value", "yd-start-date", "yd-submit", "yd-result"):
+        assert f'id="{control_id}"' in years_html, f"Years-to-Days calculator control must remain unchanged: {control_id}"
+    assert years_html.index('id="yd-direction"') < years_html.index('id="yd-value"') < years_html.index('id="yd-submit"') < years_html.index('id="yd-result"'), "Years-to-Days calculator control order must remain unchanged"
     assert "https://aa.usno.navy.mil/faq/leap_years" in years_html
     assert "https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-frequency-z-x-z" not in years_html, "The removed NIST URL must not be reintroduced after its live 404"
     assert "97 leap days in each 400-year cycle" in years_html and "365.2425 days" in years_html, "The official USNO source must support the 400-year mean Gregorian calculation"
