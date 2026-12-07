@@ -1292,11 +1292,11 @@ TOOLS.extend([
             ]),
             ("Worked conversion examples", [
                 "For 13 years, the Gregorian-average calculation is 13 × 365.2425 = 4,748.1525 days. For 19 years it is 6,939.6075 days, and for 30 years it is 10,957.275 days. The 365-day and 365.25-day options produce different estimates because they use different year lengths.",
-                "For the reverse direction, 1,009 days ÷ 365.2425 = 2.76254817 Gregorian-average years, or about 2 years, 9 average months and 4.58 days. A result expressed as decimal years is not an exact calendar age. Select the same year-length convention when comparing results from different calculators.",
+                "For the reverse direction, 1,009 days ÷ 365.2425 = 2.76254817 Gregorian-average years, or about 2 years, 9 average months and 4.58 days. A 4,745-day duration is 13.0000 years using 365 days, 12.9911 using 365.25 days, or 12.9914 using 365.2425 days. A result expressed as decimal years is not an exact calendar age. Select the same year-length convention when comparing results from different calculators.",
             ]),
             ("Count an exact Gregorian anniversary interval", [
                 "Select Years to days, choose Exact calendar years, enter a valid Gregorian start date and a whole number of years. The calculator counts actual calendar days up to, but not including, the ending anniversary, including leap days that fall inside the interval.",
-                "For example, 1 January 2024 to 1 January 2028 spans 1,461 days. If a start date is 29 February and the ending year is not a leap year, the anniversary is treated as 1 March. Exact mode accepts whole years only.",
+                "For example, 1 January 2024 to 1 January 2028 spans 1,461 days. For exact calendar dates, this calculator counts whole calendar days between anniversaries. 29 February 2024 plus one year ends exclusively on 1 March 2025, after 366 days. Exact mode accepts whole years only.",
             ]),
             ("Months, limits and related tools", [
                 "A year contains exactly 12 calendar months, but a month does not have a fixed number of days. Months can contain 28, 29, 30 or 31 days, so a question such as three years and two months needs actual start and end dates for an exact day count. Use the Date Difference Calculator when the calendar dates are known.",
