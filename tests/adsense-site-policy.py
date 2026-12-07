@@ -379,6 +379,31 @@ check("does it keep running if i switch tabs?" not in stopwatch_visible.casefold
 check("no independent timing calibration is claimed" not in stopwatch_visible.casefold(),
       "/stopwatch/ must not repeat the same accuracy disclaimer in the Sources section")
 
+# Years-to-Days content-quality regression: prevent query-phrase stuffing,
+# repeated answers and oversized reference tables from returning.
+years_html = (ROOT / "years-to-days-calculator" / "index.html").read_text(encoding="utf-8")
+years_visible = page_text("years-to-days-calculator")
+years_faq = re.search(r'<h2[^>]*>Common questions</h2>(.*?)<h2[^>]*>Sources</h2>', years_html, re.S)
+years_faq_count = len(re.findall(r'<details\\b', years_faq.group(1))) if years_faq else -1
+check("Searches such as" not in years_visible and "Search questions about years, months and exact dates" not in years_visible,
+      "/years-to-days-calculator/ must answer intent naturally, not narrate keyword variants or search queries")
+check(years_visible.count("5 years = 1,826.2125 days") == 1,
+      "/years-to-days-calculator/ must present the five-year Gregorian example once, not repeat it in the answer block and guide")
+check(years_visible.count("19 years = 6,939.6075 days") == 1,
+      "/years-to-days-calculator/ must present the 19-year worked result once, not repeat it in guide and FAQ")
+check(years_visible.count("30 years = 10,957.275 days") == 1,
+      "/years-to-days-calculator/ must present the 30-year worked result once, not repeat it in guide and FAQ")
+check(years_faq_count >= 0 and years_faq_count <= 7,
+      f"/years-to-days-calculator/ must keep FAQs focused and non-repetitive (found {years_faq_count})")
+check("Show all 65 years-to-days reference examples" not in years_visible and
+      "Show 45 additional day-to-years examples" not in years_visible,
+      "/years-to-days-calculator/ must not publish exhaustive repetitive lookup tables")
+check(len(re.findall(r'<tr\\b', years_html)) <= 20,
+      "/years-to-days-calculator/ reference tables must remain a concise aid, not dozens of repeated numeric rows")
+check("exact calendar interval" in years_visible.casefold() and
+      "365.2425" in years_visible and "365.25" in years_visible,
+      "/years-to-days-calculator/ must retain its distinct conversion assumptions and exact-date explanation")
+
 for e in ERRORS:
     print("FAIL:", e)
 print(f"{len(ERRORS)} failing checks")
