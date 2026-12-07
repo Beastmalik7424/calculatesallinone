@@ -34,7 +34,7 @@ CASES = {
     },
     "years-to-days-calculator": {
         "title": "Years to Days Calculator | How Many Days in X Years?",
-        "description": "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25, 365.2425 or exact dates.",
+        "description": "Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Choose exact Gregorian dates to count leap days.",
         "form": 'id="years-days-form"',
         "category": "/time/",
         "related": ["/date-calculator/", "/age-calculator/", "/query-calculator/", "/unit-converter/"],
@@ -238,6 +238,8 @@ def check_targeted_content():
     years_faq = [html.unescape(item).strip() for item in years_faq]
     assert "How many days in 19 years?" in years_faq, "Years-to-Days FAQ must answer the observed 19-year query"
     assert "How many days in 30 years?" in years_faq, "Years-to-Days FAQ must answer the observed 30-year query"
+    assert "How many days are in 13 years?" in years_faq, "Years-to-Days FAQ must answer the 13-year conversion query"
+    assert "How many years are in 4,745 days?" in years_faq, "Years-to-Days FAQ must answer the observed reverse-conversion query"
 
     expected_dates = {
         "tasbih-counter": "2026-11-27",
