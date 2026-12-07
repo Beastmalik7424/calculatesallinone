@@ -67,6 +67,9 @@ for path, raw in pages.items():
         expected = TARGETS[path]
         check(bool(robots and (("noindex" in robots.group(1).lower()) == (expected == "noindex"))),
               path + ": robots does not match the reviewed decision")
+        if expected == "index":
+            check(bool(robots and robots.group(1).strip().lower() == "index, follow, max-snippet:-1"),
+                  path + ": indexable page must allow the full search snippet")
         if expected == "noindex":
             check(not re.search(r'<link\s+rel=["\']alternate["\']\s+hreflang=', raw, re.I),
                   path + ": noindex language homepage must not publish hreflang alternates")
@@ -103,9 +106,9 @@ check(len(set(titles.values())) == len(titles), "duplicate titles across homepag
 check(len(set(descriptions.values())) == len(descriptions), "duplicate descriptions across homepage and ten scoped pages")
 
 new_page = pages.get("/percentage-difference-calculator/", "")
-check('<meta name="robots" content="index, follow">' in new_page, "percentage difference page must be indexable")
+check('<meta name="robots" content="index, follow, max-snippet:-1">' in new_page, "percentage difference page must be indexable")
 ratio_page = pages.get("/ratio-calculator/", "")
-check('<meta name="robots" content="index, follow">' in ratio_page, "ratio calculator page must be indexable")
+check('<meta name="robots" content="index, follow, max-snippet:-1">' in ratio_page, "ratio calculator page must be indexable")
 math_hub = read(ROOT / "math" / "index.html")
 percentage_page = read(ROOT / "percentage-calculator" / "index.html")
 fraction_page = read(ROOT / "fraction-calculator" / "index.html")

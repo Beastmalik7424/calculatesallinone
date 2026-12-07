@@ -31,7 +31,7 @@ def main():
     assert len(EXPECTED_TITLE) < 60, "Title exceeds the site's tested title limit"
     assert 70 <= len(EXPECTED_DESCRIPTION) < 160, "Meta description is outside the site's tested length range"
     assert f'<link rel="canonical" href="{SITE}/ur/bmi-calculator/">' in raw, "Canonical URL changed"
-    assert '<meta name="robots" content="index, follow">' in raw, "Urdu BMI page must remain indexable"
+    assert '<meta name="robots" content="index, follow, max-snippet:-1">' in raw, "Urdu BMI page must remain indexable"
     assert '<html lang="ur" dir="rtl">' in raw, "Urdu language or RTL direction changed"
 
     h1s = re.findall(r"<h1\b[^>]*>(.*?)</h1>", body, re.S | re.I)

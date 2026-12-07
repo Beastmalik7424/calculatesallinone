@@ -325,7 +325,7 @@ def main():
             raw = re.sub(alternate_pattern, "", raw)
         else:
             raw = re.sub(alternate_pattern, keep_alternate, raw)
-        robot_value = "noindex, follow" if path in noindex else "index, follow"
+        robot_value = "noindex, follow" if path in noindex else "index, follow, max-snippet:-1"
         raw = re.sub(r'<meta name="robots" content="[^"]*"', '<meta name="robots" content="' + robot_value + '"', raw, count=1)
         # Clean only the two audited pages. Preserve all tags, script data, CSS, and their order.
         if path in ("/", "/emi-calculator/"):

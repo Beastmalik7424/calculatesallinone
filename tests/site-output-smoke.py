@@ -489,7 +489,7 @@ for url in urls:
         assert desc_match.group(1) == "Use a free online stopwatch in your browser with start, stop and reset controls. Measure elapsed time to hundredths of a second without installing an app."
     assert html.count("<h1") == 1, f"Expected exactly one primary heading: {url}"
     assert f'<link rel="canonical" href="{url}">' in html, f"Canonical mismatch: {url}"
-    assert '<meta name="robots" content="index, follow">' in html, f"Page not indexable: {url}"
+    assert '<meta name="robots" content="index, follow, max-snippet:-1">' in html, f"Page not indexable: {url}"
 # Keep titles specific to each calculator's actual job, without promising unsupported features.
 EXPECTED_INTENT_TITLES = {
     "/zakat-calculator/": "Pakistan Zakat Calculator | Hanafi & Sistani Ja'fari",

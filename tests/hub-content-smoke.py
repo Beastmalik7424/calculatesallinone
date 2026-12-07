@@ -7,7 +7,7 @@ def page(slug):
     assert path.is_file(), f"Missing generated /{slug}/ page"
     html = path.read_text(encoding="utf-8")
     assert re.search(r'<link rel="canonical" href="https://calculateallinone\.vercel\.app/' + slug + r'/">', html), slug
-    assert re.search(r'<meta name="robots" content="index, follow">', html), slug
+    assert re.search(r'<meta name="robots" content="index, follow, max-snippet:-1">', html), slug
     assert '<nav aria-label="Breadcrumb"' in html, f"Missing visible breadcrumb on /{slug}/"
     assert '<a class="underline text-sky-800 dark:text-sky-300 hover:text-sky-950" href="/">Home</a>' in html, f"Missing Home breadcrumb link on /{slug}/"
     schemas = [json.loads(raw) for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
