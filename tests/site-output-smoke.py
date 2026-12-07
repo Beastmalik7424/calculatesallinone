@@ -264,7 +264,7 @@ assert query_html.index('id="qt-question"') < query_html.index("Calculate Answer
 years_html = output_for_url(SITE + "/years-to-days-calculator/").read_text(encoding="utf-8")
 assert re.search(r'<input[^>]*id="yd-value"[^>]*type="text"[^>]*inputmode="text"', years_html), "Years-to-Days generated markup must accept text questions without a focus-time type swap"
 assert "GSC-informed" not in years_html and "Search Console queries" not in years_html, "Years-to-Days visible content must not claim an unverified Search Console source"
-assert "Last updated: 2026-11-30" in years_html, "Years-to-days visible update date must match the 30 November 2026 content refresh"
+assert "Last updated: 2026-12-07" in years_html, "Years-to-days visible update date must match the verified 7 December 2026 content refresh"
 assert "How many days in 5 years? Quick answer and examples" in years_html, "Years-to-days page must answer a real GSC question immediately after the calculator"
 assert "<strong>5 years = 1,825 days</strong>" in years_html and "<strong>1,826.25 days</strong>" in years_html and "<strong>1,826.2125 days</strong>" in years_html, "The visible five-year answer must show all three documented year conventions"
 assert "3,652.425 days" in years_html and "days to years calculator" in years_html, "The visible answer must cover the ten-year GSC query and reverse calculator intent"
