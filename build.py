@@ -780,9 +780,7 @@ TOOLS = [
                 "For a repeatable comparison, use the same device, browser and start/stop procedure. Record a result before resetting or reloading because completed sessions are not saved.",
             ]),
         ],
-        "faq": [
-            ("Does it keep running if I switch tabs?", "Switching tabs does not stop the running interval. The visible display may refresh less often while the page is in the background. When the timer callback runs again, the display is recalculated from the accumulated elapsed-time readings."),
-        ],
+        "faq": [],
         "sources": 'Timing references: <a class="' + LINK + '" href="https://developer.mozilla.org/en-US/docs/Web/API/Performance/now" target="_blank" rel="noopener noreferrer">MDN Performance.now()</a> describes the high-resolution monotonic clock used for elapsed-time measurement. <a class="' + LINK + '" href="https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API" target="_blank" rel="noopener noreferrer">MDN Page Visibility API</a> explains background-tab timer throttling.',
     },
 ]
