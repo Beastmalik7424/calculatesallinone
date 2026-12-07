@@ -1292,7 +1292,7 @@ TOOLS.extend([
             ]),
             ("Worked conversion examples", [
                 "For 13 years, the Gregorian-average calculation is 13 × 365.2425 = 4,748.1525 days. For 19 years it is 6,939.6075 days, and for 30 years it is 10,957.275 days. The 365-day and 365.25-day options produce different estimates because they use different year lengths.",
-                "For the reverse direction, 1,009 days ÷ 365.2425 = 2.76254817 Gregorian-average years. A result expressed as decimal years is not an exact calendar age. Select the same year-length convention when comparing results from different calculators.",
+                "For the reverse direction, 1,009 days ÷ 365.2425 = 2.76254817 Gregorian-average years, or about 2 years, 9 average months and 4.58 days. A result expressed as decimal years is not an exact calendar age. Select the same year-length convention when comparing results from different calculators.",
             ]),
             ("Count an exact Gregorian anniversary interval", [
                 "Select Years to days, choose Exact calendar years, enter a valid Gregorian start date and a whole number of years. The calculator counts actual calendar days up to, but not including, the ending anniversary, including leap days that fall inside the interval.",
@@ -1913,7 +1913,7 @@ def write(path, content):
 
 
 def years_to_days_reference_html():
-    years_values = [1, 2, 5, 10, 13, 19, 30, 80]
+    years_values = [1, 2, 5, 10, 13, 19, 24, 30, 80]
 
     def formatted(value):
         return format(value, ",.5f").rstrip("0").rstrip(".")
@@ -1926,7 +1926,7 @@ def years_to_days_reference_html():
         for years in years_values
     )
     return (
-        '<section class="mt-8"><h2 class="' + H2 + '">Years to days: quick reference</h2>'
+        '<section class="mt-8"><h2 class="' + H2 + '">Quick reference: years to days</h2>'
         '<p class="' + P + '">Compare a small set of common durations under the three fixed-year conventions. These are duration estimates; exact calendar totals depend on the start date.</p>'
         '<div class="mt-4 overflow-x-auto"><table class="w-full border-collapse text-left text-sm">'
         '<caption class="sr-only">Eight common year values converted to days using 365-day, Julian-average and Gregorian-average year lengths</caption>'
@@ -2014,7 +2014,7 @@ ANSWER_BLOCKS = {
         "ur": 'ہر دبانے سے گنتی میں ٹھیک ایک کا اضافہ ہوتا ہے، اس لیے صفر سے شروع کر کے 33 بار دبانے پر گنتی 33 ہو گی۔'
     },
     "years-to-days-calculator": {
-        "en": '<section class="mt-5 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 p-4" aria-labelledby="years-days-quick-answer"><h2 id="years-days-quick-answer" class="text-lg font-bold text-stone-900 dark:text-stone-100">How many days in 5 years? Quick answer and examples</h2><p class="mt-2 text-base leading-relaxed text-stone-900 dark:text-stone-100"><strong>5 years = 1,825 days</strong> using a fixed 365-day year, <strong>1,826.25 days</strong> using the 365.25-day Julian average, or <strong>1,826.2125 days</strong> using the 365.2425-day Gregorian mean. For 10 years, the Gregorian mean gives 3,652.425 days. The same form works as a days to years calculator: enter a day count and choose Days to years. <strong>4,745 days = 13.0000 years</strong> with the 365-day method, 12.9911 years with 365.25, or 12.9914 years with 365.2425. <strong>24 years = exactly 288 months</strong> (24 × 12). These fixed-average totals are estimates; an exact calendar interval depends on its start date and leap days. Roman Urdu: 24 years mein 288 months hote hain.</p></section>',
+        "en": '<section class="mt-5 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950 p-4" aria-labelledby="years-days-quick-answer"><h2 id="years-days-quick-answer" class="text-lg font-bold text-stone-900 dark:text-stone-100">How many days in 5 years? Quick answer and examples</h2><p class="mt-2 text-base leading-relaxed text-stone-900 dark:text-stone-100"><strong>5 years = 1,825 days</strong> using a fixed 365-day year, <strong>1,826.25 days</strong> using the 365.25-day Julian average, or <strong>1,826.2125 days</strong> using the 365.2425-day Gregorian mean. For 10 years, the Gregorian mean gives 3,652.425 days. The same form works as a days to years calculator: enter a day count and choose Days to years. <strong>4,745 days = 13.0000 years</strong> with the 365-day method, 12.9911 years with 365.25, or 12.9914 years with 365.2425. <strong>24 years = exactly 288 months</strong> (24 × 12). These fixed-average totals are estimates; an exact calendar interval depends on its start date and leap days.</p></section>',
         "ur": ""
     },
     "stopwatch": {
