@@ -775,21 +775,13 @@ TOOLS = [
             '</div></div>'
         ),
         "guide": [
-            ("How it works", [
-                "The stopwatch reads the browser clock and shows elapsed time in hours, minutes, seconds and hundredths of a second.",
-                "Elapsed time is calculated from the start time, so it stays accurate when you return to a tab that was in the background.",
-            ]),
-            ("Use the stopwatch for repeatable everyday tasks", [
-                "A browser stopwatch is useful for timing a study interval, workout set, cooking step or short work session. Press Start at the beginning, Stop when the interval ends, and Reset before a new attempt. If you compare repeated sessions, use the same start and stop method so the results are more meaningful.",
-                "The display shows hundredths of a second, but that display precision is not the same as certified measurement accuracy. Browser scheduling, operating-system load and background-tab throttling can affect how often the screen refreshes. The elapsed-time calculation is based on the browser clock, yet this tool is not intended for official sporting results, laboratory experiments or legal evidence.",
-                "This page does not store a history of completed timings. Record any result you need before resetting or reloading the page. If the task requires a verified split time, calibrated hardware or a formal timing protocol, use equipment designed for that purpose instead of relying on a general-purpose browser tool.",
+            ("Use this stopwatch for a single timed interval", [
+                "For a study block, workout set or cooking step, press Start when the interval begins and Stop when it ends. The stopwatch measures one running interval; it does not provide lap or split controls. Press Reset before the next attempt.",
+                "For a repeatable comparison, use the same device, browser and start/stop procedure. Record a result before resetting or reloading because completed sessions are not saved.",
             ]),
         ],
-        "faq": [
-            ("Does it keep running if I switch tabs?", "Yes. The elapsed time is calculated from the start time, so it stays accurate."),
-            ("Is it accurate enough for sport timing?", "It is suitable for everyday timing. Official timing needs certified equipment."),
-        ],
-        "sources": "Uses the browser's high resolution clock.",
+        "faq": [],
+        "sources": 'Timing references: <a class="' + LINK + '" href="https://developer.mozilla.org/en-US/docs/Web/API/Performance/now" target="_blank" rel="noopener noreferrer">MDN Performance.now()</a> describes the high-resolution monotonic clock used for elapsed-time measurement. <a class="' + LINK + '" href="https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API" target="_blank" rel="noopener noreferrer">MDN Page Visibility API</a> explains background-tab timer throttling.',
     },
 ]
 
@@ -1140,7 +1132,7 @@ EXTRA = {
         "faq": [],
     },
     "stopwatch": {
-        "quick": "Press Start to begin timing, Stop to pause, and Reset to clear. The display shows hours, minutes, seconds and hundredths.",
+        "quick": "Elapsed time is accumulated by adding the difference between successive performance.now() readings while the stopwatch is running. The resulting millisecond total is formatted as hours, minutes, seconds and hundredths. A 50 ms interval refreshes the display; it schedules screen updates but does not define the measured interval.",
         "faq": [
             ("Does the stopwatch continue after I close the tab?", "No. Closing or reloading the page stops and clears the stopwatch."),
         ],

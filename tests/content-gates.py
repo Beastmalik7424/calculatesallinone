@@ -38,8 +38,8 @@ CASES = {
         "For a date-specific result, exact calendar days require a start date and end date",
     ],
     "stopwatch": [
-        "A lap time of 83 seconds equals 1 minute and 23 seconds.",
-        "A total of 3,725 seconds equals 1 hour, 2 minutes and 5 seconds.",
+        "An elapsed interval of 83 seconds equals 1 minute and 23 seconds.",
+        "An elapsed interval of 3,725 seconds equals 1 hour, 2 minutes and 5 seconds.",
     ],
     "calorie-calculator": [
         "resting energy expenditure (REE)",

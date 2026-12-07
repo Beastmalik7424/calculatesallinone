@@ -172,7 +172,7 @@ check("Advertising may appear on some pages" not in terms_text,
       "/terms/ must not use ambiguous present/future advertising language.")
 
 for slug in TOOLS_WITH_EXAMPLE:
-    required_headings = ("Worked examples", "Method", "Accuracy and limits") if slug == "stopwatch" else ("Worked example", "Method", "Limits")
+    required_headings = ("How it is calculated", "Use this stopwatch for a single timed interval", "Accuracy and limits", "Worked examples") if slug == "stopwatch" else ("Worked example", "Method", "Limits")
     for name in required_headings:
         check(has_heading(slug, name), f"/{slug}/ has no heading exactly '{name}'")
 
@@ -345,8 +345,39 @@ check(len(stopwatch_limit_headings) == 1,
 check(len([h for h in stopwatch_headings if "worked example" in html.unescape(re.sub(r"<[^>]+>", " ", h)).lower()]) == 1,
       "/stopwatch/ must contain one worked-example section, not repeated worked-example headings")
 stopwatch_visible = page_text("stopwatch")
-check(stopwatch_visible.count("A lap time of 83 seconds") == 1 and stopwatch_visible.count("A total of 3,725 seconds") == 1,
+check(stopwatch_visible.count("An elapsed interval of 83 seconds") == 1 and stopwatch_visible.count("An elapsed interval of 3,725 seconds") == 1,
       "/stopwatch/ must not repeat the same 83-second and 3,725-second worked examples")
+check("a lap is a checkpoint" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must not imply that a lap/split control exists when the UI has no such control")
+check("does not provide lap or split controls" in stopwatch_visible.casefold(),
+      "/stopwatch/ must state that the current tool measures one interval and has no lap/split control")
+stopwatch_heading_text = [
+    html.unescape(re.sub(r"<[^>]+>", " ", heading)).strip().casefold()
+    for heading in stopwatch_headings
+]
+for obsolete_heading in ("how it works", "starting and stopping", "method"):
+    check(obsolete_heading not in stopwatch_heading_text,
+          f"/stopwatch/ must not repeat its calculation or control instructions in a separate '{obsolete_heading}' section; headings={stopwatch_heading_text}")
+check("the stopwatch reads the browser clock" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must describe the actual performance.now() implementation, not a generic browser clock")
+check("elapsed time is calculated from the start time, so it stays accurate" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must not promise accurate real-time background-tab display updates")
+check("press start to begin timing, stop to pause, and reset to clear" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must not repeat the same button instructions in the worked-method callout")
+check("performance.now()" in stopwatch_visible,
+      "/stopwatch/ must explain the monotonic elapsed-time source actually used by the code")
+check("MDN Performance.now()" in stopwatch_visible and "MDN Page Visibility API" in stopwatch_visible,
+      "/stopwatch/ must cite the browser timing API and background-tab behavior it describes")
+check("background tabs may delay display updates" in stopwatch_visible.casefold(),
+      "/stopwatch/ must distinguish elapsed-time measurement from delayed background display refresh")
+check(stopwatch_visible.count("completed sessions are not saved") == 1,
+      "/stopwatch/ must explain the no-history limitation once, not repeat it in multiple sections")
+check("the page does not store completed sessions" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must not repeat the no-history limitation in the accuracy section")
+check("does it keep running if i switch tabs?" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must not repeat the background-tab explanation in both the guide and FAQ")
+check("no independent timing calibration is claimed" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must not repeat the same accuracy disclaimer in the Sources section")
 
 for e in ERRORS:
     print("FAIL:", e)
