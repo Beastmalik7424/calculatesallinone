@@ -329,10 +329,9 @@ check(zakat_disclaimer in page_text("zakat-calculator"),
 
 # Regression: the stopwatch must not repeat its limitations section.
 stopwatch_html = (ROOT / "stopwatch" / "index.html").read_text(encoding="utf-8")
-stopwatch_main = re.search(r"<main[^>]*>(.*?)</main>", stopwatch_html, re.S | re.I)
 stopwatch_headings = re.findall(
     r"<h[2-3][^>]*>(.*?)</h[2-3]>",
-    stopwatch_main.group(1) if stopwatch_main else "",
+    stopwatch_html,
     re.S | re.I,
 )
 stopwatch_limit_headings = [
