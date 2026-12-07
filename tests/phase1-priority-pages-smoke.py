@@ -34,7 +34,7 @@ CASES = {
     },
     "years-to-days-calculator": {
         "title": "Years to Days Calculator | How Many Days in X Years?",
-        "description": "Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Choose exact Gregorian dates to count leap days.",
+        "description": "How many days are in a year? Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Exact Gregorian dates count leap days.",
         "form": 'id="years-days-form"',
         "category": "/time/",
         "related": ["/date-calculator/", "/age-calculator/", "/query-calculator/", "/unit-converter/"],
