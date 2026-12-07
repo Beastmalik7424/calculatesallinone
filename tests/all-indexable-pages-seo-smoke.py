@@ -116,8 +116,8 @@ for route in indexable:
 
     check(canonical_matches == [SITE + route],
           route + ": canonical must be the exact self-referencing production URL")
-    check(robots_matches and robots_matches[0].strip().lower() == "index, follow",
-          route + ": indexable route must use 'index, follow'")
+    check(robots_matches and robots_matches[0].strip().lower() == "index, follow, max-snippet:-1",
+          route + ": indexable route must use 'index, follow, max-snippet:-1'")
 
     if title_matches and description_matches:
         expected_title = html.unescape(title_matches[0]).strip()

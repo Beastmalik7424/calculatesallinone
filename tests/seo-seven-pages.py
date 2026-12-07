@@ -67,6 +67,9 @@ for path, raw in pages.items():
         expected = TARGETS[path]
         check(bool(robots and (("noindex" in robots.group(1).lower()) == (expected == "noindex"))),
               path + ": robots does not match the reviewed decision")
+        if expected == "index":
+            check(bool(robots and robots.group(1).strip().lower() == "index, follow, max-snippet:-1"),
+                  path + ": indexable page must allow the full search snippet")
         if expected == "noindex":
             check(not re.search(r'<link\s+rel=["\']alternate["\']\s+hreflang=', raw, re.I),
                   path + ": noindex language homepage must not publish hreflang alternates")

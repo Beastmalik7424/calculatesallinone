@@ -80,7 +80,7 @@ def check_english_page(slug, spec):
     if slug == "tasbih-counter":
         assert len(description.group(1)) <= 160 and "when available" in description.group(1), "Tasbih meta description must qualify local saving because browser storage may be unavailable"
     assert f'<link rel="canonical" href="{SITE}/{slug}/">' in source, f"Canonical changed: {slug}"
-    assert '<meta name="robots" content="index, follow">' in source, f"Unexpected robots directive: {slug}"
+    assert '<meta name="robots" content="index, follow, max-snippet:-1">' in source, f"Unexpected robots directive: {slug}"
     assert source.count("<h1") == 1 and spec["h1"] in source, f"Expected one clear H1: {slug}"
     assert spec["category"] in source, f"Missing category navigation: {slug}"
     assert spec["form"] in source, f"Existing calculator UI missing: {slug}"
@@ -125,7 +125,7 @@ def check_urdu_bmi():
     meta = re.search(r'<meta name="description" content="([^"]*)"', source)
     assert meta and meta.group(1) == description, "Urdu BMI description mismatch"
     assert f'<link rel="canonical" href="{SITE}/ur/bmi-calculator/">' in source, "Urdu BMI canonical changed"
-    assert '<meta name="robots" content="index, follow">' in source, "Urdu BMI must remain indexable"
+    assert '<meta name="robots" content="index, follow, max-snippet:-1">' in source, "Urdu BMI must remain indexable"
     assert '<html lang="ur" dir="rtl">' in source, "Urdu language direction changed"
     main = re.search(r"<main\b[^>]*>(.*?)</main>", source, re.S | re.I)
     assert main, "Urdu BMI main landmark missing"
