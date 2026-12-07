@@ -290,7 +290,7 @@ assert "29 February 2024 plus one year ends exclusively on 1 March 2025, after 3
 for phrase in (
     "Choose the year-length method",
     "days = years × selected days per year",
-    "decimal years = days ÷ selected year length",
+    "decimal years = days ÷ selected days per year",
     "Count an exact Gregorian anniversary interval",
     "Fixed conversions display up to eight decimal places.",
     "Inputs range from 0 to 1,000,000.",
