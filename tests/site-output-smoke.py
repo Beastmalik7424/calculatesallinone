@@ -287,14 +287,14 @@ for phrase in (
     "10,000",
 ):
     assert phrase in years_html, "Years-to-Days page is missing a common question example: " + phrase
-assert years_html.count('scope="row" class="border-b p-3"') == 165, "All 27 quick, 65 year, 14 month and 59 reverse-day reference rows must be present"
+assert years_html.count('scope="row" class="border-b p-3"') == 138, "All 27 quick, 38 additional year, 14 month and 59 reverse-day reference rows must be present without overlap"
 assert 'id="days-years-full-reference"' in years_html, "Reverse day-to-years reference must be collapsible rather than exposing all 58 rows by default"
 assert "Show 45 additional day-to-years examples" in years_html, "Expanded reverse reference should disclose the 45 additional examples"
 _reverse_4745_row = '<tr><th scope="row" class="border-b p-3">4,745</th><td class="border-b p-3">13.0000</td><td class="border-b p-3">12.9911</td><td class="border-b p-3">12.9914</td></tr>'
 assert _reverse_4745_row in years_html, "The GSC-observed 4,745-day reverse-conversion answer must be in the compact reference"
 assert "4,745 days is 13 years" in years_html and "12.9911 years" in years_html and "12.9914 years" in years_html, "The visible FAQ must distinguish all three reverse-conversion methods"
 
-assert "Show all 65 years-to-days reference examples" in years_html, "The expanded reference must advertise all 65 calculated year examples"
+assert "Show 38 additional years-to-days examples" in years_html, "The expanded reference must advertise all 65 calculated year examples"
 assert '<tr><th scope="row" class="border-b p-3">12</th><td class="border-b p-3">4,380</td><td class="border-b p-3">4,383</td><td class="border-b p-3">4,382.91</td></tr>' in years_html, "The 12-year row must show all three year conventions"
 # Keep the expanded reference values independently reproducible from the three conversion formulas.
 _year_4_row = '<tr><th scope="row" class="border-b p-3">4</th><td class="border-b p-3">1,460</td><td class="border-b p-3">1,461</td><td class="border-b p-3">1,460.97</td></tr>'
@@ -303,12 +303,12 @@ _year_9_row = '<tr><th scope="row" class="border-b p-3">9</th><td class="border-
 _year_15_row = '<tr><th scope="row" class="border-b p-3">15</th><td class="border-b p-3">5,475</td><td class="border-b p-3">5,478.75</td><td class="border-b p-3">5,478.6375</td></tr>'
 _year_19_row = '<tr><th scope="row" class="border-b p-3">19</th><td class="border-b p-3">6,935</td><td class="border-b p-3">6,939.75</td><td class="border-b p-3">6,939.6075</td></tr>'
 _year_24_row = '<tr><th scope="row" class="border-b p-3">24</th><td class="border-b p-3">8,760</td><td class="border-b p-3">8,766</td><td class="border-b p-3">8,765.82</td></tr>'
-assert years_html.count(_year_4_row) == 2, "The 4-year row must appear in both reference tables"
-assert years_html.count(_year_7_row) == 2, "The 7-year row must appear in both reference tables"
-assert years_html.count(_year_9_row) == 2, "The 9-year row must appear in both reference tables"
-assert years_html.count(_year_15_row) == 2, "The 15-year row must appear in both reference tables"
-assert years_html.count(_year_19_row) == 2, "The 19-year row must appear in both reference tables"
-assert years_html.count(_year_24_row) == 2, "The 24-year row must appear in both reference tables"
+assert years_html.count(_year_4_row) == 1, "The 4-year row must appear only once across the reference tables"
+assert years_html.count(_year_7_row) == 1, "The 7-year row must appear only once across the reference tables"
+assert years_html.count(_year_9_row) == 1, "The 9-year row must appear only once across the reference tables"
+assert years_html.count(_year_15_row) == 1, "The 15-year row must appear only once across the reference tables"
+assert years_html.count(_year_19_row) == 1, "The 19-year row must appear only once across the reference tables"
+assert years_html.count(_year_24_row) == 1, "The 24-year row must appear only once across the reference tables"
 assert '<tr><th scope="row" class="border-b p-3">24</th><td class="border-b p-3">288</td></tr>' in years_html, "The years-to-months table must convert 24 years to 288 months"
 assert years_html.count("<summary") >= 4, "Years-to-Days FAQs must remain visible as concise collapsible questions"
 years_faq_html = years_html.split("Common questions", 1)[1]
