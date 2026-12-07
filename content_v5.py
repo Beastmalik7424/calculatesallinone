@@ -83,7 +83,7 @@ GUIDE_EXTRA = {
             "The display shows hours, minutes, seconds and hundredths of a second, so short intervals are readable.",
         ]),
         ("Accuracy and limits", [
-            "The stopwatch uses the browser clock and reads time with high resolution. Your device, browser load and background activity can add small delays to the displayed value.",
+            "The stopwatch calculates elapsed time from the recorded start point and browser clock, rather than counting screen refreshes. Hundredths of a second are a display resolution, not a certified accuracy guarantee. Device scheduling, browser load and background-tab throttling can delay display updates, so use this tool for everyday study, workouts and cooking, not official sport results, laboratory measurements or legal evidence. Record any timing you need before resetting or reloading because this page does not keep a history of completed sessions.",
         ]),
     ],
 }
@@ -229,9 +229,6 @@ GUIDE_EXTRA["stopwatch"].extend([
     ]),
     ("Method", [
         "Elapsed time is the difference between the recorded stop point and start point. A lap is a checkpoint within the same timing session, while Reset clears the current session so a new interval can be measured.",
-    ]),
-    ("Limits", [
-        "A browser stopwatch is suitable for everyday timing, workouts and study sessions, not certified sports, laboratory or legal measurement. Device scheduling, background tabs and browser load can delay display updates, so do not rely on hundredths of a second as a certified accuracy guarantee.",
     ]),
 ])
 
