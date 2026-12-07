@@ -387,11 +387,11 @@ years_faq = re.search(r'<h2[^>]*>Common questions</h2>(.*?)<h2[^>]*>Sources</h2>
 years_faq_count = len(re.findall(r'<details\b', years_faq.group(1))) if years_faq else -1
 check("Searches such as" not in years_visible and "Search questions about years, months and exact dates" not in years_visible,
       "/years-to-days-calculator/ must answer intent naturally, not narrate keyword variants or search queries")
-check(years_visible.count("5 years = 1,826.2125 days") == 1,
+check(years_visible.count("1,826.2125 days") == 1,
       "/years-to-days-calculator/ must present the five-year Gregorian example once, not repeat it in the answer block and guide")
-check(years_visible.count("19 years = 6,939.6075 days") == 1,
+check(years_visible.count("6,939.6075 days") == 1,
       "/years-to-days-calculator/ must present the 19-year worked result once, not repeat it in guide and FAQ")
-check(years_visible.count("30 years = 10,957.275 days") == 1,
+check(years_visible.count("10,957.275 days") == 1,
       "/years-to-days-calculator/ must present the 30-year worked result once, not repeat it in guide and FAQ")
 check(years_faq_count >= 0 and years_faq_count <= 7,
       f"/years-to-days-calculator/ must keep FAQs focused and non-repetitive (found {years_faq_count})")
