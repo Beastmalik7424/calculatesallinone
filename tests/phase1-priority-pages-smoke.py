@@ -391,17 +391,13 @@ def check_years_quick_reference():
     full_match = re.search(r"<table\b[^>]*>(.*?)</table>", full_reference, re.S | re.I)
     assert full_match, "Expanded years-to-days reference table is missing"
     full_rows = table_rows(full_match.group(1))
-    assert len(full_rows) == 65, f"Expanded reference must contain 65 calculated examples, got {len(full_rows)}"
-    assert set(expected_years).issubset({year for year, _ in full_rows}), "Quick-reference rows must remain in the expanded table"
-    assert "19" in {year for year, _ in full_rows}, "The 19-year conversion row must remain in the expanded reference"
+    assert len(full_rows) == 38, f"Expanded reference must contain 38 additional calculated examples, got {len(full_rows)}"
+    assert set(expected_years).isdisjoint({year for year, _ in full_rows}), "Expanded reference must not duplicate any quick-reference year row"
+    assert len(set(expected_years) | {year for year, _ in full_rows}) == 65, "Quick and expanded tables must cover 65 distinct year values"
+    assert "19" in {year for year, _ in quick_rows} and "19" not in {year for year, _ in full_rows}, "The 19-year conversion row must appear once in the compact quick reference"
     expected_additional_year_rows = {
-        "2.5": ["912.5", "913.125", "913.10625"],
         "8": ["2,920", "2,922", "2,921.94"],
-        "17": ["6,205", "6,209.25", "6,209.1225"],
-        "18": ["6,570", "6,574.5", "6,574.365"],
         "22": ["8,030", "8,035.5", "8,035.335"],
-        "23": ["8,395", "8,400.75", "8,400.5775"],
-        "28": ["10,220", "10,227", "10,226.79"],
         "36": ["13,140", "13,149", "13,148.73"],
         "65": ["23,725", "23,741.25", "23,740.7625"],
     }
