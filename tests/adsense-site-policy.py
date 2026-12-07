@@ -345,8 +345,12 @@ check(len(stopwatch_limit_headings) == 1,
 check(len([h for h in stopwatch_headings if "worked example" in html.unescape(re.sub(r"<[^>]+>", " ", h)).lower()]) == 1,
       "/stopwatch/ must contain one worked-example section, not repeated worked-example headings")
 stopwatch_visible = page_text("stopwatch")
-check(stopwatch_visible.count("A lap time of 83 seconds") == 1 and stopwatch_visible.count("A total of 3,725 seconds") == 1,
+check(stopwatch_visible.count("An elapsed interval of 83 seconds") == 1 and stopwatch_visible.count("An elapsed interval of 3,725 seconds") == 1,
       "/stopwatch/ must not repeat the same 83-second and 3,725-second worked examples")
+check("a lap is a checkpoint" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must not imply that a lap/split control exists when the UI has no such control")
+check("does not provide lap or split controls" in stopwatch_visible.casefold(),
+      "/stopwatch/ must state that the current tool measures one interval and has no lap/split control")
 stopwatch_heading_text = [
     html.unescape(re.sub(r"<[^>]+>", " ", heading)).strip().casefold()
     for heading in stopwatch_headings
