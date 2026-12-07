@@ -255,6 +255,11 @@ GUIDE_EXTRA["years-to-days-calculator"].append(
 )
 # Commit 5: consolidated Years-to-Days guide, verified against the calculator implementation.
 GUIDE_EXTRA["years-to-days-calculator"] = [
+    ("How to use this calculator", [
+        "Select Years to days when you have a year duration, or Days to years when you have a day count. Choose the year-length convention that matches your question: fixed 365 days, Julian 365.25 days or Gregorian average 365.2425 days.",
+        "Enter a non-negative value and submit the form. Fixed methods accept decimal values. For an exact anniversary count, choose Exact calendar years, enter a valid Gregorian start date and a whole number of years. Exact mode is available only for Years to days.",
+        "Read fixed-method results as duration estimates. Use exact calendar mode when the actual start date matters, especially for intervals that include 29 February. Use the Date Difference Calculator when both the start and end dates are already known."
+    ]),
     ("Choose a conversion method", [
         "Convert years to days by multiplying by the selected year length, or days to years by dividing by it. Forward results also show weeks, hours, minutes and seconds; reverse results include decimal years and an estimated years, months and days breakdown.",
         "The 365-day option is a simple convention. A Julian year is exactly 365.25 days. The Gregorian average is 365.2425 days across its 400-year cycle, which contains 97 leap days. These fixed lengths estimate durations; exact calendar mode uses an actual Gregorian start date.",
