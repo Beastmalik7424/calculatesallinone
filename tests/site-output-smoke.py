@@ -269,7 +269,7 @@ assert "How many days in 5 years? Quick answer and examples" in years_html, "Yea
 assert "<strong>5 years = 1,825 days</strong>" in years_html and "<strong>1,826.25 days</strong>" in years_html and "<strong>1,826.2125 days</strong>" in years_html, "The visible five-year answer must show all three documented year conventions"
 assert "3,652.425 days" in years_html and "days to years calculator" in years_html, "The visible answer must cover the ten-year GSC query and reverse calculator intent"
 assert years_html.index('id="yd-result"') < years_html.index("How many days in 5 years? Quick answer and examples") < years_html.index("Quick reference: years to days"), "The answer block must remain after the calculator and before the reference content"
-assert "8,760 days" in years_html and "8,766 days" in years_html and "8,765.82 days" in years_html, "24-year reference must show all three documented day conventions"
+assert ">8,760</td>" in years_html and ">8,766</td>" in years_html and ">8,765.82</td>" in years_html, "24-year reference table must show all three documented day conventions"
 assert "24 years = exactly 288 months" in years_html, "24-year month conversion must be explicit in English"
 assert "Years to months: quick reference" in years_html, "Years-to-days page must include the months conversion reference table"
 assert "<title>Years to Days Calculator | Days in a Year Conversion</title>" in years_html, "Years-to-Days title should clearly describe both conversion directions and year-length methods"
