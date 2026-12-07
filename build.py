@@ -1262,7 +1262,7 @@ TOOLS.extend([
     {
         "slug": "years-to-days-calculator", "category": "time",
         "name": "Years to Days Calculator", "app": "UtilitiesApplication",
-        "description": "How many days are in a year? Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Exact Gregorian dates count leap days.",
+        "description": "How many days are in 5 years? Convert years to days or days to years with 365, 365.25 or 365.2425. Exact dates count leap days.",
         "h1": "Years to Days Calculator",
         "lead": "Years to days calculator for both directions, using fixed, Gregorian-average or exact-date methods.",
         "ui": (
@@ -2153,7 +2153,7 @@ def tool_page(t):
         sources = t["sources"]
     elif t["slug"] == "years-to-days-calculator":
         title = "Years to Days Calculator | How Many Days in X Years?"
-        desc = "How many days are in a year? Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Exact Gregorian dates count leap days."
+        desc = "How many days are in 5 years? Convert years to days or days to years with 365, 365.25 or 365.2425. Exact dates count leap days."
         ui = t["ui"]
         guide = t["guide"]
         faqs = t["faq"] + EXTRA[t["slug"]]["faq"]
