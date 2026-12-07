@@ -159,18 +159,22 @@ def check_targeted_content():
             "Maintained by Muhammad Fayyaz Adeel",
             "How to use this calculator",
             "Choose a conversion method",
+            "Gregorian leap-year rule",
             "Formulas and precision",
-            "Worked conversion examples",
-            "Count an exact Gregorian anniversary interval",
+            "Fixed-year conversion: 80 years",
+            "Exact calendar years from a start date",
+            "Age, contract and project examples",
             "Days to years: estimated breakdown",
-            "Months, limits and related tools",
+            "Input limits and related tools",
+            "19 years = 6,939.6075 days",
             "13 × 365.2425 = 4,748.1525 days",
-            "1,009 days ÷ 365.2425 = 2.76254817",
-            "1 January 2024 to 1 January 2028 spans 1,461 days",
+            "1,009 days is 2.76438356 years using a 365-day year",
+            "1 January 2024 to 1 January 2028 is 1,461 days",
             "29 February 2024 plus one year ends exclusively on 1 March 2025, after 366 days",
             "Inputs range from 0 to 1,000,000",
             "U.S. Naval Observatory leap-year guidance",
             "97 leap days in each 400-year cycle",
+            "do not subtract weekends, public holidays",
         ],
         "unit-converter": [
             "Maintained by Muhammad Fayyaz Adeel",
@@ -445,8 +449,8 @@ def check_years_ten_year_faq():
         "3,652.5 days",
         "3,653 days",
         "3,652 days",
-        "1 Jan 2020 to 1 Jan 2030",
-        "1 Jan 2021 to 1 Jan 2031",
+        "1 January 2020 to 1 January 2030",
+        "1 January 2021 to 1 January 2031",
     ):
         assert phrase in answer, "10-year FAQ must distinguish average methods from exact calendar intervals: " + phrase
     main_match = re.search(r"<main\b[^>]*>(.*?)</main>", source, re.S | re.I)
@@ -455,7 +459,7 @@ def check_years_ten_year_faq():
         html.unescape(re.sub(r"<[^>]+>", " ", value)).strip()
         for value in re.findall(r"<summary\b[^>]*>(.*?)</summary>", main_match.group(1), re.S | re.I)
     ]
-    assert "How many days in 10 years?" in summaries, "10-year answer must be visible as a user-facing FAQ, not only mentioned in guide prose"
+    assert "How many days are in 10 years?" in summaries, "10-year answer must be visible as a user-facing FAQ, not only mentioned in guide prose"
     content = visible_text("years-to-days-calculator").lower()
     for phrase in (
         "fixed 365-day convention",
