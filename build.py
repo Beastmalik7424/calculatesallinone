@@ -1294,7 +1294,10 @@ TOOLS.extend([
             ("How many years are in 4,745 days?", "4,745 days is 13 years using a fixed 365-day year, about 12.9911 years using 365.25, or about 12.9914 years using 365.2425. These are decimal-duration estimates, not an exact calendar age."),
             ("How many months are in 24 years?", "24 years contain exactly 288 calendar months because 24 × 12 = 288. This count does not depend on the number of days in each month."),
             ("Can I convert years and months to exact days?", "Not without actual calendar dates. Months have 28, 29, 30 or 31 days. Enter the real start and end dates in the Date Difference Calculator for an exact count."),
-            ("Why can two ten-year calculations have different day totals?", "A fixed 365-day year, a 365.25-day Julian year and a 365.2425-day Gregorian average use different conventions. An exact anniversary interval also depends on the start date and included leap days.")
+            ("How many days are in 11 years?", "11 × 365.2425 = 4,017.6675 days using the Gregorian average. The 365-day convention gives 4,015 days and the 365.25-day Julian year gives 4,017.75 days."),
+            ("How many days are in 14 years?", "14 × 365.2425 = 5,113.395 days using the Gregorian average. The 365-day convention gives 5,110 days and the 365.25-day Julian year gives 5,113.5 days."),
+            ("How many days are in 16 years?", "16 × 365.2425 = 5,843.88 days using the Gregorian average. The 365-day convention gives 5,840 days and the 365.25-day Julian year gives 5,844 days."),
+            ("How many days are in 18 years?", "18 × 365.2425 = 6,574.365 days using the Gregorian average. The 365-day convention gives 6,570 days and the 365.25-day Julian year gives 6,574.5 days.")
         ],
         "sources": 'Julian year: exactly 365.25 days (<a class="' + LINK + '" href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener noreferrer">NASA/JPL astrodynamic parameters</a>). Gregorian mean year: 365.2425 days over the 400-year cycle (<a class="' + LINK + '" href="https://aa.usno.navy.mil/faq/leap_years" target="_blank" rel="noopener noreferrer">U.S. Naval Observatory leap-year guidance</a>).'
     },
