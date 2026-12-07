@@ -1287,8 +1287,14 @@ TOOLS.extend([
             ("Does exact calendar mode include leap days?", "Yes. It counts actual Gregorian dates from the start date up to, but not including, the ending anniversary."),
             ("Can I convert days to years?", "Yes. Select Days to years and divide by the selected year length. The result is a decimal-year duration estimate with an approximate years, months and days breakdown."),
             ("Can exact calendar mode use decimal years?", "No. Exact calendar mode requires a whole number of years and a valid Gregorian start date. The three fixed-duration methods accept decimal values."),
-            ("Why can two ten-year calculations have different day totals?", "A fixed 365-day year, Julian average and Gregorian average use different assumptions. An actual ten-year anniversary interval also depends on its start date and the leap days included."),
-            ("Can I convert years and months directly to exact days?", "Not without dates. Calendar months vary from 28 to 31 days. Enter the actual start and end dates in the Date Difference Calculator for an exact interval."),
+            ("How many days are in 13 years?", "Using the 365.2425-day Gregorian average, 13 years is 4,748.1525 days. The 365-day convention gives 4,745 days and the 365.25-day Julian year gives 4,748.25 days. An exact 13-year calendar interval depends on its start date."),
+            ("How many days in 19 years?", "Using the Gregorian average, 19 years is 6,939.6075 days. The 365-day convention gives 6,935 days and the Julian average gives 6,939.75 days."),
+            ("How many days in 30 years?", "Using the Gregorian average, 30 years is 10,957.275 days. The 365-day convention gives 10,950 days and the Julian average gives 10,957.5 days."),
+            ("How many days are in 10 years?", "The 365-day convention gives 3,650 days, the Julian average gives 3,652.5 days and the Gregorian average gives 3,652.425 days. Exact intervals differ by start date: 1 January 2020 to 1 January 2030 spans 3,653 days, while 1 January 2021 to 1 January 2031 spans 3,652 days."),
+            ("How many years are in 4,745 days?", "4,745 days is 13 years using a fixed 365-day year, about 12.9911 years using 365.25, or about 12.9914 years using 365.2425. These are decimal-duration estimates, not an exact calendar age."),
+            ("How many months are in 24 years?", "24 years contain exactly 288 calendar months because 24 × 12 = 288. This count does not depend on the number of days in each month."),
+            ("Can I convert years and months to exact days?", "Not without actual calendar dates. Months have 28, 29, 30 or 31 days. Enter the real start and end dates in the Date Difference Calculator for an exact count."),
+            ("Why can two ten-year calculations have different day totals?", "A fixed 365-day year, a 365.25-day Julian year and a 365.2425-day Gregorian average use different conventions. An exact anniversary interval also depends on the start date and included leap days.")
         ],
         "sources": 'Julian year: exactly 365.25 days (<a class="' + LINK + '" href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener noreferrer">NASA/JPL astrodynamic parameters</a>). Gregorian mean year: 365.2425 days over the 400-year cycle (<a class="' + LINK + '" href="https://aa.usno.navy.mil/faq/leap_years" target="_blank" rel="noopener noreferrer">U.S. Naval Observatory leap-year guidance</a>).'
     },
@@ -2144,7 +2150,7 @@ def tool_page(t):
         sources = t["sources"]
     elif t["slug"] == "years-to-days-calculator":
         title = "Years to Days Calculator | How Many Days in X Years?"
-        desc = "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25 or 365.2425-day averages, or count exact days."
+        desc = "Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Choose an exact Gregorian date interval when you need actual calendar days."
         ui = t["ui"]
         guide = t["guide"]
         faqs = t["faq"] + EXTRA[t["slug"]]["faq"]
