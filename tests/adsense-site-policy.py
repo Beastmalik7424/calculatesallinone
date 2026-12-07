@@ -172,7 +172,8 @@ check("Advertising may appear on some pages" not in terms_text,
       "/terms/ must not use ambiguous present/future advertising language.")
 
 for slug in TOOLS_WITH_EXAMPLE:
-    for name in ("Worked example", "Method", "Limits"):
+    required_headings = ("Worked examples", "Method", "Accuracy and limits") if slug == "stopwatch" else ("Worked example", "Method", "Limits")
+    for name in required_headings:
         check(has_heading(slug, name), f"/{slug}/ has no heading exactly '{name}'")
 
 check(has_heading("tasbih-counter", "Worked example: target and remaining count"),
@@ -325,6 +326,27 @@ check(calorie_disclaimer in page_text("calorie-calculator"),
       "/calorie-calculator/ must show the exact health informational disclaimer.")
 check(zakat_disclaimer in page_text("zakat-calculator"),
       "/zakat-calculator/ must show the exact religious-guidance disclaimer.")
+
+
+# Regression: the stopwatch must not repeat its limitations section.
+stopwatch_html = (ROOT / "stopwatch" / "index.html").read_text(encoding="utf-8")
+stopwatch_headings = re.findall(
+    r"<h[2-3][^>]*>(.*?)</h[2-3]>",
+    stopwatch_html,
+    re.S | re.I,
+)
+stopwatch_limit_headings = [
+    html.unescape(re.sub(r"<[^>]+>", " ", heading)).strip()
+    for heading in stopwatch_headings
+    if "limits" in html.unescape(re.sub(r"<[^>]+>", " ", heading)).lower()
+]
+check(len(stopwatch_limit_headings) == 1,
+      f"/stopwatch/ must contain exactly one heading about limits (found {len(stopwatch_limit_headings)})")
+check(len([h for h in stopwatch_headings if "worked example" in html.unescape(re.sub(r"<[^>]+>", " ", h)).lower()]) == 1,
+      "/stopwatch/ must contain one worked-example section, not repeated worked-example headings")
+stopwatch_visible = page_text("stopwatch")
+check(stopwatch_visible.count("A lap time of 83 seconds") == 1 and stopwatch_visible.count("A total of 3,725 seconds") == 1,
+      "/stopwatch/ must not repeat the same 83-second and 3,725-second worked examples")
 
 for e in ERRORS:
     print("FAIL:", e)

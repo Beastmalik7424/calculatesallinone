@@ -83,7 +83,7 @@ GUIDE_EXTRA = {
             "The display shows hours, minutes, seconds and hundredths of a second, so short intervals are readable.",
         ]),
         ("Accuracy and limits", [
-            "The stopwatch uses the browser clock and reads time with high resolution. Your device, browser load and background activity can add small delays to the displayed value.",
+            "The stopwatch calculates elapsed time from the recorded start point and browser clock, rather than counting screen refreshes. Hundredths of a second are a display resolution, not a certified accuracy guarantee. Device scheduling, browser load and background-tab throttling can delay display updates, so use this tool for everyday study, workouts and cooking, not official sport results, laboratory measurements or legal evidence. Record any timing you need before resetting or reloading because this page does not keep a history of completed sessions.",
         ]),
     ],
 }
@@ -224,14 +224,8 @@ TRUST_EXTRA = {
 # Required page sections for the site-side AdSense content checks.
 # Keep these explanations tied to each tool's actual behaviour and stated assumptions.
 GUIDE_EXTRA["stopwatch"].extend([
-    ("Worked example", [
-        "If a timing starts at 0 seconds and stops at 83 seconds, the elapsed interval is 83 seconds, or 1 minute and 23 seconds. For a longer interval of 3,725 seconds, divide by 3,600 to get 1 hour with 125 seconds remaining, then divide 125 by 60 to get 2 minutes with 5 seconds remaining.",
-    ]),
     ("Method", [
         "Elapsed time is the difference between the recorded stop point and start point. A lap is a checkpoint within the same timing session, while Reset clears the current session so a new interval can be measured.",
-    ]),
-    ("Limits", [
-        "A browser stopwatch is suitable for everyday timing, workouts and study sessions, not certified sports, laboratory or legal measurement. Device scheduling, background tabs and browser load can delay display updates, so do not rely on hundredths of a second as a certified accuracy guarantee.",
     ]),
 ])
 

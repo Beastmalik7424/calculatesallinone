@@ -779,9 +779,6 @@ TOOLS = [
                 "The stopwatch reads the browser clock and shows elapsed time in hours, minutes, seconds and hundredths of a second.",
                 "Elapsed time is calculated from the start time, so it stays accurate when you return to a tab that was in the background.",
             ]),
-            ("Limits", [
-                "This is suitable for everyday timing. Official sport or laboratory timing needs certified equipment.",
-            ]),
             ("Use the stopwatch for repeatable everyday tasks", [
                 "A browser stopwatch is useful for timing a study interval, workout set, cooking step or short work session. Press Start at the beginning, Stop when the interval ends, and Reset before a new attempt. If you compare repeated sessions, use the same start and stop method so the results are more meaningful.",
                 "The display shows hundredths of a second, but that display precision is not the same as certified measurement accuracy. Browser scheduling, operating-system load and background-tab throttling can affect how often the screen refreshes. The elapsed-time calculation is based on the browser clock, yet this tool is not intended for official sporting results, laboratory experiments or legal evidence.",
