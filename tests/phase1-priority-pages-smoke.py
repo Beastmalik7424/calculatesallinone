@@ -262,7 +262,7 @@ def check_targeted_content():
     assert years_html.index('id="yd-direction"') < years_html.index('id="yd-value"') < years_html.index('id="yd-submit"') < years_html.index('id="yd-result"'), "Years-to-Days calculator control order must remain unchanged"
     assert "https://aa.usno.navy.mil/faq/leap_years" in years_html
     assert "https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-frequency-z-x-z" not in years_html, "The removed NIST URL must not be reintroduced after its live 404"
-    assert "97 leap days in each 400-year cycle" in years_html and "365.2425 days" in years_html, "The official USNO source must support the 400-year mean Gregorian calculation"
+    assert "Each 400-year Gregorian cycle contains 97 leap days" in years_html and "365.2425 days" in years_html, "The official USNO source must support the 400-year mean Gregorian calculation"
     unit_html = read_page("unit-converter")
     official = "https://www.nist.gov/publications/nist-handbook-44-specifications-tolerances-and-other-technical-requirements-weighing-18"
     assert official in unit_html
