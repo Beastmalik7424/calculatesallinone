@@ -353,7 +353,7 @@ stopwatch_heading_text = [
 ]
 for obsolete_heading in ("how it works", "starting and stopping", "method"):
     check(obsolete_heading not in stopwatch_heading_text,
-          f"/stopwatch/ must not repeat its calculation or control instructions in a separate '{obsolete_heading}' section")
+          f"/stopwatch/ must not repeat its calculation or control instructions in a separate '{obsolete_heading}' section; headings={stopwatch_heading_text}")
 check("the stopwatch reads the browser clock" not in stopwatch_visible.casefold(),
       "/stopwatch/ must describe the actual performance.now() implementation, not a generic browser clock")
 check("elapsed time is calculated from the start time, so it stays accurate" not in stopwatch_visible.casefold(),
