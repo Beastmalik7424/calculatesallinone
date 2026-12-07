@@ -265,150 +265,40 @@ years_html = output_for_url(SITE + "/years-to-days-calculator/").read_text(encod
 assert re.search(r'<input[^>]*id="yd-value"[^>]*type="text"[^>]*inputmode="text"', years_html), "Years-to-Days generated markup must accept text questions without a focus-time type swap"
 assert "GSC-informed" not in years_html and "Search Console queries" not in years_html, "Years-to-Days visible content must not claim an unverified Search Console source"
 assert "Last updated: 2026-11-30" in years_html, "Years-to-days visible update date must match the 30 November 2026 content refresh"
-assert "How many days in 5 years? Quick answer and examples" in years_html, "Years-to-days page must answer a real GSC question immediately after the calculator"
+assert "How many days in 5 years? Quick answer and examples" in years_html, "Years-to-days page must answer the five-year conversion directly after the calculator"
 assert "<strong>5 years = 1,825 days</strong>" in years_html and "<strong>1,826.25 days</strong>" in years_html and "<strong>1,826.2125 days</strong>" in years_html, "The visible five-year answer must show all three documented year conventions"
-assert "3,652.425 days" in years_html and "days to years calculator" in years_html, "The visible answer must cover the ten-year GSC query and reverse calculator intent"
-assert years_html.index('id="yd-result"') < years_html.index("How many days in 5 years? Quick answer and examples") < years_html.index("Quick reference: years to days"), "The answer block must remain after the calculator and before the reference content"
-assert ">8,760</td>" in years_html and ">8,766</td>" in years_html and ">8,765.82</td>" in years_html, "24-year reference table must show all three documented day conventions"
-assert "24 years = exactly 288 months" in years_html, "24-year month conversion must be explicit in English"
-assert "Years to months: quick reference" in years_html, "Years-to-days page must include the months conversion reference table"
-assert "<title>Years to Days Calculator | Days in a Year Conversion</title>" in years_html, "Years-to-Days title should clearly describe both conversion directions and year-length methods"
+assert "3,652.425 days" in years_html and "days to years calculator" in years_html, "The visible answer must cover ten-year and reverse-conversion intent"
+assert years_html.index('id="yd-result"') < years_html.index("How many days in 5 years? Quick answer and examples") < years_html.index("Quick reference: years to days"), "The answer block must remain after the calculator and before the concise reference content"
+assert "24 years = exactly 288 months" in years_html, "The page must explain the exact year-to-month relationship"
+assert "Years to months: quick reference" in years_html, "Years-to-days page must include the compact months conversion reference"
+assert "<title>Years to Days Calculator | Days in a Year Conversion</title>" in years_html, "Years-to-Days title must clearly describe the conversion tool"
 _years_snippet = "Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Choose an exact Gregorian date interval when you need actual calendar days."
-assert f'<meta name="description" content="{_years_snippet}">' in years_html, "Years-to-Days search snippet must surface useful 5-, 10-, 13-, 19- and 30-year examples"
+assert f'<meta name="description" content="{_years_snippet}">' in years_html, "Years-to-Days search snippet must explain methods and exact-date scope"
 assert f'<meta property="og:description" content="{_years_snippet}">' in years_html, "Years-to-Days Open Graph description must match the search snippet"
 assert f'<meta name="twitter:description" content="{_years_snippet}">' in years_html, "Years-to-Days Twitter description must match the search snippet"
-assert "Days to years" in years_html and "1,009 days" in years_html and "2 years, 9 months and 4.58 days" in years_html, "Years-to-Days page should explain the reverse conversion example and month estimate"
-assert "Quick reference: years to days" in years_html, "Years-to-Days page should include a scannable reference table"
-for phrase in (
-    "How many days are in 13 years?",
-    "How many days in 19 years?",
-    "How many days is 30 years?",
-    "How many years are in 2,555 days?",
-    "14 thousand days to years",
-    "21k days in years",
-    "1.3k days in years",
-    "10,000",
-):
-    assert phrase in years_html, "Years-to-Days page is missing a common question example: " + phrase
-assert years_html.count('scope="row" class="border-b p-3"') == 165, "All 27 quick, 65 year, 14 month and 59 reverse-day reference rows must be present"
-assert 'id="days-years-full-reference"' in years_html, "Reverse day-to-years reference must be collapsible rather than exposing all 58 rows by default"
-assert "Show 45 additional day-to-years examples" in years_html, "Expanded reverse reference should disclose the 45 additional examples"
-_reverse_4745_row = '<tr><th scope="row" class="border-b p-3">4,745</th><td class="border-b p-3">13.0000</td><td class="border-b p-3">12.9911</td><td class="border-b p-3">12.9914</td></tr>'
-assert _reverse_4745_row in years_html, "The GSC-observed 4,745-day reverse-conversion answer must be in the compact reference"
-assert "4,745 days = 13.0000 years" in years_html and "12.9911 years" in years_html and "12.9914 years" in years_html, "The visible answer must distinguish all three reverse-conversion methods"
-
-assert "Show all 65 years-to-days reference examples" in years_html, "The expanded reference must advertise all 65 calculated year examples"
-assert '<tr><th scope="row" class="border-b p-3">12</th><td class="border-b p-3">4,380</td><td class="border-b p-3">4,383</td><td class="border-b p-3">4,382.91</td></tr>' in years_html, "The 12-year row must show all three year conventions"
-# Keep the expanded reference values independently reproducible from the three conversion formulas.
-_year_4_row = '<tr><th scope="row" class="border-b p-3">4</th><td class="border-b p-3">1,460</td><td class="border-b p-3">1,461</td><td class="border-b p-3">1,460.97</td></tr>'
-_year_7_row = '<tr><th scope="row" class="border-b p-3">7</th><td class="border-b p-3">2,555</td><td class="border-b p-3">2,556.75</td><td class="border-b p-3">2,556.6975</td></tr>'
-_year_9_row = '<tr><th scope="row" class="border-b p-3">9</th><td class="border-b p-3">3,285</td><td class="border-b p-3">3,287.25</td><td class="border-b p-3">3,287.1825</td></tr>'
-_year_15_row = '<tr><th scope="row" class="border-b p-3">15</th><td class="border-b p-3">5,475</td><td class="border-b p-3">5,478.75</td><td class="border-b p-3">5,478.6375</td></tr>'
-_year_19_row = '<tr><th scope="row" class="border-b p-3">19</th><td class="border-b p-3">6,935</td><td class="border-b p-3">6,939.75</td><td class="border-b p-3">6,939.6075</td></tr>'
-_year_24_row = '<tr><th scope="row" class="border-b p-3">24</th><td class="border-b p-3">8,760</td><td class="border-b p-3">8,766</td><td class="border-b p-3">8,765.82</td></tr>'
-assert years_html.count(_year_4_row) == 2, "The 4-year row must appear in both reference tables"
-assert years_html.count(_year_7_row) == 2, "The 7-year row must appear in both reference tables"
-assert years_html.count(_year_9_row) == 2, "The 9-year row must appear in both reference tables"
-assert years_html.count(_year_15_row) == 2, "The 15-year row must appear in both reference tables"
-assert years_html.count(_year_19_row) == 2, "The 19-year row must appear in both reference tables"
-assert years_html.count(_year_24_row) == 2, "The 24-year row must appear in both reference tables"
-assert '<tr><th scope="row" class="border-b p-3">24</th><td class="border-b p-3">288</td></tr>' in years_html, "The years-to-months table must convert 24 years to 288 months"
-assert years_html.count("<summary") >= 4, "Years-to-Days FAQs must remain visible as concise collapsible questions"
-years_faq_html = years_html.split("Common questions", 1)[1]
-assert "How many days in 10 years?" in years_faq_html and "3,652.425 days" in years_faq_html and "1 Jan 2020 to 1 Jan 2030 is 3,653 days" in years_faq_html, "The 10-year question must be answered in the visible FAQ, not only guide prose"
+assert "Days to years" in years_html and "1,009 days" in years_html and "2 years, 9 average months and 4.58 days" in years_html, "Years-to-Days page must explain the reverse conversion example"
+assert "4,745 days" in years_html and "12.9911" in years_html and "12.9914" in years_html, "The page must preserve the verified reverse conversion example"
+assert "Quick reference: years to days" in years_html, "Years-to-Days page should include a concise scannable reference table"
+assert years_html.count('scope="row" class="border-b p-3"') == 14, "The page should show nine year examples and five month examples, not oversized lookup tables"
+assert "Show all 65 years-to-days reference examples" not in years_html and "Show 45 additional day-to-years examples" not in years_html, "Oversized expanded reference tables must stay removed"
+assert 'id="days-years-full-reference"' not in years_html, "The duplicate reverse-day reference table must stay removed"
+assert years_html.count("<summary") == 6, "The Years-to-Days page should retain six focused FAQs"
+for phrase in ("Searches such as", "14 thousand days to years", "21k days in years", "1.3k days in years"):
+    assert phrase not in years_html, "Search-query narration/keyword variants must not return: " + phrase
 assert "For exact calendar dates, this calculator counts whole calendar days between anniversaries." in years_html, "Exact calendar explanation must use the approved wording"
-assert "For this calculator’s date-only anniversary method" not in years_html, "Obsolete date-only anniversary wording must be removed"
-assert years_html.index('id="years-days-form"') < years_html.index("Quick reference: years to days") < years_html.index("Show all 65 years-to-days reference examples"), "Calculator and short reference must precede the expanded table"
+assert "29 February 2024 plus one year ends exclusively on 1 March 2025, after 366 days." in years_html, "Leap-day anniversary behavior must be explicit"
 for phrase in (
-    "Choose a conversion method",
-    "Days = Years × Selected days per year.",
-    "Exact calendar years from a start date",
-    "29 February 2024 plus one year ends exclusively on 1 March 2025, after 366 days.",
-    "Results display up to eight decimal places.",
+    "Choose the year-length method",
+    "days = years × selected days per year",
+    "decimal years = days ÷ selected year length",
+    "Count an exact Gregorian anniversary interval",
+    "Fixed conversions display up to eight decimal places.",
     "Inputs range from 0 to 1,000,000.",
 ):
     assert phrase in years_html, f"Years-to-Days guide must preserve verified method, precision and input-limit detail: {phrase}"
-_reverse_day_examples = (
-    "1,068 2.9260 2.9240 2.9241",
-    "1,188 3.2548 3.2526 3.2526",
-    "1,297 3.5534 3.5510 3.5511",
-    "2,600 7.1233 7.1184 7.1186",
-    "2,504 6.8603 6.8556 6.8557",
-)
-_years_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", years_html))
-_years_text = re.sub(r"\s+", " ", _years_text).strip()
-_missing_reverse_days = [value for value in _reverse_day_examples if value not in _years_text]
-_table_pos = _years_text.find("Worked reference: days to years")
-assert not _missing_reverse_days, f"Missing reverse day-count examples {_missing_reverse_days}; actual table text: {_years_text[_table_pos:_table_pos + 800]}"
-assert "How many years and months are in 1,188 days?" in years_html and "3 years, 3 average months and 0.96 days" in years_html, "The 1,188-day reverse estimate must remain as a worked example"
-assert "29,200" in years_html and "29,220" in years_html and "29,219.4" in years_html, "The 80-year row must show all verified conversion methods"
-assert "36,500" in years_html and "36,525" in years_html and "36,524.25" in years_html, "The 100-year row must show all verified conversion methods"
-assert all(value in years_html for value in ("1,460", "1,461", "1,460.97", "4,015", "4,017.75", "4,017.6675", "4,745", "4,748.25", "4,748.1525")), "Quick reference table should include the 11- and 13-year conversions for all methods"
-assert years_html.count("<summary") == 20, "The page must have eighteen concise FAQs plus two collapsible reference tables"
-for question in ("Which year-length methods can I use?", "Does exact calendar mode include leap days?", "Can I convert days to years?", "Can exact calendar mode use decimal years?", "How many days are in 13 years?"):
-    assert question in years_html, f"Missing behavior-accurate FAQ: {question}"
-# GSC 24–26 Nov 2026 exposed direct queries for 1, 2.5, 6 and 17 years.
-# Keep those exact answers visible in the compact reference, not only the collapsed table.
-_quick_start = years_html.index("Quick reference: years to days")
-_quick_end = years_html.index('<details id="years-days-full-reference"', _quick_start)
-_quick_html = years_html[_quick_start:_quick_end]
-_gsc_quick_rows = {
-    "1": ("365", "365.25", "365.2425"),
-    "2.5": ("912.5", "913.125", "913.10625"),
-    "6": ("2,190", "2,191.5", "2,191.455"),
-    "17": ("6,205", "6,209.25", "6,209.1225"),
-}
-for _years, (_simple, _julian, _average) in _gsc_quick_rows.items():
-    _row = (
-        '<tr><th scope="row" class="border-b p-3">' + _years + '</th>'
-        '<td class="border-b p-3">' + _simple + '</td>'
-        '<td class="border-b p-3">' + _julian + '</td>'
-        '<td class="border-b p-3">' + _average + '</td></tr>'
-    )
-    assert _row in _quick_html, f"Missing compact GSC-aligned quick-reference row for {_years} years"
-    assert Decimal(_years) * Decimal("365") == Decimal(_simple.replace(",", "")), _years
-    assert Decimal(_years) * Decimal("365.25") == Decimal(_julian.replace(",", "")), _years
-    assert Decimal(_years) * Decimal("365.2425") == Decimal(_average.replace(",", "")), _years
-# Lock the calculator-first DOM order and core controls while SEO copy/table data evolves.
-assert years_html.index('id="years-days-form"') < years_html.index('id="yd-value"') < years_html.index('id="yd-submit"') < years_html.index('id="yd-result"') < _quick_start
-assert 'id="yd-direction"' in years_html and 'id="yd-method"' in years_html and 'id="yd-start-date"' in years_html
-
-# Keep the reference table useful for common year counts, and verify each value with Decimal.
-_year_reference_expected = {
-    "1.5": ("547.5", "547.875", "547.86375"),
-    "4": ("1,460", "1,461", "1,460.97"),
-    "9": ("3,285", "3,287.25", "3,287.1825"),
-    "15": ("5,475", "5,478.75", "5,478.6375"),
-    "25": ("9,125", "9,131.25", "9,131.0625"),
-    "14": ("5,110", "5,113.5", "5,113.395"),
-    "16": ("5,840", "5,844", "5,843.88"),
-    "21": ("7,665", "7,670.25", "7,670.0925"),
-    "32": ("11,680", "11,688", "11,687.76"),
-    "40": ("14,600", "14,610", "14,609.7"),
-    "60": ("21,900", "21,915", "21,914.55"),
-    "74": ("27,010", "27,028.5", "27,027.945"),
-    "65": ("23,725", "23,741.25", "23,740.7625"),
-    "8": ("2,920", "2,922", "2,921.94"),
-    "17": ("6,205", "6,209.25", "6,209.1225"),
-    "18": ("6,570", "6,574.5", "6,574.365"),
-    "22": ("8,030", "8,035.5", "8,035.335"),
-    "23": ("8,395", "8,400.75", "8,400.5775"),
-    "28": ("10,220", "10,227", "10,226.79"),
-    "36": ("13,140", "13,149", "13,148.73"),
-}
-for _years, (_simple, _julian, _average) in _year_reference_expected.items():
-    _row = (
-        '<tr><th scope="row" class="border-b p-3">' + _years + '</th>'
-        '<td class="border-b p-3">' + _simple + '</td>'
-        '<td class="border-b p-3">' + _julian + '</td>'
-        '<td class="border-b p-3">' + _average + '</td></tr>'
-    )
-    assert _row in years_html, f"Missing verified quick-reference row for {_years} years"
-    assert Decimal(_years) * Decimal("365") == Decimal(_simple.replace(",", "")), _years
-    assert Decimal(_years) * Decimal("365.25") == Decimal(_julian.replace(",", "")), _years
-    assert Decimal(_years) * Decimal("365.2425") == Decimal(_average.replace(",", "")), _years
-assert '<option value="365.25">Julian average (365.25)</option>' in years_html, "The calculator UI must expose the Julian average as a selectable method"
-assert "NASA/JPL astrodynamic parameters" in years_html and "U.S. Naval Observatory leap-year guidance" in years_html, "The year definitions must cite authoritative primary sources"
+assert 'id="years-days-form"' in years_html and 'id="yd-direction"' in years_html and 'id="yd-method"' in years_html and 'id="yd-start-date"' in years_html, "The calculator's original controls and exact-date input must remain present"
+assert years_html.index('id="years-days-form"') < years_html.index('id="yd-value"') < years_html.index('id="yd-submit"') < years_html.index('id="yd-result"') < years_html.index("Quick reference: years to days"), "Calculator-first DOM order must remain unchanged"
+assert "NASA/JPL astrodynamic parameters" in years_html and "U.S. Naval Observatory leap-year guidance" in years_html, "Year definitions must cite authoritative primary sources"
 # The standalone EMI page must use the shared SVG favicon instead of triggering a missing /favicon.ico request.
 emi_html = output_for_url(SITE + "/emi-calculator/").read_text(encoding="utf-8")
 emi_head = re.search(r"<head\b[^>]*>(.*?)</head>", emi_html, re.S | re.I)
