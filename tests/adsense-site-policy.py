@@ -384,7 +384,7 @@ check("no independent timing calibration is claimed" not in stopwatch_visible.ca
 years_html = (ROOT / "years-to-days-calculator" / "index.html").read_text(encoding="utf-8")
 years_visible = page_text("years-to-days-calculator")
 years_faq = re.search(r'<h2[^>]*>Common questions</h2>(.*?)<h2[^>]*>Sources</h2>', years_html, re.S)
-years_faq_count = len(re.findall(r'<details\\b', years_faq.group(1))) if years_faq else -1
+years_faq_count = len(re.findall(r'<details\b', years_faq.group(1))) if years_faq else -1
 check("Searches such as" not in years_visible and "Search questions about years, months and exact dates" not in years_visible,
       "/years-to-days-calculator/ must answer intent naturally, not narrate keyword variants or search queries")
 check(years_visible.count("5 years = 1,826.2125 days") == 1,
@@ -398,7 +398,7 @@ check(years_faq_count >= 0 and years_faq_count <= 7,
 check("Show all 65 years-to-days reference examples" not in years_visible and
       "Show 45 additional day-to-years examples" not in years_visible,
       "/years-to-days-calculator/ must not publish exhaustive repetitive lookup tables")
-check(len(re.findall(r'<tr\\b', years_html)) <= 20,
+check(len(re.findall(r'<tr\b', years_html)) <= 20,
       "/years-to-days-calculator/ reference tables must remain a concise aid, not dozens of repeated numeric rows")
 check("exact calendar interval" in years_visible.casefold() and
       "365.2425" in years_visible and "365.25" in years_visible,
