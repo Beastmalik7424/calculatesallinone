@@ -224,9 +224,6 @@ TRUST_EXTRA = {
 # Required page sections for the site-side AdSense content checks.
 # Keep these explanations tied to each tool's actual behaviour and stated assumptions.
 GUIDE_EXTRA["stopwatch"].extend([
-    ("Worked example", [
-        "If a timing starts at 0 seconds and stops at 83 seconds, the elapsed interval is 83 seconds, or 1 minute and 23 seconds. For a longer interval of 3,725 seconds, divide by 3,600 to get 1 hour with 125 seconds remaining, then divide 125 by 60 to get 2 minutes with 5 seconds remaining.",
-    ]),
     ("Method", [
         "Elapsed time is the difference between the recorded stop point and start point. A lap is a checkpoint within the same timing session, while Reset clears the current session so a new interval can be measured.",
     ]),
