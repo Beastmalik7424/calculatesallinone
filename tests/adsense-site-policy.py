@@ -172,7 +172,8 @@ check("Advertising may appear on some pages" not in terms_text,
       "/terms/ must not use ambiguous present/future advertising language.")
 
 for slug in TOOLS_WITH_EXAMPLE:
-    for name in ("Worked example", "Method", "Limits"):
+    required_headings = ("Worked example", "Method", "Accuracy and limits") if slug == "stopwatch" else ("Worked example", "Method", "Limits")
+    for name in required_headings:
         check(has_heading(slug, name), f"/{slug}/ has no heading exactly '{name}'")
 
 check(has_heading("tasbih-counter", "Worked example: target and remaining count"),
