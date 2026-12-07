@@ -7,7 +7,7 @@ REVIEW_STATUS = {
     "age-calculator": "Calendar method counts whole years, months and days between the two dates entered.",
     "unit-converter": "Conversions use the factors shown in the worked examples on this page.",
     "standard-calculator": "Expressions follow standard operator precedence, as shown in the examples on this page.",
-    "stopwatch": "Elapsed time comes from the browser timer, as described on this page.",
+    "stopwatch": "No independent timing calibration is claimed for this browser timer.",
 }
 
 GUIDE_EXTRA = {
@@ -78,12 +78,8 @@ GUIDE_EXTRA = {
         ]),
     ],
     "stopwatch": [
-        ("Starting and stopping", [
-            "Press Start when the activity begins and Stop when it ends. Press Reset to clear the display before the next timing.",
-            "The display shows hours, minutes, seconds and hundredths of a second, so short intervals are readable.",
-        ]),
         ("Accuracy and limits", [
-            "The stopwatch calculates elapsed time from the recorded start point and browser clock, rather than counting screen refreshes. Hundredths of a second are a display resolution, not a certified accuracy guarantee. Device scheduling, browser load and background-tab throttling can delay display updates, so use this tool for everyday study, workouts and cooking, not official sport results, laboratory measurements or legal evidence. Record any timing you need before resetting or reloading because this page does not keep a history of completed sessions.",
+            "Background tabs may delay display updates because browsers can throttle timer callbacks. When a callback runs again, the stopwatch refreshes from accumulated elapsed-time readings rather than counting screen refreshes. The underlying monotonic clock may behave differently during device sleep across browsers and operating systems. Hundredths of a second are display resolution, not certified accuracy. Use this tool for everyday tasks, not official sport results, laboratory measurements or legal evidence. The page does not store completed sessions.",
         ]),
     ],
 }
