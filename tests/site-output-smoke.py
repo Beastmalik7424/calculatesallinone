@@ -294,7 +294,7 @@ _reverse_4745_row = '<tr><th scope="row" class="border-b p-3">4,745</th><td clas
 assert _reverse_4745_row in years_html, "The GSC-observed 4,745-day reverse-conversion answer must be in the compact reference"
 assert "4,745 days is 13 years" in years_html and "12.9911 years" in years_html and "12.9914 years" in years_html, "The visible FAQ must distinguish all three reverse-conversion methods"
 
-assert "Show 38 additional years-to-days examples" in years_html, "The expanded reference must advertise all 65 calculated year examples"
+assert "Show 38 additional years-to-days examples" in years_html, "The expanded reference must advertise only 38 additional values while the two tables cover 65 distinct years"
 assert '<tr><th scope="row" class="border-b p-3">12</th><td class="border-b p-3">4,380</td><td class="border-b p-3">4,383</td><td class="border-b p-3">4,382.91</td></tr>' in years_html, "The 12-year row must show all three year conventions"
 # Keep the expanded reference values independently reproducible from the three conversion formulas.
 _year_4_row = '<tr><th scope="row" class="border-b p-3">4</th><td class="border-b p-3">1,460</td><td class="border-b p-3">1,461</td><td class="border-b p-3">1,460.97</td></tr>'
@@ -315,7 +315,7 @@ years_faq_html = years_html.split("Common questions", 1)[1]
 assert "How many days are in 10 years?" in years_faq_html and "3,652.425 days" in years_faq_html and "1 January 2020 to 1 January 2030 spans 3,653 days" in years_faq_html, "The 10-year question must be answered in the visible FAQ, not only guide prose"
 assert "For exact calendar dates, this calculator counts whole calendar days between anniversaries." in years_html, "Exact calendar explanation must use the approved wording"
 assert "For this calculator’s date-only anniversary method" not in years_html, "Obsolete date-only anniversary wording must be removed"
-assert years_html.index('id="years-days-form"') < years_html.index("Quick reference: years to days") < years_html.index("Show all 65 years-to-days reference examples"), "Calculator and short reference must precede the expanded table"
+assert years_html.index('id="years-days-form"') < years_html.index("Quick reference: years to days") < years_html.index("Show 38 additional years-to-days examples"), "Calculator and short reference must precede the expanded table"
 for phrase in (
     "Choose a conversion method",
     "Days = Years × Selected days per year.",
