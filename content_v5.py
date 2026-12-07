@@ -7,7 +7,6 @@ REVIEW_STATUS = {
     "age-calculator": "Calendar method counts whole years, months and days between the two dates entered.",
     "unit-converter": "Conversions use the factors shown in the worked examples on this page.",
     "standard-calculator": "Expressions follow standard operator precedence, as shown in the examples on this page.",
-    "stopwatch": "No independent timing calibration is claimed for this browser timer.",
 }
 
 GUIDE_EXTRA = {
@@ -79,7 +78,7 @@ GUIDE_EXTRA = {
     ],
     "stopwatch": [
         ("Accuracy and limits", [
-            "Background tabs may delay display updates because browsers can throttle timer callbacks. When a callback runs again, the stopwatch refreshes from accumulated elapsed-time readings rather than counting screen refreshes. The underlying monotonic clock may behave differently during device sleep across browsers and operating systems. Hundredths of a second are display resolution, not certified accuracy. Use this tool for everyday tasks, not official sport results, laboratory measurements or legal evidence. The page does not store completed sessions.",
+            "Background tabs may delay display updates because browsers can throttle timer callbacks. When a callback runs again, the stopwatch refreshes from accumulated elapsed-time readings rather than counting screen refreshes. The underlying monotonic clock may behave differently during device sleep across browsers and operating systems. Hundredths of a second are display resolution, not certified accuracy. Use this tool for everyday tasks, not official sport results, laboratory measurements or legal evidence.",
         ]),
     ],
 }
