@@ -273,7 +273,7 @@ assert all(value in years_html for value in ("8,760", "8,766", "8,765.82")), "24
 assert "24 years contain exactly 288 calendar months" in years_html, "24-year month conversion must be explicit and mathematically exact"
 assert "Years to months: quick reference" in years_html, "Years-to-days page must include the months conversion reference table"
 assert "<title>Years to Days Calculator | How Many Days in X Years?</title>" in years_html, "Years-to-Days title should match the observed how-many-days-in-years search intent"
-_years_snippet = "How many days are in a year? Convert years to days or days to years using 365, 365.25 or 365.2425 days per year. Exact Gregorian dates count leap days."
+_years_snippet = "How many days are in 5 years? Convert years to days or days to years with 365, 365.25 or 365.2425. Exact dates count leap days."
 assert f'<meta name="description" content="{_years_snippet}">' in years_html, "Years-to-Days search snippet must accurately describe supported conversion methods and exact dates"
 assert f'<meta property="og:description" content="{_years_snippet}">' in years_html, "Years-to-Days Open Graph description must match the search snippet"
 assert f'<meta name="twitter:description" content="{_years_snippet}">' in years_html, "Years-to-Days Twitter description must match the search snippet"
