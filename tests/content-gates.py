@@ -65,13 +65,14 @@ CASES = {
         "19 years it is 6,939.6075 days",
         "30 years it is 10,957.275 days",
         "1,009 days ÷ 365.2425 = 2.76254817 Gregorian-average years",
+        "4,745-day duration is 13.0000 years using 365 days, 12.9911 using 365.25 days, or 12.9914 using 365.2425 days",
         "1 January 2024 to 1 January 2028 spans 1,461 days",
         "97 leap days",
         "365.25 days",
         "365.2425 days",
         "Days to years: decimal years = days ÷ selected days per year",
         "Months can contain 28, 29, 30 or 31 days",
-        "Exact mode requires a whole number of years",
+        "Exact mode accepts whole years only",
     ],
 }
 
