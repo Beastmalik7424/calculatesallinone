@@ -96,6 +96,22 @@ def visible_text(path):
     source = re.sub(r"<[^>]+>", " ", source)
     return re.sub(r"\s+", " ", html.unescape(source)).strip()
 
+HOW_TO_USE_HEADINGS = {
+    "age-calculator": "How to use the age calculator",
+    "calorie-calculator": "How to use the adult calorie calculator",
+    "compound-interest-calculator": "How to use this compound interest calculator",
+    "date-calculator": "How to use the date difference calculator",
+    "discount-calculator": "How to use the discount calculator",
+    "emi-calculator": "How to use the EMI calculator",
+    "fraction-calculator": "How to use the fraction calculator",
+    "percentage-difference-calculator": "How to use the percentage difference calculator",
+    "profit-loss-calculator": "How to use the profit and loss calculator",
+    "query-calculator": "How to use the query calculator",
+    "ratio-calculator": "How to use the ratio calculator",
+    "unit-converter": "How to use this unit converter",
+    "zakat-calculator": "How to use the Zakat calculator",
+}
+
 def main():
     failures = []
     for slug, expected_phrases in CASES.items():
@@ -169,6 +185,15 @@ def main():
             failures.append("/calorie-calculator/ must clearly state its adult-only scope and exclude pregnancy/breastfeeding estimates")
         if "separate National Academies 2023 Dietary Reference Intakes for Energy method" in calorie_text:
             failures.append("/calorie-calculator/ must not imply that it implements a separate pregnancy/breastfeeding calculation")
+
+    # Each major calculator must explain its actual controls in a distinct usage section.
+    for slug, heading in HOW_TO_USE_HEADINGS.items():
+        path = ROOT / slug / "index.html"
+        if not path.is_file():
+            failures.append(f"/{slug}/ was not generated for the usage-guidance check")
+            continue
+        if heading not in visible_text(path):
+            failures.append(f"/{slug}/ is missing its task-specific usage section: {heading}")
 
     # Repository discovery documents must match the live adult-only calculator scope.
     for name in ("README.md", "llms.txt"):
