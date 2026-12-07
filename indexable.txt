@@ -19,10 +19,10 @@
 /money/
 /percentage-calculator/
 /percentage-difference-calculator/
-/ratio-calculator/
 /privacy/
 /profit-loss-calculator/
 /query-calculator/
+/ratio-calculator/
 /standard-calculator/
 /stopwatch/
 /tasbih-counter/

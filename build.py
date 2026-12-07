@@ -3,6 +3,8 @@ import html
 import json
 import os
 import shutil
+import tempfile
+from pathlib import Path
 
 from content_v5 import GUIDE_EXTRA, HOME_EXTRA, REVIEW_STATUS, TRUST_EXTRA
 from urdu_v5 import URDU_EXTRA
@@ -39,7 +41,7 @@ LASTMOD = {
     "/ur/bmi-calculator/": "2026-11-21",
     "/query-calculator/": "2026-11-27",
 }
-OUT = "public"
+OUT = os.environ.get("PUBLIC_ROOT", "public")
 STATIC = "static"
 
 
@@ -1482,6 +1484,20 @@ def write_ads_txt():
 def write_review_sheet():
     import csv
     os.makedirs("review", exist_ok=True)
+    review_path = os.path.join("review", "translations_review.csv")
+    review_fields = ("reviewer_status", "reviewer_correction", "reviewer_name")
+    existing_reviews = {}
+    line_terminator = "\n"
+    if os.path.exists(review_path):
+        with open(review_path, "rb") as f:
+            if b"\r\n" in f.read(4096):
+                line_terminator = "\r\n"
+        with open(review_path, encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            if reader.fieldnames and {"language", "key", "text"}.issubset(reader.fieldnames):
+                for old in reader:
+                    identity = (old.get("language", ""), old.get("key", ""), old.get("text", ""))
+                    existing_reviews[identity] = tuple(old.get(field, "") or "" for field in review_fields)
     rows = []
     for code in ["ar", "hi", "es", "fr"]:
         for key, val in UI[code].items():
@@ -1505,11 +1521,19 @@ def write_review_sheet():
                 rows.append((code, slug + ".how." + str(i), p))
             for i, (q, a) in enumerate(u["faq"]):
                 rows.append((code, slug + ".faq." + str(i), q + " | " + a))
-    with open("review/translations_review.csv", "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["language", "key", "text", "reviewer_status", "reviewer_correction", "reviewer_name"])
-        for row in rows:
-            w.writerow([row[0], row[1], row[2], "", "", ""])
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="", dir="review", prefix=".translations_review-", delete=False) as f:
+            temporary_path = f.name
+            w = csv.writer(f, lineterminator=line_terminator)
+            w.writerow(["language", "key", "text", *review_fields])
+            for row in rows:
+                annotations = existing_reviews.get((row[0], row[1], row[2]), ("", "", ""))
+                w.writerow([*row, *annotations])
+        os.replace(temporary_path, review_path)
+    finally:
+        if temporary_path and os.path.exists(temporary_path):
+            os.remove(temporary_path)
     return len(rows)
 
 
@@ -2592,20 +2616,31 @@ def static_page(path, title, desc, h1, paragraphs, noindex=False):
     else:
         body = ""
     body += '<h1 class="text-3xl font-semibold text-stone-900 dark:text-stone-100">' + h1 + '</h1>'
-    methodology_headings = {
-        0: "How to use this methodology",
-        1: "Arithmetic, percentages and fractions",
-        4: "Money, profit, discounts and loans",
-        8: "Dates and unit conversions",
-        10: "Health and Zakat calculation limits",
-        12: "Rounding, input validation and verification",
-        15: "Privacy, references and corrections",
-        18: "Calculator-specific assumptions",
-        21: "Practical checks for money and unit conversions",
-    } if path == "/methodology/" else {}
+    page_headings = {}
+    if path == "/methodology/":
+        page_headings = {
+            0: "How to use this methodology",
+            1: "Arithmetic, percentages and fractions",
+            4: "Money, profit, discounts and loans",
+            8: "Dates and unit conversions",
+            10: "Health and Zakat calculation limits",
+            12: "Rounding, input validation and verification",
+            15: "Privacy, references and corrections",
+            18: "Calculator-specific assumptions",
+            21: "Practical checks for money and unit conversions",
+        }
+    elif path == "/terms/":
+        page_headings = {
+            1: "Operator, notices and applicable law",
+            4: "Calculator use, reliance and availability",
+            7: "Content and permitted reuse",
+            8: "Advertising and privacy",
+            9: "Liability and consumer rights",
+            10: "Changes to these terms",
+        }
     for index, p in enumerate(paragraphs):
-        if index in methodology_headings:
-            body += '<h2 class="' + H2 + '">' + methodology_headings[index] + "</h2>"
+        if index in page_headings:
+            body += '<h2 class="' + H2 + '">' + page_headings[index] + "</h2>"
         body += '<p class="' + P + '">' + p + "</p>"
     if path == "/about/":
         contact_email = html.escape(CONTACT_EMAIL, quote=True)
@@ -3138,10 +3173,8 @@ def normalize_internal_page_links():
                     target.write(normalized)
 
 
-def main():
-    if os.path.exists(OUT):
-        shutil.rmtree(OUT)
-    os.makedirs(OUT)
+def _build_site():
+    os.makedirs(OUT, exist_ok=True)
     entries = []
     home_alts = home_alts_all()
     home_app_page("en")
@@ -3211,8 +3244,8 @@ def main():
             "A last-updated date is shown only when a substantive page update is tracked. We do not add dates to imply freshness when no meaningful review or change has occurred. Page content, sources and examples are revisited when an issue is reported, a method changes or a material correction is needed.",
         ]),
         ("/terms/", "Terms of Use | CalculatesAll", "Read the terms for using CalculatesAll free calculators, including accuracy limits, professional-advice disclaimers and permitted use.", "Terms of Use", TERMS_PARAS),
-        ("/affiliate-disclosure/", "Advertising Disclosure | CalculatesAll", "How CalculatesAll is funded, how advertising is labelled and why ads never change calculator results.", "Advertising and Affiliate Disclosure", [
-            "CalculatesAll is free to use. The site may be supported by advertising served by Google AdSense. Ads are shown in clearly separated areas and are never disguised as calculator results, buttons or navigation.",
+        ("/affiliate-disclosure/", "Advertising and Affiliate Disclosure | CalculatesAll", "How CalculatesAll is funded, how advertisements are labelled, and how any future affiliate links will be disclosed.", "Advertising and Affiliate Disclosure", [
+            "CalculatesAll is free to use. The site may be supported by advertising served by Google AdSense. If ads are shown, they are clearly separated from calculator results, buttons and navigation.",
             "CalculatesAll does not currently use affiliate links. If affiliate links are added in the future, they will be clearly labelled next to the link and explained on this page.",
             "Advertising does not influence how any tool works. Formulas, worked examples and results are the same for every visitor, and advertisers cannot pay to change them.",
             "We do not publish paid reviews, invented ratings or sponsored content presented as editorial content.",
@@ -3326,6 +3359,50 @@ def main():
     print("translation review rows: " + str(write_review_sheet()))
     verify_csp_hashes()
     print("Generated " + str(len(entries)) + " page routes into " + OUT + " before SEO indexability filtering")
+
+
+def _finalize_staged_site(output_dir):
+    import seo_finalize
+
+    previous_root, previous_site = seo_finalize.ROOT, seo_finalize.SITE
+    try:
+        seo_finalize.ROOT = Path(output_dir)
+        seo_finalize.SITE = SITE_URL
+        seo_finalize.main()
+    finally:
+        seo_finalize.ROOT, seo_finalize.SITE = previous_root, previous_site
+
+
+def main():
+    global OUT
+
+    final_out = os.path.abspath(OUT)
+    parent = os.path.dirname(final_out)
+    output_name = os.path.basename(final_out)
+    os.makedirs(parent, exist_ok=True)
+    stage_root = tempfile.mkdtemp(prefix="." + output_name + "-build-", dir=parent)
+    staged_out = os.path.join(stage_root, output_name)
+    backup_out = os.path.join(stage_root, "previous-output")
+    original_out = OUT
+    published = False
+    try:
+        OUT = staged_out
+        _build_site()
+        _finalize_staged_site(staged_out)
+        if os.path.exists(final_out):
+            os.replace(final_out, backup_out)
+        try:
+            os.replace(staged_out, final_out)
+        except OSError:
+            if os.path.exists(backup_out) and not os.path.exists(final_out):
+                os.replace(backup_out, final_out)
+            raise
+        published = True
+    finally:
+        OUT = original_out
+        if not published and os.path.exists(backup_out) and not os.path.exists(final_out):
+            os.replace(backup_out, final_out)
+        shutil.rmtree(stage_root, ignore_errors=True)
 
 
 def verify_csp_hashes():

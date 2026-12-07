@@ -74,11 +74,11 @@ HUB_EXTRA = {
             "People use the age calculator to check eligibility for a course or a form, to plan a celebration, or to confirm the age on an application. Coaches and trainers use the stopwatch to time short activities. For official sport timing, use certified equipment.",
         ]),
         ("Accuracy notes", [
-            "The age calculator counts whole days and does not handle every local legal rule for birthdays, especially for people born on 29 February. The stopwatch reads the device clock, so very short timings may vary a little between devices.",
+            "The age calculator counts whole days and does not handle every local legal rule for birthdays, especially for people born on 29 February. The stopwatch measures elapsed time using the browser's monotonic performance.now() timer. Background tabs can delay display updates, and device-sleep behaviour can vary by browser and operating system.",
         ]),
         ("Calendar dates and elapsed time are different", [
             "An age calculation compares calendar dates, then borrows days or months as needed to express the difference in years, months and days. The total number of days is a separate figure because months have different lengths and leap years add a day to February. For forms or legal eligibility, follow the rules of the organisation asking for the date.",
-            "A stopwatch measures elapsed time from a start point rather than counting calendar days. Use it for workouts, study sessions, cooking and everyday tasks, but not as a replacement for certified competition timing or laboratory equipment. Background tabs and device scheduling can affect the display refresh even when elapsed time is calculated from a clock.",
+            "A stopwatch measures elapsed time from a start point rather than counting calendar days. Use it for workouts, study sessions, cooking and everyday tasks, but not as a replacement for certified competition timing or laboratory equipment. Its hundredth-second display is not a claim of certified measurement accuracy.",
             "For reliable comparisons, use the same date format and timing method each time. Check whether a task needs calendar age, total days, or elapsed seconds before choosing a tool. This avoids mixing unlike measurements and makes the result easier to explain to another person.",
         ]),
     ],
@@ -128,7 +128,7 @@ TERMS_PARAS = [
     "You are responsible for checking results before you rely on them. Where a decision affects money, health, or religious practice, confirm it with a qualified professional.",
     "We try to keep the tools accurate and available, but we cannot guarantee that every result is error free or that the site will always be available. We may change or remove tools and pages at any time.",
     "The content, design and code of this site belong to CalculatesAll unless stated otherwise. You may share a link to any page. Please do not copy large parts of the guides or present our tools as your own.",
-    "Advertising is not currently displayed on this site. If advertising is introduced, it will be clearly identified and kept separate from calculator results, buttons and navigation. Advertisers and their partners follow their own policies. Read the privacy page for how cookies and advertising data are handled if ads are enabled.",
+    "Advertising is not currently displayed on the site. If advertising is enabled later, it will be clearly identified and kept separate from calculator results, buttons and navigation. Advertising services and their partners may process data under their own policies. Read the Privacy Policy for information about cookies, advertising and available choices.",
     "We do not accept liability for loss caused by reliance on a result, to the extent the law allows. Nothing in these terms limits any right you have under the law where you live.",
     "We may update these terms from time to time. The current version is published on this page. Check this page again before relying on the terms.",
     "For questions about these terms, contact us using the address on the contact page.",
