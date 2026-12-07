@@ -1737,7 +1737,7 @@ def head(title, desc, path, schema, lang="en", noindex=False, alternates=None):
                 for key, value in entity.items():
                     if key not in ("@context", "@type", "@id"):
                         existing[key] = value
-    robots = "noindex, follow" if noindex else "index, follow"
+    robots = "noindex, follow" if noindex else "index, follow, max-snippet:-1"
     alt = ""
     if alternates:
         for code, href in alternates:
