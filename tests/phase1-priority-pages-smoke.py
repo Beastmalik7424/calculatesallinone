@@ -173,7 +173,7 @@ def check_targeted_content():
             "29 February 2024 plus one year ends exclusively on 1 March 2025, after 366 days",
             "Inputs range from 0 to 1,000,000",
             "U.S. Naval Observatory leap-year guidance",
-            "97 leap days in each 400-year cycle",
+            "Each 400-year Gregorian cycle contains 97 leap days",
             "do not subtract weekends, public holidays",
         ],
         "unit-converter": [
