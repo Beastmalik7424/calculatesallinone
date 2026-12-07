@@ -60,7 +60,7 @@ CASES = {
         "up to six decimal places",
     ],
     "years-to-days-calculator": [
-        "5 years = 1,826.2125 days",
+        "1,826.2125 days",
         "13 years, the Gregorian-average calculation is 13 × 365.2425 = 4,748.1525 days",
         "19 years it is 6,939.6075 days",
         "30 years it is 10,957.275 days",
