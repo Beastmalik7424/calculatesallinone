@@ -370,6 +370,14 @@ check("MDN Performance.now()" in stopwatch_visible and "MDN Page Visibility API"
       "/stopwatch/ must cite the browser timing API and background-tab behavior it describes")
 check("background tabs may delay display updates" in stopwatch_visible.casefold(),
       "/stopwatch/ must distinguish elapsed-time measurement from delayed background display refresh")
+check(stopwatch_visible.count("completed sessions are not saved") == 1,
+      "/stopwatch/ must explain the no-history limitation once, not repeat it in multiple sections")
+check("the page does not store completed sessions" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must not repeat the no-history limitation in the accuracy section")
+check("does it keep running if i switch tabs?" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must not repeat the background-tab explanation in both the guide and FAQ")
+check("no independent timing calibration is claimed" not in stopwatch_visible.casefold(),
+      "/stopwatch/ must not repeat the same accuracy disclaimer in the Sources section")
 
 for e in ERRORS:
     print("FAIL:", e)
