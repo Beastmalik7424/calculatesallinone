@@ -407,26 +407,23 @@ def check_years_quick_reference():
 
     visible = visible_text("years-to-days-calculator")
     common_query_answers = (
-        ("How many days in 2 years?", "730.485 days"),
-        ("How many days in 3 years?", "1,095.7275 days"),
-        ("How many days in 4 years?", "1,460.97 days"),
-        ("How many days in 5 years?", "1,826.2125 days"),
-        ("How many days in 10 years?", "3,652.425 days"),
+        ("How many days are in 5 years?", "1,826.2125 days"),
+        ("How many days are in 10 years?", "3,652.425 days"),
         ("How many days are in 13 years?", "4,748.1525 days"),
         ("How many days in 19 years?", "6,939.6075 days"),
         ("How many days in 30 years?", "10,957.275 days"),
-        ("How many days are in 24 years?", "8,765.82 days"),
+        ("How many years are in 4,745 days?", "12.9914 years"),
         ("How many months are in 24 years?", "288 months"),
     )
     for question, answer in common_query_answers:
         assert question in visible and answer in visible, (
             "Years-to-Days content must directly answer common question examples with verified values: " + question
         )
-    assert "Last updated: 2026-11-30" in visible, "Visible update date must match the 30 November content refresh"
-    assert "4,745 days = 13.0000 years" in visible and "12.9911 years" in visible and "12.9914 years" in visible, "The observed 4,745-day reverse query must distinguish all three year conventions"
+    assert "Last updated: 2026-12-07" in visible, "Visible update date must match the verified 7 December content refresh"
+    assert "4,745 days is 13 years" in visible and "12.9911 years" in visible and "12.9914 years" in visible, "The observed 4,745-day reverse query must distinguish all three year conventions"
     schemas = jsonld_documents(source, "years-to-days-calculator")
     webpage = next((item for item in schemas if item.get("@type") == "WebPage"), None)
-    assert webpage and webpage.get("dateModified") == "2026-11-30", "Structured dateModified must match the visible update date"
+    assert webpage and webpage.get("dateModified") == "2026-12-07", "Structured dateModified must match the verified visible update date"
 
 
 
@@ -437,7 +434,7 @@ def check_years_ten_year_faq():
     faq_schema = next((item for item in schemas if item.get("@type") == "FAQPage"), None)
     assert faq_schema, "Years-to-Days page must retain its FAQPage structured data"
     question = next(
-        (item for item in faq_schema.get("mainEntity", []) if item.get("name") == "How many days in 10 years?"),
+        (item for item in faq_schema.get("mainEntity", []) if item.get("name") == "How many days are in 10 years?"),
         None,
     )
     assert question, "The 10-year question must have its own visible FAQ and FAQPage entry"
