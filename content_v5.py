@@ -147,8 +147,8 @@ GUIDE_EXTRA["query-calculator"] = [
 ]
 GUIDE_EXTRA["stopwatch"].append(
     ("Worked examples", [
-        "A lap time of 83 seconds equals 1 minute and 23 seconds. Step 1: 1 x 60 = 60 seconds. Step 2: 60 + 23 = 83 seconds.",
-        "A total of 3,725 seconds equals 1 hour, 2 minutes and 5 seconds. Step 1: 1 x 3,600 = 3,600 seconds. Step 2: 3,725 - 3,600 = 125 seconds. Step 3: 2 x 60 = 120 seconds, leaving 125 - 120 = 5 seconds.",
+        "An elapsed interval of 83 seconds equals 1 minute and 23 seconds. Step 1: 1 x 60 = 60 seconds. Step 2: 60 + 23 = 83 seconds.",
+        "An elapsed interval of 3,725 seconds equals 1 hour, 2 minutes and 5 seconds. Step 1: 1 x 3,600 = 3,600 seconds. Step 2: 3,725 - 3,600 = 125 seconds. Step 3: 2 x 60 = 120 seconds, leaving 125 - 120 = 5 seconds.",
     ])
 )
 
@@ -215,15 +215,6 @@ TRUST_EXTRA = {
         "You can ask us about the personal information we hold about you by contacting the address on the contact page. Because the calculators run in your browser, we normally hold no personal information about you.",
     ],
 }
-
-
-# Required page sections for the site-side AdSense content checks.
-# Keep these explanations tied to each tool's actual behaviour and stated assumptions.
-GUIDE_EXTRA["stopwatch"].extend([
-    ("Method", [
-        "Elapsed time is the difference between the recorded stop point and start point. A lap is a checkpoint within the same timing session, while Reset clears the current session so a new interval can be measured.",
-    ]),
-])
 
 
 GUIDE_EXTRA["query-calculator"].extend([
