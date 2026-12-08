@@ -1,12 +1,13 @@
 import html
 import json
+import os
 import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
-ROOT = Path("public")
-SITE = "https://calculateallinone.vercel.app"
+ROOT = Path(os.environ.get("PUBLIC_ROOT", "public"))
+SITE = os.environ.get("SITE_URL", "https://calculateallinone.vercel.app").rstrip("/")
 HUB_PATHS = {"/money/", "/health/", "/math/", "/time/", "/worship/"}
 # These homepage translations are not yet confirmed by a competent native-language reviewer.
 # Keep them accessible to visitors but out of search results until the translated journey is checked.
@@ -195,6 +196,7 @@ def normalize_meta(raw, path, lang):
         "/health/": "Health Calculators and BMI Guide | CalculatesAll",
         "/calorie-calculator/": "Adult Calorie Calculator | TDEE | CalculatesAll",
         "/terms/": "Terms of Use | CalculatesAll Free Tools",
+        "/affiliate-disclosure/": "Advertising and Affiliate Disclosure | CalculatesAll",
         "/time/": "Date and Time Calculators | CalculatesAll",
         "/ur/age-calculator/": "عمر کیلکولیٹر | سال، مہینے اور دن",
         "/ur/bmi-calculator/": "بالغ BMI کیلکولیٹر اردو میں | وزن اور قد | CalculatesAll",
@@ -215,7 +217,7 @@ def normalize_meta(raw, path, lang):
     description_overrides = {
     "/about/": "Meet the CalculatesAll maintainer, explore free browser calculators, and review methods, privacy and contact information.",
     "/emi-calculator/": "EMI calculator Pakistan: estimate PKR payments, interest and repayment schedules. Compare loans and test prepayments before a lender quote.",
-    "/affiliate-disclosure/": "Learn how CalculatesAll is funded, how advertisements are labelled, and how future affiliate links will be disclosed without influencing calculator results.",
+    "/affiliate-disclosure/": "How CalculatesAll is funded, how advertisements are labelled, and how any future affiliate links will be disclosed.",
     "/compound-interest-calculator/": "Estimate compound interest from your starting balance, annual rate, time and compounding frequency. Review the formula and see how growth accumulates.",
     "/calorie-calculator/": "Estimate adult maintenance calories and TDEE with three formulas. Compare Mifflin–St Jeor, Revised Harris–Benedict and Katch–McArdle, plus activity assumptions.",
     "/contact/": "Contact CalculatesAll to report a calculator error, accessibility issue or translation problem. Include the page URL, inputs and expected result for review.",

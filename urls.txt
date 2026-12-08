@@ -1,5 +1,6 @@
 https://calculateallinone.vercel.app/
 https://calculateallinone.vercel.app/about/
+https://calculateallinone.vercel.app/accessibility/
 https://calculateallinone.vercel.app/affiliate-disclosure/
 https://calculateallinone.vercel.app/age-calculator/
 https://calculateallinone.vercel.app/bmi-calculator/
@@ -18,10 +19,10 @@ https://calculateallinone.vercel.app/methodology/
 https://calculateallinone.vercel.app/money/
 https://calculateallinone.vercel.app/percentage-calculator/
 https://calculateallinone.vercel.app/percentage-difference-calculator/
-https://calculateallinone.vercel.app/ratio-calculator/
 https://calculateallinone.vercel.app/privacy/
 https://calculateallinone.vercel.app/profit-loss-calculator/
 https://calculateallinone.vercel.app/query-calculator/
+https://calculateallinone.vercel.app/ratio-calculator/
 https://calculateallinone.vercel.app/standard-calculator/
 https://calculateallinone.vercel.app/stopwatch/
 https://calculateallinone.vercel.app/tasbih-counter/
