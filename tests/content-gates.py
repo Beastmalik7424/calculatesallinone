@@ -109,6 +109,64 @@ def main():
                 failures.append(f"/{slug}/ is missing worked example: {phrase}")
         if "OWNER TO PROVIDE" in text or "REQUIRES OWNER OR COUNSEL REVIEW" in text:
             failures.append(f"/{slug}/ contains an unresolved legal placeholder")
+    # Content deduplication contracts: keep one useful explanation per intent.
+    def h2_headings(page_html):
+        headings = re.findall(r"<h2\\b[^>]*>(.*?)</h2>", page_html, re.S | re.I)
+        return [re.sub(r"<[^>]+>", "", html.unescape(item)).strip() for item in headings]
+
+    for slug in ("query-calculator", "standard-calculator", "unit-converter"):
+        page_path = ROOT / slug / "index.html"
+        if not page_path.is_file():
+            failures.append(f"/{slug}/ was not generated for the content-deduplication check")
+            continue
+        page_html = page_path.read_text(encoding="utf-8")
+        headings = h2_headings(page_html)
+        duplicates = sorted({heading for heading in headings if headings.count(heading) > 1})
+        if duplicates:
+            failures.append(f"/{slug}/ has duplicate section headings: {', '.join(duplicates)}")
+
+    query_text = visible_text(ROOT / "query-calculator" / "index.html") if (ROOT / "query-calculator" / "index.html").is_file() else ""
+    for stale in (
+        "Question: 2 weeks in hours.",
+        "Question: 3 days to minutes.",
+        "The same chain works in reverse.",
+        "Divide the answer by each factor used in the question, in reverse order.",
+        "For a supported unit conversion, identify the starting unit",
+        "The query tool supports defined question patterns rather than every possible natural-language request.",
+    ):
+        if stale in query_text:
+            failures.append("/query-calculator/ still contains a repeated explanation: " + stale)
+    if query_text.count("Question: 4 hours in minutes.") != 1:
+        failures.append("/query-calculator/ must retain one distinct 4-hour worked example")
+    if "Full questions with worked answers" not in query_text:
+        failures.append("/query-calculator/ must retain the supported full-question examples")
+
+    standard_path = ROOT / "standard-calculator" / "index.html"
+    if standard_path.is_file():
+        standard_html = standard_path.read_text(encoding="utf-8")
+        standard_text = visible_text(standard_path)
+        standard_headings = h2_headings(standard_html)
+        for stale_heading in ("How it is calculated", "Percent key", "Errors"):
+            if stale_heading in standard_headings:
+                failures.append("/standard-calculator/ retains a duplicate section: " + stale_heading)
+        if standard_text.count("The percent key divides the last number you entered by 100.") != 1:
+            failures.append("/standard-calculator/ must explain percent-key behavior once")
+        if "Use parentheses to change the order of operations." not in standard_text:
+            failures.append("/standard-calculator/ must retain its distinct parentheses example")
+
+    unit_path = ROOT / "unit-converter" / "index.html"
+    if unit_path.is_file():
+        unit_html = unit_path.read_text(encoding="utf-8")
+        unit_text = visible_text(unit_path)
+        unit_headings = h2_headings(unit_html)
+        for stale_heading in ("How it is calculated", "How conversion works", "Worked example", "Common mistakes", "Worked example with length", "Temperature is different"):
+            if stale_heading in unit_headings:
+                failures.append("/unit-converter/ retains a duplicate section: " + stale_heading)
+        if "Weight and length use a shared base unit." not in unit_text:
+            failures.append("/unit-converter/ must retain the shared-base conversion formula")
+        if "One international inch is exactly 2.54 centimetres." not in unit_text:
+            failures.append("/unit-converter/ must retain the independent inch conversion check")
+
     # Regression: the generated Query Calculator meta description must match its supported scope.
     query_path = ROOT / "query-calculator" / "index.html"
     if not query_path.is_file():
