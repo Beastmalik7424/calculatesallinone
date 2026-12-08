@@ -1,0 +1,78 @@
+name: SEO and GEO crawl
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-audit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  crawl:
+    name: Crawl production and pull-request build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "24"
+      - name: Install pinned SEO Skill CLI
+        run: npm install --global seo@0.11.0
+      - name: Confirm SEO CLI
+        run: seo --help
+      - name: Crawl live production site
+        env:
+          SEO_AUDIT_OUTPUT_DIR: artifacts/seo-audit/production
+        run: bash scripts/run-seo-audit.sh "https://calculateallinone.vercel.app/"
+      - name: Install project dependencies for pull-request source audit
+        if: github.event_name == 'pull_request'
+        run: npm ci
+      - name: Build pull-request source using the production build contract
+        if: github.event_name == 'pull_request'
+        run: npm run build
+      - name: Start local static server for generated source
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m http.server 4173 --directory public >/tmp/seo-local-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/seo-local-server.log
+          exit 1
+      - name: Crawl generated pull-request site
+        if: github.event_name == 'pull_request'
+        env:
+          SEO_AUDIT_OUTPUT_DIR: artifacts/seo-audit/pull-request-build
+        run: bash scripts/run-seo-audit.sh "http://127.0.0.1:4173/"
+      - name: Optional Google Search Console report
+        env:
+          SEO_GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.SEO_GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SEO_GSC_SITE: ${{ vars.SEO_GSC_SITE }}
+        run: |
+          if [ -n "$SEO_GOOGLE_SERVICE_ACCOUNT_JSON" ] && [ -n "$SEO_GSC_SITE" ]; then
+            seo report --site "$SEO_GSC_SITE" --json > artifacts/seo-audit/search-console.json
+            echo "Search Console report generated."
+          else
+            echo "Search Console report skipped: configure both SEO_GOOGLE_SERVICE_ACCOUNT_JSON and SEO_GSC_SITE."
+          fi
+      - name: Publish crawl report artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: seo-audit-${{ github.run_id }}
+          path: artifacts/seo-audit/
+          if-no-files-found: warn
+          retention-days: 14
