@@ -72,7 +72,7 @@ GUIDE_EXTRA = {
 GUIDE_EXTRA["unit-converter"].append(
     ("Check a conversion without trusting a rounded display", [
         "One international inch is exactly 2.54 centimetres. To verify a conversion, multiply inches by 2.54 to get centimetres, then divide the unrounded centimetre value by 2.54 to return to the starting inches.",
-        "Weight and length displays are rounded to six significant figures. When a reverse check differs slightly, use the unrounded internal value rather than treating the shortened display as an exact measurement.",
+        "Converting the rounded value 3.10686 miles back to kilometres gives approximately 5 km, not exactly 5 km. Keep the unrounded value for intermediate steps when a precise round trip matters.",
     ]),
 )
 
