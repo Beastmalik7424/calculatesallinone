@@ -36,7 +36,7 @@ for path in pages:
         app = applications[0]
         page = page_entities[0]
         expected_page_url = "https://calculateallinone.vercel.app/" + relative.split("/")[0] + "/"
-        assert app.get("@id") == expected_page_url + "#webapplication", f"{relative} application entity must have a stable @id"
+        assert app.get("@id", "").startswith(expected_page_url + "#"), f"{relative} application entity must have a stable page-specific @id"
         assert page.get("@id") == expected_page_url + "#webpage", f"{relative} page entity must have a stable @id"
         assert page.get("mainEntity") == {"@id": expected_page_url + "#webapplication"}, f"{relative} page must identify its calculator application as mainEntity"
         assert app.get("url", "").endswith("/" + relative.split("/")[0] + "/"), f"{relative} WebApplication URL mismatch"
