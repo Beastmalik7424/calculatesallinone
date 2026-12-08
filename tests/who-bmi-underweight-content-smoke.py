@@ -9,6 +9,8 @@ REQUIRED = (
     "moderate thinness from 16.00 to 16.99",
     "mild thinness from 17.00 to 18.49",
     "WHO SuRF Report 2, Table 3.1",
+    "overweight begins at 25.00",
+    "obesity begins at 30.00",
     "one broad underweight label",
     "not separate",
     "or a diagnosis",
@@ -21,6 +23,7 @@ for source_name, source in (("build.py", BUILD), ("content_v13.py", CONTENT)):
 assert "https://iris.who.int/bitstream/handle/10665/43190/9241593024_eng.pdf" in CONTENT, (
     "Health hub must link the primary WHO source"
 )
+assert "six ranges" not in CONTENT, "WHO Table 3.1 must not be summarized with an ambiguous range count"
 assert "calculator continues to display one broad underweight label" in CONTENT, (
     "Health hub must distinguish reference categories from calculator output"
 )
