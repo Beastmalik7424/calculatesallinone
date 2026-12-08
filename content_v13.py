@@ -156,9 +156,6 @@ CONTACT_EXTRA = [
 
 ABOUT_EXTRA = [
     "CalculatesAll is the public site name for CalculateAllInOne. Free browser tools cover adult BMI, Zakat, EMI, profit and loss, dates, unit conversion and Tasbih counting. Each relevant page explains its method and limits.",
-    "The project is independently maintained by Muhammad Fayyaz Adeel. This is a maintainer disclosure, not a claim of medical, legal, accounting, investment or religious credentials. The site does not present its calculators as professional advice or as a substitute for a qualified practitioner.",
     "Use a tool to check a routine calculation, then review its inputs, units, method, worked example where provided and stated limitations. No account or download is required.",
-    "How calculations are checked: the project uses representative input/output examples and invalid-input tests to catch regressions in calculator logic and generated pages. These automated tests do not independently certify every possible input, device, browser or real-world use, and they are not an independent professional review.",
-    "If you find a possible error, use the Contact page and include the calculator URL, exact inputs and units, the result displayed, the result you expected and enough detail to reproduce the issue. Confirmed errors are corrected on the affected page; the Editorial Policy explains the correction process.",
     "The main tools are available in English, with Urdu versions of many tools. Short introductory pages in Arabic, Hindi, Spanish and French link to the English tools.",
 ]
