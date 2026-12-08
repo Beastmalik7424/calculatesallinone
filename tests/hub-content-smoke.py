@@ -73,6 +73,15 @@ health_description = re.search(r'<meta name="description" content="([^"]+)"', he
 assert health_description, "Health hub must have a meta description"
 assert 120 <= len(health_description.group(1)) <= 160, "Health hub meta description should use its available search snippet space"
 assert "worked examples" in health_description.group(1).lower(), "Health hub description should accurately mention its worked examples"
+for phrase in (
+    "severe thinness below 16.00",
+    "moderate thinness from 16.00 to 16.99",
+    "mild thinness from 17.00 to 18.49",
+    "one broad underweight label",
+    "WHO SuRF Report 2, Table 3.1",
+):
+    assert phrase.lower() in health_html.lower(), ("health", phrase)
+assert 'href="https://iris.who.int/bitstream/handle/10665/43190/9241593024_eng.pdf"' in health_html, "Health hub must retain the primary WHO table source"
 assert 'href="/compound-interest-calculator/"' in money
 for phrase in (
     "calculate age from calendar dates",
