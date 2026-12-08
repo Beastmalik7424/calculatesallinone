@@ -34,7 +34,10 @@ Official references:
 - Google Search spam policies: https://developers.google.com/search/docs/essentials/spam-policies
 - AI features and your website: https://developers.google.com/search/docs/appearance/ai-features
 - Structured data general guidelines: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
-- AdSense Program policies: https://support.google.com/adsense/answer/48182
+- AdSense Program policies: https://support.google.com/publisherpolicies/answer/48182?hl=en
+- Google Publisher Policies and Restrictions: https://support.google.com/adsense/answer/10008391
+- AdSense ad placement policies: https://support.google.com/adsense/answer/1346295
+- More ads or paid promotional material than publisher-content: https://support.google.com/adsense/answer/2660562
 - AdSense site readiness: https://support.google.com/adsense/answer/7299563
 - AdSense eligibility: https://support.google.com/adsense/answer/9724
 - Google-certified CMP requirement: https://support.google.com/adsense/answer/13554116
