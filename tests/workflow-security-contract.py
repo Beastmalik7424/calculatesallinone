@@ -111,6 +111,37 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
                 failures.append(relative_path + ": expected top-level permissions: contents: read and no job override")
         self.assertEqual(failures, [], "\n".join(failures))
 
+    def test_seo_production_crawl_is_not_a_pull_request_dependency(self):
+        path = ROOT / ".github/workflows/seo-audit.yml"
+        content = path.read_text(encoding="utf-8")
+        match = re.search(
+            r"(?ms)^      - name: Crawl live production site\n(?P<body>.*?)(?=^      - name: |\Z)",
+            content,
+        )
+        self.assertIsNotNone(match, "Production crawl step must remain explicitly named")
+        self.assertRegex(
+            match.group("body"),
+            r"(?m)^        if: github\.event_name != 'pull_request'$",
+            "Live production crawl must not block or run in pull_request validation",
+        )
+
+    def test_search_console_secret_is_never_injected_into_pull_request_job(self):
+        path = ROOT / ".github/workflows/seo-audit.yml"
+        content = path.read_text(encoding="utf-8")
+        match = re.search(
+            r"(?ms)^      - name: Optional Google Search Console report\n(?P<body>.*?)(?=^      - name: |\Z)",
+            content,
+        )
+        self.assertIsNotNone(match, "Search Console report step must remain explicitly named")
+        body = match.group("body")
+        self.assertRegex(
+            body,
+            r"(?m)^        if: github\.event_name != 'pull_request'$",
+            "Search Console credentials must not be exposed to a job after PR-controlled code",
+        )
+        self.assertIn("secrets.SEO_GOOGLE_SERVICE_ACCOUNT_JSON", body)
+        self.assertIn("vars.SEO_GSC_SITE", body)
+
     def test_vercel_prebuilt_fallback_is_manual_only(self):
         path = ROOT / ".github/workflows/vercel-preview-fallback.yml"
         content = path.read_text(encoding="utf-8")
