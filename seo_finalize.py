@@ -411,9 +411,12 @@ def main():
             if application is None:
                 raise SystemExit("Expected WebApplication entity missing for " + path)
             web_page["@id"] = canonical + "#webpage"
-            application["@id"] = canonical + "#webapplication"
-            # Preserve the existing canonical URL-valued mainEntityOfPage contract.
-            web_page["mainEntity"] = {"@id": application["@id"]}
+            # Preserve the generator's existing page-specific WebApplication ID and
+            # canonical URL-valued mainEntityOfPage contract.
+            application_id = application.get("@id") or (canonical + "#webapplication")
+            if not application.get("@id"):
+                application["@id"] = application_id
+            web_page["mainEntity"] = {"@id": application_id}
         # Keep dateModified only for pages with an explicit, page-specific substantive update.
         verified_date = VERIFIED_PAGE_UPDATE_DATES.get(path)
         for item in schemas:
