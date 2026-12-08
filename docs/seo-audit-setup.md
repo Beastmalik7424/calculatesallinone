@@ -38,6 +38,29 @@ A technical crawl does not require Google credentials. To enable the optional Se
 
 The service-account secret is read-only and is not required for the technical crawl. Do not add DataForSEO, Semrush, Ahrefs or other paid-provider keys unless you separately choose to use those optional research features. No API key is required for the baseline crawl.
 
+## Initial production baseline (8 December 2026)
+
+The first successful production crawl used `seo@0.11.0` against `https://calculateallinone.vercel.app/`. Its full JSON output and the separate generated-build crawl are retained in GitHub Actions artifact `seo-audit-48046002103` for 14 days.
+
+Observed production evidence:
+
+- 48 of 48 discovered URLs returned HTTP 200; zero failed URLs, zero extraction failures and no page-limit truncation.
+- 43 pages were indexable and 5 were non-indexable. The five are the intentionally noindex language home hubs: `/ar/`, `/es/`, `/fr/`, `/hi/` and `/ur/`. Do not remove those directives as a response to this audit.
+- The sitemap returned 43 URLs, matching the repository's 43 indexable routes. The sitemap endpoint returned HTTP 200.
+- The crawler observed 1,546 internal-link occurrences.
+- The crawl reported zero high-severity issues and no high-priority fixes. Its five medium observations were the expected noindex language hubs. Its one low-severity observation was the absence of Markdown content negotiation/copies.
+- All 48 pages had a title, meta description and single canonical URL in the crawl extraction. The generated-site build contract also confirmed unique page-specific titles/descriptions, valid JSON-LD, and exactly one non-empty H1 per page.
+- The production crawl extracted JSON-LD on all 48 pages and reported zero invalid JSON-LD blocks. The build emitted 268 JSON-LD blocks.
+- `robots.txt` and `llms.txt` both returned HTTP 200. The crawler found 43 URLs in `llms.txt`, checked 20 within its limit and found no broken links among those checked. OAI-SearchBot was allowed by the observed robots policy.
+- External-link verification found zero confirmed-broken links. Ten destinations blocked automated checks, one returned a temporary 503, and one request timed out/was aborted. These are not proof of broken links; manually revisit those destinations before changing source links.
+- Search Console and analytics were not connected, so the crawl contains no joined query, click, impression, ranking or session evidence.
+
+No metadata, schema or internal-link change was justified by this first production crawl. In particular, the five noindex findings are intentional, and the optional Markdown-copy finding is low severity rather than a demonstrated Google indexing or ranking defect. Keep the existing page metadata, schema, internal links and language-hub noindex policy unchanged unless later Search Console evidence or a reproducible defect supports a targeted change.
+
+### Interpreting the local-build crawl
+
+The pull-request workflow also crawls the generated site through Python's temporary local HTTP server. That confirms the build output is crawlable, but it is not a production-host test: the simple local server does not provide Brotli/gzip compression, and generated pages correctly retain production canonicals rather than canonicalizing to `127.0.0.1`. Treat local-only compression and localhost canonical mismatch findings as harness artifacts. Use the production crawl as the source of truth for CDN compression, public canonical URLs and live robots behavior.
+
 ## Interpreting results and making fixes
 
 A crawl reports observed technical evidence. It does not establish Google rankings, indexing, traffic growth, AdSense approval, or visibility in every generative search engine. Treat recommendations as candidates for review, not automatic edits.
