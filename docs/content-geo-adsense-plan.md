@@ -28,6 +28,7 @@ No competitor domain-rating, backlink, search-volume or keyword-difficulty compa
 - **Core Web Vitals:** Google's current good thresholds are LCP at or below 2.5 seconds, INP below 200 milliseconds and CLS below 0.1. Assess field data at the 75th percentile and segment mobile/desktop. Lighthouse lab results are diagnostics, not a substitute for CrUX or Search Console field data.
 - **AdSense / publisher policies:** the official program policies prohibit ads on non-content-based pages, pages published primarily to show ads, and screens where private communication is the primary focus. Ads must not imitate navigation or controls or encourage accidental clicks. Site review also expects original, useful publisher content; low-value and repetitive pages remain an approval risk. Account-level approval is a separate review.
 - **Consent:** where personalized advertising is served to users in the EEA, UK or Switzerland, Google requires a Google-certified CMP integrated with the IAB TCF. The site's current source deliberately keeps ad serving disabled until the required consent integration and signals are verified.
+- **Sensitive calculator inputs:** Google Publisher Policies restrict personalized advertising based on sensitive information, including health or medical history, negative financial status and religious beliefs. Treat BMI/calorie inputs, debt or asset values and Zakat-related usage as potentially sensitive. Do not pass raw calculator inputs into ad requests, remarketing lists or personalized audience signals. Keep calculation values client-side and ensure analytics events do not transmit them.
 
 Official references:
 - Search Essentials: https://developers.google.com/search/docs/essentials
@@ -36,7 +37,6 @@ Official references:
 - Google's AI optimization guide: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - Structured data general guidelines: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
 - Core Web Vitals: https://developers.google.com/search/docs/appearance/core-web-vitals
-- Google's AI optimization guide: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - AdSense Program policies: https://support.google.com/publisherpolicies/answer/48182?hl=en
 - Google Publisher Policies and Restrictions: https://support.google.com/adsense/answer/10008391
 - AdSense ad placement policies: https://support.google.com/adsense/answer/1346295
