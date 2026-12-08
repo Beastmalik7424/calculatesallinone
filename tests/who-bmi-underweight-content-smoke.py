@@ -10,7 +10,8 @@ REQUIRED = (
     "mild thinness from 17.00 to 18.49",
     "WHO SuRF Report 2, Table 3.1",
     "one broad underweight label",
-    "not separate result labels or a diagnosis",
+    "not separate",
+    "or a diagnosis",
     "https://iris.who.int/bitstream/handle/10665/43190/9241593024_eng.pdf",
 )
 
