@@ -31,6 +31,8 @@ Project application:
 
 Google's current AI optimization guide says generative AI features are rooted in core Search ranking and quality systems. It specifically warns against over-focusing on structured data and says no special schema.org markup is required for generative AI search.
 
+Google's spam policies define scaled content abuse by its purpose and value, not by whether a human or AI produced it. They also identify doorway abuse, keyword stuffing and stitched or lightly rewritten pages with little added value as prohibited patterns.
+
 Project application:
 - Prioritize original calculator functionality, verified methods, worked examples, clear limitations and authoritative citations.
 - Structure explanations so a reader can identify the answer, method, assumptions and source without searching again.
@@ -114,6 +116,7 @@ The following evidence was available for this review:
 ## Official sources
 
 - [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Spam policies for Google Web Search](https://developers.google.com/search/docs/essentials/spam-policies)
 - [Google's guide to optimizing for generative AI features on Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 - [Google Search documentation updates](https://developers.google.com/search/updates)
 - [General structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
