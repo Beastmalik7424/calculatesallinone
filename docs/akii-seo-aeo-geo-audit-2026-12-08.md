@@ -13,7 +13,7 @@
 - GitHub source inspected on `main`: `build.py`, `seo_finalize.py`, `package.json`, `llms.txt`, `README.md`, `.gitignore`, `MONETIZATION_SETUP.md`, `vercel.json`, and the relevant SEO/schema regression tests.
 - Existing PR #411 contains a recorded 8 December production crawl using `iannuttall/seo@0.11.0`. Its PR description reports 48/48 URLs HTTP 200, 43 indexable routes, 5 intentional noindex language hubs, 43 sitemap URLs, 48 unique title/description/canonical extractions, 268 valid JSON-LD blocks, zero high-severity findings and 1,546 internal-link occurrences. This is a reported result from PR #411, not a fresh rerun in this audit.
 - Competitor public pages and documentation inspected: Calculator.net, Omni Calculator, CalculatorSoup, GIGAcalculator and Math Tools.
-- Search Console / Analytics: not connected to this audit workflow. No current clicks, impressions, CTR, average positions, query volumes or landing-page revenue were available.
+- The existing Search Console property was not connected to this audit run. No current clicks, impressions, CTR, average positions, query volumes or landing-page revenue were available.
 - Ahrefs / DataForSEO / paid keyword data: not connected. No backlink counts, domain ratings, keyword overlap or competitor rankings are claimed.
 - PageSpeed Insights / field Core Web Vitals: no fresh PSI or CrUX data retrieved in this audit. LCP, INP, CLS and TTFB are therefore **unmeasured**, not scored.
 - Direct ChatGPT, Claude, Gemini, Perplexity or Copilot query testing was not run. No direct AI visibility score is claimed. Akii-style proxy estimates are not direct engine observations.
@@ -185,7 +185,7 @@ The five competitors below are the user's established comparison set. This is a 
 |---|---|---|
 | P0 | Preserve current technical SEO baseline and five intentional noindex locale hubs | Repeat crawl; exact indexable/noindex and sitemap parity |
 | P1 | Complete the reciprocal schema entity links in this branch | JSON-LD parses; exactly one page entity and one WebApplication on each of the four retained pages; no fabricated ratings |
-| P1 | Connect read-only Search Console data to the SEO workflow | Report actual query, page, clicks, impressions, CTR and position by date range |
+| P1 | Use the existing Search Console property to export 28- and 90-day query/page performance and compare date ranges | Report actual query, page, clicks, impressions, CTR and position; prioritize pages with impressions but weak CTR or positions near page one |
 | P1 | Run fresh mobile PSI/CrUX for homepage and priority calculator pages | Report field/lab source, date, LCP, INP, CLS and TTFB; no guessed scores |
 | P1 | Compare top pages against competitor pages for the same search intent | Record exact URLs and page features; separate observed facts from inferred gaps |
 | P2 | Improve answer-first lead text only where a specific page's lead fails to answer its main query | Before/after copy, word-count and factual-source check |
