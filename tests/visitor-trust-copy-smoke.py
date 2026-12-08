@@ -153,6 +153,7 @@ class VisitorTrustCopyTests(unittest.TestCase):
             "representative examples",
             "Boundary cases and invalid inputs",
             "do not describe automated checks as professional certification",
+            "Reference sources and what they support",
             "World Health Organization",
             "National Institute of Standards and Technology",
         ):
@@ -160,7 +161,7 @@ class VisitorTrustCopyTests(unittest.TestCase):
         for phrase in (
             "The project maintainer is identified on the About and Terms pages",
             "We do not invent expert reviewers",
-            "Sources are not presented as endorsing CalculatesAll",
+            "Calculation examples are selected so visitors can reproduce the arithmetic",
             "Coverage differs between tools",
             "We correct confirmed errors",
             "A last-updated date is shown only when a substantive page update is tracked",
