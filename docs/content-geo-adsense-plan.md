@@ -12,7 +12,7 @@ Observed content evidence this review:
 - **Calculator.net percentage calculator:** covers percentage-of, reverse/whole, percentage difference and percentage change. Its visible guide explains the multiplier method and works through **500 × (1 + 0.1) = 550** and **500 × (1 − 0.1) = 450**. Source: https://www.calculator.net/percent-calculator.html
 - **Omni Calculator percentage calculator:** exposes percentage-of, share, reverse/whole and increase/decrease calculations, plus step-by-step guidance and editorial process context. Source: https://www.omnicalculator.com/math/percentage
 - **CalculatorSoup percentage calculator:** covers several percentage problem forms, step-by-step examples, reverse percentage calculations and a dedicated percentage/decimal/fraction conversion explanation. Source: https://www.calculatorsoup.com/calculators/math/percentage.php
-- **math.tools:** the exact domain and its percentage guide could not be retrieved in this review. Do not treat similarly named `maths.tools` or third-party directory pages as evidence about `math.tools`. This competitor is NOT VERIFIED.
+- **math.tools:** the exact `math.tools` domain and its percentage guide could not be retrieved in this review. Do not treat similarly named `maths.tools` or third-party directory pages as evidence about `math.tools`. The link in the source list is an unverified lead only. This competitor is NOT VERIFIED.
 - **CalculatorSoup BMI calculator:** explains metric and imperial formulas, gives worked examples, and distinguishes adult BMI from child/teen BMI-for-age interpretation. Source: https://www.calculatorsoup.com/calculators/health/bmi-calculator.php
 - **GigaCalculator percentage feature summary:** a third-party directory describes six percentage modes, worked examples and percentage-points explanations. This is secondary evidence, not a verified first-party crawl of GigaCalculator. Source: https://utilitycache.com/tools/gigacalculator-percentage-calculator
 - **CalculateAll current math hub:** already describes percentage, percentage difference, ratios, fractions and worked arithmetic. Source: https://calculateallinone.vercel.app/math/
@@ -24,7 +24,7 @@ No competitor domain-rating, backlink, search-volume or keyword-difficulty compa
 - **Search Essentials and people-first content:** publish useful, original material for visitors; keep crawlability, accurate titles, clear navigation and accessible page content. E-E-A-T is a quality concept, not a standalone score or a guaranteed ranking factor.
 - **Who / How / Why:** make authorship and site ownership clear, describe how formulas and examples are checked, and explain the purpose and limitations of each tool. Do not invent credentials, reviewers, first-hand experience or independent audits.
 - **Spam policies:** avoid scaled low-value pages, doorway-like near-duplicates, query-stuffed boilerplate and content created primarily to manipulate rankings. Similar calculator routes need distinct functionality or meaningful information, not just rewritten text.
-- **AI features / GEO:** Google's AI-features guidance applies the same foundational SEO practices; it does not specify a separate AI schema or make `llms.txt` a prerequisite. Structured data must describe visible page content and must not be misleading. Schema validity does not guarantee indexing, AI citations, rich results or ranking.
+- **AI features / GEO:** Google's current AI optimization guide applies the same foundational SEO practices; it does not require a separate AI schema or make `llms.txt` a prerequisite. Structured data must describe visible page content and must not be misleading. Schema validity does not guarantee indexing, AI citations, rich results or ranking. Google discontinued FAQ rich results in general Search on 7 May 2026, so FAQPage markup should only describe useful visible FAQs, not be added to promise a rich result.
 - **AdSense / publisher policies:** the official program policies prohibit ads on non-content-based pages, pages published primarily to show ads, and screens where private communication is the primary focus. Ads must not imitate navigation or controls or encourage accidental clicks. Site review also expects original, useful publisher content; low-value and repetitive pages remain an approval risk. Account-level approval is a separate review.
 - **Consent:** where personalized advertising is served to users in the EEA, UK or Switzerland, Google requires a Google-certified CMP integrated with the IAB TCF. The site's current source deliberately keeps ad serving disabled until the required consent integration and signals are verified.
 
@@ -32,7 +32,7 @@ Official references:
 - Search Essentials: https://developers.google.com/search/docs/essentials
 - Creating helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - Google Search spam policies: https://developers.google.com/search/docs/essentials/spam-policies
-- AI features and your website: https://developers.google.com/search/docs/appearance/ai-features
+- Google's AI optimization guide: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - Structured data general guidelines: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
 - AdSense Program policies: https://support.google.com/publisherpolicies/answer/48182?hl=en
 - Google Publisher Policies and Restrictions: https://support.google.com/adsense/answer/10008391
@@ -73,7 +73,7 @@ These are intent hypotheses, not measured search-volume claims.
 
 1. PR #420 adds three user-facing percentage guide sections to the existing /percentage-calculator/ generated page: percent/decimal/fraction conversion, fixed-rate percentage increase/decrease with worked values, and the x% of y = y% of x mental-math shortcut. The conversion examples include **18% = 0.18 = 9/50** and **37.5% = 0.375 = 3/8**. The meta description now reflects the conversion intent: “Calculate percentages, marks and percentage change. Convert percentages to decimals or fractions with clear formulas and worked examples.”
 2. PR #420 links the six generated extra-calculator WebPage and BreadcrumbList entities using stable `@id` values, publisher and website relationships, and a breadcrumb reference from the page entity. It also updates the visible Percentage Calculator last-updated date and its WebPage `dateModified` to **2026-12-08**, matching the substantive content change.
-3. dateModified is emitted only when the source has a verified page-specific update date. The percentage page uses the existing verified 2026-11-26 date.
+3. `dateModified` is emitted only when the source has a verified page-specific update date. The Percentage Calculator uses the verified 2026-12-08 date, matching the substantive content update in this branch.
 4. The SEO finalizer removes WebApplication nodes from non-priority extra pages because there is no public app-review evidence to support SoftwareApplication rich-result eligibility there. The four approved priority tools retain truthful WebApplication markup without fabricated ratings or reviews. Extra pages retain WebPage, BreadcrumbList and visible-content-matched FAQ schema.
 5. Added regression assertions for the new copy and JSON-LD graph relationships.
 
@@ -152,7 +152,7 @@ The current source deliberately fails closed: AdSense ad units remain disabled b
 - Calculator.net percentage calculator — https://www.calculator.net/percent-calculator.html
 - Omni Calculator percentage calculator — https://www.omnicalculator.com/math/percentage
 - CalculatorSoup percentage examples — https://www.calculatorsoup.com/calculators/math/percentage.php
-- Math Tools percentage guide — https://math.tools/blog/how-to-calculate-a-percentage
+- Math Tools percentage guide (NOT VERIFIED in this review; unverified lead only) — https://math.tools/blog/how-to-calculate-a-percentage
 - CalculatorSoup BMI examples — https://www.calculatorsoup.com/calculators/health/bmi-calculator.php
 - OpenStax percentage applications — https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent
 - Investor.gov compound-interest education — https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest
