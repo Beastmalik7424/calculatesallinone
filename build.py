@@ -1524,36 +1524,6 @@ def ad_slot():
             'data-ad-slot="' + ADSENSE_SLOT + '" data-ad-format="auto" data-full-width-responsive="true"></ins></div>')
 
 
-def nav_items(lang="en"):
-    items = ""
-    for t in TOOLS:
-        if lang == "ur":
-            if t["slug"] not in URDU:
-                continue
-            name = URDU[t["slug"]]["name"]
-            href = "/ur/" + t["slug"]
-        elif lang in UI:
-            name = UI[lang].get("tools", {}).get(t["slug"], t["name"])
-            href = "/" + t["slug"]
-        else:
-            name = t["name"]
-            href = "/" + t["slug"]
-        items += '<li><a class="' + LINK + '" href="' + href + '"' + (' hreflang="en"' if lang not in ("en", "ur") else "") + '>' + name + "</a></li>"
-
-    # EMI is a standalone calculator rather than an entry in TOOLS, so add it
-    # explicitly to the shared menu to keep navigation complete without
-    # changing the generated calculator-page pipeline.
-    emi_names = {
-        "en": "EMI Calculator",
-        "ur": "ای ایم آئی کیلکولیٹر",
-        "ar": "حاسبة الأقساط",
-        "hi": "ईएमआई कैलकुलेटर",
-        "es": "Calculadora de EMI",
-        "fr": "Calculateur EMI",
-    }
-    emi_name = emi_names.get(lang, "EMI Calculator")
-    items += '<li><a class="' + LINK + '" href="/emi-calculator/"' + (' hreflang="en"' if lang not in ("en", "ur") else "") + '>' + emi_name + "</a></li>"
-    return items
 
 
 
@@ -2673,45 +2643,6 @@ def static_page(path, title, desc, h1, paragraphs, noindex=False):
     write(path, head(title, desc, path, schema, noindex=noindex) + shell(body))
     return path
 
-def home_page(lang="en"):
-    if lang == "ur":
-        path = "/ur/"
-        title = "CalculatesAll | مفت آن لائن کیلکولیٹرز اور ٹولز"
-        desc = "زکوٰۃ، BMI، منافع و نقصان، عمر، ڈسکاؤنٹ، یونٹ کنورژن، معیاری کیلکولیٹر، تسبیح کاؤنٹر اور اسٹاپ واچ کے مفت ٹولز۔"
-        h1 = "مفت آن لائن کیلکولیٹرز اور یوٹیلیٹی ٹولز"
-        lead = "CalculatesAll میں پیسوں، صحت، تاریخوں، اکائیوں اور روزمرہ استعمال کے کیلکولیٹرز ہیں۔ ہر ٹول آپ کے براؤزر میں چلتا ہے اور آپ کی درج کردہ معلومات ہمارے سرور پر نہیں بھیجی جاتیں۔"
-        cards = ""
-        for t in TOOLS:
-            if t["slug"] in URDU:
-                cards += ('<li class="rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 p-5">'
-                          '<a class="text-lg font-semibold text-sky-800 dark:text-sky-300 underline min-h-[44px] inline-flex items-center" href="/ur/' + t["slug"] + '/">' + URDU[t["slug"]]["name"] + "</a>"
-                          '<p class="mt-2 text-base text-stone-800 dark:text-stone-200">' + URDU[t["slug"]]["description"] + "</p></li>")
-    else:
-        path = "/"
-        title = "CalculatesAll | Free Online Calculators and Utility Tools"
-        desc = "Free online calculators for Zakat, BMI, profit and loss, age, discounts, unit conversion, a standard calculator, tasbih counter and stopwatch."
-        h1 = "EMI, BMI and Zakat Calculators"
-        lead = "CalculatesAll is a free online calculator for everyday maths. Tap the buttons or use your keyboard."
-        cards = ""
-        for c in CATEGORIES:
-            cards += ('<li class="rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 p-5">'
-                      '<a class="text-lg font-semibold text-sky-800 dark:text-sky-300 underline min-h-[44px] inline-flex items-center" href="/' + c["slug"] + '/">' + c["name"] + "</a>"
-                      '<p class="mt-2 text-base text-stone-800 dark:text-stone-200">' + c["desc"] + "</p></li>")
-    alternates = home_alts_all()
-    schema = [
-        {"@context": "https://schema.org", "@type": "WebSite", "name": "CalculatesAll", "url": SITE_URL + "/", "inLanguage": lang},
-        {"@context": "https://schema.org", "@type": "Organization", "name": "CalculatesAll", "url": SITE_URL + "/",
-         "description": SITE_DESCRIPTION,
-         "logo": SITE_URL + "/assets/favicon.svg",
-         "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "url": SITE_URL + "/contact/"}},
-    ]
-    body = (
-        '<h1 class="text-3xl font-semibold text-stone-900 dark:text-stone-100 mt-2">' + h1 + '</h1>'
-        '<p class="mt-4 text-lg text-stone-900 dark:text-stone-100">' + lead + '</p>'
-        '<ul class="mt-10 grid gap-4">' + cards + "</ul>" + home_extra_html(lang)
-    )
-    write(path, head(title, desc, path, schema, lang=lang, alternates=alternates) + shell(body, lang=lang, current_path=path))
-    return path
 
 
 STEPS = {
