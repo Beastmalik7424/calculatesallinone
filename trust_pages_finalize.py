@@ -29,7 +29,7 @@ def main():
     page = CONTACT_PAGE.read_text(encoding="utf-8")
     for expected in DUPLICATE_PARAGRAPHS:
         matches = [
-            match for match in re.finditer(r"<p\\b[^>]*>.*?</p>", page, re.I | re.S)
+            match for match in re.finditer(r"<p\b[^>]*>.*?</p>", page, re.I | re.S)
             if expected in paragraph_text(match.group(0))
         ]
         if len(matches) != 1:
