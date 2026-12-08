@@ -85,5 +85,99 @@ class VisitorTrustCopyTests(unittest.TestCase):
         self.assertEqual(clean(title_match.group(1)).split(" | ")[0], clean(h1_match.group(1)))
 
 
+    def test_about_contact_privacy_and_terms_are_indexable_and_self_canonical(self):
+        for route in ("about", "contact", "privacy", "terms"):
+            with self.subTest(route=route):
+                raw = read_page(route)
+                self.assertEqual(len(re.findall(r"<h1\b", raw, re.I)), 1,
+                                 f"/{route}/ must have exactly one H1")
+                title = re.search(r"<title>(.*?)</title>", raw, re.I | re.S)
+                canonical = re.findall(
+                    r"<link\b[^>]*rel=\"canonical\"[^>]*href=\"([^\"]+)",
+                    raw, re.I
+                )
+                robots = re.search(
+                    r"<meta\b[^>]*name=\"robots\"[^>]*content=\"([^\"]+)",
+                    raw, re.I
+                )
+                self.assertIsNotNone(title, f"/{route}/ must have a title")
+                self.assertEqual(len(canonical), 1, f"/{route}/ must have one canonical")
+                self.assertEqual(canonical[0], f"https://calculateallinone.vercel.app/{route}/")
+                self.assertIsNotNone(robots, f"/{route}/ must declare its robots policy")
+                self.assertNotIn("noindex", robots.group(1).casefold(),
+                                 f"/{route}/ is intended to remain indexable")
+                footer = re.search(r"<footer\b[^>]*>(.*?)</footer>", raw, re.I | re.S)
+                self.assertIsNotNone(footer, f"/{route}/ must retain the shared footer")
+                for required in ("/about/", "/contact/", "/privacy/", "/terms/"):
+                    self.assertIn(f'href="{required}"', footer.group(1),
+                                  f"/{route}/ footer must link to {required}")
+
+    def test_contact_and_privacy_describe_request_data_consistently(self):
+        contact_raw = read_page("contact")
+        contact = " ".join(parse_page(contact_raw).parts)
+        privacy = " ".join(parse_page(read_page("privacy")).parts)
+        self.assertIn("Calculator inputs are processed in your browser", contact)
+        self.assertIn("standard request logs", contact)
+        self.assertIn("IP address", contact)
+        self.assertIn("browser type", contact)
+        self.assertIn("requested page and request time", contact)
+        self.assertIn("Vercel", privacy)
+        self.assertIn("standard server request logs", privacy)
+        for detail in ("IP address", "browser type", "requested page", "request time"):
+            self.assertIn(detail, privacy)
+        self.assertIn("mailto:", contact_raw)
+        self.assertNotIn("The only information received is the content of the email", contact)
+        self.assertNotIn("We only receive details you choose to include in your message", contact)
+        self.assertNotIn("To report a calculation error, include the calculator name", contact)
+        self.assertEqual(contact.count("IP address"), 1)
+        self.assertIn("No Google AdSense ad units are currently displayed", privacy)
+        self.assertIn("does not currently load the AdSense ad-serving script", privacy)
+        self.assertIn("No advertising consent banner is active", privacy)
+        self.assertIn("no consent management platform is currently active", privacy)
+        self.assertIn("Effective date: 28 November 2026", privacy)
+
+    def test_about_and_terms_identify_responsibility_without_false_credentials(self):
+        about = " ".join(parse_page(read_page("about")).parts)
+        terms = " ".join(parse_page(read_page("terms")).parts)
+        self.assertIn("Muhammad Fayyaz Adeel", about)
+        self.assertIn("Malik Adeel Bhatti", about)
+        self.assertIn("public GitHub profile", about)
+        self.assertIn("does not claim a regulated professional qualification or independent expert review", about)
+        self.assertIn("Project operator", terms)
+        self.assertIn("does not claim a regulated professional qualification or independent legal review", terms)
+        self.assertIn("Mandatory laws and consumer protections that apply to you remain in effect", terms)
+        self.assertIn("not professional advice", terms.casefold())
+
+    def test_methodology_and_editorial_policy_explain_validation_and_limits(self):
+        methodology = " ".join(parse_page(read_page("methodology")).parts)
+        editorial = " ".join(parse_page(read_page("editorial-policy")).parts)
+        for phrase in (
+            "How we check tools",
+            "representative examples",
+            "Boundary cases and invalid inputs",
+            "do not describe automated checks as professional certification",
+            "Reference sources and what they support",
+            "World Health Organization",
+            "National Institute of Standards and Technology",
+        ):
+            self.assertIn(phrase, methodology)
+        for phrase in (
+            "The project maintainer is identified on the About and Terms pages",
+            "We do not invent expert reviewers",
+            "We prefer official or primary references for factual claims",
+            "Quality checks cover representative inputs and boundaries",
+            "Confirmed issues are investigated and corrected",
+            "Update dates reflect tracked substantive changes",
+            "A passing automated test is evidence for the cases tested",
+        ):
+            self.assertIn(phrase, editorial)
+
+    def test_contact_page_does_not_repeat_its_closing_instructions(self):
+        contact = " ".join(parse_page(read_page("contact")).parts)
+        self.assertEqual(contact.count("six concrete items"), 1)
+        self.assertNotIn("This contact page exists so that users can help keep the calculators accurate", contact)
+        self.assertNotIn("The only information received is the content of the email", contact)
+
+
 if __name__ == "__main__":
     unittest.main()
