@@ -44,6 +44,42 @@ DATE_FAQ = (
 )
 
 
+
+QUICK_ANSWERS = {
+    "percentage-calculator": (
+        "What is 25% of 200? The answer is 50 because 200 × 25 ÷ 100 = 50. "
+        "For marks, divide marks obtained by total possible marks and multiply by 100. "
+        "Percentage change uses the starting value as its base, so it is not the same as percentage difference."
+    ),
+    "percentage-difference-calculator": (
+        "The percentage difference between 40 and 60 is 40%: the absolute gap is 20, "
+        "the average is 50, and 20 ÷ 50 × 100 = 40%. Use percentage change instead "
+        "when one value is specifically the starting value."
+    ),
+    "ratio-calculator": (
+        "The ratio 10:15 simplifies to 2:3 by dividing both terms by 5. "
+        "To split a total of 150 in a 2:3 ratio, add the parts (2 + 3 = 5), "
+        "then allocate 150 × 2 ÷ 5 = 60 and 150 × 3 ÷ 5 = 90. "
+        "This page explains the allocation method; its calculator does not have a dedicated total-split mode."
+    ),
+    "fraction-calculator": (
+        "One half plus one third equals five sixths: use the common denominator 6, "
+        "so 1/2 + 1/3 = 3/6 + 2/6 = 5/6. A fraction denominator cannot be zero. "
+        "The calculator returns a simplified fraction, not a mixed-number display."
+    ),
+    "compound-interest-calculator": (
+        "With 1,000 at a 10% nominal annual rate compounded twice in one year, "
+        "the result is 1,000 × (1 + 0.10/2)^2 = 1,102.50 before fees and taxes. "
+        "Enter a nominal annual rate and the compounding frequency, not an APY as though it were nominal."
+    ),
+    "date-calculator": (
+        "From 28 February 2024 to 1 March 2024 there are 2 elapsed days because 2024 is a leap year. "
+        "The same interval in 2025 is 1 elapsed day. Inclusive counting includes both endpoints. "
+        "This calculator does not exclude weekends or public holidays."
+    ),
+}
+
+
 def inject_keyword_gap_content(output_root):
     """Append evidence-led sections to existing pages after their normal generator runs."""
     for slug, sections in SECTIONS.items():
@@ -60,6 +96,16 @@ def inject_keyword_gap_content(output_root):
             for paragraph in paragraphs:
                 markup.append('<p class="mt-3 leading-7 text-stone-800 dark:text-stone-200">' + html.escape(paragraph) + "</p>")
             markup.append("</section>")
+        # Add a concise answer-first summary with a checked example and explicit limits.
+        if slug in QUICK_ANSWERS:
+            if 'id="geo-quick-answer"' in page:
+                raise SystemExit("GEO quick-answer block already exists in generated page: " + slug)
+            markup.append(
+                '<section id="geo-quick-answer" class="mt-8 rounded-lg border border-stone-300 dark:border-stone-700 p-4">'
+                '<h2 class="text-xl font-semibold text-stone-900 dark:text-stone-100">Quick answer</h2>'
+                '<p class="mt-3 leading-7 text-stone-800 dark:text-stone-200">'
+                + html.escape(QUICK_ANSWERS[slug]) + "</p></section>"
+            )
         if slug == "date-calculator":
             question, answer = DATE_FAQ
             markup.append('<h3 class="mt-4 font-semibold text-stone-900 dark:text-stone-100">' + html.escape(question) + "</h3>")
