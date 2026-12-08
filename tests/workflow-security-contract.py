@@ -17,6 +17,7 @@ WORKFLOWS = (
     ".github/workflows/vercel-preview-fallback.yml",
     ".github/workflows/workflow-security.yml",
     ".github/workflows/secret-scan.yml",
+    ".github/workflows/seo-audit.yml",
 )
 EXPECTED = {"contents": "read"}
 
