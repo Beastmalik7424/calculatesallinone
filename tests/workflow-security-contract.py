@@ -232,7 +232,7 @@ def workflow_step(content, name):
         return ""
     start = starts[0]
     end = next((index for index in range(start + 1, len(lines)) if lines[index].startswith("      - name: ")), len(lines))
-    return "\\n".join(lines[start:end])
+    return "\n".join(lines[start:end])
 
 
 class SEOAuditWorkflowSafetyTests(unittest.TestCase):
