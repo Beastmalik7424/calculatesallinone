@@ -175,6 +175,18 @@ for slug, spec in CASES.items():
     assert source.count("<h2") >= 7, f"Missing explanatory sections: {slug}"
     for phrase in spec["phrases"]:
         assert phrase.lower() in decoded.lower(), f"Missing page-specific content {phrase!r}: {slug}"
+    if slug == "percentage-calculator":
+        for phrase in (
+            "Convert a percentage to a decimal or fraction",
+            "Increase or decrease a number by a fixed percentage",
+            "A mental-math shortcut for percentages",
+            "18% = 0.18 = 9/50",
+            "500 × 1.10 = 550",
+            "8% of 50 = 50% of 8 = 4",
+        ):
+            assert decoded.casefold().count(phrase.casefold()) == 1, (
+                f"Percentage guidance must appear once without duplicated sections or examples: {phrase}"
+            )
     scripts = re.findall(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', source, re.S)
     schemas = [json.loads(item) for item in scripts]
     types = {schema.get("@type") for schema in schemas}
