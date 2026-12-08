@@ -53,9 +53,7 @@ The existing metadata pipeline already enforces unique titles/descriptions, cano
 
 For /percentage-calculator/, keep the existing title intent around **Percentage Calculator: What Is X% of Y?**. The description has been updated to match the newly added conversion guide. Further snippet changes should wait for GSC evidence of a query mismatch or poor CTR.
 
-> Calculate percentages, percentage change and marks. Convert percentages to decimals or fractions with formulas, worked examples and clear limits.
-
-Count and validate the final string in the build before using it. Do not update dateModified merely because metadata was edited.
+The applied description is: “Calculate percentages, marks and percentage change. Convert percentages to decimals or fractions with clear formulas and worked examples.” The existing build checks enforce the page-specific description length and social metadata alignment. The verified dateModified value was not changed merely because the snippet was edited.
 
 ## GEO / AEO editorial rules
 
