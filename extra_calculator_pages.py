@@ -282,10 +282,20 @@ def build_extra_pages(head,shell,write):
         faq_entities=[{"@type":"Question","name":question,"acceptedAnswer":{"@type":"Answer","text":answer}} for question,answer in faq_items]
         schema=[
             {"@context":"https://schema.org","@type":"WebPage","name":title,"url":site+path,"description":description,"author":{"@id":site+"/#maintainer"},"citation":[source_url for source_title,source_url,source_note in SOURCE_LINKS[slug]],"inLanguage":"en"},
-            {"@context":"https://schema.org","@type":"WebApplication","name":title,"url":site+path,"description":description,"applicationCategory":"FinanceApplication" if slug=="compound-interest-calculator" else "UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","author":{"@id":site+"/#maintainer"},"publisher":{"@id":site+"/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en"},
             {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":breadcrumb_items},
             {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq_entities},
         ]
+        # Link the page and breadcrumb as stable entities. Only publish dateModified
+        # when the repository has a verified, page-specific substantive update date.
+        schema[0].update({
+            "@id": site + path + "#webpage",
+            "publisher": {"@id": site + "/#organization"},
+            "isPartOf": {"@id": site + "/#website"},
+            "breadcrumb": {"@id": site + path + "#breadcrumb"},
+        })
+        if path in VERIFIED_PAGE_UPDATE_DATES:
+            schema[0]["dateModified"] = VERIFIED_PAGE_UPDATE_DATES[path]
+        schema[1]["@id"] = site + path + "#breadcrumb"
         page=head(title+" | CalculatesAll",description,path,schema)+shell(body,current_path=path)
         page=page.replace("</body>",'<script defer src="/assets/extra-calculators.js"></script><script defer src="/assets/extra-calculators-ui.js"></script></body>')
         write(path,page)
