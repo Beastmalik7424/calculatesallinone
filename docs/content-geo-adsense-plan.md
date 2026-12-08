@@ -32,6 +32,7 @@ No competitor domain-rating, backlink, search-volume or keyword-difficulty compa
 
 Official references:
 - Search Essentials: https://developers.google.com/search/docs/essentials
+- Google Search documentation updates: https://developers.google.com/search/updates
 - Creating helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - Google Search spam policies: https://developers.google.com/search/docs/essentials/spam-policies
 - Google's AI optimization guide: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
@@ -39,6 +40,7 @@ Official references:
 - Core Web Vitals: https://developers.google.com/search/docs/appearance/core-web-vitals
 - AdSense Program policies: https://support.google.com/publisherpolicies/answer/48182?hl=en
 - Google Publisher Policies and Restrictions: https://support.google.com/adsense/answer/10008391
+- Current consolidated Google Publisher Policies: https://support.google.com/publisherpolicies/answer/10502938
 - AdSense ad placement policies: https://support.google.com/adsense/answer/1346295
 - More ads or paid promotional material than publisher-content: https://support.google.com/adsense/answer/2660562
 - AdSense site readiness: https://support.google.com/adsense/answer/7299563
