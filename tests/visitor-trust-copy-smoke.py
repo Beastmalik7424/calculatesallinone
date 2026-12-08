@@ -127,6 +127,9 @@ class VisitorTrustCopyTests(unittest.TestCase):
             self.assertIn(detail, privacy)
         self.assertIn("mailto:", contact_raw)
         self.assertNotIn("The only information received is the content of the email", contact)
+        self.assertNotIn("We only receive details you choose to include in your message", contact)
+        self.assertNotIn("To report a calculation error, include the calculator name", contact)
+        self.assertEqual(contact.count("IP address"), 1)
         self.assertIn("No Google AdSense ad units are currently displayed", privacy)
         self.assertIn("does not currently load the AdSense ad-serving script", privacy)
         self.assertIn("No advertising consent banner is active", privacy)
@@ -161,10 +164,11 @@ class VisitorTrustCopyTests(unittest.TestCase):
         for phrase in (
             "The project maintainer is identified on the About and Terms pages",
             "We do not invent expert reviewers",
-            "Calculation examples are selected so visitors can reproduce the arithmetic",
-            "Coverage differs between tools",
-            "We correct confirmed errors",
-            "A last-updated date is shown only when a substantive page update is tracked",
+            "We prefer official or primary references for factual claims",
+            "Quality checks cover representative inputs and boundaries",
+            "Confirmed issues are investigated and corrected",
+            "Update dates reflect tracked substantive changes",
+            "A passing automated test is evidence for the cases tested",
         ):
             self.assertIn(phrase, editorial)
 
