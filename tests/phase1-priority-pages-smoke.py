@@ -243,11 +243,13 @@ def check_targeted_content():
     assert "How many days in 19 years?" in years_faq, "Years-to-Days FAQ must answer the observed 19-year query"
     assert "How many days in 30 years?" in years_faq, "Years-to-Days FAQ must answer the observed 30-year query"
     assert "How many days are in 13 years?" in years_faq, "Years-to-Days FAQ must answer the 13-year conversion query"
+    for query in ("How many days are in 2 years?", "How many days are in 3 years?", "How many days are in 12 years?"):
+        assert query in years_faq, f"Years-to-Days FAQ must answer the observed query: {query}"
     assert "How many years are in 4,745 days?" in years_faq, "Years-to-Days FAQ must answer the observed reverse-conversion query"
 
     expected_dates = {
         "tasbih-counter": "2026-11-27",
-        "years-to-days-calculator": "2026-12-07",
+        "years-to-days-calculator": "2026-12-08",
         "unit-converter": "2026-11-21",
         "profit-loss-calculator": "2026-11-21",
         "query-calculator": "2026-11-27",
@@ -407,8 +409,11 @@ def check_years_quick_reference():
 
     visible = visible_text("years-to-days-calculator")
     common_query_answers = (
+        ("How many days are in 2 years?", "730.485 days"),
+        ("How many days are in 3 years?", "1,095.7275 days"),
         ("How many days are in 5 years?", "1,826.2125 days"),
         ("How many days are in 10 years?", "3,652.425 days"),
+        ("How many days are in 12 years?", "4,382.91 days"),
         ("How many days are in 13 years?", "4,748.1525 days"),
         ("How many days are in 11 years?", "4,017.6675 days"),
         ("How many days are in 14 years?", "5,113.395 days"),
@@ -423,11 +428,11 @@ def check_years_quick_reference():
         assert question in visible and answer in visible, (
             "Years-to-Days content must directly answer common question examples with verified values: " + question
         )
-    assert "Last updated: 2026-12-07" in visible, "Visible update date must match the verified 7 December content refresh"
+    assert "Last updated: 2026-12-08" in visible, "Visible update date must match the verified 8 December content refresh"
     assert "4,745 days is 13 years" in visible and "12.9911 years" in visible and "12.9914 years" in visible, "The observed 4,745-day reverse query must distinguish all three year conventions"
     schemas = jsonld_documents(source, "years-to-days-calculator")
     webpage = next((item for item in schemas if item.get("@type") == "WebPage"), None)
-    assert webpage and webpage.get("dateModified") == "2026-12-07", "Structured dateModified must match the verified visible update date"
+    assert webpage and webpage.get("dateModified") == "2026-12-08", "Structured dateModified must match the verified visible update date"
 
 
 
