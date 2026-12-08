@@ -41,7 +41,7 @@ These are intent hypotheses, not measured search-volume claims.
 
 ## Implemented in this branch
 
-1. Added a user-facing percentage conversion guide to the existing /percentage-calculator/ generated page. It explains percent-to-decimal, percent-to-fraction, decimal-to-percent and decimal-percent handling with exact examples: **18% = 0.18 = 9/50** and **37.5% = 0.375 = 3/8**.
+1. Added a user-facing percentage conversion guide to the existing /percentage-calculator/ generated page. It explains percent-to-decimal, percent-to-fraction, decimal-to-percent and decimal-percent handling with exact examples: **18% = 0.18 = 9/50** and **37.5% = 0.375 = 3/8**. The meta description now reflects the added intent: “Calculate percentages, marks and percentage change. Convert percentages to decimals or fractions with clear formulas and worked examples.”
 2. Improved JSON-LD relationships on the six extra calculator pages: stable WebPage and BreadcrumbList @id values, publisher and website relationships, and a breadcrumb reference from the page entity.
 3. dateModified is emitted only when the source has a verified page-specific update date. The percentage page uses the existing verified 2026-11-26 date.
 4. Removed the throwaway WebApplication node from the extra-page generator. The finalizer already removed these nodes because the site has no genuine public app-review evidence for SoftwareApplication rich-result eligibility. The final pages retain WebPage, BreadcrumbList and visible-content-matched FAQ schema.
@@ -51,7 +51,7 @@ These are intent hypotheses, not measured search-volume claims.
 
 The existing metadata pipeline already enforces unique titles/descriptions, canonical URLs, OG/Twitter alignment and page-specific limits. PR #411's audit reported metadata coverage across all 48 discovered pages. Therefore this branch does not mass-rewrite metadata or risk title churn without Search Console evidence.
 
-For /percentage-calculator/, keep the current title intent around **Percentage Calculator: What Is X% of Y?** and its existing page-specific description unless GSC shows a clear CTR/query mismatch. If the page earns impressions for conversion queries after the new guide is indexed, a future description candidate is:
+For /percentage-calculator/, keep the existing title intent around **Percentage Calculator: What Is X% of Y?**. The description has been updated to match the newly added conversion guide. Further snippet changes should wait for GSC evidence of a query mismatch or poor CTR.
 
 > Calculate percentages, percentage change and marks. Convert percentages to decimals or fractions with formulas, worked examples and clear limits.
 
