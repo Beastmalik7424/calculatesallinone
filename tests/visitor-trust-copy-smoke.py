@@ -67,10 +67,10 @@ class VisitorTrustCopyTests(unittest.TestCase):
 
     def test_about_page_identifies_maintainer_and_verification_limits(self):
         text = " ".join(parse_page(read_page("about")).parts).casefold()
-        self.assertIn("muhammad fayyaz adeel", text)
-        self.assertIn("independently maintained", text)
-        self.assertIn("automated tests", text)
-        self.assertIn("not an independent professional review", text)
+        self.assertIn("maintained by muhammad fayyaz adeel", text)
+        self.assertIn("automated checks", text)
+        self.assertIn("passing tests reduce regression risk", text)
+        self.assertIn("does not claim a regulated professional qualification", text)
         self.assertIn("contact page", text)
 
     def test_terms_page_uses_headings_to_separate_existing_topics(self):
