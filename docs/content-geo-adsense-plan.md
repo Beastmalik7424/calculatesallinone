@@ -6,10 +6,13 @@
 
 ## Competitor set and evidence
 
-The tracked comparison set is Calculator.net, Omni Calculator, CalculatorSoup, GigaCalculator and math.tools. This is a working competitor set, not a measured ranking by traffic or authority.
+The tracked comparison set is Calculator.net, Omni Calculator, CalculatorSoup, GigaCalculator and math.tools. The ordering below reflects the strength of the percentage-calculator evidence inspected in this review, not measured traffic, domain authority or market share.
 
 Observed content evidence this review:
+- **Calculator.net percentage calculator:** covers percentage-of, reverse/whole, percentage difference and increase/decrease calculations, with formula explanations. Source: https://www.calculator.net/percent-calculator.html
+- **Omni Calculator percentage calculator:** exposes percentage-of, share, reverse/whole and increase/decrease calculations, plus step-by-step guidance and editorial process context. Source: https://www.omnicalculator.com/math/percentage
 - **CalculatorSoup percentage calculator:** covers several percentage problem forms, step-by-step examples, reverse percentage calculations and a dedicated percentage/decimal/fraction conversion explanation. Source: https://www.calculatorsoup.com/calculators/math/percentage.php
+- **Math Tools percentage guide:** includes the mental-math identity x% of y = y% of x, percent/decimal conversions and examples for finding the part, percent and whole. Source: https://math.tools/blog/how-to-calculate-a-percentage
 - **CalculatorSoup BMI calculator:** explains metric and imperial formulas, gives worked examples, and distinguishes adult BMI from child/teen BMI-for-age interpretation. Source: https://www.calculatorsoup.com/calculators/health/bmi-calculator.php
 - **GigaCalculator percentage feature summary:** a third-party directory describes six percentage modes, worked examples and percentage-points explanations. This is secondary evidence, not a verified first-party crawl of GigaCalculator. Source: https://utilitycache.com/tools/gigacalculator-percentage-calculator
 - **CalculateAll current math hub:** already describes percentage, percentage difference, ratios, fractions and worked arithmetic. Source: https://calculateallinone.vercel.app/math/
@@ -21,6 +24,8 @@ No competitor domain-rating, backlink, search-volume or keyword-difficulty compa
 | Priority | Existing page | Search-intent cluster | Evidence-based gap / counter-move |
 |---|---|---|---|
 | P1 | /percentage-calculator/ | percent to decimal, percent to fraction, decimal to percent, fraction to percent | Competitor CalculatorSoup explicitly explains all four conversions. Add a concise worked conversion guide to the existing canonical page. Do not create another thin URL or change calculator modes in this PR. |
+| P1 | /percentage-calculator/ | increase a number by a percentage, decrease a number by a percentage | Calculator.net and Omni expose this as a separate calculation intent. CalculateAll currently has four modes (of, share, change, whole), so explain the distinction and consider a dedicated mode only in a separately reviewed UI/logic change. It is not implemented by this content-only branch. |
+| P2 | /percentage-calculator/ | mental math percentage shortcuts, x% of y = y% of x | Math Tools publishes the useful identity and mental calculation examples. Add one concise worked shortcut without changing the calculator interface. |
 | P2 | /percentage-calculator/ | marks percentage, percentage share, percentage change, find the whole | Retain the existing four calculation modes and marks examples. Improve snippets only if Search Console shows impressions for a specific missing question or poor CTR. |
 | P2 | /fraction-calculator/ | add/subtract fractions, improper fractions, simplify fractions | Preserve exact-arithmetic explanations. A mixed-number display or decimal input is a product feature gap, not a content-only fix. Do not imply the current calculator supports either. |
 | P2 | /ratio-calculator/ | simplify ratio, three-term ratio, solve proportion, scale ratio, split total in ratio | Keep the current clear mode limitations. A dedicated total-allocation mode would require separately specified UI and tested logic; do not describe it as supported now. |
@@ -32,6 +37,8 @@ No competitor domain-rating, backlink, search-volume or keyword-difficulty compa
 
 - percentage to fraction, percent to decimal, decimal to percentage, fraction to percent
 - percentage of a number, what percentage is X of Y, find the whole from a percentage
+- increase a number by a percentage, decrease a number by a percentage, percent of percent
+- mental math percentage shortcuts, x percent of y equals y percent of x
 - percentage change calculator, percentage difference vs percentage change, percentage points vs percent
 - ratio simplifier, three term ratio calculator, solve proportion calculator
 - days between dates, inclusive date calculator, elapsed days calculator, business days calculator
@@ -119,7 +126,10 @@ The current source deliberately fails closed: AdSense ad units remain disabled b
 - Google AdSense: eligibility — https://support.google.com/adsense/answer/9724
 - Google AdSense: site review and activation — https://support.google.com/adsense/answer/7584263
 - Google Search Central: structured-data policies — https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+- Calculator.net percentage calculator — https://www.calculator.net/percent-calculator.html
+- Omni Calculator percentage calculator — https://www.omnicalculator.com/math/percentage
 - CalculatorSoup percentage examples — https://www.calculatorsoup.com/calculators/math/percentage.php
+- Math Tools percentage guide — https://math.tools/blog/how-to-calculate-a-percentage
 - CalculatorSoup BMI examples — https://www.calculatorsoup.com/calculators/health/bmi-calculator.php
 - OpenStax percentage applications — https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent
 - Investor.gov compound-interest education — https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest
