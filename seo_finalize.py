@@ -411,8 +411,8 @@ def main():
             if application is None:
                 raise SystemExit("Expected WebApplication entity missing for " + path)
             web_page["@id"] = canonical + "#webpage"
-            # Preserve the generator's existing page-specific WebApplication ID and
-            # canonical URL-valued mainEntityOfPage contract.
+            # Preserve the generator's existing page-specific WebApplication ID
+            # and any page-specific mainEntityOfPage value already emitted.
             application_id = application.get("@id") or (canonical + "#webapplication")
             if not application.get("@id"):
                 application["@id"] = application_id
