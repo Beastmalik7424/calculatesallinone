@@ -1643,7 +1643,7 @@ import subprocess
 _tracked_css = subprocess.check_output(["git", "show", "HEAD:static/site.css"], text=True)
 assert _git_blob_sha(_tracked_css) == "38e0cf0d66aba5e12158ef7df3c20b9c99eb6a18", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
 _tracked_input_css = subprocess.check_output(["git", "show", "HEAD:styles/input.css"], text=True)
-assert _git_blob_sha(_tracked_input_css) == "3e9e0671373512c19c24af12b062712f2f6cd6b0", "Locked Tailwind input CSS changed."
+assert _git_blob_sha(_tracked_input_css) == "b0b0cb2fd3cdbd46bc24100c524bbafbe75b33af", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
 _tracked_tailwind_config = subprocess.check_output(["git", "show", "HEAD:tailwind.config.js"], text=True)
 assert _git_blob_sha(_tracked_tailwind_config) == "1cc7ac939a68b9a6168d5a8d87e44d568d5aeefa", "Tailwind CSS generation configuration changed."
 # Vercel CLI may normalize or rewrite the working-tree config during its build.
