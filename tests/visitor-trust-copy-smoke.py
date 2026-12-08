@@ -89,15 +89,15 @@ class VisitorTrustCopyTests(unittest.TestCase):
         for route in ("about", "contact", "privacy", "terms"):
             with self.subTest(route=route):
                 raw = read_page(route)
-                self.assertEqual(len(re.findall(r"<h1\\b", raw, re.I)), 1,
+                self.assertEqual(len(re.findall(r"<h1\b", raw, re.I)), 1,
                                  f"/{route}/ must have exactly one H1")
                 title = re.search(r"<title>(.*?)</title>", raw, re.I | re.S)
                 canonical = re.findall(
-                    r'<link\\b[^>]*rel=["\\']canonical["\\'][^>]*href=["\\']([^"\\']+)',
+                    r"<link\b[^>]*rel=\"canonical\"[^>]*href=\"([^\"]+)",
                     raw, re.I
                 )
                 robots = re.search(
-                    r'<meta\\b[^>]*name=["\\']robots["\\'][^>]*content=["\\']([^"\\']+)',
+                    r"<meta\b[^>]*name=\"robots\"[^>]*content=\"([^\"]+)",
                     raw, re.I
                 )
                 self.assertIsNotNone(title, f"/{route}/ must have a title")
@@ -106,7 +106,7 @@ class VisitorTrustCopyTests(unittest.TestCase):
                 self.assertIsNotNone(robots, f"/{route}/ must declare its robots policy")
                 self.assertNotIn("noindex", robots.group(1).casefold(),
                                  f"/{route}/ is intended to remain indexable")
-                footer = re.search(r"<footer\\b[^>]*>(.*?)</footer>", raw, re.I | re.S)
+                footer = re.search(r"<footer\b[^>]*>(.*?)</footer>", raw, re.I | re.S)
                 self.assertIsNotNone(footer, f"/{route}/ must retain the shared footer")
                 for required in ("/about/", "/contact/", "/privacy/", "/terms/"):
                     self.assertIn(f'href="{required}"', footer.group(1),
