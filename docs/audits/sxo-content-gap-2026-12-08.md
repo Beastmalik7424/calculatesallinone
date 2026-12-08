@@ -69,6 +69,7 @@ A source-level test cannot verify account-side AdSense status, publisher review 
 ## Authoritative policy references
 
 - Google people-first content and E-E-A-T guidance: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google guidance for generative AI features in Search: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - Google structured-data quality guidelines: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
 - Google Search documentation update noting FAQ rich-result removal: https://developers.google.com/search/updates
 - Google Publisher Policies: https://support.google.com/adsense/answer/10502938
