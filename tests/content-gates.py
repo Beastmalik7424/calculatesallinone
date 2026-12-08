@@ -111,7 +111,7 @@ def main():
             failures.append(f"/{slug}/ contains an unresolved legal placeholder")
     # Content deduplication contracts: keep one useful explanation per intent.
     def h2_headings(page_html):
-        headings = re.findall(r"<h2\\b[^>]*>(.*?)</h2>", page_html, re.S | re.I)
+        headings = re.findall(r"<h2\b[^>]*>(.*?)</h2>", page_html, re.S | re.I)
         return [re.sub(r"<[^>]+>", "", html.unescape(item)).strip() for item in headings]
 
     for slug in ("query-calculator", "standard-calculator", "unit-converter"):
