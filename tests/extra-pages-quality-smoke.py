@@ -46,7 +46,7 @@ CASES = {
             "40% minimum passing percentage",
             "does not assign a grade, GPA, division or pass/fail result",
             "check your board's current notification",
-            "Last updated: 2026-11-26",
+            "Last updated: 2026-12-08",
             "overall percentage = (Σ obtained marks ÷ Σ total marks) × 100",
             "do not average subject percentages when their total marks differ",
             "105/150 = 70%",
@@ -208,16 +208,16 @@ for slug, spec in CASES.items():
     assert page_node.get("isPartOf", {}).get("@id") == "https://calculateallinone.vercel.app/#website", f"Missing WebSite entity link: {slug}"
     assert page_node.get("breadcrumb", {}).get("@id") == f"https://calculateallinone.vercel.app/{slug}/#breadcrumb", f"Missing linked breadcrumb entity: {slug}"
     if slug == "percentage-calculator":
-        assert page_node.get("dateModified") == "2026-11-26", "Percentage WebPage schema must use its verified substantive update date"
+        assert page_node.get("dateModified") == "2026-12-08", "Percentage WebPage schema must use its verified substantive update date"
 
 percentage_html = (ROOT / "percentage-calculator" / "index.html").read_text(encoding="utf-8")
 assert 'href="https://ibcc.edu.pk/faqs/new-grading-system-of-ssc-hssc-faqs/"' in percentage_html, "Missing official IBCC grading-policy reference"
 percentage_scripts = re.findall(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', percentage_html, re.S)
 percentage_schemas = [json.loads(item) for item in percentage_scripts]
 assert any(schema.get("@type") == "WebPage"
-           and schema.get("dateModified") == "2026-11-26"
+           and schema.get("dateModified") == "2026-12-08"
            and "ibcc.edu.pk" in " ".join(schema.get("citation", []))
-           for schema in percentage_schemas), "Missing verified IBCC source and 2026-11-26 date in percentage page-level schema"
+           for schema in percentage_schemas), "Missing verified IBCC source and 2026-12-08 date in percentage page-level schema"
 
 for value in (r'value=["\']of["\']', r'value=["\']share["\']', r'value=["\']change["\']', r'id=["\']percentage-mode["\']'):
     assert re.search(value, percentage_html), f"Missing percentage mode control: {value}"
