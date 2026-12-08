@@ -91,16 +91,6 @@ GUIDE_EXTRA["unit-converter"].append(
     ]),
 )
 
-# Search Console query-specific worked examples. These complement existing tools;
-# they do not create near-duplicate landing pages for the same search intent.
-GUIDE_EXTRA.setdefault("years-to-days-calculator", []).append(
-    ("Years and months in days: interpreting search questions", [
-        "For 29 years, the simple conversion is 29 x 365 = 10,585 days. Using the Gregorian average gives 29 x 365.2425 = 10,592.0325 days. The exact calendar-day total depends on the start and end dates.",
-        "For 3 years and 2 months, there is no single exact number of days without calendar dates: months contain 28, 29, 30 or 31 days. Enter the actual dates in the date difference calculator for an exact Gregorian calendar interval.",
-        "To convert 800,000 days into approximate years, divide by the chosen year length: 800,000 / 365 = about 2,191.78 simple years, 800,000 / 365.25 = about 2,190.28 Julian years, or 800,000 / 365.2425 = about 2,190.33 Gregorian-average years. This is a duration conversion, not a birth-date calculation.",
-    ])
-)
-
 # Distinctive, query-matched explanations benchmarked against calculator competitors.
 # Keep one canonical page per intent and explain assumptions instead of duplicating pages.
 
@@ -123,13 +113,6 @@ GUIDE_EXTRA["profit-loss-calculator"].append(
     ])
 )
 
-GUIDE_EXTRA["years-to-days-calculator"].append(
-    ("365 days, 365.25 days and 365.2425 days per year", [
-        "A fixed 365-day year is useful for simple arithmetic. A Julian year is exactly 365.25 days, a fixed duration used in astronomy. The Gregorian mean is 365.2425 days because its 400-year cycle has 97 leap days: (400 x 365 + 97) / 400 = 365.2425. These methods are not identical over long durations.",
-        "For 13 years, the simple result is 4,745 days, the Julian-average result is 4,748.25 days, and the Gregorian-average result is 4,748.1525 days. None establishes the exact number of days between two calendar anniversaries without a start date. Use the date difference tool for that question.",
-        "A day count of 800,000 is approximately 2,191.78 simple years, 2,190.28 Julian years or 2,190.33 Gregorian-average years. Always state which year length you selected when comparing conversion results from different sites.",
-    ])
-)
 
 
 # Original worked examples for query and stopwatch tools.
@@ -247,29 +230,37 @@ GUIDE_EXTRA["profit-loss-calculator"].extend([
     ]),
 ])
 
-GUIDE_EXTRA["years-to-days-calculator"].append(
-    ("Search questions about years, months and exact dates", [
-        "A question such as 'how many days are in 10 years?' has more than one valid answer unless the year convention is stated. The simple method gives 3,650 days, the Julian average gives 3,652.5 days, and the Gregorian average gives 3,652.425 days. An actual ten-year calendar interval can contain a different whole-day total depending on its start and end dates.",
-        "A question such as 'how many days are in 3 years and 2 months?' cannot have one exact answer without calendar dates because months have 28, 29, 30 or 31 days. Use the Date Difference Calculator with the actual start and end dates when an exact calendar count is required.",
-    ])
-)
-# Commit 5: consolidated Years-to-Days guide, verified against the calculator implementation.
+
+# Consolidated Years-to-Days guide; calculator methods and input behavior remain unchanged.
 GUIDE_EXTRA["years-to-days-calculator"] = [
+    ("How to use this calculator", [
+        "Select Years to days when you have a year duration, or Days to years when you have a day count. Choose the year-length convention that matches your question: fixed 365 days, Julian 365.25 days or Gregorian average 365.2425 days.",
+        "Enter a non-negative value and submit the form. Fixed methods accept decimal values. For an exact anniversary count, choose Exact calendar years, enter a valid Gregorian start date and a whole number of years. Exact mode is available only for Years to days.",
+        "Read fixed-method results as duration estimates. Use exact calendar mode when the actual start date matters, especially for intervals that include 29 February. Use the Date Difference Calculator when both the start and end dates are already known."
+    ]),
     ("Choose a conversion method", [
         "Convert years to days by multiplying by the selected year length, or days to years by dividing by it. Forward results also show weeks, hours, minutes and seconds; reverse results include decimal years and an estimated years, months and days breakdown.",
         "The 365-day option is a simple convention. A Julian year is exactly 365.25 days. The Gregorian average is 365.2425 days across its 400-year cycle, which contains 97 leap days. These fixed lengths estimate durations; exact calendar mode uses an actual Gregorian start date.",
+    ]),
+    ("Gregorian leap-year rule", [
+        "In the Gregorian calendar, a common year has 365 days and a leap year has 366 days because 29 February is added. A year divisible by 4 is normally a leap year, except century years must also be divisible by 400. Therefore 1900 was not a leap year, while 2000 was. Each 400-year Gregorian cycle contains 97 leap days, so the mean year is exactly 365.2425 days. This is an average, not the length of every calendar year."
     ]),
     ("Formulas and precision", [
         "Days = Years × Selected days per year. Decimal years = Days ÷ Selected days per year. Weeks = days ÷ 7; hours = days × 24; minutes = days × 1,440; seconds = days × 86,400.",
         "Results display up to eight decimal places. Fixed conversions are durations, not clock-time, time-zone or daylight-saving calculations.",
     ]),
     ("Fixed-year conversion: 80 years", [
-        "For 80 years, the 365-day method gives 29,200 days, the 365.25-day Julian method gives 29,220 days, and the 365.2425-day Gregorian average gives 29,219.4 days. For a 10-year comparison, the same methods give 3,650 days, 3,652.5 days and 3,652.425 days. For exact calendar dates, this calculator counts whole calendar days between anniversaries.",
+        "For 80 years, the 365-day method gives 29,200 days, the 365.25-day Julian method gives 29,220 days, and the 365.2425-day Gregorian average gives 29,219.4 days. For 10 years, the same methods give 3,650 days, 3,652.5 days and 3,652.425 days, so 10 years = 3,652.425 days using the Gregorian average. For 19 years, the Gregorian average gives 19 years = 6,939.6075 days. For exact calendar dates, this calculator counts whole calendar days between anniversaries.",
     ]),
     ("Exact calendar years from a start date", [
         "An average cannot give exact days between anniversaries. Select Years to days, choose Exact calendar years, then enter a Gregorian start date and whole years.",
         "It counts up to, but excludes, the ending anniversary. Results include days, whole weeks plus leftover days, hours, minutes, seconds, the exclusive end date and leap days included.",
         "1 January 2024 to 1 January 2028 is 1,461 days, including 29 February 2024. A 29 February start uses 1 March when the ending year is not a leap year: 29 February 2024 plus one year ends exclusively on 1 March 2025, after 366 days. Exact mode accepts whole years only.",
+    ]),
+    ("Age, contract and project examples", [
+        "Age example: 1 January 2020 to 1 January 2030 spans 3,653 elapsed calendar days. Multiplying ten years by 365.2425 gives 3,652.425 days, which is an average and not an exact birthday count. Use actual birth and comparison dates for age.",
+        "Contract example: read the agreement's definition of a year. If it explicitly defines a year as 365 days, use that fixed convention. If it refers to a calendar year or anniversary, count from the effective date and follow the contract's date and end-of-month clauses. A calculator estimate does not determine a legal deadline.",
+        "Project timeline example: a five-year duration is 1,825 days under a fixed 365-day convention, or about 1,826.2125 days using the Gregorian average. For a committed start and end date, use exact calendar mode. These are calendar-day totals and do not subtract weekends, public holidays or business shutdowns."
     ]),
     ("Days to years: estimated breakdown", [
         "In Days to years, the selected fixed year length converts the input to decimal years and an estimated years/months/days breakdown. Average month length is the selected year length divided by 12.",

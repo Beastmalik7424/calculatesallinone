@@ -34,7 +34,7 @@ CASES = {
     },
     "years-to-days-calculator": {
         "title": "Years to Days Calculator | How Many Days in X Years?",
-        "description": "How many days are in 5, 10, 13, 19 or 30 years? Convert years to days or days to years with 365, 365.25, 365.2425 or exact dates.",
+        "description": "How many days are in 5 years? Convert years to days or days to years with 365, 365.25 or 365.2425. Exact dates count leap days.",
         "form": 'id="years-days-form"',
         "category": "/time/",
         "related": ["/date-calculator/", "/age-calculator/", "/query-calculator/", "/unit-converter/"],
@@ -157,30 +157,24 @@ def check_targeted_content():
     required = {
         "years-to-days-calculator": [
             "Maintained by Muhammad Fayyaz Adeel",
-            "Quick answers to common years-to-days questions",
-            "How many days in 5 years? Using the 365.2425-day Gregorian mean, 5 years = 1,826.2125 days using the Gregorian average",
-            "How many days in 30 years? Using the 365.2425-day Gregorian mean, 30 years = 10,957.275 days",
-            "How many days are in 13 years?",
-            "5 years how many days",
-            "5 years is how many days",
-            "how many days are in 5 years",
-            "5 years to days",
-            "10 years in days",
-            "10 years is how many days",
-            "how many days are in 10 years",
-            "How many days are in 5 and a half years?",
-            "2,007.5 days",
-            "2,008.875 days",
-            "2,008.83375 days",
-            "How many days are in 5 years and 4 months?",
-            "1,946.6667 days",
-            "1,948 days",
-            "1,947.96 days",
-            "4,748.1525 days",
-            "70,000 days ÷ 365.2425 = 191.6535 years",
-            "Exact calendar days depend on the start date",
-            "U.S. Naval Observatory leap-year explanation",
-            "97 leap days in each 400-year cycle",
+            "How to use this calculator",
+            "Choose a conversion method",
+            "Gregorian leap-year rule",
+            "Formulas and precision",
+            "Fixed-year conversion: 80 years",
+            "Exact calendar years from a start date",
+            "Age, contract and project examples",
+            "Days to years: estimated breakdown",
+            "Input limits and related tools",
+            "19 years = 6,939.6075 days",
+            "13 × 365.2425 = 4,748.1525 days",
+            "1,009 days is 2.76438356 years using a 365-day year",
+            "1 January 2024 to 1 January 2028 is 1,461 days",
+            "29 February 2024 plus one year ends exclusively on 1 March 2025, after 366 days",
+            "Inputs range from 0 to 1,000,000",
+            "U.S. Naval Observatory leap-year guidance",
+            "Each 400-year Gregorian cycle contains 97 leap days",
+            "do not subtract weekends, public holidays",
         ],
         "unit-converter": [
             "Maintained by Muhammad Fayyaz Adeel",
@@ -248,10 +242,12 @@ def check_targeted_content():
     years_faq = [html.unescape(item).strip() for item in years_faq]
     assert "How many days in 19 years?" in years_faq, "Years-to-Days FAQ must answer the observed 19-year query"
     assert "How many days in 30 years?" in years_faq, "Years-to-Days FAQ must answer the observed 30-year query"
+    assert "How many days are in 13 years?" in years_faq, "Years-to-Days FAQ must answer the 13-year conversion query"
+    assert "How many years are in 4,745 days?" in years_faq, "Years-to-Days FAQ must answer the observed reverse-conversion query"
 
     expected_dates = {
         "tasbih-counter": "2026-11-27",
-        "years-to-days-calculator": "2026-11-30",
+        "years-to-days-calculator": "2026-12-07",
         "unit-converter": "2026-11-21",
         "profit-loss-calculator": "2026-11-21",
         "query-calculator": "2026-11-27",
@@ -259,9 +255,14 @@ def check_targeted_content():
     for slug, expected_date in expected_dates.items():
         assert f"Last updated: {expected_date}" in visible_text(slug), f"/{slug}/ must display its verified update date"
     years_html = read_page("years-to-days-calculator")
+    assert "Quick answers to common years-to-days questions" not in years_html, "Superseded repeated Years-to-Days guide must be removed"
+    assert "How to use this calculator" in years_html, "Years-to-Days page must include direct usage instructions"
+    for control_id in ("years-days-form", "yd-direction", "yd-method", "yd-value", "yd-start-date", "yd-submit", "yd-result"):
+        assert f'id="{control_id}"' in years_html, f"Years-to-Days calculator control must remain unchanged: {control_id}"
+    assert years_html.index('id="yd-direction"') < years_html.index('id="yd-value"') < years_html.index('id="yd-submit"') < years_html.index('id="yd-result"'), "Years-to-Days calculator control order must remain unchanged"
     assert "https://aa.usno.navy.mil/faq/leap_years" in years_html
     assert "https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-frequency-z-x-z" not in years_html, "The removed NIST URL must not be reintroduced after its live 404"
-    assert "97 leap days in each 400-year cycle" in years_html and "365.2425 days" in years_html, "The official USNO source must support the 400-year mean Gregorian calculation"
+    assert "Each 400-year Gregorian cycle contains 97 leap days" in years_html and "365.2425 days" in years_html, "The official USNO source must support the 400-year mean Gregorian calculation"
     unit_html = read_page("unit-converter")
     official = "https://www.nist.gov/publications/nist-handbook-44-specifications-tolerances-and-other-technical-requirements-weighing-18"
     assert official in unit_html
@@ -390,17 +391,13 @@ def check_years_quick_reference():
     full_match = re.search(r"<table\b[^>]*>(.*?)</table>", full_reference, re.S | re.I)
     assert full_match, "Expanded years-to-days reference table is missing"
     full_rows = table_rows(full_match.group(1))
-    assert len(full_rows) == 65, f"Expanded reference must contain 65 calculated examples, got {len(full_rows)}"
-    assert set(expected_years).issubset({year for year, _ in full_rows}), "Quick-reference rows must remain in the expanded table"
-    assert "19" in {year for year, _ in full_rows}, "The 19-year conversion row must remain in the expanded reference"
+    assert len(full_rows) == 38, f"Expanded reference must contain 38 additional calculated examples, got {len(full_rows)}"
+    assert set(expected_years).isdisjoint({year for year, _ in full_rows}), "Expanded reference must not duplicate any quick-reference year row"
+    assert len(set(expected_years) | {year for year, _ in full_rows}) == 65, "Quick and expanded tables must cover 65 distinct year values"
+    assert "19" in {year for year, _ in quick_rows} and "19" not in {year for year, _ in full_rows}, "The 19-year conversion row must appear once in the compact quick reference"
     expected_additional_year_rows = {
-        "2.5": ["912.5", "913.125", "913.10625"],
         "8": ["2,920", "2,922", "2,921.94"],
-        "17": ["6,205", "6,209.25", "6,209.1225"],
-        "18": ["6,570", "6,574.5", "6,574.365"],
         "22": ["8,030", "8,035.5", "8,035.335"],
-        "23": ["8,395", "8,400.75", "8,400.5775"],
-        "28": ["10,220", "10,227", "10,226.79"],
         "36": ["13,140", "13,149", "13,148.73"],
         "65": ["23,725", "23,741.25", "23,740.7625"],
     }
@@ -410,26 +407,27 @@ def check_years_quick_reference():
 
     visible = visible_text("years-to-days-calculator")
     common_query_answers = (
-        ("How many days in 2 years?", "730.485 days"),
-        ("How many days in 3 years?", "1,095.7275 days"),
-        ("How many days in 4 years?", "1,460.97 days"),
-        ("How many days in 5 years?", "1,826.2125 days"),
-        ("How many days in 10 years?", "3,652.425 days"),
+        ("How many days are in 5 years?", "1,826.2125 days"),
+        ("How many days are in 10 years?", "3,652.425 days"),
         ("How many days are in 13 years?", "4,748.1525 days"),
+        ("How many days are in 11 years?", "4,017.6675 days"),
+        ("How many days are in 14 years?", "5,113.395 days"),
+        ("How many days are in 16 years?", "5,843.88 days"),
+        ("How many days are in 18 years?", "6,574.365 days"),
         ("How many days in 19 years?", "6,939.6075 days"),
         ("How many days in 30 years?", "10,957.275 days"),
-        ("How many days are in 24 years?", "8,765.82 days"),
+        ("How many years are in 4,745 days?", "12.9914 years"),
         ("How many months are in 24 years?", "288 months"),
     )
     for question, answer in common_query_answers:
         assert question in visible and answer in visible, (
             "Years-to-Days content must directly answer common question examples with verified values: " + question
         )
-    assert "Last updated: 2026-11-30" in visible, "Visible update date must match the 30 November content refresh"
-    assert "4,745 days = 13.0000 years" in visible and "12.9911 years" in visible and "12.9914 years" in visible, "The observed 4,745-day reverse query must distinguish all three year conventions"
+    assert "Last updated: 2026-12-07" in visible, "Visible update date must match the verified 7 December content refresh"
+    assert "4,745 days is 13 years" in visible and "12.9911 years" in visible and "12.9914 years" in visible, "The observed 4,745-day reverse query must distinguish all three year conventions"
     schemas = jsonld_documents(source, "years-to-days-calculator")
     webpage = next((item for item in schemas if item.get("@type") == "WebPage"), None)
-    assert webpage and webpage.get("dateModified") == "2026-11-30", "Structured dateModified must match the visible update date"
+    assert webpage and webpage.get("dateModified") == "2026-12-07", "Structured dateModified must match the verified visible update date"
 
 
 
@@ -440,7 +438,7 @@ def check_years_ten_year_faq():
     faq_schema = next((item for item in schemas if item.get("@type") == "FAQPage"), None)
     assert faq_schema, "Years-to-Days page must retain its FAQPage structured data"
     question = next(
-        (item for item in faq_schema.get("mainEntity", []) if item.get("name") == "How many days in 10 years?"),
+        (item for item in faq_schema.get("mainEntity", []) if item.get("name") == "How many days are in 10 years?"),
         None,
     )
     assert question, "The 10-year question must have its own visible FAQ and FAQPage entry"
@@ -451,8 +449,8 @@ def check_years_ten_year_faq():
         "3,652.5 days",
         "3,653 days",
         "3,652 days",
-        "1 Jan 2020 to 1 Jan 2030",
-        "1 Jan 2021 to 1 Jan 2031",
+        "1 January 2020 to 1 January 2030",
+        "1 January 2021 to 1 January 2031",
     ):
         assert phrase in answer, "10-year FAQ must distinguish average methods from exact calendar intervals: " + phrase
     main_match = re.search(r"<main\b[^>]*>(.*?)</main>", source, re.S | re.I)
@@ -461,7 +459,7 @@ def check_years_ten_year_faq():
         html.unescape(re.sub(r"<[^>]+>", " ", value)).strip()
         for value in re.findall(r"<summary\b[^>]*>(.*?)</summary>", main_match.group(1), re.S | re.I)
     ]
-    assert "How many days in 10 years?" in summaries, "10-year answer must be visible as a user-facing FAQ, not only mentioned in guide prose"
+    assert "How many days are in 10 years?" in summaries, "10-year answer must be visible as a user-facing FAQ, not only mentioned in guide prose"
     content = visible_text("years-to-days-calculator").lower()
     for phrase in (
         "fixed 365-day convention",
