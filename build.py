@@ -584,18 +584,6 @@ TOOLS = [
             + result("conv-result")
         ),
         "guide": [
-            ("How conversion works", [
-                "Weight converts through kilograms and length converts through meters. Each unit has a fixed multiplier to the base unit.",
-                "Temperature uses formulas rather than multipliers. Fahrenheit equals Celsius multiplied by 9 divided by 5, plus 32.",
-            ]),
-            ("Worked example", [
-                "1 mile is 1,609.344 meters, which is 1.609344 kilometers.",
-                "100 degrees Fahrenheit equals (100 minus 32) multiplied by 5 divided by 9, which is 37.78 degrees Celsius.",
-            ]),
-            ("Common mistakes", [
-                "Mixing pounds and kilograms. 1 kilogram is about 2.2046 pounds, not 2.",
-                "Entering a negative weight or length. Physical weight and length cannot be negative.",
-            ]),
             ("Supported unit categories and choices", [
                 "Weight: kilograms (kg), grams (g), pounds (lb) and ounces (oz). The pound and ounce options use avoirdupois mass units. Length: metres (m), centimetres (cm), kilometres (km), feet (ft), inches (in) and miles (mi). Temperature: Celsius (°C), Fahrenheit (°F) and Kelvin (K). These are the three categories currently supported by this converter.",
                 "This tool does not currently convert area, volume, speed, time, pressure or digital data. Choose a converter that explicitly supports the quantity you need rather than treating unlike quantities as interchangeable."
@@ -666,7 +654,7 @@ TOOLS = [
                 "Enter 2 + 3 × 4. Multiplication happens first: 3 × 4 is 12, then 2 + 12 is 14.",
             ]),
             ("Limits", [
-                "Parentheses are supported. Use the ( and ) buttons to group calculations. The calculator follows standard operator precedence, with multiplication and division before addition and subtraction.",
+                "The calculator rejects division by zero, incomplete expressions, unmatched parentheses and scientific operations with no real-number result, such as the square root of a negative number.",
             ]),
         ],
         "faq": [
@@ -1116,7 +1104,7 @@ EXTRA = {
         ],
     },
     "unit-converter": {
-        "quick": "Convert by multiplying the value by the factor from the starting unit to the base unit, then dividing by the factor from the target unit to the base unit.",
+        "quick": "",
         "faq": [
             ("How do I convert centimeters to inches?", "Divide centimeters by 2.54. For example, 10 cm is about 3.94 inches. One inch is exactly 2.54 centimeters."),
             ("How do I convert kilograms to pounds?", "Multiply kilograms by about 2.20462262. For example, 1 kg is about 2.2046 lb. The exact reference is 1 lb = 0.45359237 kg."),
@@ -1124,7 +1112,7 @@ EXTRA = {
         ],
     },
     "standard-calculator": {
-        "quick": "Multiplication and division run before addition and subtraction. The percent key divides the last number by 100.",
+        "quick": "",
         "faq": [
             ("Does this calculator handle parentheses?", "Yes. Use the ( and ) buttons to group calculations. Multiplication and division run before addition and subtraction."),
         ],
@@ -1355,7 +1343,7 @@ TOOLS.extend([
 ])
 EXTRA.update({
     "years-to-days-calculator": {"faq": [], "quick": ""},
-    "query-calculator": {"faq": [], "quick": "Year conversions use the 365.2425-day mean Gregorian year. Month-to-day conversions use 30.436875 average days per month; exact calendar totals need actual dates."},
+    "query-calculator": {"faq": [], "quick": ""},
 })
 
 TOOLS.append({
@@ -1377,7 +1365,7 @@ for _t in TOOLS:
         _t["guide"] += [
             ("How to use the online standard and scientific calculator", [
                 "CalculatesAll is a free online calculator for everyday arithmetic and more advanced scientific calculations. Use the standard keypad for addition, subtraction, multiplication, division, percentages and brackets. Select Scientific Mode when you need trigonometry, powers, roots, logarithms, factorials, combinations or permutations. The calculator works in a modern browser on desktop and mobile, with large, touch-friendly keys.",
-                "Enter an expression in the same order you would write it on paper. Brackets are evaluated first, then powers, multiplication and division, and finally addition and subtraction. For example, 2 + 3 × 4 equals 14 because multiplication takes priority. Use parentheses in (2 + 3) × 4 to make the result 20. Press clear to start again, or use backspace to remove the last character.",
+                "Use parentheses to group part of an expression. Press clear to start again, or use backspace to remove the last character. Check the displayed expression before pressing equals.",
             ]),
             ("Scientific calculator functions and angle modes", [
                 "Scientific Mode includes sine, cosine and tangent, inverse trigonometric functions, square roots, powers, constants such as pi and e, logarithms, factorials, combinations and permutations. Choose DEG when an angle is expressed in degrees, such as sin(30), which equals 0.5. Choose RAD when an angle is expressed in radians, such as sin(pi/2), which equals 1. Using the wrong angle mode is a common reason a trigonometry answer looks incorrect.",

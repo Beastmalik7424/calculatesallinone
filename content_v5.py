@@ -54,26 +54,12 @@ GUIDE_EXTRA = {
     "unit-converter": [
         ("Metric and imperial systems", [
             "Most of the world uses the metric system. The United States uses customary units, and the United Kingdom uses imperial units for many everyday measures. Converting between them is common for travel, cooking and building.",
-            "The conversion factors used here are exact for the pound, the foot, the inch and the mile. Results are shown to six significant figures.",
-        ]),
-        ("Worked example with length", [
-            "Five kilometres divided by 1.609344 gives 3.10686 miles, rounded to six significant figures.",
-            "Converting the rounded value 3.10686 miles back to kilometres gives approximately 5 km, not exactly 5 km. Keep the unrounded value for intermediate steps when a precise round trip matters.",
-        ]),
-        ("Temperature is different", [
-            "Temperature scales have different zero points, so the calculator uses formulas instead of multiplication. Kelvin starts at absolute zero, so it cannot be negative.",
         ]),
     ],
     "standard-calculator": [
         ("Parentheses", [
             "Use parentheses to change the order of operations. For example, (2 + 3) multiplied by 4 is 20, while 2 + 3 multiplied by 4 is 14.",
             "Nested parentheses are also supported. For example, ((1 + 2) multiplied by (3 + 4)) is 21.",
-        ]),
-        ("Percent key", [
-            "The percent key divides the last number by 100. For example, 200 then percent becomes 2, which you can then use in a calculation.",
-        ]),
-        ("Errors", [
-            "Error means the expression is incomplete, for example it ends with an operator or has unmatched parentheses. Cannot divide by zero means the divisor was zero.",
         ]),
     ],
     "stopwatch": [
@@ -85,9 +71,8 @@ GUIDE_EXTRA = {
 
 GUIDE_EXTRA["unit-converter"].append(
     ("Check a conversion without trusting a rounded display", [
-        "One international inch is exactly 2.54 centimetres. For example, 12 inches equals 30.48 centimetres. This is a defined relationship, not an estimate.",
-        "One international avoirdupois pound is exactly 0.45359237 kilograms. Therefore 10 pounds equals 4.5359237 kilograms before display rounding. A shortened result should not be reused as though it were exact.",
-        "Temperature uses an offset as well as a scale factor: Fahrenheit = Celsius x 9 / 5 + 32. For example, 25 degrees Celsius equals 77 degrees Fahrenheit. Do not use the length or weight multiplication method for temperature.",
+        "One international inch is exactly 2.54 centimetres. For example, 12 inches equals 30.48 centimetres (12 × 2.54). 10 pounds equals 4.5359237 kilograms using the exact factor 0.45359237 kilograms per pound. 25 degrees Celsius equals 77 degrees Fahrenheit using (25 × 9/5) + 32. Divide the displayed length and weight results by their factors to check the reverse conversion.",
+        "Converting the rounded value 3.10686 miles back to kilometres gives approximately 5 km, not exactly 5 km. Keep the unrounded value for intermediate steps when a precise round trip matters.",
     ]),
 )
 
@@ -117,14 +102,8 @@ GUIDE_EXTRA["profit-loss-calculator"].append(
 
 # Original worked examples for query and stopwatch tools.
 GUIDE_EXTRA["query-calculator"] = [
-    ("Worked examples", [
-        "Question: 2 weeks in hours. Step 1: 2 x 7 = 14 days. Step 2: 14 x 24 = 336 hours. Result: 336 hours.",
-        "Question: 3 days to minutes. Step 1: 3 x 24 = 72 hours. Step 2: 72 x 60 = 4,320 minutes. Result: 4,320 minutes.",
-        "The same chain works in reverse. For a question such as 336 hours to days, each step divides by the same factor instead of multiplying: 336 / 24 = 14 days, and 14 / 7 = 2 weeks.",
-    ]),
-    ("Checking an answer by hand", [
-        "Divide the answer by each factor used in the question, in reverse order. For 4,320 minutes, dividing by 60 gives 72 hours, and dividing by 24 gives 3 days. This check confirms the unit chain and the arithmetic, using the same fixed factors the calculator uses.",
-        "Questions about years use the mean Gregorian year of 365.2425 days per year for fixed-unit conversions in this calculator. A birth-date question counts exact Gregorian calendar days between the two dates you enter, so the two methods can differ over long periods.",
+    ("Worked example", [
+        "Question: 4 hours in minutes. One hour contains 60 minutes, so 4 x 60 = 240 minutes. To check the answer, divide 240 by 60 and confirm that the result is 4 hours.",
     ]),
 ]
 GUIDE_EXTRA["stopwatch"].append(
@@ -199,15 +178,14 @@ TRUST_EXTRA = {
 }
 
 
+
+
 GUIDE_EXTRA["query-calculator"].extend([
-    ("Worked example", [
-        "Question: 4 hours in minutes. One hour contains 60 minutes, so 4 x 60 = 240 minutes. To check the answer, divide 240 by 60 and confirm that the result is 4 hours.",
-    ]),
     ("Method", [
-        "For a supported unit conversion, identify the starting unit, apply the conversion factor for that unit pair, and label the result with the target unit. Reverse conversions use the inverse factor. Calendar questions are handled as dates rather than treating every month as an identical number of days.",
+        "The parser first identifies the requested quantity and direction, then matches recognized number words, unit names and operation patterns. It returns a result only when the question matches a supported pattern; it does not invent a missing step or fetch outside information.",
     ]),
     ("Limits", [
-        "The query tool supports defined question patterns rather than every possible natural-language request. Ambiguous wording, unsupported units or missing date details can prevent a reliable answer. For exact days between calendar dates, provide the relevant start and end dates instead of assuming a month has a fixed length.",
+        "Use one clear question with an identifiable number, starting unit and requested result. Ambiguous wording, mixed quantities, unsupported terms or missing dates may not match a supported pattern. The parser does not infer an unstated date, currency rate or current external fact.",
     ]),
 ])
 
