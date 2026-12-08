@@ -432,9 +432,6 @@ def main():
                     "@type": "Thing",
                     "name": " ".join(html.unescape(strip_tags(h1_match.group(1))).split()),
                 }
-        else:
-            web_page.pop("abstract", None)
-            web_page.pop("about", None)
         faq_items = extract_faq_items(raw)
         if faq_items:
             schemas = [s for s in schemas if s.get("@type") != "FAQPage"]
