@@ -18,6 +18,9 @@ WORKFLOWS = (
     ".github/workflows/workflow-security.yml",
     ".github/workflows/secret-scan.yml",
     ".github/workflows/seo-audit.yml",
+    ".github/workflows/query-calculator-independent.yml",
+    ".github/workflows/zakat-focused.yml",
+    ".github/workflows/zakat-calculator-qa.yml",
 )
 EXPECTED = {"contents": "read"}
 
