@@ -153,6 +153,8 @@ for slug, spec in CASES.items():
         assert "earlier end date produces a negative result" in signed_results, "Date calculator must explain negative signed results"
         assert "reversing the dates changes the sign" in signed_results.lower(), "Date calculator must explain how reversing dates affects the sign"
     assert description and 70 <= len(unescape(description.group(1))) <= 160, f"Invalid description: {slug}"
+    if slug == "percentage-calculator":
+        assert "Convert percentages to decimals or fractions" in unescape(description.group(1)), "Percentage meta description must reflect the new conversion guide"
     assert canonical in source, f"Canonical mismatch: {slug}"
     assert '<meta name="robots" content="index, follow, max-snippet:-1">' in source, f"Unexpected indexability: {slug}"
     assert f'href="{spec["category"]}"' in source, f"Missing category breadcrumb: {slug}"
