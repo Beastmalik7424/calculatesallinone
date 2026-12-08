@@ -411,8 +411,8 @@ def main():
             if application is None:
                 raise SystemExit("Expected WebApplication entity missing for " + path)
             web_page["@id"] = canonical + "#webpage"
-            application["@id"] = canonical + "#application"
-            application["mainEntityOfPage"] = {"@id": web_page["@id"]}
+            application["@id"] = canonical + "#webapplication"
+            # Preserve the existing canonical URL-valued mainEntityOfPage contract.
             web_page["mainEntity"] = {"@id": application["@id"]}
         # Keep dateModified only for pages with an explicit, page-specific substantive update.
         verified_date = VERIFIED_PAGE_UPDATE_DATES.get(path)
