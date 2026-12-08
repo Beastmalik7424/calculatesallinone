@@ -131,6 +131,18 @@ def word_count(value):
     return len(strip_tags(value).split())
 
 
+
+def extract_geo_quick_answer(raw):
+    """Return the visible answer-first paragraph used for the WebPage abstract."""
+    match = re.search(
+        r'<section\\b[^>]*id="geo-quick-answer"[^>]*>.*?<p\\b[^>]*>(.*?)</p>.*?</section>',
+        raw,
+        flags=re.S | re.I,
+    )
+    if not match:
+        return ""
+    return " ".join(html.unescape(strip_tags(match.group(1))).split())
+
 def remove_ineligible_software_app_from_html(raw, path):
     """Strip WebApplication nodes from JSON-LD on pages excluded from normal SEO finalization."""
     pattern = r'<script\b[^>]*type="application/ld\+json"[^>]*>(.*?)</script>'
@@ -409,6 +421,20 @@ def main():
                 else:
                     item.pop("dateModified", None)
         web_page["inLanguage"] = lang
+        # Tie descriptive Schema.org metadata to the visible, page-specific summary.
+        # This is not a claim of Google rich-result eligibility.
+        geo_abstract = extract_geo_quick_answer(raw)
+        if geo_abstract:
+            web_page["abstract"] = geo_abstract
+            h1_match = re.search(r"<h1\\b[^>]*>(.*?)</h1>", raw, flags=re.S | re.I)
+            if h1_match:
+                web_page["about"] = {
+                    "@type": "Thing",
+                    "name": " ".join(html.unescape(strip_tags(h1_match.group(1))).split()),
+                }
+        else:
+            web_page.pop("abstract", None)
+            web_page.pop("about", None)
         faq_items = extract_faq_items(raw)
         if faq_items:
             schemas = [s for s in schemas if s.get("@type") != "FAQPage"]
