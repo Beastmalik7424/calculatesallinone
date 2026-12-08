@@ -68,7 +68,7 @@ Project application:
 
 ## Current AdSense publisher guidance
 
-Google's AdSense site-readiness documentation asks whether pages have unique content relevant to visitors, clear navigation and a good user experience. Google's approval guidance identifies insufficient content, low-quality or unoriginal content, navigation problems and policy violations as common reasons a site may not be ready. Google reviews the site as a whole, not only the signup page.
+Google's AdSense site-readiness documentation asks whether pages have unique content relevant to visitors, clear navigation and a good user experience. Google's approval guidance identifies insufficient content, low-quality or unoriginal content, navigation problems and policy violations as common reasons a site may not be ready. It advises that pages provide sufficient high-quality content, not just headlines, and that the site be fully built. Google may review all pages, not only the signup URL.
 
 Google Publisher Policies do not allow Google-served ads on screens without publisher content or with low-value content, including screens that are under construction or used for alerts, navigation or other behavioral purposes. The policy guidance also warns against ad formats that severely interfere with content consumption.
 
@@ -123,5 +123,6 @@ The following evidence was available for this review:
 - [Understanding Core Web Vitals and Google Search](https://developers.google.com/search/docs/appearance/core-web-vitals)
 - [Make sure your site's pages are ready for AdSense](https://support.google.com/adsense/answer/7299563)
 - [Your AdSense site is not ready to show ads](https://support.google.com/adsense/answer/12176698)
+- [Your AdSense account wasn't approved](https://support.google.com/adsense/answer/81904)
 - [Google Publisher Policies](https://support.google.com/publisherpolicies/answer/10502938)
 - [WHO SuRF Report 2, Table 3.1](https://iris.who.int/bitstream/handle/10665/43190/9241593024_eng.pdf#page=24)
