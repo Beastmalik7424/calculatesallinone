@@ -25,6 +25,7 @@ No competitor domain-rating, backlink, search-volume or keyword-difficulty compa
 - **Who / How / Why:** make authorship and site ownership clear, describe how formulas and examples are checked, and explain the purpose and limitations of each tool. Do not invent credentials, reviewers, first-hand experience or independent audits.
 - **Spam policies:** avoid scaled low-value pages, doorway-like near-duplicates, query-stuffed boilerplate and content created primarily to manipulate rankings. Similar calculator routes need distinct functionality or meaningful information, not just rewritten text.
 - **AI features / GEO:** Google's current AI optimization guide applies the same foundational SEO practices; it does not require a separate AI schema or make `llms.txt` a prerequisite. Structured data must describe visible page content and must not be misleading. Schema validity does not guarantee indexing, AI citations, rich results or ranking. Google discontinued FAQ rich results in general Search on 7 May 2026, so FAQPage markup should only describe useful visible FAQs, not be added to promise a rich result.
+- **Core Web Vitals:** Google's current good thresholds are LCP at or below 2.5 seconds, INP below 200 milliseconds and CLS below 0.1. Assess field data at the 75th percentile and segment mobile/desktop. Lighthouse lab results are diagnostics, not a substitute for CrUX or Search Console field data.
 - **AdSense / publisher policies:** the official program policies prohibit ads on non-content-based pages, pages published primarily to show ads, and screens where private communication is the primary focus. Ads must not imitate navigation or controls or encourage accidental clicks. Site review also expects original, useful publisher content; low-value and repetitive pages remain an approval risk. Account-level approval is a separate review.
 - **Consent:** where personalized advertising is served to users in the EEA, UK or Switzerland, Google requires a Google-certified CMP integrated with the IAB TCF. The site's current source deliberately keeps ad serving disabled until the required consent integration and signals are verified.
 
@@ -34,6 +35,8 @@ Official references:
 - Google Search spam policies: https://developers.google.com/search/docs/essentials/spam-policies
 - Google's AI optimization guide: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - Structured data general guidelines: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+- Core Web Vitals: https://developers.google.com/search/docs/appearance/core-web-vitals
+- Google's AI optimization guide: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - AdSense Program policies: https://support.google.com/publisherpolicies/answer/48182?hl=en
 - Google Publisher Policies and Restrictions: https://support.google.com/adsense/answer/10008391
 - AdSense ad placement policies: https://support.google.com/adsense/answer/1346295
@@ -141,6 +144,16 @@ PR #418 adds generated-page regression checks for About, Contact, Privacy and Te
 ### Consent and current implementation
 
 The current source deliberately fails closed: AdSense ad units remain disabled because no certified CMP/TCF runtime is integrated. Do not flip environment flags to enable ads. First select and integrate an appropriate Google-certified CMP, verify consent signals for affected regions, update the privacy disclosures and run the consent/ad-request tests. Then complete the AdSense site review. The AdSense review process can take days and sometimes 2–4 weeks; an automated build cannot approve the site.
+
+## Verification evidence and boundaries
+
+- Current repository baseline: `main` at `b0e54cd33c3507cad98cb74e45539fc72961d1bf`. Vercel's latest production deployment for this commit was `READY`.
+- PR #422 passed all 11 GitHub check-runs. Its built output reported 43 indexable pages, 5 noindex pages, 43 sitemap URLs, 48 generated HTML pages and 268 JSON-LD blocks.
+- Lighthouse 12.8.2 reported SEO 100/100 for the homepage, BMI, Zakat, calorie and Years-to-Days pages. The mobile 404 scored 97/100 performance and 100/100 accessibility. Its SEO score was 63/100, expected for the intentionally noindex recovery page.
+- The scoped 10-page Lighthouse SEO audit passed. The only expected crawlability findings were on intentionally noindex language hubs. The Lighthouse network-requests audit was unavailable in that build, so the workflow used a Playwright comparison of third-party requests on the 404 and homepage as an alternative.
+- No fresh Search Console export, keyword-volume dataset, ranking report, backlink analysis, analytics engagement report or AI-engine response test was retrieved. Treat query clusters and competitor opportunities above as hypotheses, not measured demand.
+- No AdSense account or Policy Center review was accessed. Automated publisher-policy checks do not guarantee account approval.
+- Direct manual inspection of SSO-protected Vercel previews was not available. The CI browser and viewport tests ran against the local built output. The production crawl check passed.
 
 ## Sources
 
