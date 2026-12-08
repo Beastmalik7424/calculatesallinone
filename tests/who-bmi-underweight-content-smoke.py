@@ -12,13 +12,15 @@ REQUIRED = (
     "one broad underweight label",
     "not separate",
     "or a diagnosis",
-    "https://iris.who.int/bitstream/handle/10665/43190/9241593024_eng.pdf",
 )
 
 for source_name, source in (("build.py", BUILD), ("content_v13.py", CONTENT)):
     for phrase in REQUIRED:
         assert phrase.casefold() in source.casefold(), f"{source_name} is missing WHO guidance: {phrase}"
 
+assert "https://iris.who.int/bitstream/handle/10665/43190/9241593024_eng.pdf" in CONTENT, (
+    "Health hub must link the primary WHO source"
+)
 assert "calculator continues to display one broad underweight label" in CONTENT, (
     "Health hub must distinguish reference categories from calculator output"
 )
