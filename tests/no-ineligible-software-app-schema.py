@@ -36,10 +36,10 @@ for path in pages:
         app = applications[0]
         page = page_entities[0]
         expected_page_url = "https://calculateallinone.vercel.app/" + relative.split("/")[0] + "/"
-        assert app.get("@id") == expected_page_url + "#application", f"{relative} application entity must have a stable @id"
+        assert app.get("@id") == expected_page_url + "#webapplication", f"{relative} application entity must have a stable @id"
         assert page.get("@id") == expected_page_url + "#webpage", f"{relative} page entity must have a stable @id"
-        assert app.get("mainEntityOfPage") == {"@id": expected_page_url + "#webpage"}, f"{relative} application must reference its page"
-        assert page.get("mainEntity") == {"@id": expected_page_url + "#application"}, f"{relative} page must identify its calculator application as mainEntity"
+        assert app.get("mainEntityOfPage") == expected_page_url, f"{relative} application must retain its canonical page URL"
+        assert page.get("mainEntity") == {"@id": expected_page_url + "#webapplication"}, f"{relative} page must identify its calculator application as mainEntity"
         assert app.get("url", "").endswith("/" + relative.split("/")[0] + "/"), f"{relative} WebApplication URL mismatch"
         assert app.get("offers", {}).get("price") == "0", f"{relative} must describe the free calculator accurately"
         assert not any(key in app for key in ("aggregateRating", "review", "reviews", "ratingValue", "ratingCount")), (
