@@ -23,6 +23,17 @@ CASES = {
             "percentage points",
             "5 percentage points",
             "relative percentage change",
+            "Convert a percentage to a decimal or fraction",
+            "18% = 0.18 = 9/50",
+            "0.375 × 100 = 37.5%",
+            "percent to fraction",
+            "greatest common divisor",
+            "Increase or decrease a number by a fixed percentage",
+            "500 × 1.10 = 550",
+            "500 × 0.90 = 450",
+            "x% of y = y% of x",
+            "8% of 50 = 50% of 8 = 4",
+            "change mode uses the original starting value as the base",
             "marks percentage calculator",
             "percentage = (obtained marks ÷ total marks) × 100",
             "82.4%",
@@ -148,6 +159,8 @@ for slug, spec in CASES.items():
         assert "earlier end date produces a negative result" in signed_results, "Date calculator must explain negative signed results"
         assert "reversing the dates changes the sign" in signed_results.lower(), "Date calculator must explain how reversing dates affects the sign"
     assert description and 70 <= len(unescape(description.group(1))) <= 160, f"Invalid description: {slug}"
+    if slug == "percentage-calculator":
+        assert "Convert percentages to decimals or fractions" in unescape(description.group(1)), "Percentage meta description must reflect the new conversion guide"
     assert canonical in source, f"Canonical mismatch: {slug}"
     assert '<meta name="robots" content="index, follow, max-snippet:-1">' in source, f"Unexpected indexability: {slug}"
     assert f'href="{spec["category"]}"' in source, f"Missing category breadcrumb: {slug}"
@@ -177,6 +190,13 @@ for slug, spec in CASES.items():
     }[slug]
     assert expected_domain in decoded, f"Missing authoritative reference link: {slug}"
     assert any(schema.get("@type") == "WebPage" and expected_domain in " ".join(schema.get("citation", [])) for schema in schemas), f"Missing structured source citations: {slug}"
+    page_node = next(schema for schema in schemas if schema.get("@type") == "WebPage")
+    assert page_node.get("@id") == f"https://calculateallinone.vercel.app/{slug}/#webpage", f"Missing stable WebPage @id: {slug}"
+    assert page_node.get("publisher", {}).get("@id") == "https://calculateallinone.vercel.app/#organization", f"Missing publisher entity link: {slug}"
+    assert page_node.get("isPartOf", {}).get("@id") == "https://calculateallinone.vercel.app/#website", f"Missing WebSite entity link: {slug}"
+    assert page_node.get("breadcrumb", {}).get("@id") == f"https://calculateallinone.vercel.app/{slug}/#breadcrumb", f"Missing linked breadcrumb entity: {slug}"
+    if slug == "percentage-calculator":
+        assert page_node.get("dateModified") == "2026-11-26", "Percentage WebPage schema must use its verified substantive update date"
 
 percentage_html = (ROOT / "percentage-calculator" / "index.html").read_text(encoding="utf-8")
 assert 'href="https://ibcc.edu.pk/faqs/new-grading-system-of-ssc-hssc-faqs/"' in percentage_html, "Missing official IBCC grading-policy reference"
