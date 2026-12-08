@@ -400,6 +400,20 @@ def main():
         web_page["name"] = title
         web_page["description"] = desc
         web_page["url"] = canonical
+        # Connect retained calculator applications to their canonical page entities.
+        # This describes the page/application relationship without claiming ratings
+        # or eligibility for a Google software rich result.
+        if keep_web_application:
+            application = next((item for item in schemas
+                                if isinstance(item, dict)
+                                and item.get("@type") == "WebApplication"
+                                and item.get("url") == canonical), None)
+            if application is None:
+                raise SystemExit("Expected WebApplication entity missing for " + path)
+            web_page["@id"] = canonical + "#webpage"
+            application["@id"] = canonical + "#application"
+            application["mainEntityOfPage"] = {"@id": web_page["@id"]}
+            web_page["mainEntity"] = {"@id": application["@id"]}
         # Keep dateModified only for pages with an explicit, page-specific substantive update.
         verified_date = VERIFIED_PAGE_UPDATE_DATES.get(path)
         for item in schemas:
