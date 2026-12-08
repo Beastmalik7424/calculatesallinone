@@ -44,8 +44,8 @@ VERIFIED_PAGE_UPDATE_DATES = {
     "/ur/zakat-calculator/": "2026-11-25",
     # This date records the age-page leap-day anniversary disclosure and boundary-test update.
     "/age-calculator/": "2026-11-11",
-    # This date records the question-led answers and snippet refresh; calculator methods remain unchanged.
-    "/years-to-days-calculator/": "2026-12-07",
+    # This date records query-backed FAQ additions and structured application metadata; calculator methods remain unchanged.
+    "/years-to-days-calculator/": "2026-12-08",
     # This date records the explanation of invalid cross-dimension conversion searches.
     "/unit-converter/": "2026-11-21",
     # This date records the Tasbih calculator and Tasbeeh-counter wording update.
