@@ -207,6 +207,11 @@ for slug, spec in CASES.items():
     assert page_node.get("publisher", {}).get("@id") == "https://calculateallinone.vercel.app/#organization", f"Missing publisher entity link: {slug}"
     assert page_node.get("isPartOf", {}).get("@id") == "https://calculateallinone.vercel.app/#website", f"Missing WebSite entity link: {slug}"
     assert page_node.get("breadcrumb", {}).get("@id") == f"https://calculateallinone.vercel.app/{slug}/#breadcrumb", f"Missing linked breadcrumb entity: {slug}"
+    breadcrumb_nodes = [schema for schema in schemas if schema.get("@type") == "BreadcrumbList"]
+    assert len(breadcrumb_nodes) == 1, f"Expected exactly one BreadcrumbList entity: {slug}"
+    assert breadcrumb_nodes[0].get("@id") == page_node["breadcrumb"]["@id"], (
+        f"WebPage breadcrumb reference must resolve to the emitted BreadcrumbList entity: {slug}"
+    )
     if slug == "percentage-calculator":
         assert page_node.get("dateModified") == "2026-12-08", "Percentage WebPage schema must use its verified substantive update date"
 
