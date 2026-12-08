@@ -264,7 +264,7 @@ assert query_html.index('id="qt-question"') < query_html.index("Calculate Answer
 years_html = output_for_url(SITE + "/years-to-days-calculator/").read_text(encoding="utf-8")
 assert re.search(r'<input[^>]*id="yd-value"[^>]*type="text"[^>]*inputmode="text"', years_html), "Years-to-Days generated markup must accept text questions without a focus-time type swap"
 assert "GSC-informed" not in years_html and "Search Console queries" not in years_html, "Years-to-Days visible content must not claim an unverified Search Console source"
-assert "Last updated: 2026-12-07" in years_html, "Years-to-days visible update date must match the verified 7 December 2026 content refresh"
+assert "Last updated: 2026-12-08" in years_html, "Years-to-days visible update date must match the verified 8 December 2026 content refresh"
 assert "How many days are in 5 years?" in years_html, "Years-to-days page must answer the five-year conversion immediately after the calculator"
 assert "<strong>5 years = 1,825 days</strong>" in years_html and "<strong>1,826.25 days</strong>" in years_html and "<strong>1,826.2125 days</strong>" in years_html, "The visible five-year answer must show all three documented year conventions"
 assert "3,652.425 days" in years_html and "Days to years" in years_html, "The page must cover the ten-year example and reverse-conversion mode"
@@ -341,7 +341,7 @@ assert "How many years and months are in 1,188 days?" in years_html and "3 years
 assert "29,200" in years_html and "29,220" in years_html and "29,219.4" in years_html, "The 80-year row must show all verified conversion methods"
 assert "36,500" in years_html and "36,525" in years_html and "36,524.25" in years_html, "The 100-year row must show all verified conversion methods"
 assert all(value in years_html for value in ("1,460", "1,461", "1,460.97", "4,015", "4,017.75", "4,017.6675", "4,745", "4,748.25", "4,748.1525")), "Quick reference table should include the 11- and 13-year conversions for all methods"
-assert years_html.count("<summary") == 17, "The page must have twelve distinct FAQs plus two collapsible reference tables"
+assert years_html.count("<summary") == 20, "The page must have fifteen distinct FAQs plus two collapsible reference tables"
 for question in ("Which year length should I choose?", "Does exact calendar mode include leap days?", "Can I convert days to years?", "Can exact calendar mode use decimal years?", "How many days are in 13 years?", "How many years are in 4,745 days?", "How many days are in 11 years?", "How many days are in 14 years?", "How many days are in 16 years?", "How many days are in 18 years?"):
     assert question in years_html, f"Missing behavior-accurate FAQ: {question}"
 # GSC 24–26 Nov 2026 exposed direct queries for 1, 2.5, 6 and 17 years.
@@ -888,8 +888,8 @@ for url in urls:
                     "Urdu BMI dateModified must match the search-intent explanation."
                 )
             elif url == SITE + "/years-to-days-calculator/":
-                assert item.get("dateModified") == "2026-12-07", (
-                    "Years-to-Days dateModified must match the verified 7 December content refresh."
+                assert item.get("dateModified") == "2026-12-08", (
+                    "Years-to-Days dateModified must match the verified 8 December content refresh."
                 )
             elif url == SITE + "/unit-converter/":
                 assert item.get("dateModified") == "2026-11-21", (

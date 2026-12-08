@@ -34,7 +34,7 @@ SITE_DESCRIPTION = "Free browser-based calculators for adult BMI, Zakat, EMI, pr
 # Visible dates reflect the latest substantive content update for each page.
 LASTMOD = {
     "/zakat-calculator/": "2026-11-25",
-    "/years-to-days-calculator/": "2026-12-07",
+    "/years-to-days-calculator/": "2026-12-08",
     "/unit-converter/": "2026-11-21",
     "/tasbih-counter/": "2026-11-27",
     "/profit-loss-calculator/": "2026-11-21",
@@ -1292,6 +1292,9 @@ TOOLS.extend([
             ("How many days are in 13 years?", "13 × 365.2425 = 4,748.1525 days using the Gregorian average. The 365-day convention gives 4,745 days and the 365.25-day Julian year gives 4,748.25 days. An exact 13-year calendar interval depends on its start date."),
             ("How many days in 19 years?", "Using the Gregorian average, 19 years is 6,939.6075 days. The 365-day convention gives 6,935 days and the Julian average gives 6,939.75 days."),
             ("How many days in 30 years?", "Using the Gregorian average, 30 years is 10,957.275 days. The 365-day convention gives 10,950 days and the Julian average gives 10,957.5 days."),
+            ("How many days are in 2 years?", "The 365-day convention gives 730 days, the Julian average gives 730.5 days and the Gregorian average gives 730.485 days. Exact two-year calendar intervals depend on the start date and the leap days crossed."),
+            ("How many days are in 3 years?", "The 365-day convention gives 1,095 days, the Julian average gives 1,095.75 days and the Gregorian average gives 1,095.7275 days. Exact three-year calendar intervals depend on the start date and the leap days crossed."),
+            ("How many days are in 12 years?", "The 365-day convention gives 4,380 days, the Julian average gives 4,383 days and the Gregorian average gives 4,382.91 days. Exact twelve-year calendar intervals depend on the start date and the leap days crossed."),
             ("How many days are in 10 years?", "The 365-day convention gives 3,650 days, the Julian average gives 3,652.5 days and the Gregorian average gives 3,652.425 days. Exact intervals differ by start date: 1 January 2020 to 1 January 2030 spans 3,653 days, while 1 January 2021 to 1 January 2031 spans 3,652 days."),
             ("How many years are in 4,745 days?", "4,745 days is 13 years using a fixed 365-day year, about 12.9911 years using 365.25, or about 12.9914 years using 365.2425. These are decimal-duration estimates, not an exact calendar age."),
             ("How many months are in 24 years?", "24 years contain exactly 288 calendar months because 24 × 12 = 288. This count does not depend on the number of days in each month."),
@@ -2221,8 +2224,9 @@ def tool_page(t):
         ])]
     ui = attach_notice_badge(ui, t["slug"], "en")
     schema = [
-        {"@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": url,
+        {"@context": "https://schema.org", "@type": "WebApplication", "@id": url + "#webapplication", "name": t["name"], "url": url,
          "description": desc, "applicationCategory": t["app"], "operatingSystem": "Any",
+         "isAccessibleForFree": True, "mainEntityOfPage": url,
          "author": {"@id": SITE_URL + "/#maintainer"}, "publisher": {"@id": SITE_URL + "/#organization"},
          "browserRequirements": "Requires JavaScript",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
@@ -2233,6 +2237,13 @@ def tool_page(t):
         {"@context": "https://schema.org", "@type": "Person", "@id": SITE_URL + "/#maintainer", "name": "Muhammad Fayyaz Adeel", "url": SITE_URL + "/about/", "worksFor": {"@id": SITE_URL + "/#organization"}},
         {"@context": "https://schema.org", "@type": "Organization", "@id": SITE_URL + "/#organization", "name": "CalculatesAll", "url": SITE_URL + "/", "description": SITE_DESCRIPTION, "logo": SITE_URL + "/assets/favicon.svg", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "url": SITE_URL + "/contact/"}},
     ]
+    if t["slug"] == "years-to-days-calculator":
+        schema[0]["featureList"] = [
+            "Bidirectional years-to-days and days-to-years conversion",
+            "365-day, 365.25-day Julian and 365.2425-day Gregorian-average methods",
+            "Exact Gregorian anniversary counting from a supplied start date, including leap days",
+            "Fixed-duration results expressed in weeks, hours, minutes and seconds",
+        ]
     if t["slug"] == "zakat-calculator":
         schema[1]["@id"] = url + "#breadcrumb"
         schema.append({
