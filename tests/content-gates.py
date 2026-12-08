@@ -140,6 +140,14 @@ def main():
         failures.append("/query-calculator/ must retain one distinct 4-hour worked example")
     if "Full questions with worked answers" not in query_text:
         failures.append("/query-calculator/ must retain the supported full-question examples")
+    for phrase in (
+        "mean Gregorian year of 365.2425 days",
+        "30.436875 days per month",
+        "For a date-specific result, exact calendar days require a start date and end date.",
+        "Use a date-based calculator when you need the exact number of calendar days between two dates",
+    ):
+        if phrase not in query_text:
+            failures.append("/query-calculator/ is missing its calendar/year limitation: " + phrase)
 
     standard_path = ROOT / "standard-calculator" / "index.html"
     if standard_path.is_file():
@@ -153,6 +161,10 @@ def main():
             failures.append("/standard-calculator/ must explain percent-key behavior once")
         if "Use parentheses to change the order of operations." not in standard_text:
             failures.append("/standard-calculator/ must retain its distinct parentheses example")
+        if "The calculator rejects division by zero, incomplete expressions, unmatched parentheses" not in standard_text:
+            failures.append("/standard-calculator/ must retain the distinct error and invalid-expression guidance")
+        if "Why does it show Error?" not in standard_text:
+            failures.append("/standard-calculator/ must retain its concise error FAQ")
 
     unit_path = ROOT / "unit-converter" / "index.html"
     if unit_path.is_file():
@@ -166,6 +178,12 @@ def main():
             failures.append("/unit-converter/ must retain the shared-base conversion formula")
         if "One international inch is exactly 2.54 centimetres." not in unit_text:
             failures.append("/unit-converter/ must retain the independent inch conversion check")
+        if "Temperature uses offset formulas rather than a single multiplier" not in unit_text:
+            failures.append("/unit-converter/ must retain the temperature-scale explanation")
+        if "°F = °C × 9/5 + 32" not in unit_text or "°C = (°F − 32) × 5/9" not in unit_text or "K = °C + 273.15" not in unit_text:
+            failures.append("/unit-converter/ must retain all three temperature conversion equations")
+        if "Absolute zero is -273.15°C (0 K)." not in unit_text:
+            failures.append("/unit-converter/ must retain the absolute-zero input limit")
 
     # Regression: the generated Query Calculator meta description must match its supported scope.
     query_path = ROOT / "query-calculator" / "index.html"
