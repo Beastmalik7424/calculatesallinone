@@ -23,14 +23,23 @@ for path in pages:
     relative = path.relative_to(ROOT).as_posix()
     raw = path.read_text(encoding="utf-8")
     applications = []
+    page_entities = []
     for match in re.finditer(r'<script\b(?=[^>]*\btype=["\']application/ld\+json["\'])(.*?)>(.*?)</script>', raw, re.S | re.I):
         parsed = json.loads(match.group(2))
         nodes = parsed if isinstance(parsed, list) else parsed.get("@graph", [parsed]) if isinstance(parsed, dict) else []
         applications.extend(node for node in nodes if isinstance(node, dict) and node.get("@type") == "WebApplication")
+        page_entities.extend(node for node in nodes if isinstance(node, dict) and node.get("@type") in ("WebPage", "AboutPage", "ProfilePage"))
         checked += 1
     if relative in allowed:
         assert len(applications) == 1, f"{relative} must contain exactly one WebApplication entity"
+        assert len(page_entities) == 1, f"{relative} must contain exactly one page entity"
         app = applications[0]
+        page = page_entities[0]
+        expected_page_url = "https://calculateallinone.vercel.app/" + relative.split("/")[0] + "/"
+        assert app.get("@id") == expected_page_url + "#application", f"{relative} application entity must have a stable @id"
+        assert page.get("@id") == expected_page_url + "#webpage", f"{relative} page entity must have a stable @id"
+        assert app.get("mainEntityOfPage") == {"@id": expected_page_url + "#webpage"}, f"{relative} application must reference its page"
+        assert page.get("mainEntity") == {"@id": expected_page_url + "#application"}, f"{relative} page must identify its calculator application as mainEntity"
         assert app.get("url", "").endswith("/" + relative.split("/")[0] + "/"), f"{relative} WebApplication URL mismatch"
         assert app.get("offers", {}).get("price") == "0", f"{relative} must describe the free calculator accurately"
         assert not any(key in app for key in ("aggregateRating", "review", "reviews", "ratingValue", "ratingCount")), (
