@@ -88,6 +88,17 @@ Google's own guidance emphasizes unique, original, useful content, clear navigat
 - [ ] Keep these pages reachable from the global footer and test their links from calculator pages.
 - [ ] Ensure the contact email is monitored and the About/Privacy/Terms statements match the actual live implementation.
 
+### Current trust-page source review
+
+| Page | Current source evidence | Remaining verification |
+|---|---|---|
+| About | This branch now identifies the independent maintainer, states that no regulated professional credentials are claimed, explains representative automated testing and its limits, and gives a reproducible correction-report path. | Review the rendered page for clarity and confirm the maintainer details remain accurate. |
+| Contact | Existing copy provides the contact email, six details needed to reproduce a calculation issue, response-time expectations, sensitive-data warnings and links to related policy pages. | Email delivery and ongoing inbox monitoring cannot be proven from repository source; send a test message and confirm it is received. |
+| Privacy Policy | Existing source describes browser-side calculator inputs, Tasbih/theme localStorage, Vercel request logs, no first-party analytics, no active AdSense script or ad units, no active CMP, and the certified-CMP/TCF prerequisite before regional ad requests. | Compare every statement against current Vercel runtime, scripts and third-party integrations before applying or enabling ads. |
+| Terms | Existing source identifies the project operator, avoids claiming professional credentials or legal review, explains calculator limitations and states that advertising is not currently displayed. | Confirm the rendered page and legal wording remain appropriate for the jurisdictions in which the site operates. |
+
+The current build checks require the About, Contact, Privacy and Terms footer links on four priority calculator pages. This is not proof that every page footer is correct; check the complete site in the preview.
+
 ### Content and user-experience readiness
 
 - [ ] Every indexable calculator has a distinct purpose, a useful lead, accurate formula/method, worked example, limitations and relevant FAQs.
