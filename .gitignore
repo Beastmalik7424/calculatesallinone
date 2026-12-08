@@ -8,3 +8,27 @@ artifacts/seo-audit/
 .env
 .env.local
 .env.production
+# Local environment variants and secret-bearing overrides
+.env*
+!.env.example
+!.env.*.example
+
+# Local logs, temporary files and editor backups
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+*~
+
+# Local test and tooling caches (generated output is never committed)
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
