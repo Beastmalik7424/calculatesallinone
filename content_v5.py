@@ -71,7 +71,7 @@ GUIDE_EXTRA = {
 
 GUIDE_EXTRA["unit-converter"].append(
     ("Check a conversion without trusting a rounded display", [
-        "One international inch is exactly 2.54 centimetres. For example, 12 inches equals 30.48 centimetres (12 × 2.54). Divide 30.48 by 2.54 to check that the reverse conversion returns 12 inches.",
+        "One international inch is exactly 2.54 centimetres. For example, 12 inches equals 30.48 centimetres (12 × 2.54). Ten pounds equals 4.5359237 kilograms using the exact factor 0.45359237 kilograms per pound. Divide each displayed result by its factor to check the reverse conversion.",
         "Converting the rounded value 3.10686 miles back to kilometres gives approximately 5 km, not exactly 5 km. Keep the unrounded value for intermediate steps when a precise round trip matters.",
     ]),
 )
