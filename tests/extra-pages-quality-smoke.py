@@ -23,6 +23,11 @@ CASES = {
             "percentage points",
             "5 percentage points",
             "relative percentage change",
+            "Convert a percentage to a decimal or fraction",
+            "18% = 0.18 = 9/50",
+            "0.375 × 100 = 37.5%",
+            "percent to fraction",
+            "greatest common divisor",
             "marks percentage calculator",
             "percentage = (obtained marks ÷ total marks) × 100",
             "82.4%",
@@ -177,6 +182,13 @@ for slug, spec in CASES.items():
     }[slug]
     assert expected_domain in decoded, f"Missing authoritative reference link: {slug}"
     assert any(schema.get("@type") == "WebPage" and expected_domain in " ".join(schema.get("citation", [])) for schema in schemas), f"Missing structured source citations: {slug}"
+    page_node = next(schema for schema in schemas if schema.get("@type") == "WebPage")
+    assert page_node.get("@id") == f"https://calculateallinone.vercel.app/{slug}/#webpage", f"Missing stable WebPage @id: {slug}"
+    assert page_node.get("publisher", {}).get("@id") == "https://calculateallinone.vercel.app/#organization", f"Missing publisher entity link: {slug}"
+    assert page_node.get("isPartOf", {}).get("@id") == "https://calculateallinone.vercel.app/#website", f"Missing WebSite entity link: {slug}"
+    assert page_node.get("breadcrumb", {}).get("@id") == f"https://calculateallinone.vercel.app/{slug}/#breadcrumb", f"Missing linked breadcrumb entity: {slug}"
+    if slug == "percentage-calculator":
+        assert page_node.get("dateModified") == "2026-11-26", "Percentage WebPage schema must use its verified substantive update date"
 
 percentage_html = (ROOT / "percentage-calculator" / "index.html").read_text(encoding="utf-8")
 assert 'href="https://ibcc.edu.pk/faqs/new-grading-system-of-ssc-hssc-faqs/"' in percentage_html, "Missing official IBCC grading-policy reference"
