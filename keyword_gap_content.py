@@ -9,7 +9,7 @@ SECTIONS = {
             "Convert a percentage to a decimal or fraction",
             [
                 "To convert a percentage to a decimal, divide the percentage number by 100. For example, 18% ÷ 100 = 0.18. To convert a decimal to a percentage, multiply by 100: 0.375 × 100 = 37.5%. The percent sign means “per hundred”, so 18% and 0.18 represent the same value.",
-                "To write a percentage as a fraction, place the number over 100 and reduce it. For example, 18% = 18/100 = 9/50. For a decimal percentage, first remove the decimal with an equivalent fraction: 37.5% = 37.5/100 = 375/1,000 = 3/8. Reduce the numerator and denominator by their greatest common divisor. A percentage such as 0.18% is 0.0018 as a decimal, not 0.18, so keep the percent sign in mind when converting.",
+                "For percent to fraction conversion, place the percentage number over 100 and reduce it to lowest terms. For example, 18% = 18/100 = 9/50. For a decimal percentage, first remove the decimal with an equivalent fraction: 37.5% = 37.5/100 = 375/1,000 = 3/8. Reduce the numerator and denominator by their greatest common divisor. A percentage such as 0.18% is 0.0018 as a decimal, not 0.18, so keep the percent sign in mind when converting.",
                 "These conversions preserve the same quantity in different forms: 18% = 0.18 = 9/50, and 37.5% = 0.375 = 3/8. Use the fraction form when exact numerator-and-denominator arithmetic is useful, and use the decimal form for multiplication. This section explains number conversion; it does not change the calculator’s marks, percentage-share or percentage-change modes."
             ],
         )
