@@ -4,6 +4,7 @@ __pycache__/
 .vercel/
 .DS_Store
 seo-build-report.txt
+artifacts/seo-audit/
 .env
 .env.local
 .env.production
