@@ -180,6 +180,16 @@ TRUST_EXTRA = {
 
 
 
+GUIDE_EXTRA["query-calculator"].extend([
+    ("Method", [
+        "The parser first identifies the requested quantity and direction, then matches recognized number words, unit names and operation patterns. It returns a result only when the question matches a supported pattern; it does not invent a missing step or fetch outside information.",
+    ]),
+    ("Limits", [
+        "Use one clear question with an identifiable number, starting unit and requested result. Ambiguous wording, mixed quantities, unsupported terms or missing dates may not match a supported pattern. The parser does not infer an unstated date, currency rate or current external fact.",
+    ]),
+])
+
+
 # Phase 1 priority-page additions: query-specific examples and practical limits.
 
 GUIDE_EXTRA["profit-loss-calculator"].append(
