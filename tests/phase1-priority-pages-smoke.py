@@ -433,6 +433,17 @@ def check_years_quick_reference():
     schemas = jsonld_documents(source, "years-to-days-calculator")
     webpage = next((item for item in schemas if item.get("@type") == "WebPage"), None)
     assert webpage and webpage.get("dateModified") == "2026-12-08", "Structured dateModified must match the verified visible update date"
+    app = next((item for item in schemas if item.get("@type") == "WebApplication"), None)
+    assert app, "Years-to-Days must retain its truthful WebApplication entity"
+    assert app.get("@id") == SITE + "/years-to-days-calculator/#webapplication", "WebApplication needs a stable page-specific entity ID"
+    assert app.get("isAccessibleForFree") is True, "WebApplication must state that this free calculator is accessible without payment"
+    assert app.get("mainEntityOfPage") == SITE + "/years-to-days-calculator/", "WebApplication must identify the page it describes"
+    assert app.get("featureList") == [
+        "Bidirectional years-to-days and days-to-years conversion",
+        "365-day, 365.25-day Julian and 365.2425-day Gregorian-average methods",
+        "Exact Gregorian anniversary counting from a supplied start date, including leap days",
+        "Fixed-duration results expressed in weeks, hours, minutes and seconds",
+    ], "WebApplication feature list must match the calculator's visible capabilities"
 
 
 
@@ -465,6 +476,16 @@ def check_years_ten_year_faq():
         for value in re.findall(r"<summary\b[^>]*>(.*?)</summary>", main_match.group(1), re.S | re.I)
     ]
     assert "How many days are in 10 years?" in summaries, "10-year answer must be visible as a user-facing FAQ, not only mentioned in guide prose"
+    faq_questions = {item.get("name"): item for item in faq_schema.get("mainEntity", [])}
+    for query, answer_phrase in (
+        ("How many days are in 2 years?", "730.485 days"),
+        ("How many days are in 3 years?", "1,095.7275 days"),
+        ("How many days are in 12 years?", "4,382.91 days"),
+    ):
+        assert query in summaries, f"Query-backed answer must be visible as a FAQ: {query}"
+        assert query in faq_questions, f"Query-backed FAQ must appear in FAQPage JSON-LD: {query}"
+        answer = faq_questions[query].get("acceptedAnswer", {}).get("text", "")
+        assert answer_phrase in answer, f"FAQPage answer must contain the verified arithmetic for {query}"
     content = visible_text("years-to-days-calculator").lower()
     for phrase in (
         "fixed 365-day convention",
