@@ -135,7 +135,7 @@ def word_count(value):
 def extract_geo_quick_answer(raw):
     """Return the visible answer-first paragraph used for the WebPage abstract."""
     match = re.search(
-        r'<section\\b[^>]*id="geo-quick-answer"[^>]*>.*?<p\\b[^>]*>(.*?)</p>.*?</section>',
+        r'<section\b[^>]*id="geo-quick-answer"[^>]*>.*?<p\b[^>]*>(.*?)</p>.*?</section>',
         raw,
         flags=re.S | re.I,
     )
@@ -426,7 +426,7 @@ def main():
         geo_abstract = extract_geo_quick_answer(raw)
         if geo_abstract:
             web_page["abstract"] = geo_abstract
-            h1_match = re.search(r"<h1\\b[^>]*>(.*?)</h1>", raw, flags=re.S | re.I)
+            h1_match = re.search(r"<h1\b[^>]*>(.*?)</h1>", raw, flags=re.S | re.I)
             if h1_match:
                 web_page["about"] = {
                     "@type": "Thing",
