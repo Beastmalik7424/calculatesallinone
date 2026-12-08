@@ -31,6 +31,7 @@ jobs:
       - name: Confirm SEO CLI
         run: seo --help
       - name: Crawl live production site
+        if: github.event_name != 'pull_request'
         env:
           SEO_AUDIT_OUTPUT_DIR: artifacts/seo-audit/production
         run: bash scripts/run-seo-audit.sh "https://calculateallinone.vercel.app/"
@@ -58,6 +59,7 @@ jobs:
           SEO_AUDIT_OUTPUT_DIR: artifacts/seo-audit/pull-request-build
         run: bash scripts/run-seo-audit.sh "http://127.0.0.1:4173/"
       - name: Optional Google Search Console report
+        if: github.event_name != 'pull_request'
         env:
           SEO_GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.SEO_GOOGLE_SERVICE_ACCOUNT_JSON }}
           SEO_GSC_SITE: ${{ vars.SEO_GSC_SITE }}

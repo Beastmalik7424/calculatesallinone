@@ -224,5 +224,33 @@ class RepositoryWorkflowActionPinIntegrationTests(unittest.TestCase):
         self.assertEqual(failures, [], "\n".join(failures))
 
 
+def workflow_step(content, name):
+    lines = content.splitlines()
+    marker = "      - name: " + name
+    starts = [index for index, line in enumerate(lines) if line == marker]
+    if len(starts) != 1:
+        return ""
+    start = starts[0]
+    end = next((index for index in range(start + 1, len(lines)) if lines[index].startswith("      - name: ")), len(lines))
+    return "\n".join(lines[start:end])
+
+
+class SEOAuditWorkflowSafetyTests(unittest.TestCase):
+    def test_live_production_crawl_does_not_block_pull_request_builds(self):
+        path = ROOT / ".github/workflows/seo-audit.yml"
+        content = path.read_text(encoding="utf-8")
+        step = workflow_step(content, "Crawl live production site")
+        self.assertIn("if: github.event_name != 'pull_request'", step,
+                      "Production availability must not gate source validation for pull requests")
+
+    def test_search_console_secret_is_never_injected_after_pull_request_code(self):
+        path = ROOT / ".github/workflows/seo-audit.yml"
+        content = path.read_text(encoding="utf-8")
+        step = workflow_step(content, "Optional Google Search Console report")
+        self.assertIn("if: github.event_name != 'pull_request'", step,
+                      "Do not expose the GSC service-account secret to a job that has executed PR-controlled code")
+        self.assertIn("SEO_GOOGLE_SERVICE_ACCOUNT_JSON:", step)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
