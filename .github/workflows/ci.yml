@@ -58,6 +58,8 @@ jobs:
         run: npm run build
       - name: Recheck architecture baseline after fresh build
         run: python3 tests/architecture-baseline-contract.py
+      - name: Gate tests (jsdom and contract, after build)
+        run: npm run test:gates
       - name: Test percentage, fraction, compound interest and date engines
         run: node tests/extra-calculators-smoke.cjs
       - name: Verify contextual links
