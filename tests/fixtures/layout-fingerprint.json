@@ -1,0 +1,18 @@
+{
+ "tasbih-counter": {
+  "controls_found": 19,
+  "fingerprint": "421f2bc5661fdd30"
+ },
+ "stopwatch": {
+  "controls_found": 7,
+  "fingerprint": "1a213b739baae047"
+ },
+ "years-to-days-calculator": {
+  "controls_found": 17,
+  "fingerprint": "571028057f392b68"
+ },
+ "query-calculator": {
+  "controls_found": 7,
+  "fingerprint": "798dc9a602ab3d3f"
+ }
+}
