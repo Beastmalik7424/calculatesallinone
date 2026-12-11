@@ -38,7 +38,7 @@ for page in ("zakat-calculator", "stopwatch"):
 
 # The homepage and category hubs continue to expose all core journeys.
 for page, slugs in {
-    "/": ["percentage-calculator", "fraction-calculator", "compound-interest-calculator", "date-calculator"],
+    "/": ["percentage-calculator", "fraction-calculator", "compound-interest-calculator", "date-calculator", "ratio-calculator", "percentage-difference-calculator"],
     "/math/": ["percentage-calculator", "percentage-difference-calculator", "ratio-calculator", "fraction-calculator"],
     "/money/": ["profit-loss-calculator", "discount-calculator", "emi-calculator", "compound-interest-calculator", "zakat-calculator"],
     "/time/": ["date-calculator"],
