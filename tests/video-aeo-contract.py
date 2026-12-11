@@ -25,7 +25,7 @@ EXPECTED = {
         "How Does the Compound Interest Calculator Estimate Growth?",
     ),
     "/date-calculator/": (
-        "Date Calculator: Days Between Dates 2026",
+        "Date Difference Calculator: Days Between Dates 2026",
         "How Many Days Are Between Dates? Date Difference Calculator",
     ),
 }
