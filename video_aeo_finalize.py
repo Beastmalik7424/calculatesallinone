@@ -54,7 +54,7 @@ PAGES = {
         },
     },
     "/date-calculator/": {
-        "title": "Date Calculator: Days Between Dates 2026",
+        "title": "Date Difference Calculator: Days Between Dates 2026",
         "h1": "How Many Days Are Between Dates? Date Difference Calculator",
         "answer": "The Date Difference Calculator counts Gregorian calendar days between two dates and can show elapsed or inclusive totals. Elapsed counting excludes the start date, while inclusive counting includes both endpoints. For example, 28 February 2024 to 1 March 2024 is two elapsed days because 2024 is a leap year. The tool does not calculate business days or time-zone hours in either direction.",
         "headings": {
