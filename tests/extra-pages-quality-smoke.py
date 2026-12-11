@@ -125,7 +125,7 @@ for slug, spec in CASES.items():
     title_limit = 60
     assert title and 25 <= len(title_text) <= title_limit, f"Invalid title: {slug}"
     if slug == "date-calculator":
-        assert title_text == "Date Difference Calculator | Days Between Dates", "Date calculator title must preserve the exact requested search-intent wording"
+        assert title_text == "Date Difference Calculator: Days Between Dates 2026", "Date calculator title must preserve the exact keyword, benefit and year"
         headings = [unescape(value) for value in re.findall(r"<h2[^>]*>(.*?)</h2>", source, re.S)]
         assert "Gregorian leap-year rule" in headings, "Date calculator must label its Gregorian leap-year explanation accurately"
         assert "Calendar-day counting limitations" in headings, "Date calculator limitations need a heading that matches the content"
