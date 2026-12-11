@@ -492,9 +492,9 @@ EXPECTED_INTENT_TITLES = {
     "/zakat-calculator/": "Pakistan Zakat Calculator | Hanafi & Sistani Ja'fari",
     "/query-calculator/": "Time & Date Query Calculator | CalculatesAll",
     "/percentage-calculator/": "Percentage Calculator: What Is X% of Y? | CalculatesAll",
-    "/fraction-calculator/": "Fraction Calculator with Simplified Answers | CalculatesAll",
-    "/compound-interest-calculator/": "Compound Interest Calculator Online | CalculatesAll",
-    "/date-calculator/": "Date Difference Calculator | Days Between Dates",
+    "/fraction-calculator/": "Fraction Calculator: Simplify Answers 2026",
+    "/compound-interest-calculator/": "Compound Interest Calculator: Growth Estimate 2026",
+    "/date-calculator/": "Date Difference Calculator: Days Between Dates 2026",
     "/money/": "Money Calculators: EMI, Zakat, Profit | CalculatesAll",
     "/math/": "Math Calculators and Unit Converters | CalculatesAll",
 }
