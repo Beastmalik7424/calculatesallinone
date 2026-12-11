@@ -13,7 +13,7 @@ EXPECTED = {
         "How Does the Percentage Difference Calculator Compare Values?",
     ),
     "/ratio-calculator/": (
-        "Ratio Calculator: Simplify & Solve Ratios 2026",
+        "Ratio Calculator: Simplify and Solve Ratios 2026",
         "How Does the Ratio Calculator Simplify Ratios?",
     ),
     "/fraction-calculator/": (
