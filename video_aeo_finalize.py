@@ -1,8 +1,8 @@
-"""Apply a small, source-preserving AEO/GEO content pass to five non-percentage tools.
+"""Apply a source-preserving AEO/GEO content pass to five non-percentage tools.
 
 This post-build pass changes only page titles, the existing H1/intro text nodes,
-and matching page-level JSON-LD names. It does not alter calculator forms,
-controls, formulas, CSS, routes, canonicals, or generated sitemap membership.
+matching page-level JSON-LD names, and generated crawler directives. It does not
+alter calculator forms, controls, formulas, CSS, routes, canonicals, or sitemap membership.
 """
 import html
 import json
@@ -42,22 +42,18 @@ PAGES = {
 }
 
 AI_CRAWLERS = (
-    "Googlebot",
-    "Google-Extended",
-    "GPTBot",
-    "OAI-SearchBot",
-    "ChatGPT-User",
-    "ClaudeBot",
-    "PerplexityBot",
+    "Googlebot", "Google-Extended", "GPTBot", "OAI-SearchBot",
+    "ChatGPT-User", "ClaudeBot", "PerplexityBot",
 )
 
 
 def word_count(text):
-    return len(re.findall(r"[\\w’'-]+", html.unescape(re.sub(r"<[^>]+>", " ", text)), re.UNICODE))
+    visible = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    return len(re.findall(r"[\w’'-]+", visible, re.UNICODE))
 
 
 def update_jsonld(raw, route, title):
-    pattern = r'(<script\\b(?=[^>]*\\btype=["\\\']application/ld\\+json["\\\'])[^>]*>)(.*?)(</script>)'
+    pattern = r'(<script\b[^>]*type="application/ld\+json"[^>]*>)(.*?)(</script>)'
 
     def replace(match):
         try:
@@ -71,12 +67,10 @@ def update_jsonld(raw, route, title):
             if node.get("@type") in ("WebPage", "AboutPage", "ProfilePage", "WebApplication"):
                 node["name"] = title
             if node.get("@type") == "BreadcrumbList":
-                items = node.get("itemListElement", [])
-                for item in items:
+                for item in node.get("itemListElement", []):
                     if isinstance(item, dict) and item.get("item") == SITE + route:
                         item["name"] = title
-        serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-        return match.group(1) + serialized + match.group(3)
+        return match.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + match.group(3)
 
     updated, count = re.subn(pattern, replace, raw, flags=re.S | re.I)
     if count == 0:
@@ -89,16 +83,14 @@ def update_page(route, config):
     if not file.is_file():
         raise SystemExit(f"Missing generated AEO target page: {file}")
     raw = file.read_text(encoding="utf-8")
-    title = config["title"]
-    answer = config["answer"]
-    h1 = config["h1"]
+    title, answer, h1 = config["title"], config["answer"], config["h1"]
 
     if len(title) > 59 or "2026" not in title:
         raise SystemExit(f"{route}: title must include 2026 and stay within 59 characters")
     if not 60 <= word_count(answer) <= 70:
         raise SystemExit(f"{route}: answer must contain 60-70 words, found {word_count(answer)}")
 
-    opening = re.compile(r"(<h1\\b[^>]*>)(.*?)(</h1>\\s*<p\\b[^>]*>)(.*?)(</p>)", re.S | re.I)
+    opening = re.compile(r"(<h1\b[^>]*>)(.*?)(</h1>\s*<p\b[^>]*>)(.*?)(</p>)", re.S | re.I)
     raw, opening_count = opening.subn(
         lambda m: m.group(1) + html.escape(h1) + m.group(3) + html.escape(answer) + m.group(5),
         raw,
@@ -107,13 +99,21 @@ def update_page(route, config):
     if opening_count != 1:
         raise SystemExit(f"{route}: expected one H1 immediately followed by its opening paragraph")
 
-    raw, title_count = re.subn(r"<title>.*?</title>", "<title>" + html.escape(title) + "</title>", raw, count=1, flags=re.S | re.I)
+    raw, title_count = re.subn(
+        r"<title>.*?</title>",
+        "<title>" + html.escape(title) + "</title>",
+        raw, count=1, flags=re.S | re.I,
+    )
     if title_count != 1:
         raise SystemExit(f"{route}: expected exactly one title element")
 
     for attr, name in (("property", "og:title"), ("name", "twitter:title")):
-        pattern = r'(<meta\\b(?=[^>]*\\b' + attr + r'=["\\\']' + re.escape(name) + r'["\\\'])(?=[^>]*\\bcontent=["\\\'])[^>]*\\bcontent=["\\\'])(.*?)(["\\\'][^>]*>)'
-        raw, count = re.subn(pattern, lambda m: m.group(1) + html.escape(title, quote=True) + m.group(3), raw, count=1, flags=re.I)
+        meta_pattern = r'(<meta\s+' + attr + r'="' + re.escape(name) + r'"\s+content=")(.*?)(")'
+        raw, count = re.subn(
+            meta_pattern,
+            lambda m: m.group(1) + html.escape(title, quote=True) + m.group(3),
+            raw, count=1, flags=re.I,
+        )
         if count != 1:
             raise SystemExit(f"{route}: missing or duplicate {name} metadata")
 
@@ -122,8 +122,8 @@ def update_page(route, config):
 
 
 def write_robots():
-    robots = "".join(f"User-agent: {agent}\\nAllow: /\\n\\n" for agent in AI_CRAWLERS)
-    robots += "User-agent: *\\nAllow: /\\n\\nSitemap: " + SITE + "/sitemap.xml\\n"
+    robots = "".join(f"User-agent: {agent}\nAllow: /\n\n" for agent in AI_CRAWLERS)
+    robots += "User-agent: *\nAllow: /\n\nSitemap: " + SITE + "/sitemap.xml\n"
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
 
 
