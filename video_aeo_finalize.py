@@ -61,7 +61,6 @@ PAGES = {
             "How this calculation works": "How does this calculation work?",
             "How elapsed days are counted": "How are elapsed days counted?",
             "Leap-year example": "How does a leap year change the day count?",
-            "Calendar-day counting limitations": "What are the limits of calendar-day counting?",
         },
     },
 }
