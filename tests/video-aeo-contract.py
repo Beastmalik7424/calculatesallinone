@@ -59,7 +59,6 @@ QUESTION_HEADINGS = {
         "How does this calculation work?",
         "How are elapsed days counted?",
         "How does a leap year change the day count?",
-        "What are the limits of calendar-day counting?",
     ),
 }
 
