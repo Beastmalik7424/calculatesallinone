@@ -50,23 +50,23 @@ for route, (expected_title, expected_h1) in EXPECTED.items():
         title = title_match.group(1)
         check(title == expected_title, route + ": title mismatch")
         check("2026" in title and len(title) <= 59, route + ": title must include 2026 and remain concise")
-    h1s = re.findall(r"<h1\\b[^>]*>(.*?)</h1>", raw, re.S | re.I)
+    h1s = re.findall(r"<h1\b[^>]*>(.*?)</h1>", raw, re.S | re.I)
     check(len(h1s) == 1, route + ": expected exactly one H1")
     if len(h1s) == 1:
         h1 = re.sub(r"<[^>]+>", " ", h1s[0])
         h1 = " ".join(h1.split())
         check(h1 == expected_h1, route + ": question H1 mismatch")
-    opening = re.search(r"</h1>\\s*<p\\b[^>]*>(.*?)</p>", raw, re.S | re.I)
+    opening = re.search(r"</h1>\s*<p\b[^>]*>(.*?)</p>", raw, re.S | re.I)
     check(bool(opening), route + ": direct answer must immediately follow H1")
     if opening:
-        words = re.findall(r"[\\w’'-]+", opening.group(1), re.UNICODE)
+        words = re.findall(r"[\w’'-]+", opening.group(1), re.UNICODE)
         check(60 <= len(words) <= 70, route + f": answer has {len(words)} words, expected 60-70")
-    for name in ("og:title", "twitter:title"):
-        meta = re.search(r'<meta\\b(?=[^>]*\\b(?:property|name)=["\\\']' + re.escape(name) + r'["\\\'])(?=[^>]*\\bcontent=["\\\'])[^>]*\\bcontent=["\\\'](.*?)["\\\']', raw, re.I)
+    for attr, name in (("property", "og:title"), ("name", "twitter:title")):
+        meta = re.search(r'<meta\s+' + attr + r'="' + re.escape(name) + r'"\s+content="(.*?)"', raw, re.I)
         check(bool(meta and meta.group(1) == expected_title), route + f": {name} must match title")
-    canon = re.search(r'<link\\b[^>]*rel=["\\\']canonical["\\\'][^>]*href=["\\\']([^"\\\']+)', raw, re.I)
+    canon = re.search(r'<link\b[^>]*rel="canonical"[^>]*href="([^"]+)', raw, re.I)
     check(bool(canon and canon.group(1) == SITE + route), route + ": canonical changed or mismatched")
-    for block in re.findall(r'<script\\b(?=[^>]*type=["\\\']application/ld\\+json["\\\'])[^>]*>(.*?)</script>', raw, re.S | re.I):
+    for block in re.findall(r'<script\b[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', raw, re.S | re.I):
         try:
             parsed = json.loads(block)
         except json.JSONDecodeError:
@@ -82,10 +82,10 @@ check(robots_path.is_file(), "robots.txt missing")
 if robots_path.is_file():
     robots = robots_path.read_text(encoding="utf-8")
     for crawler in CRAWLERS:
-        check(re.search(r"(?im)^User-agent:\\s*" + re.escape(crawler) + r"\\s*$", robots) is not None,
+        check(re.search(r"(?im)^User-agent:\s*" + re.escape(crawler) + r"\s*$", robots) is not None,
               "robots.txt missing explicit user-agent group for " + crawler)
     check("Sitemap: " + SITE + "/sitemap.xml" in robots, "robots.txt sitemap URL must use the production domain")
-    check(re.search(r"(?im)^User-agent:\\s*\\*\\s*$", robots) and re.search(r"(?im)^Allow:\\s*/\\s*$", robots),
+    check(re.search(r"(?im)^User-agent:\s*\*\s*$", robots) and re.search(r"(?im)^Allow:\s*/\s*$", robots),
           "robots.txt must retain a general allow rule")
 
 if errors:
