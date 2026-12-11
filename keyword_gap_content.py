@@ -4,6 +4,30 @@ import os
 
 
 SECTIONS = {
+    "percentage-calculator": [
+        (
+            "Convert a percentage to a decimal or fraction",
+            [
+                "To convert a percentage to a decimal, divide the percentage number by 100. For example, 18% ÷ 100 = 0.18. To convert a decimal to a percentage, multiply by 100: 0.375 × 100 = 37.5%. The percent sign means “per hundred”, so 18% and 0.18 represent the same value.",
+                "For percent to fraction conversion, place the percentage number over 100 and reduce it to lowest terms. For example, 18% = 18/100 = 9/50. For a decimal percentage, first remove the decimal with an equivalent fraction: 37.5% = 37.5/100 = 375/1,000 = 3/8. Reduce the numerator and denominator by their greatest common divisor. A percentage such as 0.18% is 0.0018 as a decimal, not 0.18, so keep the percent sign in mind when converting.",
+                "These conversions preserve the same quantity in different forms: 18% = 0.18 = 9/50, and 37.5% = 0.375 = 3/8. Use the fraction form when exact numerator-and-denominator arithmetic is useful, and use the decimal form for multiplication. This section explains number conversion; it does not change the calculator’s marks, percentage-share or percentage-change modes."
+            ],
+        ),
+        (
+            "Increase or decrease a number by a fixed percentage",
+            [
+                "To increase a starting value by p%, multiply it by 1 + p/100. To decrease it by p%, multiply it by 1 - p/100. For example, increasing 500 by 10% gives 500 × 1.10 = 550; decreasing 500 by 10% gives 500 × 0.90 = 450. The change amount is 50 in either direction, but the final values differ.",
+                "Do not confuse a fixed percentage increase or decrease with percentage change between two known values. If a value moves from 500 to 550, percentage change is (550 - 500) ÷ 500 × 100 = 10%. The percentage calculator's change mode uses the original starting value as the base; the equations above show how to apply a fixed percentage to a known starting amount."
+            ],
+        ),
+        (
+            "A mental-math shortcut for percentages",
+            [
+                "For any numbers x and y, x% of y = y% of x because both calculations equal x × y ÷ 100. For example, 8% of 50 = 50% of 8 = 4. This can make a quick calculation easier when one of the numbers produces a simpler multiplication.",
+                "Use the shortcut only when you are finding a percentage of an amount. It does not change the base used for a discount, markup, margin or percentage change. Identify the original amount before choosing a formula."
+            ],
+        ),
+    ],
     "compound-interest-calculator": [
         (
             "Compound interest formula and worked example",
