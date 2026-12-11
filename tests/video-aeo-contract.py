@@ -29,6 +29,40 @@ EXPECTED = {
         "How Many Days Are Between Dates? Date Difference Calculator",
     ),
 }
+
+QUESTION_HEADINGS = {
+    "/percentage-difference-calculator/": (
+        "How does this calculation work?",
+        "What does percentage difference measure?",
+        "What is the percentage difference formula?",
+        "How is percentage difference different from percentage change?",
+    ),
+    "/ratio-calculator/": (
+        "How does this calculation work?",
+        "What does a ratio compare?",
+        "How do you simplify a ratio with the GCD?",
+        "How do you solve a proportion with one missing value?",
+    ),
+    "/fraction-calculator/": (
+        "How does this calculation work?",
+        "How do you add and subtract fractions?",
+        "How do you multiply and divide fractions?",
+        "What happens with improper fractions or zero denominators?",
+    ),
+    "/compound-interest-calculator/": (
+        "How does this calculation work?",
+        "What does compound interest mean?",
+        "What formula calculates compound interest?",
+        "How does compound interest differ from simple interest?",
+    ),
+    "/date-calculator/": (
+        "How does this calculation work?",
+        "How are elapsed days counted?",
+        "How does a leap year change the day count?",
+        "What are the limits of calendar-day counting?",
+    ),
+}
+
 CRAWLERS = ("Googlebot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot")
 errors = []
 
@@ -61,6 +95,10 @@ for route, (expected_title, expected_h1) in EXPECTED.items():
     if opening:
         words = re.findall(r"[\w’'-]+", opening.group(1), re.UNICODE)
         check(60 <= len(words) <= 70, route + f": answer has {len(words)} words, expected 60-70")
+    h2_texts = [" ".join(re.sub(r"<[^>]+>", " ", item).split()) for item in re.findall(r"<h2\b[^>]*>(.*?)</h2>", raw, re.S | re.I)]
+    for heading in QUESTION_HEADINGS[route]:
+        check(heading in h2_texts, route + ": missing question-led section heading " + repr(heading))
+
     for attr, name in (("property", "og:title"), ("name", "twitter:title")):
         meta = re.search(r'<meta\s+' + attr + r'="' + re.escape(name) + r'"\s+content="(.*?)"', raw, re.I)
         check(bool(meta and meta.group(1) == expected_title), route + f": {name} must match title")
