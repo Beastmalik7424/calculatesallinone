@@ -180,6 +180,7 @@ home_orgs = [node for node in home_nodes if node.get("@type") == "Organization" 
 assert len(home_orgs) == 1 and home_orgs[0].get("@id") == SITE + "/#organization", "Homepage must expose exactly one canonical CalculatesAll Organization entity"
 home_sites = [node for node in home_nodes if node.get("@type") == "WebSite" and node.get("name") == "CalculatesAll"]
 assert len(home_sites) == 1 and home_sites[0].get("@id") == SITE + "/#website", "Homepage must expose exactly one canonical WebSite entity"
+assert home_sites[0].get("alternateName") == "CalculateAllInOne", "Homepage WebSite schema must identify CalculateAllInOne as the alternate source-project name"
 assert home_orgs[0].get("description") == "Free browser-based calculators for adult BMI, Zakat, EMI, profit and loss, dates, unit conversions and a Tasbih counter. Clear formulas, no sign-up." and home_sites[0].get("description") == "Free browser-based calculators for adult BMI, Zakat, EMI, profit and loss, dates, unit conversions and a Tasbih counter. Clear formulas, no sign-up.", "Organization and WebSite descriptions must match the visible core calculator offering"
 home_people = [node for node in home_nodes if node.get("@type") == "Person" and node.get("name") == "Muhammad Fayyaz Adeel"]
 assert len(home_people) == 1 and home_people[0].get("@id") == SITE + "/#maintainer", "Homepage must expose exactly one canonical maintainer entity"
