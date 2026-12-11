@@ -21,7 +21,7 @@ PAGES = {
         },
     },
     "/ratio-calculator/": {
-        "title": "Ratio Calculator: Simplify & Solve Ratios 2026",
+        "title": "Ratio Calculator: Simplify and Solve Ratios 2026",
         "h1": "How Does the Ratio Calculator Simplify Ratios?",
         "answer": "The Ratio Calculator simplifies two-term and three-term ratios, scales an equivalent ratio, and solves a proportion when one value is missing. To simplify 10:15, divide both terms by their greatest common divisor, 5, to get 2:3. For a proportion, enter three positive values and use cross multiplication. Inputs must follow the mode-specific limits shown on the page, with decimal support.",
         "headings": {
