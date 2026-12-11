@@ -363,6 +363,15 @@ def main():
                 schemas.append(json.loads(match.group(1)))
             except json.JSONDecodeError as exc:
                 raise SystemExit("Invalid JSON-LD in " + path + ": " + str(exc))
+        if path == "/":
+            # Keep the public site brand primary while exposing the verified source-project
+            # name as Google's supported alternate site name on the canonical homepage.
+            website = next((s for s in schemas if isinstance(s, dict)
+                            and s.get("@type") == "WebSite"
+                            and s.get("@id") == SITE + "/#website"), None)
+            if website is None:
+                raise SystemExit("Homepage is missing its canonical WebSite schema")
+            website["alternateName"] = "CalculateAllInOne"
         web_page = next((s for s in schemas if isinstance(s, dict) and s.get("@type") in ("WebPage", "AboutPage", "ProfilePage")), None)
         if web_page is None:
             web_page = {"@context":"https://schema.org","@type":"WebPage","name":title,"url":canonical}
