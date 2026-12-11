@@ -94,4 +94,4 @@ if errors:
         print("FAIL:", error)
     sys.exit(1)
 print("VIDEO AEO/GEO CONTRACT: PASS")
-print("Question H1, 60-70 word answer, 2026 title, social metadata, schema and crawler policy verified on five non-percentage routes.")
+print("Question H1, 60-70 word answer, question subheadings, 2026 title, social metadata, schema and crawler policy verified on five non-percentage routes.")
