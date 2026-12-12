@@ -3,7 +3,7 @@ import html
 from seo_finalize import VERIFIED_PAGE_UPDATE_DATES
 
 PAGES = [
- ("percentage-calculator","Percentage Calculator","Use this percentage calculator for marks, percentage share, finding the whole and percentage change, with clear formulas and worked examples.",[("value","Percentage (%)","number"),("total","Number","number")],"What is 25% of 200? Enter 25 and 200 to get 50. Formula: percentage divided by 100, multiplied by the number."),
+ ("percentage-calculator","Percentage Calculator","Calculate percentages, marks and percentage change. Convert percentages to decimals or fractions with clear formulas and worked examples.",[("value","Percentage (%)","number"),("total","Number","number")],"What is 25% of 200? Enter 25 and 200 to get 50. Formula: percentage divided by 100, multiplied by the number."),
  ("percentage-difference-calculator","Percentage Difference Calculator","Compare two non-negative values with a symmetric percentage difference calculator. See the absolute gap, average, formula and a worked example.",[("first","First value (0 or more)","number"),("second","Second value (0 or more)","number")],"Percentage difference compares two non-negative values when neither is a starting point. Divide the absolute difference by the average of the two values, then multiply by 100. Swapping the values does not change the result."),
  ("ratio-calculator","Ratio Calculator","Reduce two- or three-term ratios, scale equivalent ratios, or solve A:B = C:D with one value missing. Includes decimal support and clear input limits.",[("a","First term (A)","number"),("b","Second term (B)","number"),("c","Third term (C)","number"),("d","Fourth term (D)","number"),("factor","Scale factor","number")],"A ratio compares quantities in a stated order. Simplify two- or three-term ratios by dividing every term by the greatest common divisor. To solve A:B = C:D, enter exactly three positive values and use A × D = B × C. Scaling multiplies both terms by the same positive factor."),
  ("fraction-calculator","Fraction Calculator","Add, subtract, multiply or divide fractions and simplify the result.",[("a","First numerator","number"),("b","First denominator","number"),("c","Second numerator","number"),("d","Second denominator","number")],"For addition, a/b + c/d = (ad + bc)/bd. Fractions are reduced to lowest terms."),
@@ -286,6 +286,17 @@ def build_extra_pages(head,shell,write):
             {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":breadcrumb_items},
             {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq_entities},
         ]
+        # Link the visible page and breadcrumb as stable entities. The SEO
+        # finalizer removes ineligible WebApplication nodes on non-priority pages.
+        schema[0].update({
+            "@id": site + path + "#webpage",
+            "publisher": {"@id": site + "/#organization"},
+            "isPartOf": {"@id": site + "/#website"},
+            "breadcrumb": {"@id": site + path + "#breadcrumb"},
+        })
+        schema[2]["@id"] = site + path + "#breadcrumb"
+        if path in VERIFIED_PAGE_UPDATE_DATES:
+            schema[0]["dateModified"] = VERIFIED_PAGE_UPDATE_DATES[path]
         page=head(title+" | CalculatesAll",description,path,schema)+shell(body,current_path=path)
         page=page.replace("</body>",'<script defer src="/assets/extra-calculators.js"></script><script defer src="/assets/extra-calculators-ui.js"></script></body>')
         write(path,page)
