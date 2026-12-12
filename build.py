@@ -1700,7 +1700,7 @@ def head(title, desc, path, schema, lang="en", noindex=False, alternates=None):
              "publisher": {"@id": SITE_URL + "/#organization"}},
             {"@context": "https://schema.org", "@type": "Organization", "@id": SITE_URL + "/#organization",
              "name": "CalculatesAll", "url": SITE_URL + "/", "description": SITE_DESCRIPTION,
-             "alternateName": ["CalculateAllInOne"],
+             "alternateName": ["CalculateAllInOne", "Calculate All In One", "calculateallinone", "Calculates All"],
              "sameAs": ["https://github.com/Beastmalik7424/calculatesallinone"],
              "logo": SITE_URL + "/assets/favicon.svg",
              "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "url": SITE_URL + "/contact/"}},
