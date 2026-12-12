@@ -1108,6 +1108,12 @@
       consumed += match[0]
     }
     if (consumed !== source || !tokens.length || tokens.length > 256) throw new Error("invalid")
+    var openDepth = 0
+    for (var bi = 0; bi < tokens.length; bi += 1) {
+      if (tokens[bi] === "(") openDepth += 1
+      else if (tokens[bi] === ")") openDepth -= 1
+    }
+    while (openDepth > 0) { tokens.push(")"); openDepth -= 1 }
     var pos = 0
     function peek () { return tokens[pos] }
     function next () { return tokens[pos++] }
