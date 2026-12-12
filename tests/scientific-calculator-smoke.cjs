@@ -159,3 +159,18 @@ assert.equal(keydown("Enter"), true, "Enter should calculate");
 assert.equal(elements["calc-display"].textContent, "4", "keyboard expression should calculate correctly");
 assert.equal(keydown("9", "INPUT"), false, "calculator keyboard handler must not intercept form inputs");
 console.log("Scientific calculator tests passed.");
+
+// Regression: the sin button inserts "sin(" and the user often presses equals
+// before typing the closing bracket. Open brackets must close automatically.
+// Re-enter scientific mode and DEG (the earlier block left the page in standard mode).
+handlers["calc-mode-toggle:click"]();
+assert.equal(elements["calc-mode-toggle"].textContent, "Standard Mode", "regression block should run in scientific mode");
+click("scientific-pad", "angle-toggle");
+click("scientific-pad", "angle-toggle");
+click("scientific-pad", "C");
+assert.equal(scientific(["sin", "3", "0"]), "0.5", "sin(30 without closing bracket should auto-close and equal 0.5 in DEG mode");
+click("scientific-pad", "C");
+assert.equal(scientific(["(", "2", "+", "3"]), "5", "unclosed bracket should auto-close");
+click("scientific-pad", "C");
+assert.equal(scientific(["(", "1", "+", "2", ")", "*", "(", "3", "+", "4"]), "21", "second unclosed bracket should auto-close");
+click("scientific-pad", "C");
