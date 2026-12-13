@@ -161,8 +161,12 @@ def main():
             failures.append("/standard-calculator/ must explain percent-key behavior once")
         if "Use parentheses to change the order of operations." not in standard_text:
             failures.append("/standard-calculator/ must retain its distinct parentheses example")
-        if "The calculator rejects division by zero, incomplete expressions, unmatched parentheses" not in standard_text:
-            failures.append("/standard-calculator/ must retain the distinct error and invalid-expression guidance")
+        if "The calculator rejects division by zero, incomplete expressions and scientific operations" not in standard_text:
+            failures.append("/standard-calculator/ must retain division-by-zero and invalid scientific-operation guidance")
+        if "If you press equals with an unmatched opening parenthesis, the calculator closes it before evaluation" not in standard_text:
+            failures.append("/standard-calculator/ must explain automatic closing of unmatched opening parentheses")
+        if "an unmatched closing parenthesis remains invalid" not in standard_text:
+            failures.append("/standard-calculator/ must explain that unmatched closing parentheses remain invalid")
         if "Why does it show Error?" not in standard_text:
             failures.append("/standard-calculator/ must retain its concise error FAQ")
 
