@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "CalculateAllInOne - Smart Calculator",
+  "version": "1.0.0",
+  "description": "A handy calculator with percentage and unit conversion tools, plus quick access to CalculateAllInOne.",
+  "action": {
+    "default_title": "CalculateAllInOne",
+    "default_popup": "popup.html"
+  }
+}
