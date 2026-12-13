@@ -654,7 +654,7 @@ TOOLS = [
                 "Enter 2 + 3 × 4. Multiplication happens first: 3 × 4 is 12, then 2 + 12 is 14.",
             ]),
             ("Limits", [
-                "The calculator rejects division by zero, incomplete expressions, unmatched parentheses and scientific operations with no real-number result, such as the square root of a negative number.",
+                "The calculator rejects division by zero, incomplete expressions and scientific operations with no real-number result, such as the square root of a negative number. If you press equals with an unmatched opening parenthesis, the calculator closes it before evaluation; an unmatched closing parenthesis remains invalid.",
             ]),
         ],
         "faq": [
