@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalculateAllInOne</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header><div class="brand-mark">CA</div><div><h1>CalculateAllInOne</h1><p>Quick calculations, right in Chrome</p></div></header>
+    <nav class="tabs" aria-label="Calculator tools">
+      <button class="tab active" data-tab="basic" type="button">Calculator</button>
+      <button class="tab" data-tab="percent" type="button">Percentage</button>
+      <button class="tab" data-tab="convert" type="button">Convert</button>
+    </nav>
+    <section id="basic" class="panel active">
+      <label for="expression">Expression</label>
+      <input id="expression" class="expression" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. (25 + 5) × 2">
+      <div class="keypad" id="keypad">
+        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button class="operator" data-key="/">÷</button>
+        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button class="operator" data-key="*">×</button>
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button class="operator" data-key="-">−</button>
+        <button data-key="0">0</button><button data-key=".">.</button><button data-key="(">(</button><button class="operator" data-key="+">+</button>
+        <button data-key=")">)</button><button data-key="^">xʸ</button><button id="backspace" class="muted">⌫</button><button id="clear" class="muted">AC</button>
+      </div>
+      <button id="calculate" class="primary" type="button">Calculate</button>
+      <p id="basic-result" class="result" aria-live="polite">Your result will appear here.</p>
+    </section>
+    <section id="percent" class="panel">
+      <label for="percent-base">What is the percentage?</label>
+      <div class="field-row"><input id="percent-value" type="number" step="any" placeholder="Percentage"><span>% of</span><input id="percent-base" type="number" step="any" placeholder="Number"></div>
+      <button id="percent-calc" class="primary" type="button">Calculate percentage</button>
+      <p id="percent-result" class="result" aria-live="polite">Enter a percentage and a number.</p>
+      <div class="separator"></div>
+      <label for="change-from">Percentage change</label>
+      <div class="field-row"><input id="change-from" type="number" step="any" placeholder="Original"><input id="change-to" type="number" step="any" placeholder="New value"></div>
+      <button id="change-calc" class="secondary" type="button">Find percentage change</button>
+      <p id="change-result" class="result small" aria-live="polite"></p>
+    </section>
+    <section id="convert" class="panel">
+      <label for="category">Conversion type</label>
+      <select id="category"><option value="length">Length</option><option value="mass">Mass</option><option value="temperature">Temperature</option></select>
+      <label for="convert-value">Value</label><input id="convert-value" type="number" step="any" placeholder="Enter a value">
+      <div class="field-row"><div class="grow"><label for="from-unit">From</label><select id="from-unit"></select></div><div class="grow"><label for="to-unit">To</label><select id="to-unit"></select></div></div>
+      <button id="convert-calc" class="primary" type="button">Convert</button>
+      <p id="convert-result" class="result" aria-live="polite">Your converted value will appear here.</p>
+    </section>
+    <footer><a href="https://calculateallinone.vercel.app/" target="_blank" rel="noopener noreferrer">Visit CalculateAllInOne website ↗</a><span>Calculations run locally in this extension.</span></footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
