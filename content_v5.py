@@ -230,6 +230,10 @@ GUIDE_EXTRA["years-to-days-calculator"] = [
     ("Fixed-year conversion: 80 years", [
         "For 80 years, the 365-day method gives 29,200 days, the 365.25-day Julian method gives 29,220 days, and the 365.2425-day Gregorian average gives 29,219.4 days. For 10 years, the same methods give 3,650 days, 3,652.5 days and 3,652.425 days, so 10 years = 3,652.425 days using the Gregorian average. For 19 years, the Gregorian average gives 19 years = 6,939.6075 days. For exact calendar dates, this calculator counts whole calendar days between anniversaries.",
     ]),
+    ("Common year counts and a calendar check", [
+        "Using the Gregorian average of 365.2425 days per year, 1 year = 365.2425 days, 5 years = 1,826.2125 days, 10 years = 3,652.425 days, 25 years = 9,131.0625 days, 50 years = 18,262.125 days and 100 years = 36,524.25 days. Multiply the number of years by 365.2425 to check any other value.",
+        "A calendar count can differ from these averages. From 1 January 2016 to 1 January 2026 there are 3,653 days, because the leap days of 2016, 2020 and 2024 all fall inside the interval, which is 3 more than 10 × 365. Use exact calendar mode when the start date and any 29 February matter, and use the fixed average when you need an estimate for a long period."
+    ]),
     ("Exact calendar years from a start date", [
         "An average cannot give exact days between anniversaries. Select Years to days, choose Exact calendar years, then enter a Gregorian start date and whole years.",
         "It counts up to, but excludes, the ending anniversary. Results include days, whole weeks plus leftover days, hours, minutes, seconds, the exclusive end date and leap days included.",
