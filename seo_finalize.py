@@ -127,9 +127,6 @@ def extract_faq_items(raw):
     return faq_items
 
 
-def word_count(value):
-    return len(strip_tags(value).split())
-
 
 def remove_ineligible_software_app_from_html(raw, path):
     """Strip WebApplication nodes from JSON-LD on pages excluded from normal SEO finalization."""
