@@ -190,6 +190,12 @@ assert.match(zakatCss, /\[data-zakat-step="setup"\] \.grid > div > label\s*\{[\s
   "Zakat setup labels must have equal height so paired controls align vertically");
 assert.match(zakatCss, /#main \.ca-tool-zakat-calculator #zakat-form\s*\{[\s\S]*?max-width:\s*38rem;/,
   "Zakat calculator must be slightly wider than its previous 36rem width");
+assert.match(zakatCss, /#main \.ca-tool-zakat-calculator #zakat-form > div\.fixed\s*\{[\s\S]*?justify-content:\s*center;/,
+  "Zakat pinned action bar must centre its action on the first screen");
+assert.match(zakatCss, /#main \.ca-tool-zakat-calculator #zakat-form > div\.fixed > #zakat-submit\s*\{[\s\S]*?max-width:\s*38rem;/,
+  "Zakat pinned action must share the calculator column width");
+assert.match(zakatCss, /#main \.ca-tool-zakat-calculator #zakat-form > div\.fixed\s*\{[\s\S]*?env\(safe-area-inset-bottom\)/,
+  "Zakat pinned action must respect the device safe area on the first screen");
 assert.match(zakatCss, /body:has\(#zakat-form\) #zakat-form :is\(input:not\(\[type="checkbox"\]\), select, textarea\)\s*\{\s*min-height:\s*44px\s*!important;/,
   "Zakat form controls must retain accessible 44px minimum height");
 

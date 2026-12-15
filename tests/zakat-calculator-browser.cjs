@@ -119,10 +119,17 @@ let browser;
     await page.setViewportSize(viewport);
     const bounds = await page.locator("#zakat-submit").evaluate(el => {
       const r = el.getBoundingClientRect();
-      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height, vw: innerWidth, vh: innerHeight };
+      const form = document.querySelector("#zakat-form").getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height, vw: innerWidth, vh: innerHeight, formLeft: form.left, formRight: form.right, formWidth: form.width };
     });
     assert.ok(bounds.height >= 44 && bounds.top >= 0 && bounds.bottom <= bounds.vh && bounds.left >= 0 && bounds.right <= bounds.vw,
       "Calculate button must be fully visible without scrolling at " + viewport.width + "x" + viewport.height + ": " + JSON.stringify(bounds));
+    assert.ok(Math.abs(bounds.left - (bounds.vw - bounds.right)) <= 2,
+      "Calculate button must be horizontally centred in the first screen at " + viewport.width + "x" + viewport.height + ": " + JSON.stringify(bounds));
+    if (bounds.formWidth >= 600) {
+      assert.ok(Math.abs(bounds.left - bounds.formLeft) <= 2 && Math.abs(bounds.right - bounds.formRight) <= 2,
+        "Calculate button must fit the calculator form column at " + viewport.width + "x" + viewport.height + ": " + JSON.stringify(bounds));
+    }
   }
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.locator("#z-stock").getAttribute("autocomplete"), "off",
@@ -331,6 +338,22 @@ let browser;
   const urduAdvanced = page.locator("#zakat-form details").first();
   assert.equal(await urduAdvanced.evaluate(el => el.open), true,
     "Urdu asset, method, metal-price and condition inputs must be expanded before the single Calculate action");
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
+    await page.setViewportSize(viewport);
+    const bounds = await page.locator("#zakat-submit").evaluate(el => {
+      const r = el.getBoundingClientRect();
+      const form = document.querySelector("#zakat-form").getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, vw: innerWidth, vh: innerHeight, formLeft: form.left, formRight: form.right, formWidth: form.width };
+    });
+    assert.ok(bounds.top >= 0 && bounds.bottom <= bounds.vh && bounds.left >= 0 && bounds.right <= bounds.vw,
+      "Urdu Calculate button must be fully visible without scrolling at " + viewport.width + "x" + viewport.height + ": " + JSON.stringify(bounds));
+    assert.ok(Math.abs(bounds.left - (bounds.vw - bounds.right)) <= 2,
+      "Urdu Calculate button must be horizontally centred in the first screen at " + viewport.width + "x" + viewport.height + ": " + JSON.stringify(bounds));
+    if (bounds.formWidth >= 600) {
+      assert.ok(Math.abs(bounds.left - bounds.formLeft) <= 2 && Math.abs(bounds.right - bounds.formRight) <= 2,
+        "Urdu Calculate button must fit the calculator form column at " + viewport.width + "x" + viewport.height + ": " + JSON.stringify(bounds));
+    }
+  }
 
   const urAmountInputs = page.locator("#zakat-form input[type=number]");
   assert.ok(await urAmountInputs.count() >= 10, "Expected all Urdu Zakat amount inputs");
