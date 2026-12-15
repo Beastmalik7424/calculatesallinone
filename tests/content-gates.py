@@ -261,7 +261,7 @@ def main():
     # Structured-data policy: visible FAQ content is allowed, FAQPage JSON-LD is not.
     for generated_page in ROOT.rglob("index.html"):
         page_source = generated_page.read_text(encoding="utf-8")
-        if re.search(r'"@type"\\s*:\\s*"FAQPage"', page_source):
+        if re.search(r'"@type"\s*:\s*"FAQPage"', page_source):
             failures.append(f"{generated_page.relative_to(ROOT)} emits prohibited FAQPage JSON-LD")
 
     if failures:
