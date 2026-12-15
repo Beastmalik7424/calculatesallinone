@@ -2299,19 +2299,33 @@ body:has(#zakat-form) #main p a {
 
 /* Compact Zakat field groups while retaining the shared Standard Calculator shell. */
 @media (max-width: 600px) {
-  body:has(#zakat-form) #zakat-form { gap: .5rem !important; }
-  body:has(#zakat-form) #zakat-form > :not([hidden]) ~ :not([hidden]) { margin-top: .4rem !important; }
-  body:has(#zakat-form) #zakat-form .zakat-section > :not([hidden]) ~ :not([hidden]) { margin-top: .35rem !important; }
+  body:has(#zakat-form) #zakat-form { gap: .4rem !important; }
+  body:has(#zakat-form) #zakat-form > :not([hidden]) ~ :not([hidden]) { margin-top: .3rem !important; }
+  body:has(#zakat-form) #zakat-form .zakat-section > :not([hidden]) ~ :not([hidden]) { margin-top: .25rem !important; }
   body:has(#zakat-form) #zakat-form .zakat-section .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: .5rem !important;
+    gap: .3rem !important;
   }
   body:has(#zakat-form) #zakat-form [data-zakat-step="setup"] .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
-  body:has(#zakat-form) #zakat-form .zakat-section h2 { font-size: .95rem !important; line-height: 1.25 !important; }
-  body:has(#zakat-form) #zakat-form .zakat-section p { font-size: .82rem !important; line-height: 1.3 !important; }
-  body:has(#zakat-form) #zakat-form .zakat-section label:not(.flex) { font-size: .82rem !important; line-height: 1.2 !important; }
+  body:has(#zakat-form) #zakat-form .zakat-section h2 {
+    font-size: .8rem !important;
+    line-height: 1.15 !important;
+    margin-top: 0 !important;
+    margin-bottom: .1rem !important;
+  }
+  body:has(#zakat-form) #zakat-form .zakat-section p { font-size: .75rem !important; line-height: 1.2 !important; }
+  body:has(#zakat-form) #zakat-form .zakat-section label:not(.flex) {
+    font-size: .72rem !important;
+    line-height: 1.05 !important;
+    margin-bottom: .1rem !important;
+  }
+  body:has(#zakat-form) #zakat-form :is(input:not([type="checkbox"]), select) {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: .2rem .45rem !important;
+  }
 }
 body:has(#zakat-form) #zakat-form :is(input:not([type="checkbox"]), select, textarea) {
   min-height: 44px !important;
@@ -2546,8 +2560,13 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
   margin: .35rem 0 0 !important;
   padding: .5rem !important;
   border-radius: .65rem !important;
-  font-size: .9rem !important;
-  line-height: 1.25 !important;
+  border-left: 4px solid #0f766e !important;
+  font-size: .95rem !important;
+  line-height: 1.35 !important;
+  font-variant-numeric: tabular-nums;
+}
+.dark #main .ca-tool-zakat-calculator #zakat-result {
+  border-left-color: #5eead4 !important;
 }
 #main .ca-tool-zakat-calculator .zakat-advanced {
   margin-top: .25rem !important;

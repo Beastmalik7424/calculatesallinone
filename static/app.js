@@ -486,6 +486,7 @@
     var sunniFields = $("z-sunni-fields")
     var hanafiSetupNote = $("zakat-hanafi-setup-note")
     var sunniAssetFields = $("z-sunni-asset-fields")
+    var sunniOnlyBlocks = document.querySelectorAll ? document.querySelectorAll("[data-zakat-sunni-only]") : []
     var jafariFields = $("z-jafari-fields")
     var jafariNisabPrimary = $("z-jafari-nisab-primary")
     var coinMoneyField = $("z-jafari-coins-used-as-money")
@@ -505,6 +506,7 @@
       var isJafari = school === "jafari-sistani"
       if (sunniFields) sunniFields.hidden = isJafari
       if (sunniAssetFields) sunniAssetFields.hidden = isJafari
+      Array.prototype.forEach.call(sunniOnlyBlocks, function (block) { block.hidden = isJafari })
       if (jafariFields) jafariFields.hidden = !isJafari
       if (jafariNisabPrimary) jafariNisabPrimary.hidden = !isJafari
       if (resetNisab && nisabField && !isJafari) {
@@ -549,6 +551,7 @@
       if (hanafiSetupNote) hanafiSetupNote.hidden = isJafari
       if (sunniFields) sunniFields.hidden = isJafari
       if (sunniAssetFields) sunniAssetFields.hidden = isJafari
+      Array.prototype.forEach.call(sunniOnlyBlocks, function (block) { block.hidden = isJafari })
       if (jafariFields) jafariFields.hidden = !isJafari
       if (jafariNisabPrimary) jafariNisabPrimary.hidden = !isJafari
       if (submitButton) {

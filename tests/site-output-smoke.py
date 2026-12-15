@@ -1644,7 +1644,7 @@ import subprocess
 _tracked_css = subprocess.check_output(["git", "show", "HEAD:static/site.css"], text=True)
 assert _git_blob_sha(_tracked_css) == "dd582ee1a522175985b84cd02edf541a5631e6e3", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
 _tracked_input_css = subprocess.check_output(["git", "show", "HEAD:styles/input.css"], text=True)
-assert _git_blob_sha(_tracked_input_css) == "0c4a63bf6fe353f6b2ddeb072bd46749eddbad84", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
+assert _git_blob_sha(_tracked_input_css) == "a6e9ada9e9c94fda3042721e311c49f24e78b6db", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
 _tracked_tailwind_config = subprocess.check_output(["git", "show", "HEAD:tailwind.config.js"], text=True)
 assert _git_blob_sha(_tracked_tailwind_config) == "1cc7ac939a68b9a6168d5a8d87e44d568d5aeefa", "Tailwind CSS generation configuration changed."
 # Vercel CLI may normalize or rewrite the working-tree config during its build.
@@ -1673,7 +1673,7 @@ def _ui_fragment(marker):
 for _marker, _expected in (
     ('id="t-count"', "be61d415a0ad7fb5d5c2a0515f3fdb2cb03b3301"),
     ('id="yd-submit"', "62ebae0620e8c92fe97fc4d6e412f59b689673ef"),
-    ('id="zakat-submit"', "1737b2d1c944fd99d6bb865ce8b94d2af2089774"),
+    ('id="zakat-submit"', "4ea30a3a46d202e48708ab09879ec5b05a730f2b"),
 ):
     assert _git_blob_sha(_ui_fragment(_marker)) == _expected, "Locked calculator UI markup/positioning changed: " + _marker
 
