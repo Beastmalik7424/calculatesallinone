@@ -8,9 +8,10 @@
       zakatSistaniBelow: "No eligible category meets its separate Sistani Nisab. Business-goods Nisab reference: {nisab}. Gold and silver coin Nisabs are checked separately only for minted coins commonly used as money. Do not combine gold and silver to reach a coin Nisab.",
       zakatSistaniDue: "Under Sayyid Sistani's published rulings, estimated Zakat at 2.5% is {amount}. Eligible business-goods base: {tradeGoodsBase}. Qualifying gold-coin base: {goldCoinsBase}. Qualifying silver-coin base: {silverCoinsBase}. Business goods are assessed under obligatory precaution. Gold and silver coins are separate categories and are not combined to reach Nisab. Ordinary banknotes, bank deposits, bullion bars, ordinary jewellery, Khums, crops and livestock are not included.",
       zakatInput: "Enter a valid three-letter ISO currency code supported by your browser. Check every amount. Values must be finite and zero or greater.",
-      zakatBelow: "Assets: {assets}. Eligible liabilities: {liabilities}. Net wealth: {net}. Selected Nisab: {nisab}. Net wealth is below the threshold, so this estimate does not show Zakat as payable.",
-      zakatHawl: "Assets: {assets}. Eligible liabilities: {liabilities}. Net wealth: {net}. Selected Nisab: {nisab}. The threshold is met, but the lunar Zakat year (hawl) is not confirmed as complete.",
-      zakatDue: "Zakat calculation at 2.5 percent. Assets: {assets}. Eligible liabilities: {liabilities}. Net zakatable wealth: {net}. Nisab: {nisab}. Zakat before prior payments: {gross}. Already paid: {paid}. Remaining balance: {amount}.",
+      zakatBelow: "No Zakat is payable: net wealth {net} is below the selected Nisab {nisab}. Assets: {assets}. Eligible liabilities: {liabilities}.",
+      zakatHawl: "Nisab {nisab} is met (net wealth {net}), but the lunar Zakat year (hawl) is not confirmed complete. Assets: {assets}. Eligible liabilities: {liabilities}.",
+      zakatDue: "Zakat at 2.5 percent. Net zakatable wealth: {net}. Assets: {assets}. Eligible liabilities: {liabilities}. Nisab: {nisab}. Remaining balance: {amount}.",
+      zakatPaidNote: "Already paid: {paid}. Zakat before prior payments: {gross}.",
       zakatOverpaid: "The entered prior payment is higher than this calculated Zakat. Remaining balance is zero. Confirm any credit or excess payment with a qualified scholar.",
       zakatEngineError: "The calculator could not validate these entries. Check the currency code and selected metal price.",
       bmiInput: "Enter a weight from 2 to 500 kg and a height from 50 to 300 cm.",
@@ -76,9 +77,10 @@
       zakatSistaniBelow: "سیستانی کے الگ الگ نصاب میں سے کوئی اہل قسم پوری نہیں ہوئی۔ تجارتی مال کے نصاب کی مالیت: {nisab}۔ سونے اور چاندی کے سکوں کا نصاب الگ الگ دیکھا جاتا ہے، اور صرف وہ ڈھلے سکے شامل ہیں جو عام لین دین میں بطور رقم استعمال ہوں۔ سونے اور چاندی کو ملا کر نصاب پورا نہیں کیا جاتا۔",
       zakatSistaniDue: "آیت اللہ سیستانی کے شائع شدہ احکام کے مطابق 2.5 فیصد سے زکوٰۃ کا تخمینی حساب {amount} ہے۔ اہل تجارتی مال کی بنیاد: {tradeGoodsBase}۔ اہل سونے کے سکوں کی بنیاد: {goldCoinsBase}۔ اہل چاندی کے سکوں کی بنیاد: {silverCoinsBase}۔ تجارتی مال احتیاطِ واجب کے تحت ہے۔ سونے اور چاندی کے سکے الگ الگ شمار ہوتے ہیں اور نصاب کے لیے آپس میں نہیں ملائے جاتے۔ عام بینک نوٹ، بینک ڈپازٹس، سونے کی اینٹیں، عام زیورات، خمس، فصل اور مویشی شامل نہیں۔",
       zakatInput: "اپنے براؤزر میں معاون تین حروف والا درست ISO کرنسی کوڈ درج کریں۔ تمام رقوم چیک کریں۔ ہر رقم صفر یا اس سے زیادہ اور محدود ہونی چاہیے۔",
-      zakatBelow: "اثاثے: {assets}۔ قابلِ کٹوتی واجبات: {liabilities}۔ خالص مال: {net}۔ منتخب نصاب: {nisab}۔ خالص مال نصاب سے کم ہے، اس لیے زکوٰۃ واجب الادا نہیں دکھائی گئی۔",
-      zakatHawl: "اثاثے: {assets}۔ قابلِ کٹوتی واجبات: {liabilities}۔ خالص مال: {net}۔ منتخب نصاب: {nisab}۔ نصاب پورا ہے، لیکن قمری زکوٰۃ سال (حول) مکمل ہونے کی تصدیق نہیں ہوئی۔",
-      zakatDue: "2.5 فیصد کے حساب سے زکوٰۃ۔ اثاثے: {assets}۔ قابلِ کٹوتی واجبات: {liabilities}۔ خالص قابلِ زکوٰۃ مال: {net}۔ نصاب: {nisab}۔ پہلے کی ادائیگی سے پہلے زکوٰۃ: {gross}۔ پہلے ادا شدہ رقم: {paid}۔ باقی واجب الادا رقم: {amount}۔",
+      zakatBelow: "زکوٰۃ واجب نہیں: خالص مال {net} منتخب نصاب {nisab} سے کم ہے۔ اثاثے: {assets}۔ قابلِ کٹوتی واجبات: {liabilities}۔",
+      zakatHawl: "نصاب {nisab} پورا ہے (خالص مال {net})، لیکن قمری زکوٰۃ سال (حول) مکمل ہونے کی تصدیق نہیں ہوئی۔ اثاثے: {assets}۔ قابلِ کٹوتی واجبات: {liabilities}۔",
+      zakatDue: "2.5 فیصد پر زکوٰۃ۔ خالص قابلِ زکوٰۃ مال: {net}۔ اثاثے: {assets}۔ قابلِ کٹوتی واجبات: {liabilities}۔ نصاب: {nisab}۔ باقی واجب الادا رقم: {amount}۔",
+      zakatPaidNote: "پہلے ادا شدہ: {paid}۔ پہلے کی ادائیگی سے پہلے زکوٰۃ: {gross}۔",
       zakatOverpaid: "درج کردہ پہلے کی ادائیگی اس حساب کی زکوٰۃ سے زیادہ ہے۔ باقی رقم صفر ہے۔ زائد ادائیگی کے حکم کے لیے مستند عالم سے تصدیق کریں۔",
       zakatEngineError: "کیلکولیٹر درج کردہ معلومات کی تصدیق نہیں کر سکا۔ کرنسی کوڈ اور منتخب دھات کی قیمت چیک کریں۔",
       bmiInput: "وزن 2 سے 500 کلو گرام اور قد 50 سے 300 سینٹی میٹر کے درمیان لکھیں۔",
@@ -652,6 +654,7 @@
           return
         }
         var message = t("zakatDue", formatted)
+        if (result.zakatPaid > 0) message += " " + t("zakatPaidNote", formatted)
         if (result.overpayment > 0) message += " " + t("zakatOverpaid")
         showCalculatedResult(message)
       } catch (error) {

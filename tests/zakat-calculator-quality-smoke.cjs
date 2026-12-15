@@ -66,9 +66,8 @@ for (const term of [
   assert.ok(urText.includes(term), "Urdu page missing approved localized content: " + term);
 }
 function faqSummaryCount(html) {
-  return Array.from(html.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi))
-    .filter(match => !/Additional assets|اضافی اثاثے/i.test(match[1]))
-    .length;
+  // Guide sections also use <summary>; only the FAQ blocks carry the border-b class.
+  return Array.from(html.matchAll(/<details class="border-b[^"]*"[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)).length;
 }
 assert.equal(faqSummaryCount(en), 4, "English Zakat page must retain four concise page-specific FAQs");
 assert.equal(faqSummaryCount(ur), 4, "Urdu Zakat page must retain four concise page-specific FAQs");

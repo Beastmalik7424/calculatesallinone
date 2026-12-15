@@ -168,7 +168,7 @@ TOOLS = [
         "name": "Zakat Calculator",
         "app": "FinanceApplication",
         "description": "Estimate Hanafi Zakat on eligible cash, gold, silver, trade stock and recoverable receivables, or Sayyid Sistani's limited Ja'fari business-goods method. Enter metal prices.",
-        "h1": "Zakat Calculator: Hanafi and Ja'fari (Sayyid Sistani)",
+        "h1": "Zakat Calculator (Hanafi & Ja'fari)",
         "lead": "This Pakistan Zakat calculator supports people in Pakistan and worldwide. It explains Pakistan's annual bank-deduction threshold separately from personal Nisab, while international users can enter their own currency and metal prices. No sign-up is required. Your calculation runs in this browser, and you enter metal prices yourself because live market rates are not fetched. Choose one of two separate methods: Sunni Hanafi or the specific Ja'fari trading-goods ruling published by Sayyid Sistani. Enter gold and silver prices per gram or per the clearly defined Sindh-standard tola. Review the method, source notes and exclusions before relying on the estimate.",
         "ui": (
         '<form id="zakat-form" class="ca-calculator-engine w-full max-w-xl mx-auto" novalidate>'
@@ -1961,12 +1961,20 @@ def days_to_years_reference_html():
     return out
 
 
-def guide_html(sections):
+def guide_html(sections, collapsible=False):
     out = ""
-    for heading, paras in sections:
-        out += '<h2 class="' + H2 + '">' + heading + "</h2>"
+    for index, (heading, paras) in enumerate(sections):
+        if not collapsible:
+            out += '<h2 class="' + H2 + '">' + heading + "</h2>"
+        else:
+            out += ('<details class="ca-guide-section"' + (" open" if index == 0 else "") + '>'
+                    '<summary class="ca-guide-summary min-h-[44px] flex items-center cursor-pointer">'
+                    '<h2 class="ca-guide-heading text-xl font-bold text-indigo-800 dark:text-indigo-200">' + heading + "</h2>"
+                    "</summary>")
         for p in paras:
             out += '<p class="' + P + '">' + p + "</p>"
+        if collapsible:
+            out += "</details>"
     return out
 
 
@@ -2316,7 +2324,10 @@ def tool_page(t):
            if EXTRA[t["slug"]]["quick"].strip() else "")
         + profit_reference_table
         + (years_to_days_reference_html() + guide_html(guide[:2]) + guide_html(guide[2:]) + days_to_years_reference_html()
-           if t["slug"] == "years-to-days-calculator" else guide_html(guide))
+           if t["slug"] == "years-to-days-calculator"
+           else guide_html(guide, collapsible=True)
+           if t["slug"] == "zakat-calculator"
+           else guide_html(guide))
         + (('<p class="' + P + '"><strong>Disclaimer:</strong> This calculator provides mathematical estimates for informational and planning purposes only and does not constitute financial, tax, or medical advice.</p>') if t["category"] == "health" or t["slug"] == "calorie-calculator" else "")
         + (('<p class="' + P + '"><strong>Disclaimer:</strong> This calculator provides an estimate for planning purposes only and is not a religious ruling (fatwa). Confirm your Zakat obligation with a qualified Islamic scholar.</p>') if t["slug"] == "zakat-calculator" else "")
         + '<h2 class="' + H2 + '">Common questions</h2><div class="mt-3">' + faq_html(faqs) + "</div>"
@@ -2445,7 +2456,13 @@ def urdu_tool_page(t):
         body += primary_tool_content + _urdu_lead
     else:
         body += _urdu_lead + primary_tool_content
-    how_section = how if t["slug"] == "bmi-calculator" else ('<h2 class="' + H2 + '">' + u["how_heading"] + '</h2>' + how)
+    how_section = (
+        how if t["slug"] == "bmi-calculator" else
+        ('<details class="ca-guide-section" open><summary class="ca-guide-summary min-h-[44px] flex items-center cursor-pointer">'
+         '<h2 class="ca-guide-heading text-xl font-bold text-indigo-800 dark:text-indigo-200">' + u["how_heading"] + "</h2></summary>" + how + "</details>")
+        if t["slug"] == "zakat-calculator" else
+        ('<h2 class="' + H2 + '">' + u["how_heading"] + '</h2>' + how)
+    )
     source_checked = (
         '<p class="mt-3 text-sm text-stone-700 dark:text-stone-300">ماخذ کی آخری جانچ اور صفحے کی تازہ کاری: 16 نومبر 2026۔</p>'
         if t["slug"] == "zakat-calculator" else

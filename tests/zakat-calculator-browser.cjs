@@ -532,7 +532,7 @@ let browser;
 
   // The simplified form must fit the whole flow on one standard mobile screen: inputs, action and result.
   for (const localePath of ["/zakat-calculator/", "/ur/zakat-calculator/"]) {
-    for (const viewport of [{ width: 390, height: 844 }, { width: 412, height: 915 }]) {
+    for (const viewport of [{ width: 360, height: 800 }, { width: 390, height: 844 }, { width: 412, height: 915 }]) {
       await page.setViewportSize(viewport);
       await page.goto(BASE_URL + localePath, { waitUntil: "networkidle" });
       await page.locator("#z-cash").fill("200000");
@@ -561,6 +561,30 @@ let browser;
       assert.ok(postSubmit.scrollY === 0 && postSubmit.resultTop >= postSubmit.headerBottom + 8 && postSubmit.resultBottom <= postSubmit.vh,
         localePath + " " + viewport.width + "x" + viewport.height + " must show the result without scrolling: " + JSON.stringify(postSubmit));
     }
+  }
+
+  // Secondary notes must sit below the result in collapsed, keyboard-reachable sections.
+  for (const localePath of ["/zakat-calculator/", "/ur/zakat-calculator/"]) {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(BASE_URL + localePath, { waitUntil: "networkidle" });
+    const guide = await page.evaluate(() => {
+      const sections = [...document.querySelectorAll("#main details.ca-guide-section")];
+      const result = document.querySelector("#zakat-result").getBoundingClientRect();
+      return {
+        count: sections.length,
+        collapsed: sections.filter(section => !section.open).length,
+        headings: sections.filter(section => section.querySelector("summary h2")).length,
+        firstTop: sections.length ? sections[0].getBoundingClientRect().top + window.scrollY : 0,
+        resultBottom: result.bottom + window.scrollY,
+        formSections: document.querySelectorAll("#zakat-form details").length
+      };
+    });
+    const minimumSections = localePath.startsWith("/ur/") ? 1 : 3;
+    assert.ok(guide.count >= minimumSections, localePath + " must publish the guide as separate sections: " + JSON.stringify(guide));
+    assert.equal(guide.headings, guide.count, localePath + " guide summaries must keep their section heading: " + JSON.stringify(guide));
+    assert.equal(guide.collapsed, guide.count - 1, localePath + " must collapse all but the first guide section: " + JSON.stringify(guide));
+    assert.ok(guide.firstTop > guide.resultBottom, localePath + " guide must start below the result: " + JSON.stringify(guide));
+    assert.equal(guide.formSections, 0, localePath + " must not hide form inputs inside collapsed sections: " + JSON.stringify(guide));
   }
 
   // The Zakat calculator shell must match the dedicated Standard Calculator,
