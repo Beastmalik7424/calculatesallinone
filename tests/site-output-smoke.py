@@ -962,6 +962,9 @@ assert ".ca-home-calculator .ca-calculator-engine{width:100%;max-width:100%" in 
 app_js = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
 required_message_keys = (
     "zakatNoPrice", "zakatInput", "zakatBelow", "zakatHawl", "zakatDue",
+    "zakatBalance", "zakatAssets", "zakatLiabilities", "zakatNet", "zakatNisab",
+    "zakatGross", "zakatPaid", "zakatTradeBase", "zakatGoldCoinBase",
+    "zakatSilverCoinBase", "zakatResultNote",
     "bmiInput", "bmiInputImp", "bmiResult", "bmiUnder", "bmiNormal",
     "bmiOver", "bmiObese", "profitEnter", "profitWord", "lossWord",
     "profitNA", "profitPct", "ageEnter", "ageFuture", "ageCheck",
@@ -1642,9 +1645,9 @@ _build_source = (_repo / "build.py").read_text(encoding="utf-8")
 _emi_source = (_repo / "emi-calculator.html").read_text(encoding="utf-8")
 import subprocess
 _tracked_css = subprocess.check_output(["git", "show", "HEAD:static/site.css"], text=True)
-assert _git_blob_sha(_tracked_css) == "dd582ee1a522175985b84cd02edf541a5631e6e3", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
+assert _git_blob_sha(_tracked_css) == "a98835bc9abbf13a0cd8f9f0fb9f1b7f9ce47ed9", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
 _tracked_input_css = subprocess.check_output(["git", "show", "HEAD:styles/input.css"], text=True)
-assert _git_blob_sha(_tracked_input_css) == "0c4a63bf6fe353f6b2ddeb072bd46749eddbad84", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
+assert _git_blob_sha(_tracked_input_css) == "090565b4a96137db372a1193684cffcfc5eb39df", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
 _tracked_tailwind_config = subprocess.check_output(["git", "show", "HEAD:tailwind.config.js"], text=True)
 assert _git_blob_sha(_tracked_tailwind_config) == "1cc7ac939a68b9a6168d5a8d87e44d568d5aeefa", "Tailwind CSS generation configuration changed."
 # Vercel CLI may normalize or rewrite the working-tree config during its build.

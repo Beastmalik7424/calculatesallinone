@@ -6,11 +6,22 @@
       zakatNoPrice: "Enter a positive silver or gold price in the selected currency and selected unit (gram, Sindh Government standard tola or troy ounce).",
       zakatSistaniConditions: "No Zakat amount has been calculated. Confirm the applicable conditions for each category: qualifying coins must be minted and commonly used as money, and business goods must meet all obligatory-precaution conditions. If uncertain, ask Sistani's office or your qualified scholar.",
       zakatSistaniBelow: "No eligible category meets its separate Sistani Nisab. Business-goods Nisab reference: {nisab}. Gold and silver coin Nisabs are checked separately only for minted coins commonly used as money. Do not combine gold and silver to reach a coin Nisab.",
-      zakatSistaniDue: "Under Sayyid Sistani's published rulings, estimated Zakat at 2.5% is {amount}. Eligible business-goods base: {tradeGoodsBase}. Qualifying gold-coin base: {goldCoinsBase}. Qualifying silver-coin base: {silverCoinsBase}. Business goods are assessed under obligatory precaution. Gold and silver coins are separate categories and are not combined to reach Nisab. Ordinary banknotes, bank deposits, bullion bars, ordinary jewellery, Khums, crops and livestock are not included.",
+      zakatSistaniDue: "Business goods are assessed under obligatory precaution. Gold and silver coins are separate categories and are not combined to reach Nisab. Ordinary banknotes, bank deposits, bullion bars, ordinary jewellery, Khums, crops and livestock are not included.",
       zakatInput: "Enter a valid three-letter ISO currency code supported by your browser. Check every amount. Values must be finite and zero or greater.",
-      zakatBelow: "Assets: {assets}. Eligible liabilities: {liabilities}. Net wealth: {net}. Selected Nisab: {nisab}. Net wealth is below the threshold, so this estimate does not show Zakat as payable.",
-      zakatHawl: "Assets: {assets}. Eligible liabilities: {liabilities}. Net wealth: {net}. Selected Nisab: {nisab}. The threshold is met, but the lunar Zakat year (hawl) is not confirmed as complete.",
-      zakatDue: "Zakat calculation at 2.5 percent. Assets: {assets}. Eligible liabilities: {liabilities}. Net zakatable wealth: {net}. Nisab: {nisab}. Zakat before prior payments: {gross}. Already paid: {paid}. Remaining balance: {amount}.",
+      zakatBelow: "Net wealth is below the threshold, so this estimate does not show Zakat as payable.",
+      zakatHawl: "The threshold is met, but the lunar Zakat year (hawl) is not confirmed as complete.",
+      zakatBalance: "Remaining balance:",
+      zakatAssets: "Assets:",
+      zakatLiabilities: "Eligible liabilities:",
+      zakatNet: "Net zakatable wealth:",
+      zakatNisab: "Nisab:",
+      zakatGross: "Zakat before prior payments:",
+      zakatPaid: "Already paid:",
+      zakatTradeBase: "Eligible business-goods base:",
+      zakatGoldCoinBase: "Qualifying gold-coin base:",
+      zakatSilverCoinBase: "Qualifying silver-coin base:",
+      zakatResultNote: "This is an estimate, not a fatwa. Verify with a qualified scholar before paying.",
+      zakatDue: "Zakat due at 2.5 percent.",
       zakatOverpaid: "The entered prior payment is higher than this calculated Zakat. Remaining balance is zero. Confirm any credit or excess payment with a qualified scholar.",
       zakatEngineError: "The calculator could not validate these entries. Check the currency code and selected metal price.",
       bmiInput: "Enter a weight from 2 to 500 kg and a height from 50 to 300 cm.",
@@ -74,11 +85,22 @@
       zakatNoPrice: "منتخب نصاب کے لیے منتخب کرنسی اور اکائی (گرام یا حکومتِ سندھ کا سرکاری تولہ) میں سونے یا چاندی کی مثبت قیمت درج کریں۔",
       zakatSistaniConditions: "زکوٰۃ کی رقم نہیں نکالی گئی۔ ہر قسم کی متعلقہ شرائط کی تصدیق کریں۔ سکے ڈھلے ہوئے اور عام لین دین میں بطور رقم استعمال ہونے چاہئیں، جبکہ تجارتی مال کے لیے احتیاطِ واجب کی تمام شرائط پوری ہونا ضروری ہیں۔ شک کی صورت میں سیستانی کے دفتر یا اپنے مستند عالم سے رجوع کریں۔",
       zakatSistaniBelow: "سیستانی کے الگ الگ نصاب میں سے کوئی اہل قسم پوری نہیں ہوئی۔ تجارتی مال کے نصاب کی مالیت: {nisab}۔ سونے اور چاندی کے سکوں کا نصاب الگ الگ دیکھا جاتا ہے، اور صرف وہ ڈھلے سکے شامل ہیں جو عام لین دین میں بطور رقم استعمال ہوں۔ سونے اور چاندی کو ملا کر نصاب پورا نہیں کیا جاتا۔",
-      zakatSistaniDue: "آیت اللہ سیستانی کے شائع شدہ احکام کے مطابق 2.5 فیصد سے زکوٰۃ کا تخمینی حساب {amount} ہے۔ اہل تجارتی مال کی بنیاد: {tradeGoodsBase}۔ اہل سونے کے سکوں کی بنیاد: {goldCoinsBase}۔ اہل چاندی کے سکوں کی بنیاد: {silverCoinsBase}۔ تجارتی مال احتیاطِ واجب کے تحت ہے۔ سونے اور چاندی کے سکے الگ الگ شمار ہوتے ہیں اور نصاب کے لیے آپس میں نہیں ملائے جاتے۔ عام بینک نوٹ، بینک ڈپازٹس، سونے کی اینٹیں، عام زیورات، خمس، فصل اور مویشی شامل نہیں۔",
+      zakatSistaniDue: "تجارتی مال احتیاطِ واجب کے تحت ہے۔ سونے اور چاندی کے سکے الگ الگ شمار ہوتے ہیں اور نصاب کے لیے آپس میں نہیں ملائے جاتے۔ عام بینک نوٹ، بینک ڈپازٹس، سونے کی اینٹیں، عام زیورات، خمس، فصل اور مویشی شامل نہیں۔",
       zakatInput: "اپنے براؤزر میں معاون تین حروف والا درست ISO کرنسی کوڈ درج کریں۔ تمام رقوم چیک کریں۔ ہر رقم صفر یا اس سے زیادہ اور محدود ہونی چاہیے۔",
-      zakatBelow: "اثاثے: {assets}۔ قابلِ کٹوتی واجبات: {liabilities}۔ خالص مال: {net}۔ منتخب نصاب: {nisab}۔ خالص مال نصاب سے کم ہے، اس لیے زکوٰۃ واجب الادا نہیں دکھائی گئی۔",
-      zakatHawl: "اثاثے: {assets}۔ قابلِ کٹوتی واجبات: {liabilities}۔ خالص مال: {net}۔ منتخب نصاب: {nisab}۔ نصاب پورا ہے، لیکن قمری زکوٰۃ سال (حول) مکمل ہونے کی تصدیق نہیں ہوئی۔",
-      zakatDue: "2.5 فیصد کے حساب سے زکوٰۃ۔ اثاثے: {assets}۔ قابلِ کٹوتی واجبات: {liabilities}۔ خالص قابلِ زکوٰۃ مال: {net}۔ نصاب: {nisab}۔ پہلے کی ادائیگی سے پہلے زکوٰۃ: {gross}۔ پہلے ادا شدہ رقم: {paid}۔ باقی واجب الادا رقم: {amount}۔",
+      zakatBelow: "خالص مال نصاب سے کم ہے، اس لیے یہ اندازہ زکوٰۃ واجب الادا نہیں دکھاتا۔",
+      zakatHawl: "نصاب پورا ہے، لیکن قمری زکوٰۃ سال (حول) مکمل ہونے کی تصدیق نہیں ہوئی۔",
+      zakatBalance: "باقی واجب الادا رقم:",
+      zakatAssets: "اثاثے:",
+      zakatLiabilities: "قابلِ کٹوتی واجبات:",
+      zakatNet: "خالص قابلِ زکوٰۃ مال:",
+      zakatNisab: "نصاب:",
+      zakatGross: "پہلے کی ادائیگی سے پہلے زکوٰۃ:",
+      zakatPaid: "پہلے ادا شدہ رقم:",
+      zakatTradeBase: "اہل تجارتی مال کی بنیاد:",
+      zakatGoldCoinBase: "اہل سونے کے سکوں کی بنیاد:",
+      zakatSilverCoinBase: "اہل چاندی کے سکوں کی بنیاد:",
+      zakatResultNote: "یہ صرف اندازہ ہے، فتویٰ نہیں۔ ادائیگی سے پہلے مستند عالم سے تصدیق کریں۔",
+      zakatDue: "2.5 فیصد کے حساب سے زکوٰۃ واجب ہے۔",
       zakatOverpaid: "درج کردہ پہلے کی ادائیگی اس حساب کی زکوٰۃ سے زیادہ ہے۔ باقی رقم صفر ہے۔ زائد ادائیگی کے حکم کے لیے مستند عالم سے تصدیق کریں۔",
       zakatEngineError: "کیلکولیٹر درج کردہ معلومات کی تصدیق نہیں کر سکا۔ کرنسی کوڈ اور منتخب دھات کی قیمت چیک کریں۔",
       bmiInput: "وزن 2 سے 500 کلو گرام اور قد 50 سے 300 سینٹی میٹر کے درمیان لکھیں۔",
@@ -141,9 +163,20 @@
     ar: {
       zakatNoPrice: "صافي المال الخاضع للزكاة هو {net}. أدخل سعر غرام الفضة للتحقق من النصاب. لن يظهر مبلغ الزكاة حتى يتم التحقق من النصاب.",
       zakatInput: "أدخل صفرًا أو قيمة موجبة لكل مبلغ ولسعر الفضة.",
-      zakatBelow: "صافي المال {net} أقل من النصاب {nisab}. لا تجب الزكاة على هذا المال.",
-      zakatHawl: "صافي المال {net} أعلى من النصاب {nisab}. لا تجب الزكاة إلا بعد اكتمال سنة قمرية واحدة (الحول). حدّد مربع السنة القمرية عند اكتمالها.",
-      zakatDue: "الزكاة المستحقة بنسبة 2.5٪: {amount}. تحقّق من الحساب والأحكام مع عالم مؤهل قبل الدفع.",
+      zakatBelow: "صافي المال أقل من النصاب، لذلك لا تُعرض الزكاة كمستحقة.",
+      zakatHawl: "تحقّق النصاب، لكن لم يُؤكَّد اكتمال الحول.",
+      zakatBalance: "الرصيد المتبقي:",
+      zakatAssets: "الأصول:",
+      zakatLiabilities: "الالتزامات القابلة للخصم:",
+      zakatNet: "صافي المال الخاضع للزكاة:",
+      zakatNisab: "النصاب:",
+      zakatGross: "الزكاة قبل الدفعات السابقة:",
+      zakatPaid: "المدفوع سابقًا:",
+      zakatTradeBase: "أساس السلع التجارية المؤهلة:",
+      zakatGoldCoinBase: "أساس العملات الذهبية المؤهلة:",
+      zakatSilverCoinBase: "أساس العملات الفضية المؤهلة:",
+      zakatResultNote: "هذا تقدير وليس فتوى. تحقّق مع عالم مؤهل قبل الدفع.",
+      zakatDue: "الزكاة المستحقة بنسبة 2.5٪.",
       bmiInput: "أدخل وزنًا من 2 إلى 500 كغ وطولًا من 50 إلى 300 سم.",
       bmiInputImp: "أدخل وزنًا من 4 إلى 1100 رطل، وطولًا من 1 إلى 9 أقدام، وبوصات من 0 إلى أقل من 12.",
       bmiResult: "مؤشر كتلة جسمك هو {bmi}، ويقع ضمن فئة {label} للبالغين وفق منظمة الصحة العالمية. المؤشر أداة فحص وليس تشخيصًا.",
@@ -185,9 +218,20 @@
     hi: {
       zakatNoPrice: "शुद्ध ज़कात योग्य संपत्ति {net} है। निसाब जाँचने के लिए चाँदी का प्रति ग्राम मूल्य दर्ज करें। निसाब की पुष्टि होने तक ज़कात की राशि नहीं दिखाई जाएगी।",
       zakatInput: "हर राशि और चाँदी के मूल्य के लिए शून्य या सकारात्मक संख्या दर्ज करें।",
-      zakatBelow: "शुद्ध संपत्ति {net}, निसाब {nisab} से कम है। इस संपत्ति पर ज़कात देय नहीं है।",
-      zakatHawl: "शुद्ध संपत्ति {net}, निसाब {nisab} से अधिक है। ज़कात तभी देय है जब एक पूरा चंद्र वर्ष (हौल) बीत जाए। अवधि पूरी होने पर चंद्र वर्ष वाला बॉक्स चुनें।",
-      zakatDue: "2.5 प्रतिशत की देय ज़कात: {amount}। भुगतान से पहले गणना और नियमों की पुष्टि किसी योग्य विद्वान से करें।",
+      zakatBelow: "शुद्ध संपत्ति निसाब से कम है, इसलिए ज़कात देय नहीं दिखाई गई।",
+      zakatHawl: "निसाब पूरा है, लेकिन पूरा चंद्र वर्ष (हौल) सत्यापित नहीं है।",
+      zakatBalance: "शेष देय राशि:",
+      zakatAssets: "परिसंपत्तियाँ:",
+      zakatLiabilities: "कटौती योग्य देनदारियाँ:",
+      zakatNet: "शुद्ध ज़कात योग्य संपत्ति:",
+      zakatNisab: "निसाब:",
+      zakatGross: "पिछले भुगतान से पहले ज़कात:",
+      zakatPaid: "पहले चुकाई गई राशि:",
+      zakatTradeBase: "व्यापारिक माल का आधार:",
+      zakatGoldCoinBase: "स्वर्ण सिक्कों का आधार:",
+      zakatSilverCoinBase: "चाँदी के सिक्कों का आधार:",
+      zakatResultNote: "यह केवल अनुमान है, फ़तवा नहीं। भुगतान से पहले किसी योग्य विद्वान से पुष्टि करें।",
+      zakatDue: "2.5 प्रतिशत की देय ज़कात।",
       bmiInput: "2 से 500 किलोग्राम वजन और 50 से 300 सेंटीमीटर ऊँचाई दर्ज करें।",
       bmiInputImp: "4 से 1100 पाउंड वजन, 1 से 9 फीट ऊँचाई और 0 से 11.9 इंच दर्ज करें।",
       bmiResult: "आपका BMI {bmi} है, जो WHO के अनुसार वयस्कों की {label} श्रेणी में आता है। BMI जाँच का माप है, निदान नहीं।",
@@ -229,9 +273,20 @@
     es: {
       zakatNoPrice: "El patrimonio neto sujeto a zakat es {net}. Introduce el precio de la plata por gramo para comprobar el nisab. No se mostrará el importe de zakat hasta verificar el nisab.",
       zakatInput: "Introduce cero o un valor positivo para cada importe y para el precio de la plata.",
-      zakatBelow: "El patrimonio neto {net} está por debajo del nisab de {nisab}. No corresponde pagar zakat por este patrimonio.",
-      zakatHawl: "El patrimonio neto {net} supera el nisab de {nisab}. El zakat solo corresponde tras completar un año lunar (hawl). Marca la casilla del año lunar cuando se haya cumplido.",
-      zakatDue: "Zakat pagadero al 2,5 %: {amount}. Confirma el cálculo y las normas con una persona experta cualificada antes de pagar.",
+      zakatBelow: "El patrimonio neto está por debajo del nisab, así que no se muestra zakat como pagadero.",
+      zakatHawl: "Se alcanza el nisab, pero no se ha confirmado un año lunar completo (hawl).",
+      zakatBalance: "Saldo pendiente:",
+      zakatAssets: "Activos:",
+      zakatLiabilities: "Pasivos deducibles:",
+      zakatNet: "Patrimonio neto sujeto a zakat:",
+      zakatNisab: "Nisab:",
+      zakatGross: "Zakat antes de pagos previos:",
+      zakatPaid: "Ya pagado:",
+      zakatTradeBase: "Base de bienes comerciales elegibles:",
+      zakatGoldCoinBase: "Base de monedas de oro elegibles:",
+      zakatSilverCoinBase: "Base de monedas de plata elegibles:",
+      zakatResultNote: "Es una estimación, no una fatwa. Confirma con una persona experta cualificada antes de pagar.",
+      zakatDue: "Zakat pagadero al 2,5 %.",
       bmiInput: "Introduce un peso de 2 a 500 kg y una altura de 50 a 300 cm.",
       bmiInputImp: "Introduce un peso de 4 a 1100 lb, una altura de 1 a 9 pies y pulgadas de 0 a menos de 12.",
       bmiResult: "Tu IMC es {bmi}, dentro del rango de {label} para adultos según la OMS. El IMC es una medida de cribado, no un diagnóstico.",
@@ -273,9 +328,20 @@
     fr: {
       zakatNoPrice: "Le patrimoine net soumis à la zakat est de {net}. Saisissez le prix de l’argent par gramme pour vérifier le nisab. Aucun montant de zakat ne sera affiché avant cette vérification.",
       zakatInput: "Saisissez zéro ou une valeur positive pour chaque montant et pour le prix de l’argent.",
-      zakatBelow: "Le patrimoine net {net} est inférieur au nisab de {nisab}. La zakat n’est pas due sur ce patrimoine.",
-      zakatHawl: "Le patrimoine net {net} dépasse le nisab de {nisab}. La zakat n’est due qu’après une année lunaire complète (hawl). Cochez la case de l’année lunaire une fois cette période écoulée.",
-      zakatDue: "Zakat due au taux de 2,5 % : {amount}. Faites vérifier le calcul et les règles par une personne qualifiée avant de payer.",
+      zakatBelow: "Le patrimoine net est inférieur au nisab ; aucun montant de zakat n’est affiché comme dû.",
+      zakatHawl: "Le nisab est atteint, mais l’année lunaire (hawl) n’est pas confirmée comme complète.",
+      zakatBalance: "Solde restant :",
+      zakatAssets: "Actifs :",
+      zakatLiabilities: "Passifs déductibles :",
+      zakatNet: "Patrimoine net soumis à la zakat :",
+      zakatNisab: "Nisab :",
+      zakatGross: "Zakat avant paiements antérieurs :",
+      zakatPaid: "Déjà payé :",
+      zakatTradeBase: "Base des biens commerciaux éligibles :",
+      zakatGoldCoinBase: "Base des pièces d’or éligibles :",
+      zakatSilverCoinBase: "Base des pièces d’argent éligibles :",
+      zakatResultNote: "Il s’agit d’une estimation, pas d’une fatwa. Vérifiez auprès d’une personne qualifiée avant de payer.",
+      zakatDue: "Zakat due au taux de 2,5 %.",
       bmiInput: "Saisissez un poids de 2 à 500 kg et une taille de 50 à 300 cm.",
       bmiInputImp: "Saisissez un poids de 4 à 1100 lb, une taille de 1 à 9 pieds et des pouces de 0 à moins de 12.",
       bmiResult: "Votre IMC est de {bmi}, dans la catégorie {label} pour les adultes selon l’OMS. L’IMC est un outil de dépistage, pas un diagnostic.",
@@ -512,13 +578,78 @@
       }
     }
     var submitButton = $("zakat-submit")
-    function showCalculatedResult(message) {
-      var resultPanel = $("zakat-result")
-      if (!resultPanel) {
-        say("zakat-result", message)
-        return
+    function zakatResultRow(labelKey, value) {
+      var row = document.createElement("div")
+      row.className = "zakat-result-row"
+      var key = document.createElement("dt")
+      key.className = "zakat-result-key"
+      key.textContent = t(labelKey)
+      var amount = document.createElement("dd")
+      amount.className = "zakat-result-value"
+      amount.textContent = value
+      row.appendChild(key)
+      row.appendChild(amount)
+      return row
+    }
+    function zakatResultCard(state, parts) {
+      var card = document.createElement("div")
+      card.className = "zakat-result-card"
+      card.setAttribute("data-zakat-state", state)
+      var kicker = document.createElement("p")
+      kicker.className = "zakat-result-kicker"
+      kicker.textContent = parts.kicker
+      card.appendChild(kicker)
+      if (parts.amount) {
+        var label = document.createElement("p")
+        label.className = "zakat-result-label"
+        label.textContent = t("zakatBalance")
+        var value = document.createElement("p")
+        value.className = "zakat-result-amount"
+        value.setAttribute("data-zakat-amount", "")
+        value.textContent = parts.amount
+        card.appendChild(label)
+        card.appendChild(value)
       }
-      say("zakat-result", message)
+      if (parts.rows && parts.rows.length) {
+        var rows = document.createElement("dl")
+        rows.className = "zakat-result-rows"
+        parts.rows.forEach(function (row) {
+          rows.appendChild(zakatResultRow(row[0], row[1]))
+        })
+        card.appendChild(rows)
+      }
+      if (parts.note) {
+        var note = document.createElement("p")
+        note.className = "zakat-result-note"
+        note.textContent = parts.note
+        card.appendChild(note)
+      }
+      return card
+    }
+    function zakatRows(formatted, includePayments) {
+      var rows = [
+        ["zakatAssets", formatted.assets],
+        ["zakatLiabilities", formatted.liabilities],
+        ["zakatNet", formatted.net],
+        ["zakatNisab", formatted.nisab]
+      ]
+      if (includePayments) {
+        rows.push(["zakatGross", formatted.gross], ["zakatPaid", formatted.paid])
+      }
+      return rows
+    }
+    function sayZakatError(key) {
+      say("zakat-result", t(key))
+      var panel = $("zakat-result")
+      if (panel) panel.setAttribute("data-zakat-state", "error")
+    }
+    function showCalculatedResult(card) {
+      var resultPanel = $("zakat-result")
+      if (!resultPanel) return
+      while (resultPanel.firstChild) resultPanel.removeChild(resultPanel.firstChild)
+      resultPanel.removeAttribute("data-zakat-state")
+      resultPanel.appendChild(card)
+      resultPanel.hidden = false
       function scrollResultIntoView() {
         if (!resultPanel.isConnected || !resultPanel.textContent.trim()) return
         var prefersReducedMotion = !!(window.matchMedia &&
@@ -571,7 +702,7 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault()
       if (!window.ZakatCalculator || typeof window.ZakatCalculator.calculate !== "function") {
-        say("zakat-result", t("zakatEngineError"))
+        sayZakatError("zakatEngineError")
         return
       }
       var school = schoolField ? schoolField.value : "sunni-hanafi"
@@ -625,32 +756,56 @@
         }
         if (school === "jafari-sistani") {
           if (result.status === "conditions_incomplete") {
-            showCalculatedResult(t("zakatSistaniConditions"))
+            showCalculatedResult(zakatResultCard("info", {
+              kicker: t("zakatSistaniConditions")
+            }))
             return
           }
           if (result.status === "below_nisab") {
-            showCalculatedResult(t("zakatSistaniBelow", formatted))
+            showCalculatedResult(zakatResultCard("info", {
+              kicker: t("zakatSistaniBelow", formatted)
+            }))
             return
           }
-          showCalculatedResult(t("zakatSistaniDue", formatted))
+          showCalculatedResult(zakatResultCard("due", {
+            kicker: t("zakatDue"),
+            amount: formatted.amount,
+            rows: [
+              ["zakatTradeBase", formatted.tradeGoodsBase],
+              ["zakatGoldCoinBase", formatted.goldCoinsBase],
+              ["zakatSilverCoinBase", formatted.silverCoinsBase]
+            ],
+            note: t("zakatSistaniDue")
+          }))
           return
         }
         if (result.status === "below_nisab") {
-          showCalculatedResult(t("zakatBelow", formatted))
+          showCalculatedResult(zakatResultCard("below", {
+            kicker: t("zakatBelow"),
+            rows: zakatRows(formatted, false)
+          }))
           return
         }
         if (result.status === "hawl_incomplete") {
-          showCalculatedResult(t("zakatHawl", formatted))
+          showCalculatedResult(zakatResultCard("below", {
+            kicker: t("zakatHawl"),
+            rows: zakatRows(formatted, false)
+          }))
           return
         }
-        var message = t("zakatDue", formatted)
-        if (result.overpayment > 0) message += " " + t("zakatOverpaid")
-        showCalculatedResult(message)
+        var note = t("zakatResultNote")
+        if (result.overpayment > 0) note += " " + t("zakatOverpaid")
+        showCalculatedResult(zakatResultCard("due", {
+          kicker: t("zakatDue"),
+          amount: formatted.amount,
+          rows: zakatRows(formatted, true),
+          note: note
+        }))
       } catch (error) {
         var reason = String(error && error.message || "")
-        if (/metal price/i.test(reason)) say("zakat-result", t("zakatNoPrice"))
-        else if (/currency|finite|amount|Nisab method|Jafari Nisab|metal price unit|school of thought|supported range/i.test(reason)) say("zakat-result", t("zakatInput"))
-        else say("zakat-result", t("zakatEngineError"))
+        if (/metal price/i.test(reason)) sayZakatError("zakatNoPrice")
+        else if (/currency|finite|amount|Nisab method|Jafari Nisab|metal price unit|school of thought|supported range/i.test(reason)) sayZakatError("zakatInput")
+        else sayZakatError("zakatEngineError")
       }
     })
   }

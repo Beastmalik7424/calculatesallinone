@@ -6,22 +6,59 @@ const handlers = {};
 const elements = {};
 const observers = [];
 const insertedShareButtons = [];
-function element(id, value = "") {
-  return elements[id] = {
-    id, value, type: "number", inputMode: "decimal", checked: false, disabled: false, hidden: false, textContent: "", options: [], selectedIndex: 0,
-    attributes: {}, _handlers: {}, parentNode: { insertBefore(node) { insertedShareButtons.push(node); node.parentNode = this; }, appendChild(node) { insertedShareButtons.push(node); node.parentNode = this; } }, classList: {
-      _set: new Set(),
-      toggle(name, force) { if (force === undefined ? !this._set.has(name) : force) this._set.add(name); else this._set.delete(name); },
-      contains(name) { return this._set.has(name); }
-    },
+function createNode(tag) {
+  const node = {
+    tag, className: "", attributes: {}, children: [], options: [], style: {}, _text: "", _handlers: {},
     addEventListener(type, fn) { this._handlers[type] = fn; },
-    appendChild(option) { this.options.push(option); },
-    set innerHTML(value) { this.options = []; },
-    get innerHTML() { return ""; },
+    appendChild(child) { this.children.push(child); child.parentNode = this; return child; },
+    removeChild(child) {
+      const index = this.children.indexOf(child);
+      if (index >= 0) this.children.splice(index, 1);
+      child.parentNode = null;
+      return child;
+    },
     setAttribute(name, value) { this.attributes[name] = String(value); },
     removeAttribute(name) { delete this.attributes[name]; },
-    getAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null; }
+    getAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null; },
+    select() {},
+    querySelector(selector) { return this.querySelectorAll(selector)[0] || null; },
+    querySelectorAll(selector) {
+      const matches = selector.startsWith(".")
+        ? (el) => String(el.className || "").split(/\s+/).includes(selector.slice(1))
+        : (el) => el.getAttribute(selector.slice(1, -1)) !== null;
+      const found = [];
+      const visit = (el) => el.children.forEach((child) => { if (matches(child)) found.push(child); visit(child); });
+      visit(this);
+      return found;
+    }
   };
+  Object.defineProperties(node, {
+    textContent: {
+      get() { return this._text + this.children.map((child) => child.textContent).join(""); },
+      set(value) { this._text = String(value); this.children = []; }
+    },
+    firstChild: { get() { return this.children[0] || null; } },
+    innerHTML: { get() { return ""; }, set() { this.options = []; this.children = []; } }
+  });
+  return node;
+}
+function element(id, value = "") {
+  const el = createNode("input");
+  el.id = id;
+  el.value = value;
+  el.type = "number";
+  el.inputMode = "decimal";
+  el.checked = false;
+  el.disabled = false;
+  el.hidden = false;
+  el.selectedIndex = 0;
+  el.parentNode = { insertBefore(node) { insertedShareButtons.push(node); node.parentNode = this; }, appendChild(node) { insertedShareButtons.push(node); node.parentNode = this; } };
+  el.classList = {
+    _set: new Set(),
+    toggle(name, force) { if (force === undefined ? !this._set.has(name) : force) this._set.add(name); else this._set.delete(name); },
+    contains(name) { return this._set.has(name); }
+  };
+  return elements[id] = el;
 }
 [
   "zakat-form","z-currency","z-nisab-method","z-cash","z-bank","z-wallet","z-savings","z-gold","z-silver","z-businesscash","z-stock","z-recv","z-property","z-debts","z-paid","z-silverprice","z-goldprice","z-hawl","zakat-result",
@@ -59,7 +96,7 @@ const document = {
   querySelectorAll(selector) { return selector && selector.includes("-result") ? Object.values(elements).filter(el => el.id && el.id.endsWith("-result")) : []; },
   querySelector(selector) { return selector === "#tool-calculator #calc-display" ? elements["calc-display"] : null; },
   title: "CalculatesAll Test",
-  createElement(tag) { return { tag, value: "", textContent: "", hidden: false, attributes: {}, _handlers: {}, className: "", style: {}, addEventListener(type, fn) { this._handlers[type] = fn; }, setAttribute(name, value) { this.attributes[name] = String(value); }, select() {} }; },
+  createElement(tag) { return createNode(tag); },
   body: { appendChild(node) { node.parentNode = this; }, removeChild(node) { node.parentNode = null; } },
   execCommand(command) { window.legacyCopied = command === "copy"; return window.legacyCopied; }
 };
@@ -342,6 +379,10 @@ setValues({"z-cash":-1,"z-silverprice":1}); submit("zakat-form");
 assert.match(elements["zakat-result"].textContent, /zero or greater/i, "negative zakatable amounts must be rejected");
 setValues({"z-cash":500,"z-silverprice":1}); submit("zakat-form");
 assert.match(elements["zakat-result"].textContent, /below the threshold/i);
+assert.equal(elements["zakat-result"].querySelector(".zakat-result-card").getAttribute("data-zakat-state"), "below",
+  "below-Nisab results must use the amber result state");
+assert.equal(elements["zakat-result"].querySelector("[data-zakat-amount]"), null,
+  "below-Nisab results must not headline a payable amount");
 setValues({"z-cash":1000,"z-silverprice":1}); elements["z-hawl"].checked = false; submit("zakat-form");
 assert.match(elements["zakat-result"].textContent, /lunar Zakat year/i);
 elements["z-hawl"].checked = true; submit("zakat-form");
@@ -361,6 +402,15 @@ assert.match(elements["zakat-result"].textContent, /Assets:/i);
 assert.match(elements["zakat-result"].textContent, /Eligible liabilities:/i);
 assert.match(elements["zakat-result"].textContent, /Remaining balance:/i);
 assert.match(elements["zakat-result"].textContent, /2,625/);
+const zakatCard = elements["zakat-result"].querySelector(".zakat-result-card");
+assert.ok(zakatCard, "payable Zakat results must render the highlighted result card");
+assert.equal(zakatCard.getAttribute("data-zakat-state"), "due", "payable Zakat results must use the highlighted due state");
+assert.match(zakatCard.querySelector("[data-zakat-amount]").textContent, /2,625/,
+  "the payable amount must be exposed as the headline figure");
+assert.equal(zakatCard.querySelectorAll(".zakat-result-row").length, 6,
+  "the payable result must list every arithmetic step: assets, liabilities, net, Nisab, gross and paid");
+assert.equal(zakatCard.querySelector(".zakat-result-kicker").textContent.includes("2.5 percent"), true,
+  "the highlighted result must state the 2.5 percent basis");
 elements["z-currency"].value = "ZZZ";
 submit("zakat-form");
 assert.match(elements["zakat-result"].textContent, /three-letter ISO currency code/i);

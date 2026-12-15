@@ -245,6 +245,63 @@ let browser;
   assert.match(await page.locator("#zakat-result").innerText(), /5,000(?:\.00)?/,
     "Hanafi silver-Nisab example must calculate exactly PKR 5,000.00");
 
+  // The payable result must lead with a highlighted amount, then a scannable breakdown.
+  const readResultCard = () => page.evaluate(() => {
+    const card = document.querySelector("#zakat-result .zakat-result-card");
+    const amount = document.querySelector("#zakat-result [data-zakat-amount]");
+    const parse = value => {
+      const match = value.match(/rgba?\(([^)]+)\)/);
+      const parts = match[1].split(",").map(part => Number.parseFloat(part.trim()));
+      return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+    };
+    const luminance = color => {
+      const channel = value => {
+        const c = value / 255;
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
+    };
+    const ratio = (a, b) => {
+      const x = luminance(a), y = luminance(b);
+      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    };
+    const surface = document.querySelector("#zakat-result .zakat-result-card");
+    const style = getComputedStyle(amount || surface);
+    const background = getComputedStyle(surface).backgroundColor;
+    return {
+      state: card ? card.getAttribute("data-zakat-state") : null,
+      amountText: amount ? amount.textContent.trim() : null,
+      fontSize: Number.parseFloat(style.fontSize),
+      fontWeight: Number.parseInt(style.fontWeight, 10),
+      rows: document.querySelectorAll("#zakat-result .zakat-result-row").length,
+      contrast: ratio(parse(style.color), parse(background))
+    };
+  });
+  const dueCard = await readResultCard();
+  assert.equal(dueCard.state, "due", "a payable result must use the highlighted due state");
+  assert.match(dueCard.amountText, /5,000/, "the payable amount must be the headline figure");
+  assert.ok(dueCard.fontSize >= 24, "the payable amount must be visually dominant: " + dueCard.fontSize + "px");
+  assert.ok(dueCard.fontWeight >= 700, "the payable amount must be bold: " + dueCard.fontWeight);
+  assert.equal(dueCard.rows, 6, "the payable result must list assets, liabilities, net, Nisab, gross and paid");
+  assert.ok(dueCard.contrast >= 4.5, "the highlighted result must keep WCAG AA contrast in light mode: " + dueCard.contrast.toFixed(2));
+  await page.locator("#theme-toggle").click();
+  await page.waitForTimeout(120);
+  const darkCard = await readResultCard();
+  assert.ok(darkCard.contrast >= 4.5, "the highlighted result must keep WCAG AA contrast in dark mode: " + darkCard.contrast.toFixed(2));
+  await page.locator("#theme-toggle").click();
+  await page.waitForTimeout(120);
+
+  // Below-Nisab results must not headline a payable amount.
+  await page.locator("#z-cash").fill("1000");
+  await page.locator("#zakat-submit").click();
+  const belowCard = await readResultCard();
+  assert.equal(belowCard.state, "below", "below-Nisab results must use the amber result state");
+  assert.equal(belowCard.amountText, null, "below-Nisab results must not show a payable amount headline");
+  assert.match(await page.locator("#zakat-result").innerText(), /below the threshold/i,
+    "below-Nisab results must still explain why no Zakat is shown");
+  await page.locator("#z-cash").fill("200000");
+  await page.locator("#zakat-submit").click();
+
   // Sistani business-goods path: only trade goods count, ordinary Hanafi cash fields are hidden.
   await page.locator("#z-school-of-thought").selectOption("jafari-sistani");
   assert.equal(await page.locator("#z-jafari-fields").isVisible(), true, "Sistani section must become visible");
@@ -422,6 +479,21 @@ let browser;
   await page.locator("#zakat-submit").click();
   assert.match(await page.locator("#zakat-result").innerText(), /5,000(?:\.00)?/,
     "Urdu Hanafi silver-Nisab example must calculate exactly PKR 5,000.00");
+
+  const urduCard = await page.evaluate(() => {
+    const card = document.querySelector("#zakat-result .zakat-result-card");
+    const amount = document.querySelector("#zakat-result [data-zakat-amount]");
+    return {
+      state: card ? card.getAttribute("data-zakat-state") : null,
+      amount: amount ? amount.textContent.trim() : null,
+      direction: getComputedStyle(card).direction,
+      rows: document.querySelectorAll("#zakat-result .zakat-result-row").length
+    };
+  });
+  assert.equal(urduCard.state, "due", "Urdu payable results must use the highlighted due state");
+  assert.match(urduCard.amount, /5,000/, "Urdu payable results must headline the payable amount");
+  assert.equal(urduCard.direction, "rtl", "Urdu result cards must keep right-to-left direction");
+  assert.equal(urduCard.rows, 6, "Urdu payable results must list every arithmetic step");
 
   await page.waitForTimeout(1200);
   const urduScrollMetrics = await page.evaluate(() => {

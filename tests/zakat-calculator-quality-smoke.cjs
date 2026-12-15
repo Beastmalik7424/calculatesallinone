@@ -342,3 +342,21 @@ assert.match(zakatAppSource, /scrollIntoView\(/,
   "Zakat calculation must scroll the result into view after it is rendered");
 assert.match(zakatAppSource, /prefers-reduced-motion/,
   "Zakat result scrolling must respect the reduced-motion accessibility preference");
+
+// The result must be highlighted and scannable: headline amount, then the arithmetic rows.
+assert.match(zakatAppSource, /zakat-result-card/,
+  "Zakat results must render the highlighted result card");
+assert.match(zakatAppSource, /data-zakat-amount/,
+  "Zakat results must expose the payable amount as the headline figure");
+assert.match(zakatAppSource, /zakat-result-row/,
+  "Zakat results must render one row per arithmetic step");
+assert.match(zakatCssSource, /\.zakat-result-card\s*\{[^}]*background:\s*#f0fdfa/s,
+  "Zakat payable results must use the highlighted teal surface");
+assert.match(zakatCssSource, /\.zakat-result-amount\s*\{[^}]*font-size:\s*1\.9rem[^}]*font-weight:\s*800/s,
+  "Zakat payable amounts must be large and bold");
+assert.match(zakatCssSource, /\.zakat-result-card\[data-zakat-state="below"\][^{]*\{[^}]*background:\s*#fffbeb/s,
+  "Zakat below-Nisab results must use the amber caution surface");
+assert.match(zakatCssSource, /\.dark #main \.ca-tool-zakat-calculator \.zakat-result-card\s*\{[^}]*background:\s*#042f2e/s,
+  "Zakat result cards must stay readable in dark mode");
+assert.match(zakatCssSource, /#zakat-result\[data-zakat-state="error"\][^{]*\{[^}]*background:\s*#fef2f2/s,
+  "Zakat validation errors must use the red error surface");
