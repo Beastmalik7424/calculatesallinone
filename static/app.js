@@ -526,13 +526,18 @@
         var prefersReducedMotion = !!(window.matchMedia &&
           window.matchMedia("(prefers-reduced-motion: reduce)").matches)
         var stickyHeader = document.querySelector("header")
+        var headerHeight = 0
         if (stickyHeader && typeof window.getComputedStyle === "function") {
           var headerPosition = window.getComputedStyle(stickyHeader).position
           if (headerPosition === "sticky" || headerPosition === "fixed") {
-            resultPanel.style.scrollMarginTop =
-              Math.ceil(stickyHeader.getBoundingClientRect().height + 16) + "px"
+            headerHeight = Math.ceil(stickyHeader.getBoundingClientRect().height)
+            resultPanel.style.scrollMarginTop = (headerHeight + 16) + "px"
           }
         }
+        // The compact form keeps the result on screen; only scroll when it is not fully visible.
+        var box = resultPanel.getBoundingClientRect()
+        var viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0
+        if (box.top >= headerHeight + 8 && box.bottom <= viewportHeight) return
         resultPanel.scrollIntoView({
           behavior: prefersReducedMotion ? "auto" : "smooth",
           block: "start"

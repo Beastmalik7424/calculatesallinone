@@ -132,10 +132,10 @@ let browser;
     }
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  assert.equal(await page.locator("#z-stock").getAttribute("autocomplete"), "off",
-    "Financial trade-stock values must not be browser-autofilled");
+  assert.equal(await page.locator("#z-businesscash").getAttribute("autocomplete"), "off",
+    "Financial business-asset values must not be browser-autofilled");
   const englishAmountInputs = page.locator("#zakat-form input[type=number]");
-  assert.ok(await englishAmountInputs.count() >= 10, "Expected all English Zakat amount inputs");
+  assert.ok(await englishAmountInputs.count() >= 8, "Expected the English Zakat core amount inputs");
   for (const input of await englishAmountInputs.all()) {
     assert.equal(await input.getAttribute("autocomplete"), "off",
       "Every English Zakat amount input must disable browser autofill: " + await input.getAttribute("id"));
@@ -167,12 +167,11 @@ let browser;
     "Current Zakat shortcut must be marked as the current page");
   assert.equal(await page.locator("#zakat-result").isVisible(), true,
     "The result panel must be visible on first paint");
-  const advancedDetails = page.locator("#zakat-form details").first();
-  assert.equal(await advancedDetails.evaluate(el => el.open), true,
-    "All Zakat asset, method, metal-price and condition inputs must be expanded before the single Calculate action");
+  assert.equal(await page.locator("#zakat-form details").count(), 0,
+    "The simplified Zakat form must not hide inputs behind collapsed sections");
 
   for (const id of ["z-currency","z-school-of-thought","z-nisab-method","z-metal-price-unit","z-silverprice","z-goldprice",
-    "z-cash","z-bank","z-wallet","z-savings","z-gold","z-silver","z-jewellery","z-businesscash","z-stock","z-recv","z-property","z-debts","z-paid","z-hawl"]) {
+    "z-cash","z-gold","z-silver","z-businesscash","z-debts","z-paid","z-hawl"]) {
     assert.equal(await page.locator("#" + id).count(), 1, "Missing supported Hanafi field " + id);
     assert.equal(await page.locator("#" + id).isVisible(), true, "All Hanafi inputs must be accessible on the same page: " + id);
   }
@@ -214,21 +213,41 @@ let browser;
     return {
       scrollY: window.scrollY,
       resultTop: result.getBoundingClientRect().top,
+      resultBottom: result.getBoundingClientRect().bottom,
       headerBottom: header.getBoundingClientRect().bottom,
       headerPosition: getComputedStyle(header).position,
       scrollMarginTop: getComputedStyle(result).scrollMarginTop,
       options: window.__zakatScrollOptions
     };
   });
-  assert.ok(englishScrollMetrics.scrollY > 0 &&
-    englishScrollMetrics.resultTop >= englishScrollMetrics.headerBottom + 8 &&
-    englishScrollMetrics.resultTop < 844 * 0.75,
-    "English result must scroll below the sticky header: " + JSON.stringify(englishScrollMetrics));
-  const reducedMotionScroll = await page.evaluate(() => window.__zakatScrollOptions);
-  assert.equal(reducedMotionScroll && reducedMotionScroll.behavior, "auto",
+  assert.equal(englishScrollMetrics.scrollY, 0,
+    "The compact English form must show the result on the first screen without scrolling: " + JSON.stringify(englishScrollMetrics));
+  assert.ok(englishScrollMetrics.resultTop >= englishScrollMetrics.headerBottom + 8 &&
+    englishScrollMetrics.resultBottom <= 844,
+    "English result must be fully visible on the first screen: " + JSON.stringify(englishScrollMetrics));
+  assert.equal(englishScrollMetrics.options, null,
+    "No automatic scroll is needed when the result already fits on screen");
+  // Short viewports still need the scroll path; it must stay reduced-motion aware.
+  await page.setViewportSize({ width: 390, height: 640 });
+  await page.evaluate(() => {
+    window.__zakatScrollOptions = null;
+    window.scrollTo(0, 0);
+    document.querySelector("#zakat-submit").form.requestSubmit();
+  });
+  await page.waitForTimeout(150);
+  const compactScroll = await page.evaluate(() => ({
+    scrollY: window.scrollY,
+    resultTop: document.querySelector("#zakat-result").getBoundingClientRect().top,
+    headerBottom: document.querySelector("header").getBoundingClientRect().bottom,
+    options: window.__zakatScrollOptions
+  }));
+  assert.ok(compactScroll.scrollY > 0 && compactScroll.resultTop >= compactScroll.headerBottom + 8,
+    "Short viewports must still scroll the result below the sticky header: " + JSON.stringify(compactScroll));
+  assert.equal(compactScroll.options && compactScroll.options.behavior, "auto",
     "Reduced-motion users must receive non-animated result scrolling");
-  assert.equal(reducedMotionScroll && reducedMotionScroll.block, "start",
+  assert.equal(compactScroll.options && compactScroll.options.block, "start",
     "The result must align below the sticky header");
+  await page.setViewportSize({ width: 390, height: 844 });
   const scrollBeforeInputEdit = await page.evaluate(() => window.scrollY);
   await page.locator("#z-cash").evaluate(el => {
     el.value = "100001";
@@ -335,9 +354,8 @@ let browser;
   assert.equal(await page.locator("#zakat-submit").isVisible(), true);
   assert.equal(await page.locator("#zakat-result").isVisible(), true,
     "Urdu result panel must be visible on first paint");
-  const urduAdvanced = page.locator("#zakat-form details").first();
-  assert.equal(await urduAdvanced.evaluate(el => el.open), true,
-    "Urdu asset, method, metal-price and condition inputs must be expanded before the single Calculate action");
+  assert.equal(await page.locator("#zakat-form details").count(), 0,
+    "The simplified Urdu Zakat form must not hide inputs behind collapsed sections");
   for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
     await page.setViewportSize(viewport);
     const bounds = await page.locator("#zakat-submit").evaluate(el => {
@@ -356,7 +374,7 @@ let browser;
   }
 
   const urAmountInputs = page.locator("#zakat-form input[type=number]");
-  assert.ok(await urAmountInputs.count() >= 10, "Expected all Urdu Zakat amount inputs");
+  assert.ok(await urAmountInputs.count() >= 8, "Expected the Urdu Zakat core amount inputs");
   for (const input of await urAmountInputs.all()) {
     assert.equal(await input.getAttribute("autocomplete"), "off",
       "Every Urdu Zakat amount input must disable browser autofill: " + await input.getAttribute("id"));
@@ -365,8 +383,8 @@ let browser;
   // Urdu must be a complete localized experience, not an English form inside an RTL page.
   const urduFormText = await page.locator("#zakat-form").innerText();
   for (const untranslated of [
-    "Recoverable receivables",
-    "Property held for resale (only if bought for resale)",
+    "Cash and bank balances",
+    "Business stock and receivables",
     "Sayyid Sistani only. This estimates qualifying trading goods under obligatory precaution.",
     "Owner remained adult and sane throughout the year",
     "One full year has passed since the intention to profit began"
@@ -374,10 +392,10 @@ let browser;
     assert.equal(urduFormText.includes(untranslated), false,
       "Urdu Zakat form must not show untranslated English text: " + untranslated);
   }
-  assert.match(urduFormText, /قابلِ وصول رقوم/,
-    "Urdu receivables heading must be translated");
-  assert.match(urduFormText, /دوبارہ فروخت کے لیے رکھی گئی جائیداد/,
-    "Urdu resale-property field must be translated");
+  assert.match(urduFormText, /کاروباری اسٹاک اور وصولیاں/,
+    "Urdu business-asset field must be translated");
+  assert.match(urduFormText, /ابھی واجب الادا قرضے/,
+    "Urdu liability field must be translated");
   assert.equal(await page.locator("#zakat-form").evaluate(el => getComputedStyle(el).direction), "rtl",
     "Urdu form controls and grids must inherit right-to-left direction");
   assert.equal(await page.locator("#z-currency").evaluate(el => getComputedStyle(el).direction), "ltr",
@@ -414,6 +432,7 @@ let browser;
       return original.call(this, options);
     };
   });
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("#z-school-of-thought").selectOption("sunni-hanafi");
   await page.locator("#z-cash").fill("200000");
   await page.locator("#z-silverprice").fill("300");
@@ -430,21 +449,38 @@ let browser;
     return {
       scrollY: window.scrollY,
       resultTop: result.getBoundingClientRect().top,
+      resultBottom: result.getBoundingClientRect().bottom,
       headerBottom: header.getBoundingClientRect().bottom,
       headerPosition: getComputedStyle(header).position,
       scrollMarginTop: getComputedStyle(result).scrollMarginTop,
       options: window.__zakatScrollOptions
     };
   });
-  assert.ok(urduScrollMetrics.scrollY > 0 &&
-    urduScrollMetrics.resultTop >= urduScrollMetrics.headerBottom + 8 &&
-    urduScrollMetrics.resultTop < 844 * 0.75,
-    "Urdu result must scroll below the sticky header: " + JSON.stringify(urduScrollMetrics));
-  const urduScroll = await page.evaluate(() => window.__zakatScrollOptions);
-  assert.equal(urduScroll && urduScroll.behavior, "smooth",
+  assert.equal(urduScrollMetrics.scrollY, 0,
+    "The compact Urdu form must show the result on the first screen without scrolling: " + JSON.stringify(urduScrollMetrics));
+  assert.ok(urduScrollMetrics.resultTop >= urduScrollMetrics.headerBottom + 8 &&
+    urduScrollMetrics.resultBottom <= 844,
+    "Urdu result must be fully visible on the first screen: " + JSON.stringify(urduScrollMetrics));
+  await page.setViewportSize({ width: 390, height: 640 });
+  await page.evaluate(() => {
+    window.__zakatScrollOptions = null;
+    window.scrollTo(0, 0);
+    document.querySelector("#zakat-submit").form.requestSubmit();
+  });
+  await page.waitForTimeout(1200);
+  const urduCompactScroll = await page.evaluate(() => ({
+    scrollY: window.scrollY,
+    resultTop: document.querySelector("#zakat-result").getBoundingClientRect().top,
+    headerBottom: document.querySelector("header").getBoundingClientRect().bottom,
+    options: window.__zakatScrollOptions
+  }));
+  assert.ok(urduCompactScroll.scrollY > 0 && urduCompactScroll.resultTop >= urduCompactScroll.headerBottom + 8,
+    "Short Urdu viewports must still scroll the result below the sticky header: " + JSON.stringify(urduCompactScroll));
+  assert.equal(urduCompactScroll.options && urduCompactScroll.options.behavior, "smooth",
     "Urdu result scrolling must use smooth motion when reduced motion is not requested");
-  assert.equal(urduScroll && urduScroll.block, "start",
+  assert.equal(urduCompactScroll.options && urduCompactScroll.options.block, "start",
     "Urdu result must align below the sticky header without changing RTL layout");
+  await page.setViewportSize({ width: 390, height: 844 });
 
   // Urdu Sistani coin-only below-Nisab result must not display a zero business-goods threshold.
   await page.locator("#z-school-of-thought").selectOption("jafari-sistani");
@@ -478,6 +514,7 @@ let browser;
           viewportWidth: innerWidth,
           viewportHeight: innerHeight,
           documentWidth: document.documentElement.scrollWidth,
+          documentHeight: document.documentElement.scrollHeight,
           buttonTop: button.top,
           buttonBottom: button.bottom,
           buttonLeft: button.left,
@@ -486,8 +523,43 @@ let browser;
         };
       });
       assert.equal(metrics.documentWidth, metrics.viewportWidth, localePath + " simulation " + i + " must not overflow horizontally");
-      assert.ok(metrics.buttonHeight >= 44 && metrics.buttonTop >= 0 && metrics.buttonBottom <= metrics.viewportHeight && metrics.buttonLeft >= 0 && metrics.buttonRight <= metrics.viewportWidth,
-        localePath + " simulation " + i + " must keep Calculate fully visible: " + JSON.stringify(metrics));
+      assert.ok(metrics.buttonHeight >= 44 && metrics.buttonTop >= 0 &&
+        metrics.buttonBottom <= metrics.documentHeight &&
+        metrics.buttonLeft >= 0 && metrics.buttonRight <= metrics.viewportWidth,
+        localePath + " simulation " + i + " must keep Calculate inside the document without clipping: " + JSON.stringify(metrics));
+    }
+  }
+
+  // The simplified form must fit the whole flow on one standard mobile screen: inputs, action and result.
+  for (const localePath of ["/zakat-calculator/", "/ur/zakat-calculator/"]) {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 412, height: 915 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto(BASE_URL + localePath, { waitUntil: "networkidle" });
+      await page.locator("#z-cash").fill("200000");
+      await page.locator("#z-silverprice").fill("300");
+      await page.locator("#z-hawl").check();
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const preSubmit = await page.evaluate(() => {
+        const button = document.querySelector("#zakat-submit").getBoundingClientRect();
+        return { scrollY: window.scrollY, buttonTop: button.top, buttonBottom: button.bottom, vh: innerHeight };
+      });
+      assert.ok(preSubmit.scrollY === 0 && preSubmit.buttonTop >= 0 && preSubmit.buttonBottom <= preSubmit.vh,
+        localePath + " " + viewport.width + "x" + viewport.height + " must fit the action without scrolling: " + JSON.stringify(preSubmit));
+      await page.locator("#zakat-submit").click();
+      await page.waitForTimeout(300);
+      const postSubmit = await page.evaluate(() => {
+        const result = document.querySelector("#zakat-result").getBoundingClientRect();
+        const header = document.querySelector("header").getBoundingClientRect();
+        return {
+          scrollY: window.scrollY,
+          resultTop: result.top,
+          resultBottom: result.bottom,
+          headerBottom: header.bottom,
+          vh: innerHeight
+        };
+      });
+      assert.ok(postSubmit.scrollY === 0 && postSubmit.resultTop >= postSubmit.headerBottom + 8 && postSubmit.resultBottom <= postSubmit.vh,
+        localePath + " " + viewport.width + "x" + viewport.height + " must show the result without scrolling: " + JSON.stringify(postSubmit));
     }
   }
 

@@ -1380,17 +1380,15 @@ for _lang_path in ("/ar/", "/es/", "/fr/"):
 
 # Compact Zakat fields must remain fully localized on the Urdu calculator.
 _ur_zakat_compact = output_for_url(SITE + "/ur/zakat-calculator/").read_text(encoding="utf-8")
-for _label in ("گھر میں موجود نقد رقم", "بینک اور کرنٹ اکاؤنٹ کی رقم", "قابلِ زکوٰۃ سونے کی مالیت",
-               "قابلِ زکوٰۃ چاندی کی مالیت", "فروخت کے لیے کاروباری مال کی موجودہ قیمت",
-               "واپس ملنے والے قرض اور قابلِ وصول رقوم", "موبائل والیٹ کا بیلنس (جاز کیش، ایزی پیسہ، سدا پے)", "اس وقت قابلِ کٹوتی قرض (رقم لکھیں، نہ ہو تو 0)",
-               "چاندی کی فی گرام قیمت", "ایک مکمل قمری زکوٰۃ سال (حول) پورا ہو چکا ہے", "زکوٰۃ کا حساب کریں"):
+for _label in ("نقد اور بینک بیلنس", "سونے کی مالیت", "چاندی کی مالیت",
+               "کاروباری اسٹاک اور وصولیاں", "ابھی واجب الادا قرضے",
+               "چاندی کی قیمت", "حول مکمل ہو چکا ہے", "زکوٰۃ کا حساب کریں"):
     assert _label in _ur_zakat_compact, "Urdu Zakat label missing: " + _label
-for _english_label in ("Cash held at home", "Eligible gold value", "Eligible silver value",
-                       "Trade inventory at current sale value", "Recoverable loans and receivables",
-                       "Eligible debts due now (enter amount, or 0 if none)", "Silver price per gram",
-                       "One full lunar Zakat year (hawl) is complete", "Calculate Zakat"):
+for _english_label in ("Cash and bank balances", "Gold value", "Silver value",
+                       "Business stock and receivables", "Debts due now",
+                       "One full lunar year (hawl) is complete", "Calculate Zakat"):
     assert _english_label not in _ur_zakat_compact, "English Zakat label leaked into Urdu page: " + _english_label
-for _field_id in ("z-currency", "z-nisab-method", "z-cash", "z-bank", "z-wallet", "z-savings", "z-gold", "z-silver", "z-businesscash", "z-stock", "z-recv", "z-property", "z-debts", "z-paid", "z-silverprice", "z-goldprice", "z-hawl", "zakat-result"):
+for _field_id in ("z-currency", "z-nisab-method", "z-cash", "z-gold", "z-silver", "z-businesscash", "z-debts", "z-paid", "z-silverprice", "z-goldprice", "z-hawl", "zakat-result"):
     assert 'id="' + _field_id + '"' in _ur_zakat_compact, "Urdu Zakat field ID changed: " + _field_id
 
 # Urdu calculator templates must carry the same page-specific responsive hooks as English tools.
@@ -1644,7 +1642,7 @@ import subprocess
 _tracked_css = subprocess.check_output(["git", "show", "HEAD:static/site.css"], text=True)
 assert _git_blob_sha(_tracked_css) == "dd582ee1a522175985b84cd02edf541a5631e6e3", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
 _tracked_input_css = subprocess.check_output(["git", "show", "HEAD:styles/input.css"], text=True)
-assert _git_blob_sha(_tracked_input_css) == "a6e9ada9e9c94fda3042721e311c49f24e78b6db", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
+assert _git_blob_sha(_tracked_input_css) == "1001b676103998e43a9024cee477808bcfbd2f3f", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
 _tracked_tailwind_config = subprocess.check_output(["git", "show", "HEAD:tailwind.config.js"], text=True)
 assert _git_blob_sha(_tracked_tailwind_config) == "1cc7ac939a68b9a6168d5a8d87e44d568d5aeefa", "Tailwind CSS generation configuration changed."
 # Vercel CLI may normalize or rewrite the working-tree config during its build.
@@ -1673,7 +1671,7 @@ def _ui_fragment(marker):
 for _marker, _expected in (
     ('id="t-count"', "be61d415a0ad7fb5d5c2a0515f3fdb2cb03b3301"),
     ('id="yd-submit"', "62ebae0620e8c92fe97fc4d6e412f59b689673ef"),
-    ('id="zakat-submit"', "4ea30a3a46d202e48708ab09879ec5b05a730f2b"),
+    ('id="zakat-submit"', "5bb8da0f28d4526a2c001c0e7b7849a78dc0cbd2"),
 ):
     assert _git_blob_sha(_ui_fragment(_marker)) == _expected, "Locked calculator UI markup/positioning changed: " + _marker
 

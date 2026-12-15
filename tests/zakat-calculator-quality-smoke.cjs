@@ -29,9 +29,9 @@ for (const id of [
   "z-jafari-coins-used-as-money", "z-jafari-coin-inputs", "z-jafari-gold-coins-weight",
   "z-jafari-silver-coins-weight", "z-jafari-gold-coins-hawl", "z-jafari-silver-coins-hawl",
   "z-jafari-coins-access",
-  "z-silverprice", "z-goldprice", "z-cash", "z-bank", "z-wallet", "z-savings",
-  "z-gold", "z-silver", "z-jewellery", "z-businesscash", "z-stock", "z-recv",
-  "z-property", "z-debts", "z-paid",
+  "z-silverprice", "z-goldprice", "z-cash",
+  "z-gold", "z-silver", "z-businesscash",
+  "z-debts", "z-paid",
   "z-hawl", "zakat-result"
 ]) {
   assert.match(en, new RegExp('id="' + id + '"'), "English calculator missing " + id);
@@ -52,7 +52,7 @@ for (const term of [
   
   "Hawl checkbox is self-reported", "does not track balances throughout the lunar year",
    "not a complete Hanafi fiqh engine",
-  "Do not enter the same jewellery value in both", "Enter each mobile wallet balance only once", "Pakistan Zakat calculator", "Muhammad Fayyaz Adeel"
+  "single business stock and receivables field", "Count each balance only once", "Pakistan Zakat calculator", "Muhammad Fayyaz Adeel"
 ]) {
   assert.ok(enText.toLowerCase().includes(term.toLowerCase()), "English page missing approved content: " + term);
 }
@@ -61,7 +61,7 @@ for (const term of [
   "اثاثے", "واجبات", "2.5", "رمضان کے پہلے دن", "ہر سال بدلتی ہے",
   "سیستانی", "جعفری", "احتیاطِ واجب", "خمس", "69.12", "483.84",
   "11.6638", "حنفی", "تجارتی مال",
-  "محمد فیاض عدیل", "خود تصدیق", "پورے قمری سال", "ایک ہی زیور کی قیمت", "مکمل فقہی انجن", "موبائل والیٹ کی رقم صرف ایک بار درج کریں"
+  "محمد فیاض عدیل", "خود تصدیق", "پورے قمری سال", "ایک ہی زیور کی قیمت", "مکمل فقہی انجن", "موبائل والیٹ کا بیلنس"
 ]) {
   assert.ok(urText.includes(term), "Urdu page missing approved localized content: " + term);
 }
@@ -110,7 +110,7 @@ for (const [name, html] of [["English", en], ["Urdu", ur]]) {
   const wrapperAt = html.indexOf('id="z-sunni-asset-fields"');
   const jafariAt = html.indexOf('id="z-jafari-fields"');
   assert.ok(wrapperAt >= 0 && jafariAt > wrapperAt, name + " Sunni assets/liabilities wrapper must precede the Ja'fari section");
-  for (const id of ["z-cash","z-bank","z-wallet","z-savings","z-gold","z-silver","z-jewellery","z-businesscash","z-stock","z-recv","z-property","z-debts","z-paid","z-hawl"]) {
+  for (const id of ["z-cash","z-gold","z-silver","z-businesscash","z-debts","z-paid","z-hawl"]) {
     const fieldAt = html.indexOf('id="' + id + '"');
     assert.ok(fieldAt > wrapperAt && fieldAt < jafariAt, name + " Sunni-only field must be inside its visibility wrapper: " + id);
   }
@@ -162,10 +162,10 @@ for (const [name, html] of [["English", en], ["Urdu", ur]]) {
   assert.ok(resultAt > submitAt, name + " result must follow the Calculate button");
   assert.equal(html.indexOf('id="zakat-submit-bottom"'), -1, name + " must expose a single Calculate button");
   const beforeSubmit = html.slice(Math.max(0, submitAt - 260), submitAt);
-  assert.match(beforeSubmit, /fixed inset-x-0 bottom-0/, name + " Calculate button must remain pinned to the viewport bottom on initial load");
+  assert.doesNotMatch(beforeSubmit, /fixed inset-x-0 bottom-0/, name + " Calculate button must sit inline so the result stays on the first screen");
   assert.doesNotMatch(beforeSubmit, /top-0|top-[0-9]/, name + " Calculate button must not be pinned to the top");
   for (const id of ["z-currency","z-school-of-thought","z-nisab-method","z-metal-price-unit","z-silverprice","z-goldprice",
-    "z-cash","z-bank","z-wallet","z-savings","z-gold","z-silver","z-jewellery","z-businesscash","z-stock","z-recv","z-property","z-debts","z-paid","z-hawl"]) {
+    "z-cash","z-gold","z-silver","z-businesscash","z-debts","z-paid","z-hawl"]) {
     assert.ok(html.indexOf('id="' + id + '"') < submitAt, name + " input must precede Calculate: " + id);
   }
   for (const match of html.matchAll(/id="(z-jafari-[^"]+)"/g)) {
@@ -184,9 +184,9 @@ assert.match(zakatCss, /body:has\(#zakat-form\) #zakat-form \.zakat-section \.gr
   "Zakat asset steps must use a compact two-column field grid on mobile");
 assert.match(zakatCss, /body:has\(#zakat-form\) #zakat-form \[data-zakat-step="setup"\] \.grid\s*\{\s*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)\s*!important;/,
   "Zakat currency and school fields must sit side by side on standard mobile widths");
-assert.match(zakatCss, /@media\s*\(min-width:\s*320px\)[\s\S]*?\[data-zakat-step="setup"\] \.grid > div > label\s*\{[\s\S]*?min-height:\s*3rem;/,
+assert.match(zakatCss, /@media\s*\(min-width:\s*320px\)[\s\S]*?\[data-zakat-step="setup"\] \.grid > div > label\s*\{[\s\S]*?min-height:\s*2\.2em;/,
   "Zakat setup labels must remain aligned from 320px so the first-screen form fits compact phones");
-assert.match(zakatCss, /\[data-zakat-step="setup"\] \.grid > div > label\s*\{[\s\S]*?min-height:\s*3rem;/,
+assert.match(zakatCss, /\[data-zakat-step="setup"\] \.grid > div > label\s*\{[\s\S]*?min-height:\s*2\.2em;/,
   "Zakat setup labels must have equal height so paired controls align vertically");
 assert.match(zakatCss, /#main \.ca-tool-zakat-calculator #zakat-form\s*\{[\s\S]*?max-width:\s*38rem;/,
   "Zakat calculator must be slightly wider than its previous 36rem width");
@@ -333,8 +333,10 @@ for (const [locale, html] of [["English", en], ["Urdu", ur]]) {
     locale + " Zakat section headings must use compact text-base sizing");
   assert.doesNotMatch(html, /<h2 class="text-lg font-semibold/,
     locale + " Zakat section headings must not retain text-lg sizing");
-  assert.match(html, /class="grid sm:grid-cols-2 gap-2"/,
-    locale + " Zakat asset grids must use tightened gaps");
+  assert.match(html, /class="grid grid-cols-2 gap-2"/,
+    locale + " Zakat asset grids must stay two-column on mobile");
+  assert.match(html, /class="grid grid-cols-3 gap-2"/,
+    locale + " Zakat metal prices and unit must share one three-column row");
 }
 assert.match(zakatCssSource, /#main \.ca-tool-zakat-calculator #zakat-result\s*\{[^}]*scroll-margin-top:\s*6rem/s,
   "Zakat result must reserve space below the sticky site header when scrolled into view");
