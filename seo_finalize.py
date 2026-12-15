@@ -418,10 +418,8 @@ def main():
                 else:
                     item.pop("dateModified", None)
         web_page["inLanguage"] = lang
-        faq_items = extract_faq_items(raw)
-        if faq_items:
-            schemas = [s for s in schemas if s.get("@type") != "FAQPage"]
-            schemas.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq_items})
+        # Keep visible FAQ content for visitors, but do not emit FAQPage JSON-LD.
+        # This project intentionally avoids FAQPage structured data.
         raw = re.sub(jsonld_script_pattern + r"[ \t\r\n]*", "", raw, flags=re.S | re.I)
         schema_html = "".join('<script type="application/ld+json">' + json.dumps(s, ensure_ascii=False, separators=(",", ":")) + '</script>\n' for s in schemas)
         raw = raw.replace("</head>", schema_html + "</head>", 1)
