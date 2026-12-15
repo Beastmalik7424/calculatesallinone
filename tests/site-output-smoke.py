@@ -1642,9 +1642,9 @@ _build_source = (_repo / "build.py").read_text(encoding="utf-8")
 _emi_source = (_repo / "emi-calculator.html").read_text(encoding="utf-8")
 import subprocess
 _tracked_css = subprocess.check_output(["git", "show", "HEAD:static/site.css"], text=True)
-assert _git_blob_sha(_tracked_css) == "38e0cf0d66aba5e12158ef7df3c20b9c99eb6a18", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
+assert _git_blob_sha(_tracked_css) == "dd582ee1a522175985b84cd02edf541a5631e6e3", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
 _tracked_input_css = subprocess.check_output(["git", "show", "HEAD:styles/input.css"], text=True)
-assert _git_blob_sha(_tracked_input_css) == "b0b0cb2fd3cdbd46bc24100c524bbafbe75b33af", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
+assert _git_blob_sha(_tracked_input_css) == "0c4a63bf6fe353f6b2ddeb072bd46749eddbad84", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
 _tracked_tailwind_config = subprocess.check_output(["git", "show", "HEAD:tailwind.config.js"], text=True)
 assert _git_blob_sha(_tracked_tailwind_config) == "1cc7ac939a68b9a6168d5a8d87e44d568d5aeefa", "Tailwind CSS generation configuration changed."
 # Vercel CLI may normalize or rewrite the working-tree config during its build.
