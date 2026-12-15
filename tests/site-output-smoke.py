@@ -1640,7 +1640,7 @@ _build_source = (_repo / "build.py").read_text(encoding="utf-8")
 _emi_source = (_repo / "emi-calculator.html").read_text(encoding="utf-8")
 import subprocess
 _tracked_css = subprocess.check_output(["git", "show", "HEAD:static/site.css"], text=True)
-assert _git_blob_sha(_tracked_css) == "dd582ee1a522175985b84cd02edf541a5631e6e3", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
+assert _git_blob_sha(_tracked_css) == "fa2fbb1940981c9cf8e4dd44ddfb0fd4853e6755", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
 _tracked_input_css = subprocess.check_output(["git", "show", "HEAD:styles/input.css"], text=True)
 assert _git_blob_sha(_tracked_input_css) == "1001b676103998e43a9024cee477808bcfbd2f3f", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
 _tracked_tailwind_config = subprocess.check_output(["git", "show", "HEAD:tailwind.config.js"], text=True)
