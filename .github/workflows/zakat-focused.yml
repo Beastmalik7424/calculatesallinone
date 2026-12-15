@@ -28,11 +28,13 @@ jobs:
       - name: Check Zakat JavaScript syntax
         run: node --check static/app.js && node --check static/zakat-calculator.js
       - name: Build CSS and generated pages
-        run: npm run build:css && python3 build.py && python3 seo_finalize.py
+        run: npm run build:css && python3 build.py && python3 seo_finalize.py && python3 video_aeo_finalize.py
       - name: Run Zakat calculation and deterministic fiqh tests
         run: node tests/zakat-fiqh-methods.cjs
       - name: Run Zakat page, localization and quality tests
         run: node tests/zakat-calculator-quality-smoke.cjs && python3 tests/site-output-smoke.py
+      - name: Verify answer-first AEO/GEO output
+        run: python3 tests/video-aeo-contract.py
       - name: Run form input and application integration tests
         run: node tests/input-validation-smoke.cjs && node tests/all-calculator-smoke.cjs
       - name: Install Chromium for browser verification

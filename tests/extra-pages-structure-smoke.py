@@ -34,7 +34,7 @@ PAGES = {
             "Can I compare values with different units?",
         ],
         "related": ["percentage-calculator", "standard-calculator", "fraction-calculator"],
-        "headings": ["What percentage difference measures", "Formula and worked example", "Percentage difference vs percentage change"],
+        "headings": ["How does this calculation work?", "What does percentage difference measure?", "What is the percentage difference formula?", "How is percentage difference different from percentage change?"],
     },
     "ratio-calculator": {
         "hub": "math",
@@ -50,7 +50,7 @@ PAGES = {
             "How do I split a total in a ratio?",
         ],
         "related": ["percentage-calculator", "percentage-difference-calculator", "fraction-calculator"],
-        "headings": ["What a ratio compares", "Simplify a ratio with the GCD", "Simplify a three-term ratio", "Ratios with decimal inputs", "Solve a proportion with one missing value", "Scale an equivalent ratio", "Input limits and units"],
+        "headings": ["How does this calculation work?", "What does a ratio compare?", "How do you simplify a ratio with the GCD?", "Simplify a three-term ratio", "Ratios with decimal inputs", "How do you solve a proportion with one missing value?", "Scale an equivalent ratio", "Input limits and units"],
     },
     "fraction-calculator": {
         "hub": "math",
@@ -63,7 +63,7 @@ PAGES = {
             "How do I convert an improper fraction to a mixed number?",
         ],
         "related": ["percentage-calculator", "standard-calculator", "unit-converter"],
-        "headings": ["Adding and subtracting fractions", "Multiplying and dividing fractions", "Improper fractions and zero denominators"],
+        "headings": ["How does this calculation work?", "How do you add and subtract fractions?", "How do you multiply and divide fractions?", "What happens with improper fractions or zero denominators?"],
     },
     "compound-interest-calculator": {
         "hub": "money",
@@ -75,7 +75,7 @@ PAGES = {
             "Does this include fees, tax or additional deposits?",
         ],
         "related": ["emi-calculator", "profit-loss-calculator", "discount-calculator"],
-        "headings": ["What compound interest means", "Worked example: semiannual compounding", "Simple versus compound interest"],
+        "headings": ["How does this calculation work?", "What does compound interest mean?", "Worked example: semiannual compounding", "How does compound interest differ from simple interest?"],
     },
     "date-calculator": {
         "hub": "time",
@@ -87,7 +87,7 @@ PAGES = {
             "Does this calculate business days?",
         ],
         "related": ["age-calculator", "years-to-days-calculator", "query-calculator"],
-        "headings": ["How elapsed days are counted", "Leap-year example", "Verify the result manually"],
+        "headings": ["How does this calculation work?", "How are elapsed days counted?", "How does a leap year change the day count?", "Verify the result manually"],
     },
 }
 
