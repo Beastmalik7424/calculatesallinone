@@ -73,6 +73,11 @@ HUB_EXTRA = {
         ("Common uses", [
             "People use the age calculator to check eligibility for a course or a form, to plan a celebration, or to confirm the age on an application. Coaches and trainers use the stopwatch to time short activities. For official sport timing, use certified equipment.",
         ]),
+        ("Worked date examples", [
+            "From 1 January 2026 to 1 March 2026 there are 59 days, because January has 31 days and February 2026 has 28 days (2026 is not a leap year). The date difference calculator counts elapsed days between two dates in this way.",
+            "From 28 February 2000 to 14 December 2026 there are 9,786 days. The age calculator shows this as years, months and days, and the total day count is the figure you can use for planning or comparison.",
+            "The years-to-days tool with the Gregorian average gives 365.2425 days per year, so 1 year is 365.2425 days. Calendar counts from a specific start date can differ slightly from that average, which is why both methods are offered."
+        ]),
         ("Accuracy notes", [
             "The age calculator counts whole days and does not handle every local legal rule for birthdays, especially for people born on 29 February. The stopwatch measures elapsed time using the browser's monotonic performance.now() timer. Background tabs can delay display updates, and device-sleep behaviour can vary by browser and operating system.",
         ]),
@@ -98,12 +103,22 @@ HUB_EXTRA = {
         ("Units, rounding and scientific limits", [
             "One inch is exactly 25.4 millimetres by definition. A displayed conversion may be rounded, so retain sufficient precision for the task. For recipes, use practical kitchen precision; for engineering or laboratory work, follow the measurement standard and tolerance required by the task.",
             "These browser-based tools are designed for everyday calculations and learning. They are not certified instruments, symbolic algebra systems or substitutes for specialist software when measurement uncertainty, significant figures or formal verification matter."
+        ]),
+            ("Standard and scientific calculator examples", [
+            "Operator precedence decides the order of work. In 2 + 3 × 4 the multiplication happens first, so the answer is 14. With brackets, (2 + 3) × 4 = 20. If a bracket is still open when you press equals, the calculator closes it automatically, so sin(30 is read as sin(30).",
+            "The % key in this calculator divides the number before it by 100. So 50 + 10% is evaluated as 50 + 0.1 = 50.1, not 55. To add 10% to 50, enter 50 + 50 × 10% = 55. Some phone calculators handle the % key differently, so check the displayed expression before you press equals.",
+            "Angle mode matters in Scientific Mode. In DEG mode sin(30) = 0.5, because 30 is read as degrees. In RAD mode the same input is read as 30 radians and gives -0.988031624093. Use RAD when the angle is in radians, for example sin(π/2) = 1 in RAD mode.",
+            "Statistics functions work on the values inside the brackets. Example: mean(1, 2, 3) = (1 + 2 + 3) ÷ 3 = 2, and median(1, 2, 3) = 2. Keep the values separated by commas, and check the displayed expression before pressing equals."
         ])
     ],
     "worship": [
         ("How to use the tasbih counter", [
             "Press the large button once for each dhikr. Choose a preset target of 33, 99 or 100, or enter a custom target from 1 to 10,000. Use Undo to correct the last tap; Space or Enter can count from the keyboard. The line under the count shows how many remain.",
             "Press Reset to start again from zero; the counter asks you to confirm first. When browser storage is available, the count, selected phrase and target stay on this device and browser. They do not sync across devices, and clearing browser data or using private browsing may remove them.",
+        ]),
+        ("Counting a set of recitations", [
+            "A common way to count is in sets of 33. Set the target to 33 and count one set. When the target is reached, the counter says so. Three full sets are 99 taps. Use the 99 preset to count three sets without changing the target, or enter a custom target for a different number of recitations.",
+            "On this device the counter stores the current count, the selected phrase, the target and a lifetime total. It does not record times, dates or individual sessions, so it is not a diary of each day."
         ]),
         ("Privacy of your count", [
             "The tasbih counter does not send your count to a server and does not create an account. Clearing your browser data removes the saved count, so press reset or keep a note if you want to keep a long record.",
