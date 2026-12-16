@@ -345,7 +345,10 @@ assert.match(elements["zakat-result"].textContent, /is below Nisab/i);
 setValues({"z-cash":1000,"z-silverprice":1}); elements["z-hawl"].checked = false; submit("zakat-form");
 assert.match(elements["zakat-result"].textContent, /lunar year \(hawl\) is not ticked yet/i);
 elements["z-hawl"].checked = true; submit("zakat-form");
-assert.match(elements["zakat-result"].textContent, /2.5%.*25/i);
+assert.match(elements["zakat-result"].textContent, /2\.5%.*25/i);
+// Overpaid prior payments must be flagged, not silently netted to a negative balance.
+setValues({"z-cash":1000,"z-silverprice":1,"z-paid":1000}); elements["z-hawl"].checked = true; submit("zakat-form");
+assert.match(elements["zakat-result"].textContent, /Remaining balance is zero/i, "overpaid prior payments must be flagged");
 
 // Global currency, gold Nisab, expanded assets, prior payment and transparent result breakdown.
 setValues({
@@ -356,7 +359,7 @@ elements["z-currency"].value = "USD";
 elements["z-nisab-method"].value = "gold-87";
 elements["z-hawl"].checked = true;
 submit("zakat-form");
-assert.match(elements["zakat-result"].textContent, /2.5%/i);
+assert.match(elements["zakat-result"].textContent, /2\.5%/i);
 assert.match(elements["zakat-result"].textContent, /total assets:/i);
 assert.match(elements["zakat-result"].textContent, /liabilities:/i);
 assert.match(elements["zakat-result"].textContent, /Already paid:/i);
