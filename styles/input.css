@@ -2841,3 +2841,34 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
     line-height: 1.2 !important;
   }
 }
+
+@media (max-width: 639px) {
+  #main .ca-tool-zakat-calculator {
+    padding: .3rem !important;
+  }
+  #main .ca-tool-zakat-calculator #zakat-form {
+    gap: .2rem !important;
+  }
+  #main .ca-tool-zakat-calculator #zakat-form :is(input:not([type="checkbox"]), select, textarea) {
+    min-height: 2.15rem !important;
+    height: 2.15rem !important;
+    padding-top: .15rem !important;
+    padding-bottom: .15rem !important;
+    font-size: .78rem !important;
+  }
+  #main .ca-tool-zakat-calculator #zakat-form label:not(.flex) {
+    font-size: .66rem !important;
+    line-height: 1.05 !important;
+    margin-bottom: .04rem !important;
+  }
+  #main .ca-tool-zakat-calculator #zakat-form button {
+    min-height: 2.25rem !important;
+    padding: .3rem .5rem !important;
+  }
+  #main .ca-tool-zakat-calculator #zakat-result {
+    margin-top: .1rem !important;
+    padding: .35rem .5rem !important;
+    font-size: .76rem !important;
+    line-height: 1.2 !important;
+  }
+}
