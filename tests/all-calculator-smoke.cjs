@@ -356,7 +356,7 @@ elements["z-currency"].value = "USD";
 elements["z-nisab-method"].value = "gold-87";
 elements["z-hawl"].checked = true;
 submit("zakat-form");
-assert.match(elements["zakat-result"].textContent, /2\.5 percent/i);
+assert.match(elements["zakat-result"].textContent, /2.5%/i);
 assert.match(elements["zakat-result"].textContent, /Assets:/i);
 assert.match(elements["zakat-result"].textContent, /Eligible liabilities:/i);
 assert.match(elements["zakat-result"].textContent, /Remaining balance:/i);
