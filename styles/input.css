@@ -2862,7 +2862,7 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
     margin-bottom: .04rem !important;
   }
   #main .ca-tool-zakat-calculator #zakat-form button {
-    min-height: 2.25rem !important;
+    min-height: 44px !important;
     padding: .3rem .5rem !important;
   }
   #main .ca-tool-zakat-calculator #zakat-result {
