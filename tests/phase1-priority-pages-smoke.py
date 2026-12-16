@@ -249,7 +249,7 @@ def check_targeted_content():
 
     expected_dates = {
         "tasbih-counter": "2026-11-27",
-        "years-to-days-calculator": "2026-12-08",
+        "years-to-days-calculator": "2026-12-16",
         "unit-converter": "2026-11-21",
         "profit-loss-calculator": "2026-11-21",
         "query-calculator": "2026-11-27",
@@ -428,11 +428,11 @@ def check_years_quick_reference():
         assert question in visible and answer in visible, (
             "Years-to-Days content must directly answer common question examples with verified values: " + question
         )
-    assert "Last updated: 2026-12-08" in visible, "Visible update date must match the verified 8 December content refresh"
+    assert "Last updated: 2026-12-16" in visible, "Visible update date must match the verified 16 December GSC-backed content refresh"
     assert "4,745 days is 13 years" in visible and "12.9911 years" in visible and "12.9914 years" in visible, "The observed 4,745-day reverse query must distinguish all three year conventions"
     schemas = jsonld_documents(source, "years-to-days-calculator")
     webpage = next((item for item in schemas if item.get("@type") == "WebPage"), None)
-    assert webpage and webpage.get("dateModified") == "2026-12-08", "Structured dateModified must match the verified visible update date"
+    assert webpage and webpage.get("dateModified") == "2026-12-16", "Structured dateModified must match the verified visible update date"
     app = next((item for item in schemas if item.get("@type") == "WebApplication"), None)
     assert app, "Years-to-Days must retain its truthful WebApplication entity"
     assert app.get("@id") == SITE + "/years-to-days-calculator/#webapplication", "WebApplication needs a stable page-specific entity ID"
