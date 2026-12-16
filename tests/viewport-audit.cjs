@@ -92,9 +92,13 @@ let browser;
     if(data.carouselBottom>205)failures.push(key+' calculator shortcut grid takes too much first-screen space');
     if(data.activeHref!=='/'+slug+'/')failures.push(key+' current calculator shortcut is not active: '+data.activeHref);
     if(data.calculatorTop>=size.height||data.formTop>=size.height)failures.push(key+' Zakat calculator form must begin on the first screen');
-    if(!data.lastButton||data.bottom>size.height-8)failures.push(key+' Calculate Zakat action must be visible on the first screen');
+    // The pinned action bar is gone, so the action can only share the first screen on
+    // viewports tall enough for the single-page form. Shorter phones scroll to it instead.
+    const actionMustFit = size.height>=740||size.width>=1024;
+    if(!data.lastButton||(actionMustFit&&data.bottom>size.height-8))failures.push(key+' Calculate Zakat action must be visible on the first screen');
     if(!data.firstFieldVisible||!data.firstFieldReachable)failures.push(key+' first Zakat input must be visible and reachable without scrolling');
-    if(!data.submitVisible||!data.submitReachable)failures.push(key+' Calculate Zakat button must be visible and reachable without scrolling');
+    if(!data.submitRect||data.submitRect.height<44)failures.push(key+' Calculate Zakat button must render at a tappable size');
+    else if(actionMustFit&&(!data.submitVisible||!data.submitReachable))failures.push(key+' Calculate Zakat button must be visible and reachable without scrolling');
     if(!data.submitCentered)failures.push(key+' Calculate Zakat action must be horizontally centred on the first screen');
     if(data.formWidth>=600&&!data.submitMatchesForm)failures.push(key+' Calculate Zakat action must align with the calculator form column');
     if(data.scrollY!==0)failures.push(key+' page must remain at the initial scroll position');

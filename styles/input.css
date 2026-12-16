@@ -1600,12 +1600,21 @@ header nav #theme-toggle, header nav .ca-calculator-carousel { white-space: nowr
     margin-top: .8rem !important;
   }
   #main .ca-tool-zakat-calculator #zakat-form > .grid {
-    gap: .75rem 1rem !important;
+    gap: .5rem 1rem !important;
   }
   #main .ca-tool-zakat-calculator #zakat-form input[type="number"] {
-    min-height: 46px !important;
-    height: 46px !important;
+    min-height: 44px !important;
+    height: 44px !important;
   }
+}
+
+/* The simplified Zakat form stays compact on desktop too, so the result follows the action. */
+@media (min-width: 601px) {
+  body:has(#zakat-form) #zakat-form .zakat-section > :not([hidden]) ~ :not([hidden]) { margin-top: .3rem !important; }
+  body:has(#zakat-form) #zakat-form .zakat-section .grid { gap: .4rem .75rem !important; }
+  body:has(#zakat-form) #zakat-submit { margin-top: .5rem !important; }
+  body:has(#zakat-form) #zakat-form .zakat-section label:not(.flex) { font-size: .85rem !important; line-height: 1.2 !important; }
+  body:has(#zakat-form) #zakat-form :is(input:not([type="checkbox"]), select) { height: 44px !important; min-height: 44px !important; }
 }
 
 /* Keep Urdu tool navigation compact on very short phones while retaining the page title. */
@@ -2299,19 +2308,37 @@ body:has(#zakat-form) #main p a {
 
 /* Compact Zakat field groups while retaining the shared Standard Calculator shell. */
 @media (max-width: 600px) {
-  body:has(#zakat-form) #zakat-form { gap: .5rem !important; }
-  body:has(#zakat-form) #zakat-form > :not([hidden]) ~ :not([hidden]) { margin-top: .4rem !important; }
-  body:has(#zakat-form) #zakat-form .zakat-section > :not([hidden]) ~ :not([hidden]) { margin-top: .35rem !important; }
+  body:has(#zakat-form) #zakat-form { gap: .4rem !important; }
+  body:has(#zakat-form) #zakat-form > :not([hidden]) ~ :not([hidden]) { margin-top: .3rem !important; }
+  body:has(#zakat-form) #zakat-form .zakat-section > :not([hidden]) ~ :not([hidden]) { margin-top: .2rem !important; }
   body:has(#zakat-form) #zakat-form .zakat-section .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: .5rem !important;
+    gap: .3rem !important;
   }
   body:has(#zakat-form) #zakat-form [data-zakat-step="setup"] .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
-  body:has(#zakat-form) #zakat-form .zakat-section h2 { font-size: .95rem !important; line-height: 1.25 !important; }
-  body:has(#zakat-form) #zakat-form .zakat-section p { font-size: .82rem !important; line-height: 1.3 !important; }
-  body:has(#zakat-form) #zakat-form .zakat-section label:not(.flex) { font-size: .82rem !important; line-height: 1.2 !important; }
+  body:has(#zakat-form) #zakat-form [data-zakat-step="metal-prices"] .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: .3rem !important;
+  }
+  body:has(#zakat-form) #zakat-form .zakat-section h2 {
+    font-size: .8rem !important;
+    line-height: 1.15 !important;
+    margin-top: 0 !important;
+    margin-bottom: .1rem !important;
+  }
+  body:has(#zakat-form) #zakat-form .zakat-section p { font-size: .75rem !important; line-height: 1.2 !important; }
+  body:has(#zakat-form) #zakat-form .zakat-section label:not(.flex) {
+    font-size: .72rem !important;
+    line-height: 1.05 !important;
+    margin-bottom: .1rem !important;
+  }
+  body:has(#zakat-form) #zakat-form :is(input:not([type="checkbox"]), select) {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: .2rem .45rem !important;
+  }
 }
 body:has(#zakat-form) #zakat-form :is(input:not([type="checkbox"]), select, textarea) {
   min-height: 44px !important;
@@ -2533,7 +2560,7 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
 #main .ca-tool-zakat-calculator #zakat-result:empty {
   display: block !important;
   min-height: 44px !important;
-  margin: .35rem 0 0 !important;
+  margin: .2rem 0 0 !important;
   padding: .5rem !important;
   border-width: 1px !important;
   border-style: solid !important;
@@ -2546,8 +2573,13 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
   margin: .35rem 0 0 !important;
   padding: .5rem !important;
   border-radius: .65rem !important;
-  font-size: .9rem !important;
+  border-left: 4px solid #0f766e !important;
+  font-size: .85rem !important;
   line-height: 1.25 !important;
+  font-variant-numeric: tabular-nums;
+}
+.dark #main .ca-tool-zakat-calculator #zakat-result {
+  border-left-color: #5eead4 !important;
 }
 #main .ca-tool-zakat-calculator .zakat-advanced {
   margin-top: .25rem !important;
@@ -2576,6 +2608,17 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
 #main .ca-tool-zakat-calculator #zakat-form button {
   min-height: 44px;
 }
+@media (min-width: 601px) {
+  #main .ca-tool-zakat-calculator [data-zakat-primary] {
+    gap: 6px !important;
+  }
+  #main .ca-tool-zakat-calculator [data-zakat-primary] > .zakat-section .grid {
+    gap: .25rem .75rem !important;
+  }
+  #main .ca-tool-zakat-calculator #zakat-submit {
+    margin-top: 0 !important;
+  }
+}
 @media (max-width: 600px) {
   #main .ca-tool-zakat-calculator #zakat-form {
     gap: .4rem;
@@ -2596,6 +2639,77 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
     font-size: 20px !important;
     line-height: 1.32 !important;
   }
+}
+
+
+/* Keep the Zakat headline and result compact enough for one phone screen. */
+@media (max-width: 640px) {
+  #main.ca-tool-main > h1.ca-tool-zakat-heading {
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+    margin-top: 0 !important;
+  }
+  #main .ca-tool-zakat-calculator #zakat-result {
+    font-size: .8rem !important;
+    line-height: 1.18 !important;
+    padding: .4rem .5rem !important;
+  }
+}
+@media (min-width: 601px) {
+  /* Three short money fields per row keep the five asset inputs, the action and the
+     result inside a 768px laptop fold without shrinking the 44px touch targets. */
+  #main .ca-tool-zakat-calculator #z-sunni-asset-fields > .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Reclaim the header gap so the whole form, its action and the result stay above a 768px fold. */
+  body:has(#main .ca-tool-zakat-calculator) #main.ca-tool-main {
+    padding-top: .25rem !important;
+  }
+  #main .ca-tool-zakat-calculator [data-zakat-primary] { gap: 2px !important; }
+  #main .ca-tool-zakat-calculator [data-zakat-primary] > .zakat-section.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: .25rem !important;
+  }
+  #main .ca-tool-zakat-calculator [data-zakat-primary] label { line-height: 1.25 !important; }
+  #main .ca-tool-zakat-calculator #zakat-submit { margin-top: 0 !important; }
+  #main .ca-tool-zakat-calculator #zakat-result { margin-top: .5rem !important; }
+}
+
+@media (max-width: 380px) {
+  #main.ca-tool-main > h1.ca-tool-zakat-heading {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
+  #main.ca-tool-main > h1.ca-tool-zakat-heading > span[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Collapsible Zakat guide sections keep secondary notes tidy below the result. */
+#main .ca-guide-section {
+  border-bottom: 1px solid #d6d3d1;
+  padding: .15rem 0;
+}
+.dark #main .ca-guide-section {
+  border-bottom-color: #44403c;
+}
+#main .ca-guide-summary {
+  list-style-position: inside;
+  gap: .5rem;
+}
+#main .ca-guide-summary > h2,
+#main .ca-guide-heading {
+  margin: 0 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.3 !important;
+}
+#main .ca-guide-section[open] {
+  padding-bottom: .5rem;
+}
+#main .ca-guide-section[open] > p:first-of-type {
+  margin-top: .4rem !important;
 }
 
 
@@ -2624,7 +2738,7 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
 @media (min-width: 320px) {
   body:has(#zakat-form) #zakat-form [data-zakat-step="setup"] .grid > div > label {
     display: block;
-    min-height: 3rem;
+    min-height: 2.2em;
     line-height: 1.2;
     overflow-wrap: anywhere;
   }

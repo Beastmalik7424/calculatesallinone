@@ -125,7 +125,7 @@ zakat_group = primary_group(zakat_markup, "/zakat-calculator/")
 current_zakat = re.search(r'data-tool-shortcut="zakat-calculator"[^>]*aria-current="page"', zakat_group)
 first_calorie = re.search(r'data-tool-shortcut="calorie-calculator"', zakat_group)
 assert current_zakat and first_calorie and first_calorie.start() < current_zakat.start(), "Zakat ticker must retain the shared default calculator order and mark the current page"
-assert re.search(r'<input id="z-stock"[^>]*autocomplete="off"', zakat_markup), "Financial trade-stock input must disable browser autofill"
+assert re.search(r'<input id="z-businesscash"[^>]*autocomplete="off"', zakat_markup), "Financial business-asset input must disable browser autofill"
 zakat_amount_inputs = re.findall(r'<input id="z-[^"]+"[^>]*type="number"[^>]*>', zakat_markup)
 assert zakat_amount_inputs and all('autocomplete="off"' in item for item in zakat_amount_inputs), "Every financial amount input must explicitly disable inappropriate browser autofill"
 assert "body:has(#main .ca-tool-zakat-calculator) #main" in css, "Zakat content must sit on a solid contrast-checkable surface"

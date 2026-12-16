@@ -160,6 +160,7 @@ BMI_UI = (
     + result("bmi-result")
 )
 
+
 TOOLS = [
     {
         "slug": "zakat-calculator",
@@ -167,143 +168,100 @@ TOOLS = [
         "name": "Zakat Calculator",
         "app": "FinanceApplication",
         "description": "Estimate Hanafi Zakat on eligible cash, gold, silver, trade stock and recoverable receivables, or Sayyid Sistani's limited Ja'fari business-goods method. Enter metal prices.",
-        "h1": "Zakat Calculator: Hanafi and Ja'fari (Sayyid Sistani)",
+        "h1": "Zakat Calculator (Hanafi & Ja'fari)",
         "lead": "This Pakistan Zakat calculator supports people in Pakistan and worldwide. It explains Pakistan's annual bank-deduction threshold separately from personal Nisab, while international users can enter their own currency and metal prices. No sign-up is required. Your calculation runs in this browser, and you enter metal prices yourself because live market rates are not fetched. Choose one of two separate methods: Sunni Hanafi or the specific Ja'fari trading-goods ruling published by Sayyid Sistani. Enter gold and silver prices per gram or per the clearly defined Sindh-standard tola. Review the method, source notes and exclusions before relying on the estimate.",
         "ui": (
-            '<form id="zakat-form" class="ca-calculator-engine w-full max-w-xl mx-auto pb-20" novalidate>'
-            + '<div data-zakat-primary>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="setup">'
-            + '<p id="zakat-hanafi-setup-note" class="text-xs leading-tight text-stone-700 dark:text-stone-300">Choose a silver or gold Nisab method. The 2.5% estimate applies only when the selected threshold and Hawl conditions are met.</p>'
-            + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'
-            + '<div><label class="@L@" for="z-currency">Currency code (ISO 4217)</label>'
-            + '<input id="z-currency" name="z-currency" class="@I@" type="text" value="PKR" maxlength="3" minlength="3" pattern="[A-Za-z]{3}" autocapitalize="characters" autocomplete="off" spellcheck="false">'
-            + '</div>'
-            + '<div><label class="@L@" for="z-school-of-thought">School of thought / calculation method</label>'
-            + '<select id="z-school-of-thought" name="z-school-of-thought" class="@I@">'
-            + '<option value="sunni-hanafi" selected>Sunni — Hanafi</option>'
-            + '<option value="jafari-sistani">Shia Ja\'fari — Sayyid Sistani</option>'
-            + '</select>'
-            + '</div>'
-            + '</div></div>'
-            + '<div id="z-sunni-fields" class="zakat-section space-y-2" data-zakat-step="nisab">'
-            + '<div><label class="@L@" for="z-nisab-method">Nisab method</label>'
-            + '<select id="z-nisab-method" name="z-nisab-method" class="@I@">'
-            + '<option value="silver" selected>Silver Nisab (612.36 g, South Asian classical conversion)</option>'
-            + '<option value="gold-87">Gold Nisab (87.48 g, South Asian classical conversion)</option>'
-            + '</select></div></div>'
-            + '<div id="z-jafari-nisab-primary" hidden><label class="@L@" for="z-jafari-nisab-method">Trading-goods Nisab reference</label>'
-            + '<select id="z-jafari-nisab-method" name="z-jafari-nisab-method" class="@I@">'
-            + '<option value="gold" selected>Gold: 69.12 g (15 common mithqals)</option>'
-            + '<option value="silver">Silver: 483.84 g (105 common mithqals)</option>'
-            + '</select></div>'
-            + '</div>'
-            + '<details open class="zakat-advanced mt-2 rounded-xl border border-stone-200 dark:border-stone-700 p-2">'
-            + '<summary class="min-h-[44px] cursor-pointer flex items-center font-semibold text-stone-900 dark:text-stone-100">Additional assets, metal prices and conditions</summary>'
-            + '<p class="mt-2 text-sm text-stone-700 dark:text-stone-300">Examples: PKR, USD, GBP, EUR, SAR, AED, INR. Use one currency for every amount and metal price.</p>'
-            + '<p class="text-sm text-stone-700 dark:text-stone-300">Choose the method you follow. The Shia Ja\'fari option is specifically limited to Sayyid Sistani\'s published rulings, not every Ja\'fari authority.</p>'
-            + '<div id="z-sunni-asset-fields" class="space-y-2">'
-            + '<div class="zakat-section space-y-2" data-zakat-step="sunni-assets-a">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Eligible assets</h2>'
-            + '<p class="text-sm text-stone-700 dark:text-stone-300">Enter market values in the selected currency. Leave categories you do not own at zero.</p>'
-            + '<div class="grid sm:grid-cols-2 gap-2">'
-            + field("z-cash", "Cash held at home")
-            + field("z-bank", "Bank and current account balances")
-            + field("z-wallet", "Mobile wallet balance (JazzCash, Easypaisa, SadaPay)")
-            + field("z-savings", "Savings, deposits and cash equivalents")
-            + '</div>'
-            + '<p class="text-sm text-stone-700 dark:text-stone-300">Enter each mobile wallet balance only once. If it is already included in cash, bank or savings, do not enter it again.</p></div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="sunni-assets-b">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Gold, silver and jewellery</h2>'
-            + '<div class="grid sm:grid-cols-2 gap-2">'
-            + field("z-gold", "Eligible gold value")
-            + field("z-silver", "Eligible silver value")
-            + field("z-jewellery", "Permissible personal-use gold/silver jewellery")
-            + '</div></div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="sunni-assets-c">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Business assets</h2>'
-            + '<div class="grid sm:grid-cols-2 gap-2">'
-            + field("z-businesscash", "Business cash and bank balance")
-            + field("z-stock", "Trade inventory at current sale value", autocomplete="off")
-            + '</div></div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="sunni-assets-d">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Recoverable receivables</h2>'
-            + '<div class="grid sm:grid-cols-2 gap-2">'
-            + field("z-recv", "Recoverable loans and receivables")
-            + '</div></div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="sunni-assets-e">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Property held for resale</h2>'
-            + '<div class="grid sm:grid-cols-2 gap-2">'
-            + field("z-property", "Property held for resale (only if bought for resale)")
-            + '</div></div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="sunni-liabilities">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Liabilities and payments</h2>'
-            + '<div class="grid sm:grid-cols-2 gap-2">'
-            + field("z-debts", "Eligible debts due now (enter amount, or 0 if none)")
-            + field("z-paid", "Zakat already paid for this Zakat year")
-            + '</div>'
-            + '<p class="text-sm text-stone-700 dark:text-stone-300">For long-term loans, enter only qualifying instalments due within the next 12 months, not the full outstanding balance. Follow qualified Hanafi guidance for uncertain debts.</p>'
-            + check("z-hawl", "One full lunar Zakat year (hawl) is complete")
-            + '</div></div>'
-            + '<div id="z-jafari-fields" class="space-y-2" hidden>'
-            + '<p class="text-sm text-stone-700 dark:text-stone-300">Sayyid Sistani only. This estimates qualifying trading goods under obligatory precaution. Ordinary banknotes and deposits are excluded. Khums is separate.</p>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="jafari-ownership">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Ownership conditions</h2>'
-            + check("z-jafari-owner", "Owner remained adult and sane throughout the year")
-            + '</div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="jafari-trade">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Trading goods</h2>'
-            + field("z-jafari-trade-value", "Current market value of qualifying trading goods")
-            + check("z-jafari-acquired", "Trading goods were acquired through a contract of exchange, such as a purchase")
-            + '</div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="jafari-hawl-intent">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Hawl and profit intention</h2>'
-            + check("z-jafari-hawl", "One full year has passed since the intention to profit began")
-            + check("z-jafari-intent", "Intention to profit continued throughout the year")
-            + '</div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="jafari-conditions">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Trading-goods conditions</h2>'
-            + check("z-jafari-access", "Owner retained the right to dispose of the goods throughout the year")
-            + check("z-jafari-market", "Market value did not fall below the purchase cost during the year")
-            + '<p class="text-sm text-stone-700 dark:text-stone-300">This path excludes cash, banknotes, ordinary savings, personal jewellery, crops and livestock. It is not a complete Zakat or Khums assessment.</p>'
-            + '</div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="jafari-coins">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Personal gold/silver coins</h2>'
-            + check("z-jafari-coins-used-as-money", "These are minted gold/silver coins that are prevalently used as money in transactions")
-            + '<div id="z-jafari-coin-inputs" class="space-y-2" hidden>'
-            + '<div class="grid sm:grid-cols-2 gap-2">'
-            + field("z-jafari-gold-coins-weight", "Total minted gold-coin weight (selected unit)")
-            + field("z-jafari-silver-coins-weight", "Total minted silver-coin weight (selected unit)")
-            + '</div>'
-            + check("z-jafari-gold-coins-hawl", "Gold coins remained at or above the first Nisab for 11 lunar months")
-            + check("z-jafari-silver-coins-hawl", "Silver coins remained at or above the first Nisab for 11 lunar months")
-            + check("z-jafari-coins-access", "Owner retained legal and actual right of disposal over these coins")
-            + '<p class="text-sm text-stone-700 dark:text-stone-300">Only use this if the coins are minted and are actually used prevalently as money in transactions. Sistani states that gold and silver are not currently used as money. Ordinary banknotes, bank deposits, bullion bars and jewellery do not qualify. If unsure, leave this option off and consult Sistani&#39;s office.</p>'
-            + '</div></div>'
-            + '</div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="price-unit">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Metal price unit</h2>'
-            + '<div><label class="@L@" for="z-metal-price-unit">Metal price unit</label>'
-            + '<select id="z-metal-price-unit" name="z-metal-price-unit" class="@I@">'
-            + '<option value="gram" selected>Price per gram</option>'
-            + '<option value="tola">Price per Sindh Government standard tola (11.6638 g)</option>'
-            + '<option value="ounce">Price per troy ounce (31.1034768 g)</option>'
-            + '</select></div>'
-            + '<p class="text-sm text-stone-700 dark:text-stone-300">Choose one unit and use it for both metal prices.</p>'
-            + '</div>'
-            + '<div class="zakat-section space-y-2" data-zakat-step="metal-prices">'
-            + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Metal prices for Nisab</h2>'
-            + '<div class="grid sm:grid-cols-2 gap-2">'
-            + field("z-silverprice", "Silver price in selected unit")
-            + field("z-goldprice", "24-karat gold price in selected unit")
-            + '</div>'
-            + '<p class="text-sm text-stone-700 dark:text-stone-300">Prices are converted to per-gram rates before Nisab is calculated. This is an estimate, not a fatwa.</p>'
-            + '</div>'
-            + '</details>'
-            + '<div class="fixed inset-x-0 bottom-0 z-20 bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-700 px-3 pt-2 pb-2">'
-            + '<button id="zakat-submit" type="submit" class="@B@ w-full max-w-xl mx-auto min-h-[44px]">Calculate Zakat</button>'
-            + '</div>'
-            + result("zakat-result", False)
-            + '</form>'
+        '<form id="zakat-form" class="ca-calculator-engine w-full max-w-xl mx-auto" novalidate>'
+        + '<div data-zakat-primary>'
+        + '<div class="zakat-section space-y-2" data-zakat-step="setup">'
+        + '<p id="zakat-hanafi-setup-note" class="text-xs leading-tight text-stone-700 dark:text-stone-300">Choose a silver or gold Nisab method.</p>'
+        + '<div class="grid grid-cols-2 gap-2">'
+        + '<div><label class="@L@" for="z-currency">Currency (ISO 4217)</label>'
+        + '<input id="z-currency" name="z-currency" class="@I@" type="text" value="PKR" maxlength="3" minlength="3" pattern="[A-Za-z]{3}" autocapitalize="characters" autocomplete="off" spellcheck="false">'
+        + '</div>'
+        + '<div><label class="@L@" for="z-school-of-thought">Calculation method</label>'
+        + '<select id="z-school-of-thought" name="z-school-of-thought" class="@I@">'
+        + '<option value="sunni-hanafi" selected>Sunni — Hanafi</option>'
+        + '<option value="jafari-sistani">Shia Ja\'fari — Sayyid Sistani</option>'
+        + '</select>'
+        + '</div></div>'
+        + '<div id="z-sunni-fields" class="zakat-section" data-zakat-step="nisab">'
+        + '<label class="@L@" for="z-nisab-method">Nisab method</label>'
+        + '<select id="z-nisab-method" name="z-nisab-method" class="@I@">'
+        + '<option value="silver" selected>Silver Nisab (612.36 g)</option>'
+        + '<option value="gold-87">Gold Nisab (87.48 g)</option>'
+        + '</select></div>'
+        + '<div id="z-jafari-nisab-primary" hidden><label class="@L@" for="z-jafari-nisab-method">Trading-goods Nisab reference</label>'
+        + '<select id="z-jafari-nisab-method" name="z-jafari-nisab-method" class="@I@">'
+        + '<option value="gold" selected>Gold: 69.12 g (15 common mithqals)</option>'
+        + '<option value="silver">Silver: 483.84 g (105 common mithqals)</option>'
+        + '</select></div>'
+        + '</div>'
+        + '<div id="z-sunni-asset-fields" data-zakat-sunni-only class="zakat-section space-y-2" data-zakat-step="sunni-assets-a">'
+        + '<div class="grid grid-cols-2 gap-2">'
+        + field("z-cash", "Cash and bank balances")
+        + field("z-gold", "Gold value")
+        + field("z-silver", "Silver value")
+        + field("z-businesscash", "Business stock and receivables")
+        + field("z-debts", "Debts due now")
+        + field("z-paid", "Zakat already paid")
+        + '</div>'
+        + check("z-hawl", "One full lunar year (hawl) is complete")
+        + '</div>'
+        + '<div class="zakat-section space-y-2" data-zakat-step="metal-prices">'
+        + '<h2 class="sr-only">Metal prices for Nisab</h2>'
+        + '<div class="grid grid-cols-3 gap-2">'
+        + field("z-silverprice", "Silver price")
+        + field("z-goldprice", "24k gold price")
+        + '<div><label class="@L@" for="z-metal-price-unit">Unit</label>'
+        + '<select id="z-metal-price-unit" name="z-metal-price-unit" class="@I@">'
+        + '<option value="gram" selected>Gram</option>'
+        + '<option value="tola">Tola 11.6638 g</option>'
+        + '<option value="ounce">Ounce 31.1035 g</option>'
+        + '</select></div>'
+        + '</div>'
+        + '</div>'
+        + '<div id="z-jafari-fields" class="space-y-2" hidden>'
+        + '<p class="text-sm text-stone-700 dark:text-stone-300">Sayyid Sistani only. This estimates qualifying trading goods under obligatory precaution. Ordinary banknotes and deposits are excluded. Khums is separate.</p>'
+        + '<div class="zakat-section space-y-2" data-zakat-step="jafari-ownership">'
+        + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Ownership conditions</h2>'
+        + check("z-jafari-owner", "Owner remained adult and sane throughout the year")
+        + '</div>'
+        + '<div class="zakat-section space-y-2" data-zakat-step="jafari-trade">'
+        + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Trading goods</h2>'
+        + field("z-jafari-trade-value", "Current market value of qualifying trading goods")
+        + check("z-jafari-acquired", "Trading goods were acquired through a contract of exchange, such as a purchase")
+        + '</div>'
+        + '<div class="zakat-section space-y-2" data-zakat-step="jafari-hawl-intent">'
+        + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Hawl and profit intention</h2>'
+        + check("z-jafari-hawl", "One full year has passed since the intention to profit began")
+        + check("z-jafari-intent", "Intention to profit continued throughout the year")
+        + '</div>'
+        + '<div class="zakat-section space-y-2" data-zakat-step="jafari-conditions">'
+        + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Trading-goods conditions</h2>'
+        + check("z-jafari-access", "Owner retained the right to dispose of the goods throughout the year")
+        + check("z-jafari-market", "Market value did not fall below the purchase cost during the year")
+        + '<p class="text-sm text-stone-700 dark:text-stone-300">This path excludes cash, banknotes, ordinary savings, personal jewellery, crops and livestock. It is not a complete Zakat or Khums assessment.</p>'
+        + '</div>'
+        + '<div class="zakat-section space-y-2" data-zakat-step="jafari-coins">'
+        + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Personal gold/silver coins</h2>'
+        + check("z-jafari-coins-used-as-money", "These are minted gold/silver coins that are prevalently used as money in transactions")
+        + '<div id="z-jafari-coin-inputs" class="space-y-2" hidden>'
+        + '<div class="grid grid-cols-2 gap-2">'
+        + field("z-jafari-gold-coins-weight", "Total minted gold-coin weight (selected unit)")
+        + field("z-jafari-silver-coins-weight", "Total minted silver-coin weight (selected unit)")
+        + '</div>'
+        + check("z-jafari-gold-coins-hawl", "Gold coins remained at or above the first Nisab for 11 lunar months")
+        + check("z-jafari-silver-coins-hawl", "Silver coins remained at or above the first Nisab for 11 lunar months")
+        + check("z-jafari-coins-access", "Owner retained legal and actual right of disposal over these coins")
+        + '<p class="text-sm text-stone-700 dark:text-stone-300">Only use this if the coins are minted and are actually used prevalently as money in transactions. Sistani states that gold and silver are not currently used as money. Ordinary banknotes, bank deposits, bullion bars and jewellery do not qualify. If unsure, leave this option off and consult Sistani&#39;s office.</p>'
+        + '</div></div>'
+        + '</div>'
+        + '<button id="zakat-submit" type="submit" class="@B@ mt-2 w-full min-h-[44px]">Calculate Zakat</button>'
+        + result("zakat-result", False)
+        + '</div>'
+        + '<p class="mt-2 text-xs leading-tight text-stone-700 dark:text-stone-300">2.5% applies only when the selected Nisab threshold and Hawl conditions are met. Prices are converted to per-gram rates before Nisab is calculated. This is an estimate, not a fatwa.</p>'
+        + '</form>'
         ),
         "guide": [
             ("What this calculator does", [
@@ -311,13 +269,13 @@ TOOLS = [
                 "Use the figures that apply on your own Zakat due date, usually the Hijri date on which your Zakat year completes. The date is personal to you. It is not automatically 1 January, the tax year, Ramadan, or the date you open this page. Keep a record of the date and the price sources you used so you can review the calculation next year."
             ]),
             ("Choose a Nisab method carefully", [
-                "Nisab is the minimum qualifying threshold. This Hanafi calculator provides two reference choices commonly cited in South Asian Hanafi guidance: 612.36 g of silver or 87.48 g of gold. The initial selection is silver. The monetary threshold is the selected metal weight multiplied by the current price per gram you enter. These weights are fixed references; their cash value changes with the local market price. Select the basis advised by your qualified Hanafi scholar for your circumstances. Do not choose a method merely because it produces a lower or higher result.",
+                "Choose a silver or gold Nisab method. Nisab is the minimum qualifying threshold. This calculator provides two reference choices commonly cited in South Asian Hanafi guidance: 612.36 g of silver or 87.48 g of gold. The initial selection is silver. The monetary threshold is the selected metal weight multiplied by the current price per gram you enter. These weights are fixed references; their cash value changes with the local market price. Select the basis advised by your qualified Hanafi scholar for your circumstances. Do not choose a method merely because it produces a lower or higher result.",
                 "Enter the current local price per gram for the selected metal in the same currency as your assets. For silver Nisab, enter the silver price. For either gold Nisab option, enter a 24-karat gold price. This calculator does not fetch a live metal price or other live commodity prices, convert currencies, or claim that an old sample rate is today's rate. Confirm the metal price with a reliable local bullion or jewellers' source on your calculation date. Ask a qualified scholar which Nisab basis applies to your circumstances."
             ]),
             ("Hanafi method and calculation limits", [
                 "Choose Sunni — Hanafi only if you follow the Hanafi school. The calculator defaults to the 612.36 g silver Nisab and also provides the 87.48 g gold reference. The silver and gold prices are entered separately, and the calculator converts a selected Sindh-standard tola quote to a per-gram price before valuing Nisab. The asset fields are a structured estimate, not an automatic religious classification of every holding. The liabilities field subtracts the amount you enter, but the tool cannot decide whether a specific loan, instalment or business liability is deductible under your circumstances. The Hawl checkbox is self-reported and does not track balances throughout the lunar year. This is not a complete Hanafi fiqh engine. Follow a qualified Hanafi scholar for personal rulings and exceptional cases.",
                 "Hanafi method note: Darul Uloom Deoband's fatwa 1146/907/D=10/1434 gives an example where the value of 57 g gold plus cash is compared with the 612 g silver Nisab, and states that Zakat is due on both amounts when the combined threshold is met. Source: [Darul Uloom Deoband fatwa 47525](https://darulifta-deoband.com/home/en/qa/47525). This is one published Deoband ruling; follow the qualified scholar you trust.",
-                "For jewellery, enter only the eligible metal value. Do not enter the same jewellery value in both the jewellery field and the eligible gold or silver fields. Purity, stones, workmanship, trade use and personal use can affect valuation or classification. The calculator cannot inspect jewellery or determine its eligible weight. Obtain a reliable valuation and ask a qualified Hanafi scholar about uncertain cases."
+                "Permissible personal-use gold/silver jewellery can be zakatable under the Hanafi method; add only the eligible metal value to the gold or silver field. Do not count the same item twice, once as gold or silver and again anywhere else. Purity, stones, workmanship, trade use and personal use can affect valuation or classification. The calculator cannot inspect jewellery or determine its eligible weight. Obtain a reliable valuation and ask a qualified Hanafi scholar about uncertain cases."
             ]),
             ("Shia Ja'fari method: Sayyid Sistani", [
                 "Choose Shia Ja'fari — Sayyid Sistani only if you follow this authority. His official rulings distinguish obligatory Zakat from Khums. The official Q&A says ordinary money saved in bank accounts and monetary bills do not carry obligatory Zakat under this method, while Khums may apply after annual expenses. Do not use the Sunni cash-and-bank calculation for this path.",
@@ -334,11 +292,11 @@ TOOLS = [
                 "At PKR 650,000, the example exceeds the illustrative silver threshold but not either illustrative gold threshold. If the silver method is the one the owner has been advised to follow and the Hawl condition is met, 2.5% of PKR 650,000 is PKR 16,250 before subtracting any eligible Zakat already paid for that year. Under the Hanafi gold threshold in this example, the amount does not reach Nisab. This shows why the method must be selected according to qualified religious guidance before entering figures; do not choose a Nisab method based on which result is lower or preferred."
             ]),
             ("Which assets to include", [
-                "Cash includes notes and coins you own. Bank balances include current, savings and similar accounts. Add other savings, fixed deposits, cash equivalents and money set aside for a future purchase when they remain your wealth. Avoid counting the same money twice. If a bank balance is already included in your savings total, do not enter it again in another field.",
+                "The cash and bank field covers notes and coins you hold, current and savings accounts, fixed deposits, mobile wallet balances such as JazzCash, Easypaisa or SadaPay, and other cash equivalents that remain your wealth. Count each balance only once. If a wallet balance is already inside a bank total, do not add it again.",
                 "Gold and silver should be entered at their eligible current monetary value, not at the original purchase price. Jewellery valuation can depend on the school of law, use, purity, stones and local practice. For mixed jewellery, estimate the metal value separately from stones and workmanship where appropriate. Do not assume that every scholar treats personal jewellery in the same way.",
-                "Investments should reflect the zakatable portion and valuation method relevant to the investment and the scholarly approach you follow. Listed shares, funds, certificates and similar holdings may be treated differently depending on whether they are held for trading, investment income or long-term ownership. Do not automatically enter the full face value of a bond, retirement account or fund without checking its actual eligible value.",
-                "Business owners can include business cash, bank balances, trade inventory valued at its current sale value, and receivables that are reasonably expected to be recovered. Do not enter machinery, shop fittings, tools, delivery vehicles or premises used to operate the business as trade inventory. A loan given to another person should only be included when recovery is expected under the method you follow.",
-                "A pension or retirement account is included here only as the amount you can access or withdraw under the method you follow. Tax, penalties, vesting restrictions and access conditions can materially change that amount. Cryptocurrency is an optional field for holdings treated as zakatable wealth by the scholar or authority you follow. Property is included in this tool only when it is held for resale or trade. Property held for personal use or rental income needs a different analysis."
+                "This calculator has no separate field for shares, funds or certificates. Listed shares, funds, bonds and similar holdings may be treated differently depending on whether they are held for trading, investment income or long-term ownership, and the eligible value is rarely the full face value. If your scholar says a holding is zakatable, enter the eligible amount in the field that matches how you hold it, and record the method you used.",
+                "Business owners can enter business cash, trade inventory valued at its current sale value, and receivables that are reasonably expected to be recovered in the single business stock and receivables field. Do not include machinery, shop fittings, tools, delivery vehicles or premises used to operate the business. A loan given to another person should only be included when recovery is expected under the method you follow.",
+                "There is no pension field. If the method you follow includes a retirement or pension balance, enter only the amount you can access or withdraw, and note that tax, penalties, vesting restrictions and access conditions can materially change that amount. There is also no cryptocurrency field: do not force a holding into an unrelated field without scholarly guidance. Property is included only when it is held for resale or trade. Property held for personal use or rental income needs a different analysis."
             ]),
             ("Which liabilities may be deducted", [
                 "The liabilities field subtracts exactly the amount you enter. It does not decide whether a particular debt is deductible under Hanafi rulings. Enter only the amount your qualified Hanafi scholar says is eligible. Debt type, due date and repayment structure can change the ruling. Do not automatically subtract the full outstanding balance of a long-term loan.",
@@ -353,9 +311,15 @@ TOOLS = [
                 "Assume the values are all in PKR. Cash is 300,000, bank balances are 400,000, savings are 100,000, eligible gold is 150,000, business stock is 200,000, and recoverable receivables are 50,000. Total eligible assets are 1,200,000. Assume eligible short-term liabilities are 100,000. Net zakatable wealth is 1,200,000 minus 100,000, which equals 1,100,000.",
                 "For illustration only, assume silver costs PKR 1,000 per gram on the Zakat date. Silver Nisab is 612.36 multiplied by 1,000, which equals PKR 612,360. Net wealth of PKR 1,100,000 is above that threshold. At 2.5 percent, the initial Zakat is PKR 27,500. If PKR 5,000 has already been paid toward this same Zakat year, the remaining balance is PKR 22,500. The example price is hypothetical and must not be reused as a current market quote."
             ]),
+            ("Cross-check the arithmetic with other tools", [
+                "The 2.5 percent step can be checked by hand with the [percentage calculator](/percentage-calculator/): 2.5 percent of the net figure shown here should match the amount before any Zakat already paid is subtracted. Checking the arithmetic does not change the Nisab method, the Hawl condition or any religious ruling.",
+                "Jewellers quote metal in different units. The [unit converter](/unit-converter/) converts between grams, kilograms, pounds and ounces, so an ounce-based quote can be restated per gram before you enter it. It does not convert tola, so convert a tola quote using the 11.6638 g Sindh Government standard shown above.",
+                "If you are valuing trade stock or property held for resale, the [profit and loss calculator](/profit-loss-calculator/) separates cost price, sale price and margin, which helps you record the current sale value this form asks for. For near-term loan instalments, the [EMI calculator](/emi-calculator/) shows the principal and interest split of each payment, which you may need when recording the debt amount your scholar permits you to deduct.",
+                "These tools share arithmetic only. None of them decides zakatability, Nisab selection, debt deductibility, jewellery treatment or the date your Zakat year completes."
+            ]),
     ("Worked example: personal silver Nisab", ["Using a hypothetical silver price of PKR 3,000 per gram, 612.36 × 3,000 = PKR 1,837,080. If net wealth is PKR 700,000, it is below this personal silver Nisab and the estimate is zero. If net wealth is PKR 2,000,000, 2.5% is PKR 50,000."]),
                     ("Personal-use property and other exclusions", [
-                "Personal-use belongings such as your main home, ordinary clothing, household furniture, personal car and tools used for your work are generally not treated as trade inventory in a basic monetary Zakat calculation. A property purchased with the intention of resale is different from the home in which you live. Rental property itself and the rent saved from it can be treated differently, so do not enter the entire value of a rental building in the resale-property field without qualified guidance.",
+                "Personal-use belongings such as your main home, ordinary clothing, household furniture, personal car and tools used for your work are generally not treated as trade inventory in a basic monetary Zakat calculation. A property purchased with the intention of resale is different from the home in which you live and belongs in the business stock and receivables field at its current sale value. Rental property itself and the rent saved from it can be treated differently, so do not enter the entire value of a rental building without qualified guidance.",
                 "Agricultural produce, livestock, treasure, business structures, jointly owned assets and complex retirement arrangements can have separate Nisab rules, rates, dates or ownership tests. This calculator is not designed to calculate agricultural or livestock Zakat. It should not force every kind of wealth into a single 2.5 percent formula."
             ]),
             ("Review record", ["Last reviewed: 2026-11-16 by site maintainer Muhammad Fayyaz Adeel. This page was checked against the linked official and scholarly sources. It is not an independent scholar review or a fatwa."]),
@@ -845,15 +809,16 @@ URDU = {
         "lead": "یہ کیلکولیٹر مفت ہے اور اکاؤنٹ بنانے کی ضرورت نہیں۔ حساب آپ کے براؤزر میں ہوتا ہے۔ دھاتوں کی قیمت خود درج کریں کیونکہ یہاں لائیو مارکیٹ ریٹس حاصل نہیں کیے جاتے۔ دو الگ حسابی طریقوں میں سے انتخاب کریں: سنی حنفی، یا آیت اللہ سید سیستانی کے مخصوص جعفری تجارتی مال اور اہل ڈھلے ہوئے سکوں کے محدود احکام۔ سونے اور چاندی کی قیمت فی گرام یا واضح طور پر متعین سندھ کے معیاری تولہ کے مطابق درج کریں۔ حساب کے مفروضے، ماخذ اور حدود ضرور پڑھیں۔",
         "labels": [
             ("Choose a silver or gold Nisab method. The 2.5% estimate applies only when the selected threshold and Hawl conditions are met.", "چاندی یا سونے کا نصاب منتخب کریں۔ 2.5٪ کا تخمینہ صرف منتخب نصاب اور حول کی شرائط پوری ہونے پر لاگو ہوتا ہے۔"),
-            ("Currency code (ISO 4217)", "کرنسی کوڈ (ISO 4217)"),
+            ("Choose a silver or gold Nisab method.", "چاندی یا سونے کا نصاب منتخب کریں۔"),
+            ("Currency (ISO 4217)", "کرنسی (ISO 4217)"),
             ("Examples: PKR, USD, GBP, EUR, SAR, AED, INR. Use one currency for every amount and metal price.", "مثالیں: PKR، USD، GBP، EUR، SAR، AED، INR۔ تمام رقوم اور دھاتوں کی قیمت ایک ہی کرنسی میں درج کریں۔"),
-            ("School of thought / calculation method", "فقہی مسلک / حساب کا طریقہ"),
+            ("Calculation method", "حساب کا طریقہ"),
             ("Sunni — Hanafi", "سنی — حنفی"),
             ("Shia Ja'fari — Sayyid Sistani", "شیعہ جعفری — آیت اللہ سید سیستانی"),
             ("Choose the method you follow. The Shia Ja'fari option is specifically limited to Sayyid Sistani's published rulings, not every Ja'fari authority.", "وہ طریقہ منتخب کریں جس کی آپ پیروی کرتے ہیں۔ شیعہ جعفری اختیار صرف آیت اللہ سید سیستانی کے شائع شدہ احکام کے لیے ہے، ہر جعفری مرجع کے لیے نہیں۔"),
             ("Nisab method", "نصاب کا طریقہ"),
-            ("Silver Nisab (612.36 g, South Asian classical conversion)", "چاندی کا نصاب (612.36 گرام، جنوبی ایشیائی روایتی پیمانہ)"),
-            ("Gold Nisab (87.48 g, South Asian classical conversion)", "سونے کا نصاب (87.48 گرام، جنوبی ایشیائی روایتی پیمانہ)"),
+            ("Silver Nisab (612.36 g)", "چاندی کا نصاب (612.36 گرام)"),
+            ("Gold Nisab (87.48 g)", "سونے کا نصاب (87.48 گرام)"),
 
             ("Choose a silver or gold Nisab method. The 2.5% estimate applies only when the selected threshold and Hawl conditions are met.", "چاندی یا سونے کا نصاب منتخب کریں۔ 2.5 فیصد کا اندازہ صرف اسی وقت لاگو ہوتا ہے جب منتخب حد اور حول کی شرائط پوری ہوں۔"),
             ("Gold, silver and jewellery", "سونا، چاندی اور زیورات"),
@@ -880,16 +845,17 @@ URDU = {
             ("Prices are converted to per-gram rates before Nisab is calculated. This is an estimate, not a fatwa.", "نصاب کے حساب سے پہلے قیمتوں کو فی گرام میں تبدیل کیا جاتا ہے۔ یہ ایک اندازہ ہے، فتویٰ نہیں۔"),
             ("Eligible assets", "قابلِ زکوٰۃ اثاثے"),
             ("Enter market values in the selected currency. Leave categories you do not own at zero.", "منتخب کرنسی میں موجودہ مالیت درج کریں۔ جو اثاثہ آپ کے پاس نہیں، اسے صفر رہنے دیں۔"),
-            ("Cash held at home", "گھر میں موجود نقد رقم"),
-            ("Bank and current account balances", "بینک اور کرنٹ اکاؤنٹ کی رقم"),
-            ("Mobile wallet balance (JazzCash, Easypaisa, SadaPay)", "موبائل والیٹ کا بیلنس (جاز کیش، ایزی پیسہ، سدا پے)"),
+            ("Cash and bank balances", "نقد اور بینک بیلنس"),
+            ("Bank balances", "بینک اور کرنٹ اکاؤنٹ کی رقم"),
+            ("Mobile wallet balance", "موبائل والیٹ کا بیلنس (جاز کیش، ایزی پیسہ، سدا پے)"),
             ("Enter each mobile wallet balance only once. If it is already included in cash, bank or savings, do not enter it again.", "موبائل والیٹ کی رقم صرف ایک بار درج کریں۔ اگر یہ پہلے ہی نقد رقم، بینک یا بچت میں شامل ہے تو اسے دوبارہ درج نہ کریں۔"),
-            ("Savings, deposits and cash equivalents", "بچت، ڈپازٹس اور نقد کے متبادل"),
-            ("Eligible gold value", "قابلِ زکوٰۃ سونے کی مالیت"),
-            ("Eligible silver value", "قابلِ زکوٰۃ چاندی کی مالیت"),
+            ("Savings and deposits", "بچت، ڈپازٹس اور نقد کے متبادل"),
+            ("Gold value", "سونے کی مالیت"),
+            ("Business stock and receivables", "کاروباری اسٹاک اور وصولیاں"),
+            ("Silver value", "چاندی کی مالیت"),
             ("Permissible personal-use gold/silver jewellery", "جائز ذاتی استعمال کے سونے/چاندی کے زیورات"),
             ("Zakatable shares and investments", "قابلِ زکوٰۃ شیئرز اور سرمایہ کاری"),
-            ("Business cash and bank balance", "کاروبار کی نقد اور بینک رقم"),
+            ("Business cash", "کاروبار کی نقد اور بینک رقم"),
             ("Trade inventory at current sale value", "فروخت کے لیے کاروباری مال کی موجودہ قیمت"),
             ("Recoverable loans and receivables", "واپس ملنے والے قرض اور قابلِ وصول رقوم"),
             ("Accessible pension or retirement amount", "قابلِ رسائی پنشن یا ریٹائرمنٹ کی رقم"),
@@ -910,24 +876,25 @@ URDU = {
             ("Market value did not fall below the purchase cost during the year", "سال کے دوران مال کی بازاری قیمت خریداری کی لاگت سے کم نہ ہوئی ہو"),
             ("This path excludes cash, banknotes, ordinary savings, personal jewellery, crops and livestock. It is not a complete Zakat or Khums assessment.", "اس طریقے میں نقد رقم، بینک نوٹ، عام بچت، ذاتی زیورات، زرعی پیداوار اور مویشی شامل نہیں۔ یہ زکوٰۃ یا خمس کا مکمل حساب نہیں ہے۔"),
             ("Metal prices for Nisab", "نصاب کے لیے دھاتوں کی قیمت"),
-            ("Metal price unit", "دھات کی قیمت کی اکائی"),
-            ("Price per gram", "فی گرام قیمت"),
-            ("Price per Sindh Government standard tola (11.6638 g)", "حکومتِ سندھ کے سرکاری تولہ کے حساب سے قیمت (11.6638 گرام)"),
-            ("Price per troy ounce (31.1034768 g)", "فی ٹرائے اونس قیمت (31.1034768 گرام)"),
+            ("Unit", "اکائی"),
+            ("Gram", "گرام"),
+            ("Tola 11.6638 g", "تولہ 11.6638 گرام"),
+            ("Ounce 31.1035 g", "اونس 31.1035 گرام"),
             ("Enter the current local price in the selected currency and unit. Gram = 1 g, Sindh Government standard tola = 11.6638 g, and troy ounce = 31.1034768 g. The calculator converts both metal prices to a per-gram rate before calculating Nisab.", "منتخب کرنسی اور اکائی میں موجودہ مقامی قیمت درج کریں۔ گرام = 1 گرام، سرکاری تولہ = 11.6638 گرام، اور ٹرائے اونس = 31.1034768 گرام ہے۔ کیلکولیٹر دونوں قیمتوں کو نصاب سے پہلے فی گرام میں تبدیل کرتا ہے۔"),
-            ("Silver price in selected unit", "منتخب اکائی میں چاندی کی قیمت"),
-            ("24-karat gold price in selected unit", "منتخب اکائی میں 24 قیراط سونے کی قیمت"),
+            ("Silver price", "چاندی کی قیمت"),
+            ("24k gold price", "24 قیراط سونے کی قیمت"),
             ("Eligible liabilities and payments", "قابلِ کٹوتی واجبات اور ادائیگیاں"),
-            ("Eligible debts due now (enter amount, or 0 if none)", "اس وقت قابلِ کٹوتی قرض (رقم لکھیں، نہ ہو تو 0)"),
+            ("Debts due now", "ابھی واجب الادا قرضے"),
             ("For long-term loans, enter only qualifying instalments due within the next 12 months, not the full outstanding balance. Follow qualified Hanafi guidance for uncertain debts.", "طویل مدتی قرض کے لیے پوری باقی رقم کے بجائے صرف آئندہ 12 ماہ کی اہل اقساط درج کریں۔ غیر یقینی قرض کے بارے میں مستند حنفی عالم سے رہنمائی لیں۔"),
-            ("Zakat already paid for this Zakat year", "اس زکوٰۃ سال میں پہلے ادا کی گئی زکوٰۃ"),
+            ("Zakat already paid", "پہلے ادا کی گئی زکوٰۃ"),
             ("One full lunar Zakat year (hawl) is complete", "ایک مکمل قمری زکوٰۃ سال (حول) پورا ہو چکا ہے"),
+            ("One full lunar year (hawl) is complete", "حول مکمل ہو چکا ہے"),
             ("The Hanafi method includes qualifying gold and silver jewellery when eligible under Hanafi guidance. Enter metal value only, avoid duplicate entry, and ask a qualified scholar about unusual jewellery or trade holdings.", "حنفی طریقہ اہل سونے اور چاندی کے زیورات کو حنفی رہنمائی کے مطابق شامل کرتا ہے۔ صرف دھات کی مالیت درج کریں، ایک ہی زیور دوبارہ شمار نہ کریں، اور غیر معمولی زیورات یا تجارتی مال کے بارے میں مستند عالم سے پوچھیں۔"),
             ("This is an estimate, not a fatwa. Debt, jewellery, investments, business goods and retirement rules can differ. Review the source-based guidance below and ask a qualified scholar about your circumstances.", "یہ صرف تخمینہ ہے، فتویٰ نہیں۔ قرض، زیورات، سرمایہ کاری، کاروباری مال اور پنشن کے احکام مختلف ہو سکتے ہیں۔ نیچے مستند ماخذ پر مبنی وضاحت پڑھیں اور اپنے حالات کے مطابق اہل عالم سے رجوع کریں۔"),
             ("One-page Zakat calculator", "ایک صفحے کا زکوٰۃ کیلکولیٹر"),
             ("Choose your method, enter only applicable amounts, then calculate.", "اپنا طریقہ منتخب کریں، صرف متعلقہ رقوم درج کریں، پھر حساب کریں۔"),
             ("Recoverable receivables", "قابلِ وصول رقوم"),
-            ("Property held for resale (only if bought for resale)", "دوبارہ فروخت کے لیے خریدی گئی جائیداد کی مالیت"),
+            ("Property held for resale", "دوبارہ فروخت کے لیے خریدی گئی جائیداد کی مالیت"),
             ("Owner remained adult and sane throughout the year", "مالک پورے سال بالغ اور عاقل رہا ہو"),
             ("One full year has passed since the intention to profit began", "نفع کی نیت کرنے کے بعد ایک مکمل سال گزر چکا ہو"),
             ("Sayyid Sistani only. This estimates qualifying trading goods under obligatory precaution. The personal-coin option applies only to minted gold/silver coins that are prevalently used as money in transactions. For qualifying coins, the first Nisab must remain present for 11 lunar months. Sistani states that gold and silver are not currently used as money in transactions, so ordinary banknotes, bank deposits, bullion bars and jewellery are not included. Khums is separate. Other Ja'fari authorities may differ.", "صرف آیت اللہ سید سیستانی کا طریقہ۔ یہ کیلکولیٹر احتیاطِ واجب کے تحت اہل تجارتی مال کا تخمینہ لگاتا ہے۔ ذاتی سکوں کا اختیار صرف ان ڈھلے ہوئے سونے یا چاندی کے سکوں کے لیے ہے جو عام لین دین میں بطور رقم رائج ہوں۔ اہل سکوں کے لیے پہلا نصاب 11 قمری مہینے برقرار رہنا ضروری ہے۔ سیستانی کے مطابق اس وقت سونا اور چاندی لین دین میں بطور رقم استعمال نہیں ہوتے، اس لیے عام بینک نوٹ، بینک ڈپازٹس، بلین کی سلاخیں اور زیورات شامل نہیں۔ خمس الگ ہے۔ دوسرے جعفری مراجع کے احکام مختلف ہو سکتے ہیں۔"),
@@ -948,11 +915,11 @@ URDU = {
             "سونے اور چاندی کی قیمت تین اکائیوں میں درج کریں: گرام (1 گرام)، حکومتِ سندھ کا سرکاری تولہ (11.6638 گرام)، یا ٹرائے اونس (31.1034768 گرام)۔ کیلکولیٹر قیمت کو فی گرام میں تبدیل کر کے نصاب نکالتا ہے۔ بعض پاکستانی بازاروں میں تولہ 12.5 گرام بھی استعمال ہوتا ہے، اس لیے صراف سے اصل وزن کی تصدیق کریں۔",
             "تمام اثاثوں اور دھات کی قیمت ایک ہی کرنسی میں درج کریں۔ یہ کیلکولیٹر لائیو قیمت حاصل نہیں کرتا۔ سرکاری تولہ صرف 11.6638 گرام کے نرخ پر اور ٹرائے اونس صرف 31.1034768 گرام کے نرخ پر منتخب کریں۔ اگر بازار کا تولہ 12.5 گرام ہو تو قیمت فی گرام میں تبدیل کر کے گرام منتخب کریں۔",
             "چاندی کا نصاب منتخب ہو تو چاندی کی فی گرام موجودہ قیمت درج کریں۔ سونے کے دونوں طریقوں کے لیے 24 قیراط سونے کی فی گرام قیمت درکار ہے۔ قیمت اسی کرنسی میں ہونی چاہیے جس میں آپ نے اپنے اثاثے اور قرض درج کیے ہیں۔ یہ صفحہ لائیو مارکیٹ قیمت حاصل کرنے کا دعویٰ نہیں کرتا۔ اپنی زکوٰۃ کی تاریخ پر مقامی معتبر صرافہ، بلین یا جیولرز کے ذریعے قیمت کی تصدیق کریں۔ پرانی مثال کی قیمت کو آج کی قیمت نہ سمجھیں۔",
-            "نقد رقم میں گھر کے نوٹ اور سکے شامل ہو سکتے ہیں۔ بینک بیلنس میں کرنٹ، سیونگ اور ملتے جلتے اکاؤنٹس شامل کریں۔ دوسری بچت، فکسڈ ڈپازٹ اور نقد کے متبادل بھی شامل ہو سکتے ہیں، بشرطیکہ وہ آپ کی ملکیت ہوں اور آپ کے اختیار کردہ طریقے میں قابلِ زکوٰۃ ہوں۔ ایک ہی رقم کو دو خانوں میں نہ لکھیں۔ اگر بینک بیلنس پہلے ہی بچت کے مجموعے میں شامل ہے تو اسے دوبارہ شامل نہ کریں۔",
+            "نقد اور بینک خانے میں گھر کے نوٹ اور سکے، کرنٹ اور سیونگ اکاؤنٹس، فکسڈ ڈپازٹ، موبائل والیٹ (جاز کیش، ایزی پیسہ، سدا پے) اور نقد کے متبادل شامل کریں، بشرطیکہ وہ آپ کی ملکیت ہوں اور آپ کے اختیار کردہ طریقے میں قابلِ زکوٰۃ ہوں۔ ایک ہی رقم دو بار نہ لکھیں۔ اگر موبائل والیٹ کا بیلنس بینک کے مجموعے میں شامل ہے تو اسے دوبارہ شامل نہ کریں۔",
             "سونے اور چاندی کی مالیت موجودہ قابلِ اطلاق مارکیٹ ویلیو کے مطابق درج کریں، خریداری کی پرانی قیمت کے مطابق نہیں۔ زیورات کے حکم میں فقہی مسلک، استعمال، خالص دھات، پتھر اور مقامی عمل کے لحاظ سے اختلاف ہو سکتا ہے۔ اگر زیور میں پتھر یا دیگر مواد شامل ہو تو مناسب طریقے سے دھات کی مالیت الگ دیکھیں۔ ہر عالم یا ادارے کا ذاتی زیورات کے بارے میں ایک ہی حکم نہیں ہوتا۔",
-            "شیئرز، فنڈز، سرٹیفکیٹس اور دوسری سرمایہ کاری کے لیے صرف وہ مالیت درج کریں جو آپ کے اختیار کردہ شرعی طریقے میں قابلِ زکوٰۃ ہو۔ تجارت کے لیے رکھی گئی سرمایہ کاری اور طویل مدت کے لیے رکھی گئی سرمایہ کاری کا حکم مختلف ہو سکتا ہے۔ کسی بانڈ، پنشن یا فنڈ کی پوری اصل رقم کو خود بخود قابلِ زکوٰۃ نہ سمجھیں۔ اس کی حقیقی قابلِ وصول یا قابلِ زکوٰۃ مالیت معلوم کریں اور ضرورت ہو تو عالم سے پوچھیں۔",
-            "کاروبار کے لیے کاروباری نقد، بینک رقم، فروخت کے لیے موجود مال کی موجودہ فروختی قیمت اور وہ قابلِ وصول رقم شامل ہو سکتی ہے جس کی وصولی کی توقع ہو۔ دکان کی مشینری، فرنیچر، کام کے اوزار، ڈیلیوری گاڑی یا کاروبار میں استعمال ہونے والی عمارت کو فروخت کے مال کے طور پر شامل نہ کریں۔ کسی دوسرے کو دیا گیا قرض اسی وقت شامل کریں جب آپ کے اختیار کردہ طریقے کے مطابق اس کی واپسی متوقع ہو۔",
-            "پنشن یا ریٹائرمنٹ اکاؤنٹ کے خانے میں صرف وہ رقم درج کریں جو متعلقہ طریقے کے مطابق واقعی قابلِ رسائی یا نکلوائی جا سکتی ہو۔ ٹیکس، جرمانہ، ویسٹنگ کی شرط اور رقم نکالنے کی پابندیاں اصل قابلِ وصول رقم بدل سکتی ہیں۔ کرپٹو کرنسی کا خانہ اختیاری ہے۔ اسے صرف اسی وقت شامل کریں جب آپ کا معتبر عالم یا ادارہ اسے قابلِ زکوٰۃ مال شمار کرتا ہو۔ جائیداد کا خانہ صرف دوبارہ فروخت یا تجارت کے لیے رکھی گئی جائیداد کے لیے ہے۔",
+            "شیئرز، فنڈز، سرٹیفکیٹس اور دوسری سرمایہ کاری کے لیے اس فارم میں الگ خانہ نہیں ہے۔ تجارت کے لیے رکھی گئی اور طویل مدت کے لیے رکھی گئی سرمایہ کاری کا حکم مختلف ہو سکتا ہے، اور قابلِ زکوٰۃ مالیت اکثر پوری اصل رقم سے کم ہوتی ہے۔ اگر آپ کا معتبر عالم ایسی سرمایہ کاری کو قابلِ زکوٰۃ قرار دے تو صرف وہی قابلِ زکوٰۃ مالیت اُس خانے میں لکھیں جو آپ کے رکھنے کے طریقے سے میل کھاتا ہو، اور استعمال شدہ طریقہ یاد رکھیں۔",
+            "کاروبار کے لیے ایک ہی خانے میں کاروباری نقد، فروخت کے لیے موجود مال کی موجودہ فروختی قیمت اور وہ قابلِ وصول رقم شامل کریں جس کی وصولی کی توقع ہو۔ دکان کی مشینری، فرنیچر، کام کے اوزار، ڈیلیوری گاڑی یا کاروبار میں استعمال ہونے والی عمارت شامل نہ کریں۔ کسی دوسرے کو دیا گیا قرض اسی وقت شامل کریں جب آپ کے اختیار کردہ طریقے کے مطابق اس کی واپسی متوقع ہو۔",
+            "پنشن، ریٹائرمنٹ اکاؤنٹ، کرپٹو کرنسی اور جائیداد کے الگ خانے نہیں ہیں۔ اگر آپ کا طریقہ کسی قابلِ رسائی پنشن بیلنس کو شامل کرتا ہے تو صرف وہی رقم لکھیں؛ ٹیکس، جرمانہ، ویسٹنگ کی شرط اور رقم نکالنے کی پابندیاں اصل قابلِ وصول رقم بدل سکتی ہیں۔ کرپٹو کرنسی کو بغیر عالمی رہنمائی کے کسی غیر متعلق خانے میں نہ ڈالیں۔ جائیداد صرف اسی وقت شامل کریں جب وہ دوبارہ فروخت یا تجارت کے لیے رکھی گئی ہو۔",
             "قرض کے خانے میں صرف وہ رقم درج کریں جسے آپ کا مستند حنفی عالم آپ کے حالات میں قابلِ کٹوتی قرار دے۔ قرض کی نوعیت، واجب الادا تاریخ اور قسطوں کا شیڈول اہم ہو سکتے ہیں۔ طویل مدتی قرض کا پورا بقایا خود بخود منہا نہ کریں.",
             "آنے والے گھریلو اخراجات جو ابھی واجب نہیں ہوئے، عام مستقبل کے اخراجات کا اندازہ، یا سود کو خود بخود قابلِ کٹوتی قرض نہ سمجھیں۔ اگر کئی قسطیں ہیں تو صرف وہ رقم درج کریں جو مقررہ مدت میں واجب ہوتی ہے۔ ایک ہی قسط کو دو مرتبہ منہا نہ کریں۔ اگر کسی قرض کی کٹوتی کے بارے میں یقین نہیں تو دونوں صورتوں کا حساب بنا کر مستند عالم سے پوچھیں، اختلافی مسئلے کو سب کے لیے ایک ہی حکم نہ بنائیں۔",
             "حساب کا بنیادی طریقہ یہ ہے: کل قابلِ زکوٰۃ اثاثے منفی قابلِ کٹوتی واجبات برابر خالص قابلِ زکوٰۃ مال۔ خالص مال صفر سے کم نہیں دکھایا جاتا۔ منتخب نصاب کی رقم منتخب دھات کے وزن کو فی گرام قیمت سے ضرب دے کر بنتی ہے۔ اگر خالص مال نصاب سے کم ہو تو کیلکولیٹر بتاتا ہے کہ منتخب نصاب پورا نہیں ہوا۔ اگر نصاب پورا ہو مگر آپ قمری سال مکمل ہونے کی تصدیق نہ کریں تو زکوٰۃ کی واجب رقم نہیں دکھائی جاتی۔",
@@ -1995,12 +1962,20 @@ def days_to_years_reference_html():
     return out
 
 
-def guide_html(sections):
+def guide_html(sections, collapsible=False):
     out = ""
-    for heading, paras in sections:
-        out += '<h2 class="' + H2 + '">' + heading + "</h2>"
+    for index, (heading, paras) in enumerate(sections):
+        if not collapsible:
+            out += '<h2 class="' + H2 + '">' + heading + "</h2>"
+        else:
+            out += ('<details class="ca-guide-section"' + (" open" if index == 0 else "") + '>'
+                    '<summary class="ca-guide-summary min-h-[44px] flex items-center cursor-pointer">'
+                    '<h2 class="ca-guide-heading text-xl font-bold text-indigo-800 dark:text-indigo-200">' + heading + "</h2>"
+                    "</summary>")
         for p in paras:
             out += '<p class="' + P + '">' + p + "</p>"
+        if collapsible:
+            out += "</details>"
     return out
 
 
@@ -2350,7 +2325,10 @@ def tool_page(t):
            if EXTRA[t["slug"]]["quick"].strip() else "")
         + profit_reference_table
         + (years_to_days_reference_html() + guide_html(guide[:2]) + guide_html(guide[2:]) + days_to_years_reference_html()
-           if t["slug"] == "years-to-days-calculator" else guide_html(guide))
+           if t["slug"] == "years-to-days-calculator"
+           else guide_html(guide, collapsible=True)
+           if t["slug"] == "zakat-calculator"
+           else guide_html(guide))
         + (('<p class="' + P + '"><strong>Disclaimer:</strong> This calculator provides mathematical estimates for informational and planning purposes only and does not constitute financial, tax, or medical advice.</p>') if t["category"] == "health" or t["slug"] == "calorie-calculator" else "")
         + (('<p class="' + P + '"><strong>Disclaimer:</strong> This calculator provides an estimate for planning purposes only and is not a religious ruling (fatwa). Confirm your Zakat obligation with a qualified Islamic scholar.</p>') if t["slug"] == "zakat-calculator" else "")
         + '<h2 class="' + H2 + '">Common questions</h2><div class="mt-3">' + faq_html(faqs) + "</div>"
@@ -2382,7 +2360,7 @@ def urdu_tool_page(t):
     if t["slug"] == "standard-calculator":
         ui = ui.replace('>Scientific Mode</button>', '>سائنسی کیلکولیٹر</button>')
     if t["slug"] == "zakat-calculator":
-        ui = ui.replace(">Additional assets, metal prices and conditions<", ">اضافی اثاثے، دھاتوں کی قیمتیں اور شرائط<")
+        ui = ui.replace(">Additional assets and conditions<", ">اضافی اثاثے اور شرائط<")
     if t["slug"] == "profit-loss-calculator":
         ui = ui.replace("> Business P&amp;L</label>", "> کاروبار کا نفع و نقصان</label>")
         ui = ui.replace("> Product profit</label>", "> پروڈکٹ کا نفع</label>")
@@ -2479,7 +2457,13 @@ def urdu_tool_page(t):
         body += primary_tool_content + _urdu_lead
     else:
         body += _urdu_lead + primary_tool_content
-    how_section = how if t["slug"] == "bmi-calculator" else ('<h2 class="' + H2 + '">' + u["how_heading"] + '</h2>' + how)
+    how_section = (
+        how if t["slug"] == "bmi-calculator" else
+        ('<details class="ca-guide-section" open><summary class="ca-guide-summary min-h-[44px] flex items-center cursor-pointer">'
+         '<h2 class="ca-guide-heading text-xl font-bold text-indigo-800 dark:text-indigo-200">' + u["how_heading"] + "</h2></summary>" + how + "</details>")
+        if t["slug"] == "zakat-calculator" else
+        ('<h2 class="' + H2 + '">' + u["how_heading"] + '</h2>' + how)
+    )
     source_checked = (
         '<p class="mt-3 text-sm text-stone-700 dark:text-stone-300">ماخذ کی آخری جانچ اور صفحے کی تازہ کاری: 16 نومبر 2026۔</p>'
         if t["slug"] == "zakat-calculator" else
