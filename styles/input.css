@@ -2812,58 +2812,33 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
 
 
 
+/* Compact small-phone Zakat layout: tighten chrome and spacing, but keep every control at the 44px touch target. */
 @media (max-width: 639px) {
-  body:has(#zakat-form) #zakat-form {
-    gap: .25rem !important;
-  }
-  body:has(#zakat-form) #zakat-form input:not([type="checkbox"]),
-  body:has(#zakat-form) #zakat-form select {
-    min-height: 2.2rem !important;
-    height: 2.2rem !important;
-    padding-top: .15rem !important;
-    padding-bottom: .15rem !important;
-    font-size: .78rem !important;
-  }
-  body:has(#zakat-form) #zakat-form label {
-    font-size: .68rem !important;
-    line-height: 1.05 !important;
-    margin-bottom: .05rem !important;
-  }
-  body:has(#zakat-form) #zakat-submit {
-    min-height: 44px !important;
-    padding: .3rem .5rem !important;
-    margin-top: .1rem !important;
-  }
-  body:has(#zakat-form) #zakat-result {
-    margin-top: .1rem !important;
-    padding: .35rem .5rem !important;
-    font-size: .76rem !important;
-    line-height: 1.2 !important;
-  }
-}
-
-@media (max-width: 639px) {
-  #main .ca-tool-zakat-calculator {
-    padding: .3rem !important;
-  }
   #main .ca-tool-zakat-calculator #zakat-form {
     gap: .2rem !important;
   }
   #main .ca-tool-zakat-calculator #zakat-form :is(input:not([type="checkbox"]), select, textarea) {
-    min-height: 2.15rem !important;
-    height: 2.15rem !important;
+    min-height: 44px !important;
+    height: 44px !important;
     padding-top: .15rem !important;
     padding-bottom: .15rem !important;
     font-size: .78rem !important;
   }
+  #main .ca-tool-zakat-calculator #zakat-form label {
+    font-size: .68rem !important;
+    line-height: 1.05 !important;
+    margin-bottom: .05rem !important;
+  }
   #main .ca-tool-zakat-calculator #zakat-form label:not(.flex) {
     font-size: .66rem !important;
-    line-height: 1.05 !important;
     margin-bottom: .04rem !important;
   }
   #main .ca-tool-zakat-calculator #zakat-form button {
     min-height: 44px !important;
     padding: .3rem .5rem !important;
+  }
+  #main .ca-tool-zakat-calculator #zakat-form #zakat-submit {
+    margin-top: .1rem !important;
   }
   #main .ca-tool-zakat-calculator #zakat-result {
     margin-top: .1rem !important;
