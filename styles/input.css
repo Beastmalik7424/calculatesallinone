@@ -2655,6 +2655,13 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
     padding: .4rem .5rem !important;
   }
 }
+@media (min-width: 1024px) {
+  /* Reclaim the header gap so the whole form and its action stay above a 768px fold. */
+  body:has(#main .ca-tool-zakat-calculator) #main.ca-tool-main {
+    padding-top: .25rem !important;
+  }
+}
+
 @media (max-width: 380px) {
   #main.ca-tool-main > h1.ca-tool-zakat-heading {
     font-size: 16px !important;
