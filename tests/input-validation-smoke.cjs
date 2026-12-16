@@ -16,7 +16,11 @@ for (const id of ids) {
     options: [],
     selectedIndex: 0,
     _handlers: {},
+    attributes: {},
     addEventListener(type, fn) { this._handlers[type] = fn; },
+    setAttribute(name, value) { this.attributes[name] = String(value); },
+    removeAttribute(name) { delete this.attributes[name]; },
+    getAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null; },
     appendChild(option) { this.options.push(option); },
     set innerHTML(value) { this.options = []; this.value = ""; },
     get innerHTML() { return ""; }

@@ -37,11 +37,11 @@ URDU_DESCRIPTION_FALLBACKS = {
 VERIFIED_PAGE_UPDATE_DATES = {
     # This date records the Urdu BMI search-intent explanation and source check.
     "/ur/bmi-calculator/": "2026-11-21",
-    # This date records the new global Nisab, currency, asset and Urdu guidance update.
-    "/zakat-calculator/": "2026-11-25",
+    # This date records the build-time rate snapshot, quick-estimate mode and currency buttons.
+    "/zakat-calculator/": "2026-12-16",
     # This date records the percentage conversion, fixed-rate formula, mental-math guidance and IBCC context update.
     "/percentage-calculator/": "2026-12-08",
-    "/ur/zakat-calculator/": "2026-11-25",
+    "/ur/zakat-calculator/": "2026-12-16",
     # This date records the age-page leap-day anniversary disclosure and boundary-test update.
     "/age-calculator/": "2026-11-11",
     # This date records query-backed FAQ additions and structured application metadata; calculator methods remain unchanged.

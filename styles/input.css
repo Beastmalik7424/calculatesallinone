@@ -2493,16 +2493,18 @@ html.dark #main .ca-tool-zakat-calculator #zakat-form label:not(.flex),
 html.dark #main .ca-tool-zakat-calculator #zakat-form .zakat-section h2 {
   color: #e3f4f0 !important;
 }
-#main .ca-tool-zakat-calculator #zakat-form button {
+/* Scope the solid teal fill to the Calculate action; the mode, currency and
+   rate buttons carry their own pressed/unpressed states. */
+#main .ca-tool-zakat-calculator #zakat-form #zakat-submit {
   background: #0f766e !important;
   border-color: #0f766e !important;
   color: #ffffff !important;
 }
-#main .ca-tool-zakat-calculator #zakat-form button:hover {
+#main .ca-tool-zakat-calculator #zakat-form #zakat-submit:hover {
   background: #0f5f57 !important;
   border-color: #0f5f57 !important;
 }
-html.dark #main .ca-tool-zakat-calculator #zakat-form button {
+html.dark #main .ca-tool-zakat-calculator #zakat-form #zakat-submit {
   background: #155e57 !important;
   border-color: #155e57 !important;
   color: #ffffff !important;
@@ -2572,6 +2574,113 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
     padding-left: 1.25rem;
     padding-right: 1.25rem;
   }
+}
+/* Highlight the Zakat answer first, then keep the arithmetic scannable underneath. */
+#main .ca-tool-zakat-calculator #zakat-result:not(:empty) {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 1rem !important;
+  line-height: 1.45 !important;
+}
+#main .ca-tool-zakat-calculator .zakat-result-card {
+  border: 1px solid #99f6e4;
+  border-radius: .85rem;
+  background: #f0fdfa;
+  color: #134e4a;
+  padding: 1rem 1.1rem;
+}
+#main .ca-tool-zakat-calculator .zakat-result-card[data-zakat-state="below"],
+#main .ca-tool-zakat-calculator .zakat-result-card[data-zakat-state="info"] {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #78350f;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-result-card {
+  border-color: #115e59;
+  background: #042f2e;
+  color: #ccfbf1;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-result-card[data-zakat-state="below"],
+.dark #main .ca-tool-zakat-calculator .zakat-result-card[data-zakat-state="info"] {
+  border-color: #b45309;
+  background: #451a03;
+  color: #fde68a;
+}
+#main .ca-tool-zakat-calculator #zakat-result[data-zakat-state="error"] {
+  padding: .75rem .9rem !important;
+  border: 1px solid #fca5a5 !important;
+  border-radius: .65rem !important;
+  background: #fef2f2 !important;
+  color: #7f1d1d !important;
+  font-size: .95rem !important;
+  line-height: 1.4 !important;
+}
+.dark #main .ca-tool-zakat-calculator #zakat-result[data-zakat-state="error"] {
+  border-color: #b91c1c !important;
+  background: #450a0a !important;
+  color: #fecaca !important;
+}
+#main .ca-tool-zakat-calculator .zakat-result-kicker {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 700;
+}
+#main .ca-tool-zakat-calculator .zakat-result-label {
+  margin: .45rem 0 0;
+  font-size: .8rem;
+  font-weight: 600;
+  opacity: .85;
+}
+#main .ca-tool-zakat-calculator .zakat-result-amount {
+  margin: .1rem 0 .75rem;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#main .ca-tool-zakat-calculator .zakat-result-rows {
+  display: grid;
+  gap: .3rem;
+  margin: 0;
+  padding-top: .65rem;
+  border-top: 1px solid rgba(19, 78, 74, .25);
+}
+.dark #main .ca-tool-zakat-calculator .zakat-result-rows {
+  border-top-color: rgba(204, 251, 241, .3);
+}
+#main .ca-tool-zakat-calculator .zakat-result-card[data-zakat-state="below"] .zakat-result-rows,
+#main .ca-tool-zakat-calculator .zakat-result-card[data-zakat-state="info"] .zakat-result-rows {
+  border-top-color: rgba(120, 53, 15, .25);
+}
+.dark #main .ca-tool-zakat-calculator .zakat-result-card[data-zakat-state="below"] .zakat-result-rows,
+.dark #main .ca-tool-zakat-calculator .zakat-result-card[data-zakat-state="info"] .zakat-result-rows {
+  border-top-color: rgba(253, 230, 138, .3);
+}
+#main .ca-tool-zakat-calculator .zakat-result-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .1rem .75rem;
+  font-size: .95rem;
+}
+#main .ca-tool-zakat-calculator .zakat-result-key {
+  margin: 0;
+  opacity: .85;
+}
+#main .ca-tool-zakat-calculator .zakat-result-value {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+#main .ca-tool-zakat-calculator .zakat-result-note {
+  margin: .7rem 0 0;
+  font-size: .85rem;
+  line-height: 1.4;
+  opacity: .9;
 }
 #main .ca-tool-zakat-calculator #zakat-form button {
   min-height: 44px;
@@ -2644,4 +2753,77 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
 }
 #main .ca-tool-tasbih-counter .ca-tasbih-shell #t-count {
   background: #103f34 !important;
+}
+
+/* Zakat: estimate-mode switch, quick panel and build-time rate snapshot. */
+#main .ca-tool-zakat-calculator .zakat-mode {
+  display: flex;
+  gap: 0.5rem;
+}
+#main .ca-tool-zakat-calculator .zakat-mode-button {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #a8a29e;
+  background: #ffffff;
+  color: #1c1917;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+#main .ca-tool-zakat-calculator .zakat-mode-button[aria-pressed="true"] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-mode-button {
+  background: #1c1917;
+  border-color: #57534e;
+  color: #e7e5e4;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-mode-button[aria-pressed="true"] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+#main .ca-tool-zakat-calculator .zakat-rate-chip {
+  min-height: 44px;
+  min-width: 3.25rem;
+  padding: 0 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid #a8a29e;
+  background: #ffffff;
+  color: #1c1917;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+#main .ca-tool-zakat-calculator .zakat-rate-chip[aria-pressed="true"] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-rate-chip {
+  background: #1c1917;
+  border-color: #57534e;
+  color: #e7e5e4;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-rate-chip[aria-pressed="true"] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+#main .ca-tool-zakat-calculator .zakat-rate-apply {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #0f766e;
+  background: #ffffff;
+  color: #0f5f58;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-rate-apply {
+  background: #1c1917;
+  border-color: #14b8a6;
+  color: #99f6e4;
 }

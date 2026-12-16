@@ -342,3 +342,60 @@ assert.match(zakatAppSource, /scrollIntoView\(/,
   "Zakat calculation must scroll the result into view after it is rendered");
 assert.match(zakatAppSource, /prefers-reduced-motion/,
   "Zakat result scrolling must respect the reduced-motion accessibility preference");
+
+// The result must be highlighted and scannable: headline amount, then the arithmetic rows.
+assert.match(zakatAppSource, /zakat-result-card/,
+  "Zakat results must render the highlighted result card");
+assert.match(zakatAppSource, /data-zakat-amount/,
+  "Zakat results must expose the payable amount as the headline figure");
+assert.match(zakatAppSource, /zakat-result-row/,
+  "Zakat results must render one row per arithmetic step");
+assert.match(zakatCssSource, /\.zakat-result-card\s*\{[^}]*background:\s*#f0fdfa/s,
+  "Zakat payable results must use the highlighted teal surface");
+assert.match(zakatCssSource, /\.zakat-result-amount\s*\{[^}]*font-size:\s*1\.9rem[^}]*font-weight:\s*800/s,
+  "Zakat payable amounts must be large and bold");
+assert.match(zakatCssSource, /\.zakat-result-card\[data-zakat-state="below"\][^{]*\{[^}]*background:\s*#fffbeb/s,
+  "Zakat below-Nisab results must use the amber caution surface");
+assert.match(zakatCssSource, /\.dark #main \.ca-tool-zakat-calculator \.zakat-result-card\s*\{[^}]*background:\s*#042f2e/s,
+  "Zakat result cards must stay readable in dark mode");
+assert.match(zakatCssSource, /#zakat-result\[data-zakat-state="error"\][^{]*\{[^}]*background:\s*#fef2f2/s,
+  "Zakat validation errors must use the red error surface");
+
+// Build-time rate snapshot: committed, dated, and published as a static asset.
+const snapshotPath = path.join(__dirname, "..", "public", "assets", "zakat-rates.json");
+assert.ok(fs.existsSync(snapshotPath), "The build must publish /assets/zakat-rates.json");
+const snapshot = JSON.parse(fs.readFileSync(snapshotPath, "utf8"));
+assert.match(snapshot.updated, /^\d{4}-\d{2}-\d{2}$/, "The rate snapshot must carry an ISO updated date");
+assert.equal(snapshot.unit, "gram", "The rate snapshot must state its per-gram basis");
+assert.ok(Array.isArray(snapshot.sources) && snapshot.sources.length > 0, "The rate snapshot must name its sources");
+for (const code of ["PKR", "USD", "GBP", "SAR", "AED"]) {
+  const entry = (snapshot.rates || {})[code];
+  assert.ok(entry && entry.gold > 0 && entry.silver > 0, "The rate snapshot must include gold and silver for " + code);
+}
+const snapshotAgeDays = Math.floor((Date.now() - Date.parse(snapshot.updated)) / 86400000);
+assert.ok(snapshotAgeDays <= 45, "The rate snapshot is " + snapshotAgeDays + " days old; refresh it with scripts/update_zakat_rates.py");
+
+for (const [name, html] of [["English", en], ["Urdu", ur]]) {
+  for (const id of ["z-quick-panel", "z-quick-cash", "z-quick-silver", "z-quick-hawl", "zakat-mode-quick", "zakat-mode-detailed", "zakat-rate-apply", "zakat-rate-note"]) {
+    assert.match(html, new RegExp('id="' + id + '"'), name + " calculator missing " + id);
+  }
+  assert.equal((html.match(/data-zakat-rate="/g) || []).length, 10,
+    name + " calculator must offer the five currency buttons in the quick panel and beside the metal prices");
+  for (const code of ["PKR", "USD", "GBP", "SAR", "AED"]) {
+    assert.ok(html.includes('data-zakat-rate="' + code + '"'), name + " calculator must offer a " + code + " rate button");
+  }
+  assert.match(html, /id="z-quick-panel"[^>]*hidden/, name + " calculator must open on the full form, not quick mode");
+  const primaryStart = html.indexOf("data-zakat-primary");
+  const quickAt = html.indexOf('id="z-quick-panel"');
+  const detailsAt = html.indexOf("<details");
+  assert.ok(primaryStart > 0 && quickAt > primaryStart && quickAt < detailsAt,
+    name + " quick estimate inputs must sit inside the first-screen primary block, before the long asset list");
+  for (const id of ["z-quick-cash", "z-quick-silver", "z-quick-hawl"]) {
+    assert.ok(html.indexOf('id="' + id + '"') < html.indexOf('id="zakat-submit"'), name + " " + id + " must precede the Calculate action");
+  }
+  if (name === "English") {
+    assert.match(html, /snapshot rate/i, "English calculator must label the baked rate as a snapshot");
+  }
+}
+assert.match(ur, /فوری تخمینہ/, "Urdu calculator must label the quick estimate mode in Urdu");
+assert.match(ur, /اسنیپ شاٹ/, "Urdu calculator must describe the rate snapshot in Urdu");

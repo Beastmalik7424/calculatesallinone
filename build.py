@@ -2,6 +2,7 @@ import hashlib
 import html
 import json
 import os
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -33,7 +34,7 @@ CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "malikadeelbhatti@gmail.com").st
 SITE_DESCRIPTION = "Free browser-based calculators for adult BMI, Zakat, EMI, profit and loss, dates, unit conversions and a Tasbih counter. Clear formulas, no sign-up."
 # Visible dates reflect the latest substantive content update for each page.
 LASTMOD = {
-    "/zakat-calculator/": "2026-11-25",
+    "/zakat-calculator/": "2026-12-16",
     "/years-to-days-calculator/": "2026-12-08",
     "/unit-converter/": "2026-11-21",
     "/tasbih-counter/": "2026-11-27",
@@ -43,6 +44,80 @@ LASTMOD = {
 }
 OUT = os.environ.get("PUBLIC_ROOT", "public")
 STATIC = "static"
+
+# Build-time metal-price snapshot. The site stays static and offline-safe: the
+# JSON is committed, copied into the build, and optionally refreshed with
+# scripts/update_zakat_rates.py. Visitors can always overwrite the baked price.
+ZAKAT_RATE_CURRENCIES = ("PKR", "USD", "GBP", "SAR", "AED")
+ZAKAT_RATES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "zakat-rates.json")
+
+
+def load_zakat_rates():
+    with open(ZAKAT_RATES_PATH, encoding="utf-8") as rates_file:
+        snapshot = json.load(rates_file)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(snapshot.get("updated", ""))):
+        raise SystemExit("data/zakat-rates.json must carry an ISO updated date")
+    if snapshot.get("unit") != "gram":
+        raise SystemExit("data/zakat-rates.json must state unit 'gram'")
+    for code in ZAKAT_RATE_CURRENCIES:
+        entry = (snapshot.get("rates") or {}).get(code) or {}
+        for metal in ("gold", "silver"):
+            value = entry.get(metal)
+            if not isinstance(value, (int, float)) or value <= 0:
+                raise SystemExit("data/zakat-rates.json is missing a positive %s %s rate" % (code, metal))
+    return snapshot
+
+
+ZAKAT_RATES = load_zakat_rates()
+
+
+def zakat_rate_date_label():
+    parsed = date.fromisoformat(ZAKAT_RATES["updated"])
+    return parsed.strftime("%d %b %Y")
+
+
+def zakat_mode_html():
+    return (
+        '<div class="zakat-mode mt-2" role="group" aria-label="Choose how many inputs to use">'
+        '<button type="button" id="zakat-mode-detailed" class="zakat-mode-button" data-zakat-mode="detailed" aria-pressed="true">Full form</button>'
+        '<button type="button" id="zakat-mode-quick" class="zakat-mode-button" data-zakat-mode="quick" aria-pressed="false">Quick estimate</button>'
+        "</div>"
+    )
+
+
+def zakat_quick_html():
+    chips = "".join(
+        '<button type="button" class="zakat-rate-chip" data-zakat-rate="' + code + '" aria-pressed="false">' + code + "</button>"
+        for code in ZAKAT_RATE_CURRENCIES
+    )
+    return (
+        '<div id="z-quick-panel" class="zakat-quick mt-2 space-y-2" data-zakat-step="quick" role="group" aria-label="Quick estimate inputs" hidden>'
+        '<p class="text-xs leading-tight text-stone-700 dark:text-stone-300">Silver Nisab (612.36 g), three inputs, the same 2.5% rule.</p>'
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'
+        + field("z-quick-cash", "Cash and savings")
+        + field("z-quick-silver", "Silver price per gram")
+        + "</div>"
+        + '<div class="flex flex-wrap gap-2" role="group" aria-label="Load a snapshot metal price for a currency">' + chips + "</div>"
+        + check("z-quick-hawl", "One full lunar Zakat year (hawl) is complete")
+        + '<p id="z-quick-rate-status" class="text-xs leading-tight text-stone-700 dark:text-stone-300" role="status"></p>'
+        + "</div>"
+    )
+
+
+def zakat_rate_tools_html():
+    chips = "".join(
+        '<button type="button" class="zakat-rate-chip" data-zakat-rate="' + code + '" aria-pressed="false">' + code + "</button>"
+        for code in ZAKAT_RATE_CURRENCIES
+    )
+    return (
+        '<div class="zakat-rate-tools mt-2 space-y-2">'
+        '<p id="zakat-rate-note" class="text-xs leading-tight text-stone-700 dark:text-stone-300"></p>'
+        '<div class="flex flex-wrap gap-2" role="group" aria-label="Load a snapshot metal price for a currency">' + chips + "</div>"
+        '<button type="button" id="zakat-rate-apply" class="zakat-rate-apply">Use the snapshot rate for this currency</button>'
+        '<p id="zakat-rate-status" class="text-xs leading-tight text-stone-700 dark:text-stone-300" role="status"></p>'
+        '<p class="text-xs leading-tight text-stone-700 dark:text-stone-300">Spot reference, not a live rate. Replace it with your jeweller&#39;s quote whenever you have one.</p>'
+        "</div>"
+    )
 
 
 def static_asset_version(filename):
@@ -168,7 +243,7 @@ TOOLS = [
         "app": "FinanceApplication",
         "description": "Estimate Hanafi Zakat on eligible cash, gold, silver, trade stock and recoverable receivables, or Sayyid Sistani's limited Ja'fari business-goods method. Enter metal prices.",
         "h1": "Zakat Calculator: Hanafi and Ja'fari (Sayyid Sistani)",
-        "lead": "This Pakistan Zakat calculator supports people in Pakistan and worldwide. It explains Pakistan's annual bank-deduction threshold separately from personal Nisab, while international users can enter their own currency and metal prices. No sign-up is required. Your calculation runs in this browser, and you enter metal prices yourself because live market rates are not fetched. Choose one of two separate methods: Sunni Hanafi or the specific Ja'fari trading-goods ruling published by Sayyid Sistani. Enter gold and silver prices per gram or per the clearly defined Sindh-standard tola. Review the method, source notes and exclusions before relying on the estimate.",
+        "lead": "This Pakistan Zakat calculator supports people in Pakistan and worldwide. It explains Pakistan's annual bank-deduction threshold separately from personal Nisab, while international users can enter their own currency and metal prices. No sign-up is required. Your calculation runs in this browser, and no live market rate is fetched, so the metal prices stay under your control. Choose one of two separate methods: Sunni Hanafi or the specific Ja'fari trading-goods ruling published by Sayyid Sistani. Enter gold and silver prices per gram or per the clearly defined Sindh-standard tola, or fill them from the dated rate snapshot for PKR, USD, GBP, SAR or AED and overwrite them with your jeweller's quote. Review the method, source notes and exclusions before relying on the estimate.",
         "ui": (
             '<form id="zakat-form" class="ca-calculator-engine w-full max-w-xl mx-auto pb-20" novalidate>'
             + '<div data-zakat-primary>'
@@ -185,6 +260,8 @@ TOOLS = [
             + '</select>'
             + '</div>'
             + '</div></div>'
+            + zakat_mode_html()
+            + zakat_quick_html()
             + '<div id="z-sunni-fields" class="zakat-section space-y-2" data-zakat-step="nisab">'
             + '<div><label class="@L@" for="z-nisab-method">Nisab method</label>'
             + '<select id="z-nisab-method" name="z-nisab-method" class="@I@">'
@@ -296,7 +373,8 @@ TOOLS = [
             + field("z-silverprice", "Silver price in selected unit")
             + field("z-goldprice", "24-karat gold price in selected unit")
             + '</div>'
-            + '<p class="text-sm text-stone-700 dark:text-stone-300">Prices are converted to per-gram rates before Nisab is calculated. This is an estimate, not a fatwa.</p>'
+            + zakat_rate_tools_html()
+            + '<p class="text-sm text-stone-700 dark:text-stone-300">Prices are converted to per-gram rates before Nisab is calculated. The snapshot is a dated spot reference, not a live rate; replace it with your jeweller&#39;s quote whenever you have one. This is an estimate, not a fatwa.</p>'
             + '</div>'
             + '</details>'
             + '<div class="fixed inset-x-0 bottom-0 z-20 bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-700 px-3 pt-2 pb-2">'
@@ -842,7 +920,7 @@ URDU = {
         "title": "آن لائن زکوٰۃ کیلکولیٹر: حنفی اور جعفری | CalculatesAll",
         "description": "حنفی یا سید سیستانی کے جعفری طریقے سے زکوٰۃ کا تخمینہ لگائیں۔ سونے اور چاندی کی قیمت گرام یا معیاری تولہ میں درج کریں۔",
         "h1": "حنفی اور جعفری زکوٰۃ کیلکولیٹر",
-        "lead": "یہ کیلکولیٹر مفت ہے اور اکاؤنٹ بنانے کی ضرورت نہیں۔ حساب آپ کے براؤزر میں ہوتا ہے۔ دھاتوں کی قیمت خود درج کریں کیونکہ یہاں لائیو مارکیٹ ریٹس حاصل نہیں کیے جاتے۔ دو الگ حسابی طریقوں میں سے انتخاب کریں: سنی حنفی، یا آیت اللہ سید سیستانی کے مخصوص جعفری تجارتی مال اور اہل ڈھلے ہوئے سکوں کے محدود احکام۔ سونے اور چاندی کی قیمت فی گرام یا واضح طور پر متعین سندھ کے معیاری تولہ کے مطابق درج کریں۔ حساب کے مفروضے، ماخذ اور حدود ضرور پڑھیں۔",
+        "lead": "یہ کیلکولیٹر مفت ہے اور اکاؤنٹ بنانے کی ضرورت نہیں۔ حساب آپ کے براؤزر میں ہوتا ہے۔ یہاں کوئی لائیو مارکیٹ ریٹ حاصل نہیں کیا جاتا، اس لیے دھاتوں کی قیمت آپ کے اختیار میں رہتی ہے۔ دو الگ حسابی طریقوں میں سے انتخاب کریں: سنی حنفی، یا آیت اللہ سید سیستانی کے مخصوص جعفری تجارتی مال اور اہل ڈھلے ہوئے سکوں کے محدود احکام۔ سونے اور چاندی کی قیمت فی گرام یا واضح طور پر متعین سندھ کے معیاری تولہ کے مطابق درج کریں، یا PKR، USD، GBP، SAR یا AED کے تاریخ شدہ اسنیپ شاٹ سے بھر کر بعد میں اپنے سنار کی قیمت لکھ دیں۔ حساب کے مفروضے، ماخذ اور حدود ضرور پڑھیں۔",
         "labels": [
             ("Choose a silver or gold Nisab method. The 2.5% estimate applies only when the selected threshold and Hawl conditions are met.", "چاندی یا سونے کا نصاب منتخب کریں۔ 2.5٪ کا تخمینہ صرف منتخب نصاب اور حول کی شرائط پوری ہونے پر لاگو ہوتا ہے۔"),
             ("Currency code (ISO 4217)", "کرنسی کوڈ (ISO 4217)"),
@@ -877,7 +955,16 @@ URDU = {
             ("Trading-goods conditions", "تجارتی مال کی شرائط"),
             ("Current metal prices", "دھاتوں کی موجودہ قیمتیں"),
             ("Choose one unit and use it for both metal prices.", "ایک اکائی منتخب کریں اور دونوں دھاتوں کی قیمت اسی اکائی میں درج کریں۔"),
-            ("Prices are converted to per-gram rates before Nisab is calculated. This is an estimate, not a fatwa.", "نصاب کے حساب سے پہلے قیمتوں کو فی گرام میں تبدیل کیا جاتا ہے۔ یہ ایک اندازہ ہے، فتویٰ نہیں۔"),
+            ("Prices are converted to per-gram rates before Nisab is calculated. The snapshot is a dated spot reference, not a live rate; replace it with your jeweller&#39;s quote whenever you have one. This is an estimate, not a fatwa.", "نصاب کے حساب سے پہلے قیمتوں کو فی گرام میں تبدیل کیا جاتا ہے۔ اسنیپ شاٹ کسی تاریخ کی اسپاٹ ریفرنس ہے، لائیو ریٹ نہیں؛ اپنے سنار کی قیمت موجود ہو تو اسے ضرور استعمال کریں۔ یہ ایک اندازہ ہے، فتویٰ نہیں۔"),
+            ("Choose how many inputs to use", "منتخب کریں کہ کتنے خانے بھرنے ہیں"),
+            ("Full form", "مکمل فارم"),
+            ("Quick estimate", "فوری تخمینہ"),
+            ("Silver Nisab (612.36 g), three inputs, the same 2.5% rule.", "چاندی کا نصاب (612.36 گرام)، تین خانے، وہی 2.5٪ قاعدہ۔"),
+            ("Cash and savings", "نقدی اور بچت"),
+            ("Silver price per gram", "چاندی کی فی گرام قیمت"),
+            ("Load a snapshot metal price for a currency", "کسی کرنسی کے لیے اسنیپ شاٹ دھاتی قیمت لوڈ کریں"),
+            ("Use the snapshot rate for this currency", "اس کرنسی کے لیے اسنیپ شاٹ ریٹ استعمال کریں"),
+            ("Spot reference, not a live rate. Replace it with your jeweller&#39;s quote whenever you have one.", "یہ اسپاٹ ریفرنس ہے، لائیو ریٹ نہیں۔ اپنے سنار کی قیمت موجود ہو تو اسے ضرور استعمال کریں۔"),
             ("Eligible assets", "قابلِ زکوٰۃ اثاثے"),
             ("Enter market values in the selected currency. Leave categories you do not own at zero.", "منتخب کرنسی میں موجودہ مالیت درج کریں۔ جو اثاثہ آپ کے پاس نہیں، اسے صفر رہنے دیں۔"),
             ("Cash held at home", "گھر میں موجود نقد رقم"),
@@ -3304,6 +3391,9 @@ def _build_site():
     sitemap(entries)
     robots()
     shutil.copytree(STATIC, os.path.join(OUT, "assets"), dirs_exist_ok=True)
+    if not os.path.isfile(ZAKAT_RATES_PATH):
+        raise SystemExit("Required data/zakat-rates.json snapshot is missing; run scripts/update_zakat_rates.py")
+    shutil.copyfile(ZAKAT_RATES_PATH, os.path.join(OUT, "assets", "zakat-rates.json"))
     # Publish the standalone EMI calculator through the generated-page pipeline.
     emi_source = "emi-calculator.html"
     if not os.path.isfile(emi_source):

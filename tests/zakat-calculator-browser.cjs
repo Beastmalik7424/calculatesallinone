@@ -245,6 +245,63 @@ let browser;
   assert.match(await page.locator("#zakat-result").innerText(), /5,000(?:\.00)?/,
     "Hanafi silver-Nisab example must calculate exactly PKR 5,000.00");
 
+  // The payable result must lead with a highlighted amount, then a scannable breakdown.
+  const readResultCard = () => page.evaluate(() => {
+    const card = document.querySelector("#zakat-result .zakat-result-card");
+    const amount = document.querySelector("#zakat-result [data-zakat-amount]");
+    const parse = value => {
+      const match = value.match(/rgba?\(([^)]+)\)/);
+      const parts = match[1].split(",").map(part => Number.parseFloat(part.trim()));
+      return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+    };
+    const luminance = color => {
+      const channel = value => {
+        const c = value / 255;
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
+    };
+    const ratio = (a, b) => {
+      const x = luminance(a), y = luminance(b);
+      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    };
+    const surface = document.querySelector("#zakat-result .zakat-result-card");
+    const style = getComputedStyle(amount || surface);
+    const background = getComputedStyle(surface).backgroundColor;
+    return {
+      state: card ? card.getAttribute("data-zakat-state") : null,
+      amountText: amount ? amount.textContent.trim() : null,
+      fontSize: Number.parseFloat(style.fontSize),
+      fontWeight: Number.parseInt(style.fontWeight, 10),
+      rows: document.querySelectorAll("#zakat-result .zakat-result-row").length,
+      contrast: ratio(parse(style.color), parse(background))
+    };
+  });
+  const dueCard = await readResultCard();
+  assert.equal(dueCard.state, "due", "a payable result must use the highlighted due state");
+  assert.match(dueCard.amountText, /5,000/, "the payable amount must be the headline figure");
+  assert.ok(dueCard.fontSize >= 24, "the payable amount must be visually dominant: " + dueCard.fontSize + "px");
+  assert.ok(dueCard.fontWeight >= 700, "the payable amount must be bold: " + dueCard.fontWeight);
+  assert.equal(dueCard.rows, 6, "the payable result must list assets, liabilities, net, Nisab, gross and paid");
+  assert.ok(dueCard.contrast >= 4.5, "the highlighted result must keep WCAG AA contrast in light mode: " + dueCard.contrast.toFixed(2));
+  await page.locator("#theme-toggle").click();
+  await page.waitForTimeout(120);
+  const darkCard = await readResultCard();
+  assert.ok(darkCard.contrast >= 4.5, "the highlighted result must keep WCAG AA contrast in dark mode: " + darkCard.contrast.toFixed(2));
+  await page.locator("#theme-toggle").click();
+  await page.waitForTimeout(120);
+
+  // Below-Nisab results must not headline a payable amount.
+  await page.locator("#z-cash").fill("1000");
+  await page.locator("#zakat-submit").click();
+  const belowCard = await readResultCard();
+  assert.equal(belowCard.state, "below", "below-Nisab results must use the amber result state");
+  assert.equal(belowCard.amountText, null, "below-Nisab results must not show a payable amount headline");
+  assert.match(await page.locator("#zakat-result").innerText(), /below the threshold/i,
+    "below-Nisab results must still explain why no Zakat is shown");
+  await page.locator("#z-cash").fill("200000");
+  await page.locator("#zakat-submit").click();
+
   // Sistani business-goods path: only trade goods count, ordinary Hanafi cash fields are hidden.
   await page.locator("#z-school-of-thought").selectOption("jafari-sistani");
   assert.equal(await page.locator("#z-jafari-fields").isVisible(), true, "Sistani section must become visible");
@@ -423,6 +480,21 @@ let browser;
   assert.match(await page.locator("#zakat-result").innerText(), /5,000(?:\.00)?/,
     "Urdu Hanafi silver-Nisab example must calculate exactly PKR 5,000.00");
 
+  const urduCard = await page.evaluate(() => {
+    const card = document.querySelector("#zakat-result .zakat-result-card");
+    const amount = document.querySelector("#zakat-result [data-zakat-amount]");
+    return {
+      state: card ? card.getAttribute("data-zakat-state") : null,
+      amount: amount ? amount.textContent.trim() : null,
+      direction: getComputedStyle(card).direction,
+      rows: document.querySelectorAll("#zakat-result .zakat-result-row").length
+    };
+  });
+  assert.equal(urduCard.state, "due", "Urdu payable results must use the highlighted due state");
+  assert.match(urduCard.amount, /5,000/, "Urdu payable results must headline the payable amount");
+  assert.equal(urduCard.direction, "rtl", "Urdu result cards must keep right-to-left direction");
+  assert.equal(urduCard.rows, 6, "Urdu payable results must list every arithmetic step");
+
   await page.waitForTimeout(1200);
   const urduScrollMetrics = await page.evaluate(() => {
     const result = document.querySelector("#zakat-result");
@@ -462,6 +534,57 @@ let browser;
   // Deterministic 1,000-case viewport/input simulation for both locales.
   let simulationSeed = 20261121;
   function simulationRandom() { simulationSeed = (simulationSeed * 1664525 + 1013904223) >>> 0; return simulationSeed / 4294967296; }
+  // Build-time rate snapshot and the three-input quick estimate mode.
+  await page.goto(BASE_URL + "/zakat-calculator/", { waitUntil: "networkidle" });
+  const rateSnapshot = await page.evaluate(async () => {
+    const response = await fetch("/assets/zakat-rates.json");
+    return response.ok ? response.json() : null;
+  });
+  assert.ok(rateSnapshot && /^\d{4}-\d{2}-\d{2}$/.test(rateSnapshot.updated),
+    "The published rate snapshot must carry an ISO date: " + JSON.stringify(rateSnapshot && rateSnapshot.updated));
+  for (const code of ["PKR", "USD", "GBP", "SAR", "AED"]) {
+    const entry = (rateSnapshot.rates || {})[code];
+    assert.ok(entry && entry.gold > 0 && entry.silver > 0, "Rate snapshot must publish gold and silver for " + code);
+  }
+  assert.equal(await page.locator("[data-zakat-rate]").count(), 10,
+    "The quick panel and the metal-price section must each offer the five currency buttons");
+  assert.match(await page.locator("#zakat-rate-note").innerText(), new RegExp(rateSnapshot.updated),
+    "The rate note must show the snapshot date so the price is never mistaken for a live rate");
+  const expectedSilver = code => Math.round(rateSnapshot.rates[code].silver * 100) / 100;
+  await page.locator("[data-zakat-rate='PKR']").last().click();
+  assert.equal(await page.locator("#z-currency").inputValue(), "PKR", "PKR button must set the currency code");
+  assert.equal(Number(await page.locator("#z-silverprice").inputValue()), expectedSilver("PKR"),
+    "PKR button must fill the silver price from the snapshot");
+  await page.locator("[data-zakat-rate='AED']").last().click();
+  assert.equal(await page.locator("#z-currency").inputValue(), "AED", "AED button must set the currency code");
+  assert.equal(Number(await page.locator("#z-silverprice").inputValue()), expectedSilver("AED"),
+    "AED button must fill the silver price from the snapshot");
+  assert.equal(await page.locator("[data-zakat-rate='AED']").last().getAttribute("aria-pressed"), "true",
+    "The applied currency button must report its pressed state");
+  await page.locator("#z-silverprice").fill("2");
+  assert.equal(await page.locator("#z-silverprice").inputValue(), "2",
+    "A manually typed price must replace the snapshot value");
+  await page.locator("#z-currency").fill("USD");
+
+  await page.locator("#zakat-mode-quick").click();
+  assert.equal(await page.locator("#z-quick-panel").isVisible(), true, "Quick mode must reveal the three quick inputs");
+  assert.equal(await page.locator("#zakat-form details").isHidden(), true, "Quick mode must collapse the long asset list");
+  assert.equal(await page.locator("#zakat-mode-quick").getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator("#zakat-mode-detailed").getAttribute("aria-pressed"), "false");
+  await page.locator("#z-quick-cash").fill("200000");
+  await page.locator("#z-quick-silver").fill("300");
+  await page.locator("#z-quick-hawl").check();
+  assert.equal(await page.locator("#z-cash").inputValue(), "200000", "Quick cash must mirror into the full asset list");
+  assert.equal(await page.locator("#z-silverprice").inputValue(), "300", "Quick silver price must mirror into the metal-price field");
+  assert.equal(await page.locator("#z-hawl").isChecked(), true, "Quick hawl confirmation must mirror into the detailed form");
+  await page.locator("#zakat-submit").click();
+  await page.waitForTimeout(150);
+  assert.match(await page.locator("#zakat-result").innerText(), /5,000(?:\.00)?/,
+    "Quick estimate must return the same 2.5 percent result as the full form");
+  await page.locator("#zakat-mode-detailed").click();
+  assert.equal(await page.locator("#zakat-form details").isVisible(), true, "Full form mode must restore the asset list");
+  assert.equal(await page.locator("#zakat-mode-detailed").getAttribute("aria-pressed"), "true");
+
   for (const localePath of ["/zakat-calculator/", "/ur/zakat-calculator/"]) {
     await page.goto(BASE_URL + localePath, { waitUntil: "networkidle" });
     for (let i = 0; i < 500; i++) {

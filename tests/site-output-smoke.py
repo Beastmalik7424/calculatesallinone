@@ -95,7 +95,7 @@ assert lastmod_entries == expected_lastmod, (
     "Sitemap lastmod must be emitted only for pages with verified substantive update dates. "
     f"Expected {expected_lastmod!r}, got {lastmod_entries!r}"
 )
-assert lastmod_entries.get(SITE + "/zakat-calculator/") == "2026-11-25"
+assert lastmod_entries.get(SITE + "/zakat-calculator/") == "2026-12-16"
 assert lastmod_entries.get(SITE + "/tasbih-counter/") == "2026-11-27"
 def output_for_url(url):
     parsed = urlparse(url)
@@ -103,7 +103,7 @@ def output_for_url(url):
     path = parsed.path.strip("/")
     return ROOT / path / "index.html" if path else ROOT / "index.html"
 zakat_html = output_for_url(SITE + "/zakat-calculator/").read_text(encoding="utf-8")
-assert "Last updated: 2026-11-25" in zakat_html, "Zakat visible update date must match the wallet and debt guidance update"
+assert "Last updated: 2026-12-16" in zakat_html, "Zakat visible update date must match the rate snapshot and quick-estimate update"
 assert "This Pakistan Zakat calculator supports people in Pakistan and worldwide" in zakat_html and "annual bank-deduction threshold separately from personal Nisab" in zakat_html, "Zakat page must clearly state its Pakistan-specific and international scope"
 zakat_main_class = re.search(r'<main id="main" class="([^"]*)"', zakat_html)
 assert zakat_main_class and "bg-white" in zakat_main_class.group(1) and "dark:bg-stone-900" in zakat_main_class.group(1), "Calculator main content must use an opaque, theme-aware surface so body gradients cannot make text contrast indeterminate"
@@ -901,8 +901,8 @@ for url in urls:
                     "Tasbih Counter dateModified must match the verified metadata correction."
                 )
             elif url in (SITE + "/zakat-calculator/", SITE + "/ur/zakat-calculator/"):
-                assert item.get("dateModified") == "2026-11-25", (
-                    "Zakat dateModified must match the wallet and debt guidance update in both locales."
+                assert item.get("dateModified") == "2026-12-16", (
+                    "Zakat dateModified must match the rate snapshot and quick-estimate update in both locales."
                 )
             elif url == SITE + "/profit-loss-calculator/":
                 assert item.get("dateModified") == "2026-11-21", (
@@ -962,6 +962,9 @@ assert ".ca-home-calculator .ca-calculator-engine{width:100%;max-width:100%" in 
 app_js = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
 required_message_keys = (
     "zakatNoPrice", "zakatInput", "zakatBelow", "zakatHawl", "zakatDue",
+    "zakatBalance", "zakatAssets", "zakatLiabilities", "zakatNet", "zakatNisab",
+    "zakatGross", "zakatPaid", "zakatTradeBase", "zakatGoldCoinBase",
+    "zakatSilverCoinBase", "zakatResultNote",
     "bmiInput", "bmiInputImp", "bmiResult", "bmiUnder", "bmiNormal",
     "bmiOver", "bmiObese", "profitEnter", "profitWord", "lossWord",
     "profitNA", "profitPct", "ageEnter", "ageFuture", "ageCheck",
@@ -1642,9 +1645,9 @@ _build_source = (_repo / "build.py").read_text(encoding="utf-8")
 _emi_source = (_repo / "emi-calculator.html").read_text(encoding="utf-8")
 import subprocess
 _tracked_css = subprocess.check_output(["git", "show", "HEAD:static/site.css"], text=True)
-assert _git_blob_sha(_tracked_css) == "dd582ee1a522175985b84cd02edf541a5631e6e3", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
+assert _git_blob_sha(_tracked_css) == "43efd58232330ef8112169ad4845ed727e6fbb53", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
 _tracked_input_css = subprocess.check_output(["git", "show", "HEAD:styles/input.css"], text=True)
-assert _git_blob_sha(_tracked_input_css) == "0c4a63bf6fe353f6b2ddeb072bd46749eddbad84", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
+assert _git_blob_sha(_tracked_input_css) == "fdac5b06ff81f150aac393f285684945a9cacf84", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface, quick-estimate and rate-button update."
 _tracked_tailwind_config = subprocess.check_output(["git", "show", "HEAD:tailwind.config.js"], text=True)
 assert _git_blob_sha(_tracked_tailwind_config) == "1cc7ac939a68b9a6168d5a8d87e44d568d5aeefa", "Tailwind CSS generation configuration changed."
 # Vercel CLI may normalize or rewrite the working-tree config during its build.
@@ -1673,7 +1676,7 @@ def _ui_fragment(marker):
 for _marker, _expected in (
     ('id="t-count"', "be61d415a0ad7fb5d5c2a0515f3fdb2cb03b3301"),
     ('id="yd-submit"', "62ebae0620e8c92fe97fc4d6e412f59b689673ef"),
-    ('id="zakat-submit"', "1737b2d1c944fd99d6bb865ce8b94d2af2089774"),
+    ('id="zakat-submit"', "abfba61028fd371fa8bc7da256316efbaf2cf7e1"),
 ):
     assert _git_blob_sha(_ui_fragment(_marker)) == _expected, "Locked calculator UI markup/positioning changed: " + _marker
 
