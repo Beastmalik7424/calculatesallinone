@@ -913,7 +913,7 @@ for url in urls:
                     "Query Calculator dateModified must match the question-led examples and parser coverage refresh."
                 )
             elif url == SITE + "/percentage-calculator/":
-                assert item.get("dateModified") == "2026-12-16", (
+                assert item.get("dateModified") == "2026-12-08", (
                     "Percentage Calculator dateModified must match the verified percentage-conversion and formula guidance update."
                 )
             else:
