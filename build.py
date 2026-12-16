@@ -34,7 +34,7 @@ SITE_DESCRIPTION = "Free browser-based calculators for adult BMI, Zakat, EMI, pr
 # Visible dates reflect the latest substantive content update for each page.
 LASTMOD = {
     "/zakat-calculator/": "2026-11-25",
-    "/years-to-days-calculator/": "2026-12-08",
+    "/years-to-days-calculator/": "2026-12-16",
     "/unit-converter/": "2026-11-21",
     "/tasbih-counter/": "2026-11-27",
     "/profit-loss-calculator/": "2026-11-21",
