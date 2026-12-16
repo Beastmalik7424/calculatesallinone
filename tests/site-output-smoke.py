@@ -889,8 +889,8 @@ for url in urls:
                     "Urdu BMI dateModified must match the search-intent explanation."
                 )
             elif url == SITE + "/years-to-days-calculator/":
-                assert item.get("dateModified") == "2026-12-08", (
-                    "Years-to-Days dateModified must match the verified 8 December content refresh."
+                assert item.get("dateModified") == "2026-12-16", (
+                    "Years-to-Days dateModified must match the verified 16 December GSC-backed content refresh."
                 )
             elif url == SITE + "/unit-converter/":
                 assert item.get("dateModified") == "2026-11-21", (
@@ -913,7 +913,7 @@ for url in urls:
                     "Query Calculator dateModified must match the question-led examples and parser coverage refresh."
                 )
             elif url == SITE + "/percentage-calculator/":
-                assert item.get("dateModified") == "2026-12-08", (
+                assert item.get("dateModified") == "2026-12-16", (
                     "Percentage Calculator dateModified must match the verified percentage-conversion and formula guidance update."
                 )
             else:
