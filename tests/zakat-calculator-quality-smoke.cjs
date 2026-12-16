@@ -343,3 +343,22 @@ assert.match(zakatAppSource, /scrollIntoView\(/,
   "Zakat calculation must scroll the result into view after it is rendered");
 assert.match(zakatAppSource, /prefers-reduced-motion/,
   "Zakat result scrolling must respect the reduced-motion accessibility preference");
+
+// Cited rules section (SEO/AEO) and compact Sistani checklist chips.
+for (const [label, html] of [["English", en], ["Urdu", ur]]) {
+  assert.match(html, /id="zakat-rules"/, label + " page must publish the cited Zakat rules section");
+  const rules = html.slice(html.indexOf('id="zakat-rules"'));
+  assert.ok((rules.match(/<h3 class="mt-5/g) || []).length >= 5,
+    label + " rules section must answer at least five rule questions");
+  assert.ok((rules.match(/<th scope="row" class="p-3 font-semibold">/g) || []).length >= 8,
+    label + " rules table must compare at least eight rules");
+  assert.ok((rules.match(/sistani\.org\/english\/book\/48\//g) || []).length >= 3,
+    label + " rules section must cite the Sistani ruling pages");
+  assert.equal((html.match(/FAQPage/g) || []).length, 1,
+    label + " page must keep exactly one FAQPage schema");
+}
+assert.ok((en.match(/class="zakat-check /g) || []).length >= 7,
+  "Sistani checklist must render as compact chips");
+assert.ok(!/Owner remained adult and sane throughout the year/.test(en),
+  "Sistani chips must use the short labels");
+assert.match(en, /zakat-check-grid/, "Sistani checklist must sit in the chip grid");

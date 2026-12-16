@@ -114,8 +114,8 @@ def field(fid, label, step="0.01", hint="", autocomplete="off"):
 
 
 def check(fid, label):
-    return ('<label class="flex items-start gap-3 text-base text-stone-900 dark:text-stone-100 min-h-[44px]">'
-            '<input id="' + fid + '" type="checkbox" class="mt-1 h-5 w-5"> <span>' + label + "</span></label>")
+    return ('<label class="zakat-check flex items-start gap-2 text-sm leading-tight text-stone-900 dark:text-stone-100 min-h-[44px]">'
+            '<input id="' + fid + '" type="checkbox" class="mt-1 h-5 w-5 shrink-0"> <span>' + label + "</span></label>")
 
 
 def result(rid, initially_hidden=False):
@@ -225,35 +225,44 @@ TOOLS = [
         + '<p class="text-sm text-stone-700 dark:text-stone-300">Sayyid Sistani only. This estimates qualifying trading goods under obligatory precaution. Ordinary banknotes and deposits are excluded. Khums is separate.</p>'
         + '<div class="zakat-section space-y-2" data-zakat-step="jafari-ownership">'
         + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Ownership conditions</h2>'
-        + check("z-jafari-owner", "Owner remained adult and sane throughout the year")
-        + '</div>'
+        + '<div class="zakat-check-grid">'
+        + check("z-jafari-owner", "Owner adult and sane all year")
+        + '</div></div>'
         + '<div class="zakat-section space-y-2" data-zakat-step="jafari-trade">'
         + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Trading goods</h2>'
-        + field("z-jafari-trade-value", "Current market value of qualifying trading goods")
-        + check("z-jafari-acquired", "Trading goods were acquired through a contract of exchange, such as a purchase")
-        + '</div>'
+        + field("z-jafari-trade-value", "Market value of trading goods")
+        + '<div class="zakat-check-grid">'
+        + check("z-jafari-acquired", "Bought to sell (exchange contract)")
+        + '</div></div>'
         + '<div class="zakat-section space-y-2" data-zakat-step="jafari-hawl-intent">'
         + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Hawl and profit intention</h2>'
-        + check("z-jafari-hawl", "One full year has passed since the intention to profit began")
-        + check("z-jafari-intent", "Intention to profit continued throughout the year")
-        + '</div>'
+        + '<div class="zakat-check-grid">'
+        + check("z-jafari-hawl", "One lunar year passed")
+        + check("z-jafari-intent", "Profit intention kept all year")
+        + '</div></div>'
         + '<div class="zakat-section space-y-2" data-zakat-step="jafari-conditions">'
         + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Trading-goods conditions</h2>'
-        + check("z-jafari-access", "Owner retained the right to dispose of the goods throughout the year")
-        + check("z-jafari-market", "Market value did not fall below the purchase cost during the year")
-        + '<p class="text-sm text-stone-700 dark:text-stone-300">This path excludes cash, banknotes, ordinary savings, personal jewellery, crops and livestock. It is not a complete Zakat or Khums assessment.</p>'
+        + '<div class="zakat-check-grid">'
+        + check("z-jafari-access", "Right of disposal kept all year")
+        + check("z-jafari-market", "Value never below cost")
+        + '</div>'
+        + '<p class="text-xs leading-tight text-stone-700 dark:text-stone-300">This path excludes cash, banknotes, ordinary savings, personal jewellery, crops and livestock. It is not a complete Zakat or Khums assessment.</p>'
         + '</div>'
         + '<div class="zakat-section space-y-2" data-zakat-step="jafari-coins">'
         + '<h2 class="text-base font-semibold text-stone-900 dark:text-stone-100">Personal gold/silver coins</h2>'
-        + check("z-jafari-coins-used-as-money", "These are minted gold/silver coins that are prevalently used as money in transactions")
+        + '<div class="zakat-check-grid">'
+        + check("z-jafari-coins-used-as-money", "Minted coins used as money today")
+        + '</div>'
         + '<div id="z-jafari-coin-inputs" class="space-y-2" hidden>'
         + '<div class="grid grid-cols-2 gap-2">'
-        + field("z-jafari-gold-coins-weight", "Total minted gold-coin weight (selected unit)")
-        + field("z-jafari-silver-coins-weight", "Total minted silver-coin weight (selected unit)")
+        + field("z-jafari-gold-coins-weight", "Minted gold-coin weight (selected unit)")
+        + field("z-jafari-silver-coins-weight", "Minted silver-coin weight (selected unit)")
         + '</div>'
-        + check("z-jafari-gold-coins-hawl", "Gold coins remained at or above the first Nisab for 11 lunar months")
-        + check("z-jafari-silver-coins-hawl", "Silver coins remained at or above the first Nisab for 11 lunar months")
-        + check("z-jafari-coins-access", "Owner retained legal and actual right of disposal over these coins")
+        + '<div class="zakat-check-grid">'
+        + check("z-jafari-gold-coins-hawl", "Gold coins held 11 lunar months")
+        + check("z-jafari-silver-coins-hawl", "Silver coins held 11 lunar months")
+        + check("z-jafari-coins-access", "Right of disposal kept")
+        + '</div>'
         + '<p class="text-sm text-stone-700 dark:text-stone-300">Only use this if the coins are minted and are actually used prevalently as money in transactions. Sistani states that gold and silver are not currently used as money. Ordinary banknotes, bank deposits, bullion bars and jewellery do not qualify. If unsure, leave this option off and consult Sistani&#39;s office.</p>'
         + '</div></div>'
         + '</div>'
@@ -896,6 +905,19 @@ URDU = {
             ("Recoverable receivables", "قابلِ وصول رقوم"),
             ("Property held for resale", "دوبارہ فروخت کے لیے خریدی گئی جائیداد کی مالیت"),
             ("Owner remained adult and sane throughout the year", "مالک پورے سال بالغ اور عاقل رہا ہو"),
+            ("Owner adult and sane all year", "مالک پورے سال بالغ و عاقل"),
+            ("Bought to sell (exchange contract)", "خرید کر تجارت کے لیے رکھا"),
+            ("One lunar year passed", "ایک قمری سال گزر گیا"),
+            ("Profit intention kept all year", "نفع کی نیت سال بھر برقرار رہی"),
+            ("Right of disposal kept all year", "تصرف کا حق سال بھر رہا"),
+            ("Value never below cost", "مالیت لاگت سے کم نہ ہوئی"),
+            ("Minted coins used as money today", "ڈھلے سکے آج بھی بطور رقم رائج"),
+            ("Gold coins held 11 lunar months", "سونے کے سکے 11 قمری مہینے رہے"),
+            ("Silver coins held 11 lunar months", "چاندی کے سکے 11 قمری مہینے رہے"),
+            ("Right of disposal kept", "تصرف کا حق برقرار رہا"),
+            ("Market value of trading goods", "تجارتی مال کی مارکیٹ ویلیو"),
+            ("Minted gold-coin weight (selected unit)", "ڈھلے سونے کے سکوں کا وزن (منتخب اکائی)"),
+            ("Minted silver-coin weight (selected unit)", "ڈھلے چاندی کے سکوں کا وزن (منتخب اکائی)"),
             ("One full year has passed since the intention to profit began", "نفع کی نیت کرنے کے بعد ایک مکمل سال گزر چکا ہو"),
             ("Sayyid Sistani only. This estimates qualifying trading goods under obligatory precaution. The personal-coin option applies only to minted gold/silver coins that are prevalently used as money in transactions. For qualifying coins, the first Nisab must remain present for 11 lunar months. Sistani states that gold and silver are not currently used as money in transactions, so ordinary banknotes, bank deposits, bullion bars and jewellery are not included. Khums is separate. Other Ja'fari authorities may differ.", "صرف آیت اللہ سید سیستانی کا طریقہ۔ یہ کیلکولیٹر احتیاطِ واجب کے تحت اہل تجارتی مال کا تخمینہ لگاتا ہے۔ ذاتی سکوں کا اختیار صرف ان ڈھلے ہوئے سونے یا چاندی کے سکوں کے لیے ہے جو عام لین دین میں بطور رقم رائج ہوں۔ اہل سکوں کے لیے پہلا نصاب 11 قمری مہینے برقرار رہنا ضروری ہے۔ سیستانی کے مطابق اس وقت سونا اور چاندی لین دین میں بطور رقم استعمال نہیں ہوتے، اس لیے عام بینک نوٹ، بینک ڈپازٹس، بلین کی سلاخیں اور زیورات شامل نہیں۔ خمس الگ ہے۔ دوسرے جعفری مراجع کے احکام مختلف ہو سکتے ہیں۔"),
             ("Calculate Zakat", "زکوٰۃ کا حساب کریں")
@@ -1962,6 +1984,110 @@ def days_to_years_reference_html():
     return out
 
 
+ZAKAT_RULES = {
+    "en": {
+        "h2": "Zakat rules at a glance: Nisab, Hawl, debts and gold",
+        "intro": "One rate, 2.5%, applies to net zakatable wealth that stays at or above Nisab for one lunar year. The weights below are the exact values this calculator uses, taken from the ruling pages listed at the end of the section.",
+        "qa": [
+            ("What is the Zakat Nisab?",
+             "Nisab is the minimum wealth at which Zakat becomes due. This calculator uses 612.36 g of silver (52.5 tola) or 87.48 g of gold (7.5 tola) for the Hanafi method, and 483.84 g of silver (105 common mithqals) or 69.12 g of gold (15 common mithqals) for Sayyid Sistani's method. The money value is the weight multiplied by the per-gram price on your own Zakat date."),
+            ("What is Hawl and when does it restart?",
+             "Hawl is one lunar year of about 354 days during which qualifying wealth remains at or above Nisab. Sistani's trading-goods ruling instead requires one full year from the intention to profit, with that intention continuing and the right of disposal kept throughout. This calculator treats Hawl as your own confirmation, because it does not keep a month-by-month ledger of your wealth."),
+            ("Which debts can I deduct before calculating?",
+             "Deduct debts that are due now, such as unpaid bills, rent owed and instalments payable immediately. Do not deduct long-term mortgage principal or future instalments you are able to defer. The Hanafi method here subtracts the debts you report and compares the net figure with Nisab; the Sistani trading-goods path does not model liabilities and uses a conditions checklist instead."),
+            ("Is Zakat due on gold and silver jewellery?",
+             "The Hanafi method used here includes qualifying gold and silver jewellery at metal value, and personal-use cases are debated between scholars. Sistani's published ruling on gold and silver applies to minted coins used as money, and the ruling states that gold and silver are not currently used as money, so jewellery is outside this calculator's Sistani path."),
+            ("How do the Hanafi and Sistani methods differ here?",
+             "They use different Nisab weights, different eligible assets and different conditions. The Hanafi path covers cash, gold, silver, business stock and recoverable receivables, and subtracts eligible debts. The Sistani path estimates qualifying trading goods under obligatory precaution, requires six conditions to be confirmed, and excludes banknotes, deposits, bullion and jewellery."),
+        ],
+        "table_caption": "Zakat rules compared: Hanafi method and Sayyid Sistani's trading-goods method as implemented in this calculator",
+        "table_head": ["Rule", "Hanafi method", "Sistani method"],
+        "rows": [
+            ["Silver Nisab", "612.36 g (52.5 tola)", "483.84 g (105 common mithqals)"],
+            ["Gold Nisab", "87.48 g (7.5 tola)", "69.12 g (15 common mithqals)"],
+            ["Rate", "2.5% (1/40)", "2.5% (1/40)"],
+            ["Hawl", "One lunar year at or above Nisab", "One full year of continuous profit intention"],
+            ["Cash and bank balances", "Included", "Excluded in this path"],
+            ["Business stock", "Included at resale value", "Included when six conditions are confirmed"],
+            ["Debts", "Due-now debts subtracted", "Not modelled; conditions checklist instead"],
+            ["Gold and silver coins", "Included as gold or silver value", "Only minted coins used as money"],
+        ],
+        "sources_heading": "Primary sources for these rules",
+        "sources": [
+            ("Sistani, Islamic Laws, Ruling 1912: the Nisab for gold (20 legal mithqals = 15 common mithqals)", "https://www.sistani.org/english/book/48/2317/"),
+            ("Sistani, Islamic Laws, Ruling 1913: the Nisab for silver (105 common mithqals)", "https://www.sistani.org/english/book/48/2318/"),
+            ("Sistani, Islamic Laws: Zakat on business goods", "https://www.sistani.org/english/book/48/2323/"),
+            ("Sistani, Islamic Laws, Appendix 1: table of weights, measures and quantities", "https://www.sistani.org/english/book/48/8243/"),
+            ("State Bank of Pakistan, BPRD Circular Letter No. 03 of 2026 (bank deduction threshold)", "https://www.sbp.org.pk/circulars/bprd-circular-letter-no-03-of-2026"),
+            ("Sindh Government weights and measures gazette (Sindh standard tola)", "https://www.sindhlaws.gov.pk/Setup/Publications_SindhCode/PUB-16-000006.pdf"),
+        ],
+        "close": "These notes describe the arithmetic this page performs. They are not a fatwa, and other authorities may differ.",
+    },
+    "ur": {
+        "h2": "زکوٰۃ کے احکام ایک نظر میں: نصاب، حول، قرض اور سونا",
+        "intro": "ایک ہی شرح، 2.5 فیصد، خالص قابلِ زکوٰۃ مال پر لاگو ہوتی ہے جو ایک قمری سال تک نصاب یا اس سے زیادہ رہے۔ نیچے دیے گئے وزن وہی ہیں جو یہ کیلکولیٹر استعمال کرتا ہے، اور یہ اسی حصے کے آخر میں دیے گئے ماخذ سے لیے گئے ہیں۔",
+        "qa": [
+            ("زکوٰۃ کا نصاب کیا ہے؟",
+             "نصاب وہ کم از کم مال ہے جس پر زکوٰۃ واجب ہوتی ہے۔ حنفی طریقے میں یہ کیلکولیٹر 612.36 گرام چاندی (52.5 تولہ) یا 87.48 گرام سونا (7.5 تولہ) لیتا ہے، اور آیت اللہ سید سیستانی کے طریقے میں 483.84 گرام چاندی (105 مثقالِ صیرفی) یا 69.12 گرام سونا (15 مثقالِ صیرفی)۔ روپوں میں قیمت وزن کو آپ کی زکوٰۃ کی تاریخ کے فی گرام ریٹ سے ضرب دے کر بنتی ہے۔"),
+            ("حول کیا ہے اور کب دوبارہ شروع ہوتا ہے؟",
+             "حول تقریباً 354 دن کا ایک قمری سال ہے جس میں قابلِ زکوٰۃ مال نصاب یا اس سے زیادہ رہتا ہے۔ سیستانی کے تجارتی مال کے حکم میں نفع کی نیت سے ایک مکمل سال گزرنا، نیت کا پورے سال برقرار رہنا اور حقِ تصرف کا باقی رہنا شرط ہے۔ یہ کیلکولیٹر حول کو آپ کی تصدیق سمجھتا ہے کیونکہ یہ مال کا ماہ بہ ماہ ریکارڈ نہیں رکھتا۔"),
+            ("حساب سے پہلے کون سے قرض منہا کر سکتے ہیں؟",
+             "وہ قرض منہا کریں جو اب واجب الادا ہوں، جیسے غیر ادا شدہ بل، واجب الادا کرایہ اور فوری قابلِ ادائیگی اقساط۔ طویل مدتی رہن کی اصل رقم یا وہ آئندہ اقساط منہا نہ کریں جنہیں آپ مؤخر کر سکتے ہیں۔ یہاں حنفی طریقہ آپ کی درج کردہ واجبات منہا کر کے خالص مال کا نصاب سے موازنہ کرتا ہے، جبکہ سیستانی تجارتی مال کا راستہ واجبات کا حساب نہیں کرتا۔"),
+            ("کیا سونے چاندی کے زیورات پر زکوٰۃ ہے؟",
+             "یہاں حنفی طریقہ اہل سونے اور چاندی کے زیورات کو دھات کی مالیت پر شامل کرتا ہے، اور ذاتی استعمال کے مسائل میں علماء کے درمیان اختلاف ہے۔ سیستانی کا شائع شدہ حکم ڈھلے ہوئے سکوں کے بارے میں ہے جو بطور رقم رائج ہوں، اور حکم کے مطابق آج سونا اور چاندی بطور رقم رائج نہیں، اس لیے زیورات اس کیلکولیٹر کے جعفری راستے سے باہر ہیں۔"),
+            ("یہاں حنفی اور سیستانی طریقے میں کیا فرق ہے؟",
+             "دونوں میں نصاب کے وزن، اہل اثاثوں اور شرائط کا فرق ہے۔ حنفی راستہ نقد، سونا، چاندی، تجارتی اسٹاک اور قابلِ وصول رقوم کو شامل کرتا ہے اور اہل واجبات منہا کرتا ہے۔ سیستانی راستہ احتیاطِ واجب کے تحت اہل تجارتی مال کا تخمینہ لگاتا ہے، چھ شرائط کی تصدیق چاہتا ہے، اور بینک نوٹ، ڈپازٹ، بلین اور زیورات شامل نہیں کرتا۔"),
+        ],
+        "table_caption": "زکوٰۃ کے احکام کا موازنہ: حنفی طریقہ اور آیت اللہ سید سیستانی کا تجارتی مال کا طریقہ، جیسا کہ اس کیلکولیٹر میں نافذ ہے",
+        "table_head": ["حکم", "حنفی طریقہ", "سیستانی طریقہ"],
+        "rows": [
+            ["چاندی کا نصاب", "612.36 گرام (52.5 تولہ)", "483.84 گرام (105 مثقالِ صیرفی)"],
+            ["سونے کا نصاب", "87.48 گرام (7.5 تولہ)", "69.12 گرام (15 مثقالِ صیرفی)"],
+            ["شرح", "2.5 فیصد (1/40)", "2.5 فیصد (1/40)"],
+            ["حول", "نصاب پر ایک قمری سال", "نفع کی نیت کے ساتھ ایک مکمل سال"],
+            ["نقد اور بینک بیلنس", "شامل", "اس راستے میں شامل نہیں"],
+            ["تجارتی اسٹاک", "فروخت کی مالیت پر شامل", "چھ شرائط کی تصدیق پر شامل"],
+            ["قرض", "فوری واجب الادا منہا", "حساب میں نہیں؛ شرائط کی فہرست"],
+            ["سونے چاندی کے سکے", "سونے یا چاندی کی مالیت میں شامل", "صرف ڈھلے سکے جو بطور رقم رائج ہوں"],
+        ],
+        "sources_heading": "ان احکام کے بنیادی ماخذ",
+        "sources": [
+            ("سیستانی، توضیح المسائل، حکم 1912: سونے کا نصاب (20 مثقالِ شرعی = 15 مثقالِ صیرفی)", "https://www.sistani.org/english/book/48/2317/"),
+            ("سیستانی، توضیح المسائل، حکم 1913: چاندی کا نصاب (105 مثقالِ صیرفی)", "https://www.sistani.org/english/book/48/2318/"),
+            ("سیستانی، توضیح المسائل: تجارتی مال پر زکوٰۃ", "https://www.sistani.org/english/book/48/2323/"),
+            ("سیستانی، توضیح المسائل، ضمیمہ 1: اوزان اور مقادیر کا جدول", "https://www.sistani.org/english/book/48/8243/"),
+            ("اسٹیٹ بینک آف پاکستان، بی پی آر ڈی سرکلر لیٹر نمبر 03 برائے 2026 (بینک کٹوتی کی حد)", "https://www.sbp.org.pk/circulars/bprd-circular-letter-no-03-of-2026"),
+            ("حکومتِ سندھ، اوزان و پیمائش گزٹ (سندھ کا معیاری تولہ)", "https://www.sindhlaws.gov.pk/Setup/Publications_SindhCode/PUB-16-000006.pdf"),
+        ],
+        "close": "یہ وضاحت اسی حساب کو بیان کرتی ہے جو یہ صفحہ کرتا ہے۔ یہ فتویٰ نہیں، اور دوسرے مراجع کے احکام مختلف ہو سکتے ہیں۔",
+    },
+}
+
+
+def zakat_rules_html(lang="en"):
+    c = ZAKAT_RULES["ur" if lang == "ur" else "en"]
+    out = '<section id="zakat-rules" class="mt-10" aria-labelledby="zakat-rules-heading">'
+    out += '<h2 id="zakat-rules-heading" class="' + H2 + '">' + c["h2"] + "</h2>"
+    out += '<p class="' + P + '">' + c["intro"] + "</p>"
+    for question, answer in c["qa"]:
+        out += '<h3 class="mt-5 text-lg font-semibold text-stone-900 dark:text-stone-100">' + question + "</h3>"
+        out += '<p class="' + P + '">' + answer + "</p>"
+    head = "".join('<th scope="col" class="border-b p-3">' + h + "</th>" for h in c["table_head"])
+    rows = ""
+    for row in c["rows"]:
+        rows += ('<tr class="border-t border-stone-200 dark:border-stone-700"><th scope="row" class="p-3 font-semibold">' + row[0] + "</th>"
+                 + "".join('<td class="p-3">' + cell + "</td>" for cell in row[1:]) + "</tr>")
+    out += ('<div class="mt-5 overflow-x-auto"><table class="w-full min-w-[36rem] border-collapse text-left text-sm">'
+            '<caption class="sr-only">' + c["table_caption"] + "</caption>"
+            "<thead>" + head + "</thead><tbody>" + rows + "</tbody></table></div>")
+    out += '<h3 class="mt-6 text-lg font-semibold text-stone-900 dark:text-stone-100">' + c["sources_heading"] + "</h3><ul class='mt-2 list-disc space-y-1 pl-5 text-sm'>"
+    for label, url in c["sources"]:
+        out += '<li><a class="' + LINK + '" href="' + url + '" rel="noopener noreferrer">' + label + "</a></li>"
+    out += "</ul>"
+    out += '<p class="mt-4 text-sm text-stone-700 dark:text-stone-300">' + c["close"] + "</p></section>"
+    return out
+
+
 def guide_html(sections, collapsible=False):
     out = ""
     for index, (heading, paras) in enumerate(sections):
@@ -2324,6 +2450,7 @@ def tool_page(t):
             + '<p class="mt-4 rounded-xl bg-sky-50 dark:bg-sky-950 border border-sky-200 dark:border-sky-800 p-5 text-base text-stone-900 dark:text-stone-100"><strong>Worked method.</strong> ' + EXTRA[t["slug"]]["quick"] + '</p>')
            if EXTRA[t["slug"]]["quick"].strip() else "")
         + profit_reference_table
+        + (zakat_rules_html("en") if t["slug"] == "zakat-calculator" else "")
         + (years_to_days_reference_html() + guide_html(guide[:2]) + guide_html(guide[2:]) + days_to_years_reference_html()
            if t["slug"] == "years-to-days-calculator"
            else guide_html(guide, collapsible=True)
@@ -2455,6 +2582,8 @@ def urdu_tool_page(t):
     _urdu_lead = '<p class="' + _lead_class + ' text-stone-900 dark:text-stone-100">' + u["lead"] + '</p>'
     if t["slug"] in {"standard-calculator", "zakat-calculator"}:
         body += primary_tool_content + _urdu_lead
+        if t["slug"] == "zakat-calculator":
+            body += zakat_rules_html("ur")
     else:
         body += _urdu_lead + primary_tool_content
     how_section = (
