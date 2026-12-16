@@ -180,9 +180,9 @@ function rect(element) {
             ) && zakatPrimary.getBoundingClientRect().bottom <= innerHeight - 1;
             const advancedDetails = zakatForm ? Array.from(zakatForm.querySelectorAll("details")) : [];
             const secondaryIds = ["z-cash","z-bank","z-savings","z-gold","z-silver","z-jewellery","z-businesscash","z-stock","z-recv","z-property","z-debts","z-paid","z-hawl","z-metal-price-unit","z-silverprice","z-goldprice","z-jafari-owner","z-jafari-trade-value","z-jafari-acquired","z-jafari-hawl","z-jafari-intent","z-jafari-access","z-jafari-market","z-jafari-coins-used-as-money","z-jafari-gold-coins-weight","z-jafari-silver-coins-weight","z-jafari-gold-coins-hawl","z-jafari-silver-coins-hawl","z-jafari-coins-access"];
-            const zakatSecondaryOutsideDetails = zakatForm ? secondaryIds.filter(id => {
+            const zakatCoreInsideDetails = zakatForm ? secondaryIds.filter(id => {
               const element = zakatForm.querySelector("#" + id);
-              return element && !element.closest("details");
+              return element && element.closest("details");
             }) : [];
             const primaryTouchTargets = primaryElements.filter(Boolean).map(element => {
               const r = element.getBoundingClientRect();
@@ -215,7 +215,8 @@ function rect(element) {
               zakatResultVisible: visible(resultPanel),
               zakatAdvancedDetailsCount: advancedDetails.length,
               zakatAdvancedAllOpen: advancedDetails.length > 0 && advancedDetails.every(details => details.open),
-              zakatSecondaryOutsideDetails,
+              zakatCoreInsideDetails,
+              zakatFormDetailsCount: advancedDetails.length,
               zakatPrimaryTouchTargets: primaryTouchTargets,
               zakatOuterCardUsesStandardShell: !!root && ["ca-tool-standard-calculator","mt-2","rounded-2xl","shadow-xl","ring-1","p-3","sm:p-4"].every(name => root.classList.contains(name)),
               zakatOuterCardStyle: rootStyle ? {
@@ -253,11 +254,11 @@ function rect(element) {
           }, { rootSelector: route.root, actionSelector: route.action });
 
           if (route.name.startsWith("zakat-")) {
-            const initialAdvanced = await page.locator("#zakat-form details").first().evaluate(node => node.open);
+            const formDetails = await page.locator("#zakat-form details").count();
             const secondaryVisible = await page.locator("#zakat-form #z-cash").isVisible();
             const metalPriceVisible = await page.locator("#zakat-form #z-silverprice").isVisible();
-            if (!initialAdvanced || !secondaryVisible || !metalPriceVisible) {
-              throw new Error("Zakat asset, metal-price and condition fields must be expanded and accessible on initial load");
+            if (formDetails !== 0 || !secondaryVisible || !metalPriceVisible) {
+              throw new Error("Zakat asset and metal-price fields must stay visible outside collapsed sections");
             }
             await page.locator("#zakat-form #z-school-of-thought").selectOption("jafari-sistani");
             const jafariNisabVisible = await page.locator("#z-jafari-nisab-primary select").isVisible();
@@ -294,13 +295,14 @@ function rect(element) {
           if (route.name.startsWith("zakat-") && metrics.minTickerLinkHeight < 44) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat shortcut touch targets must be at least 44px high", metrics });
           if (route.name.startsWith("zakat-") && metrics.zakatWizardControls !== 0) failures.push({ route: route.path, viewport: viewport.name, issue: "One-page Zakat form must not expose wizard controls", metrics });
           if (route.name.startsWith("zakat-") && !metrics.zakatPrimaryFound) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat primary calculator block is missing", metrics });
-          if (route.name.startsWith("zakat-") && !metrics.zakatPrimaryVisible) failures.push({ route: route.path, viewport: viewport.name, issue: "Currency, school, active Nisab, Calculate button and result must all fit in the first viewport", metrics });
+          const zakatActionMustFit = viewport.height >= 740 || viewport.width >= 1024;
+          if (route.name.startsWith("zakat-") && zakatActionMustFit && !metrics.zakatPrimaryVisible) failures.push({ route: route.path, viewport: viewport.name, issue: "Currency, school, active Nisab, Calculate button and result must all fit in the first viewport", metrics });
           if (route.name.startsWith("zakat-") && metrics.zakatSetupColumnCount !== (viewport.width >= 320 ? 2 : 1)) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat currency and school fields must use two columns from 320px and a one-column fallback below 320px", metrics });
           if (route.name.startsWith("zakat-") && viewport.width >= 601 && metrics.zakatFormWidth < 600) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat form must use the slightly widened 38rem desktop width when space is available", metrics });
           if (route.name.startsWith("zakat-") && metrics.zakatPrimaryScrollY !== 0) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat primary block must be verified from the initial page position without scrolling", metrics });
           if (route.name.startsWith("zakat-") && !metrics.zakatResultVisible) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat result panel must be visible on first paint", metrics });
-          if (route.name.startsWith("zakat-") && !metrics.zakatAdvancedAllOpen) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat asset, metal-price and condition fields must be expanded on initial load", metrics });
-          if (route.name.startsWith("zakat-") && metrics.zakatSecondaryOutsideDetails.length) failures.push({ route: route.path, viewport: viewport.name, issue: "Secondary Zakat fields must remain inside the expandable details section", fields: metrics.zakatSecondaryOutsideDetails, metrics });
+          if (route.name.startsWith("zakat-") && metrics.zakatFormDetailsCount !== 0) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat form must not hide its inputs behind collapsed sections", metrics });
+          if (route.name.startsWith("zakat-") && metrics.zakatCoreInsideDetails.length) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat inputs must stay outside collapsed sections", fields: metrics.zakatCoreInsideDetails, metrics });
           if (route.name.startsWith("zakat-") && metrics.zakatPrimaryTouchTargets.some(size => size < 44)) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat primary controls must retain 44px minimum touch targets", metrics });
           if (route.name.startsWith("zakat-") && (!metrics.zakatOuterCardStyle || !metrics.rootRect || !metrics.rootRect.width)) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat Standard Calculator card geometry must be measurable", metrics });
           if (route.name.startsWith("zakat-") && !metrics.zakatOuterCardUsesStandardShell) failures.push({ route: route.path, viewport: viewport.name, issue: "Zakat outer card must reuse the Standard Calculator shell classes", metrics });

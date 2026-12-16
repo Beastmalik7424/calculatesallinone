@@ -259,6 +259,7 @@ TOOLS = [
         + '</div>'
         + '<button id="zakat-submit" type="submit" class="@B@ mt-2 w-full min-h-[44px]">Calculate Zakat</button>'
         + result("zakat-result", False)
+        + '</div>'
         + '<p class="mt-2 text-xs leading-tight text-stone-700 dark:text-stone-300">2.5% applies only when the selected Nisab threshold and Hawl conditions are met. Prices are converted to per-gram rates before Nisab is calculated. This is an estimate, not a fatwa.</p>'
         + '</form>'
         ),

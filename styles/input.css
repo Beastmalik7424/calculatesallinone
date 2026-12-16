@@ -2655,11 +2655,26 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
     padding: .4rem .5rem !important;
   }
 }
+@media (min-width: 601px) {
+  /* Three short money fields per row keep the five asset inputs, the action and the
+     result inside a 768px laptop fold without shrinking the 44px touch targets. */
+  #main .ca-tool-zakat-calculator #z-sunni-asset-fields > .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
 @media (min-width: 1024px) {
-  /* Reclaim the header gap so the whole form and its action stay above a 768px fold. */
+  /* Reclaim the header gap so the whole form, its action and the result stay above a 768px fold. */
   body:has(#main .ca-tool-zakat-calculator) #main.ca-tool-main {
     padding-top: .25rem !important;
   }
+  #main .ca-tool-zakat-calculator [data-zakat-primary] { gap: 2px !important; }
+  #main .ca-tool-zakat-calculator [data-zakat-primary] > .zakat-section.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: .25rem !important;
+  }
+  #main .ca-tool-zakat-calculator [data-zakat-primary] label { line-height: 1.25 !important; }
+  #main .ca-tool-zakat-calculator #zakat-submit { margin-top: 0 !important; }
+  #main .ca-tool-zakat-calculator #zakat-result { margin-top: .5rem !important; }
 }
 
 @media (max-width: 380px) {
