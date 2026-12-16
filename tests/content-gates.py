@@ -60,6 +60,9 @@ CASES = {
         "up to six decimal places",
     ],
     "years-to-days-calculator": [
+        "How many days are in 20 years?",
+        "20 years is 7,304.85 days using the Gregorian average",
+        "20 years = 7,304.85 days",
         "10 years = 3,652.425 days",
         "19 years = 6,939.6075 days",
         "For exact calendar dates, this calculator counts whole calendar days between anniversaries.",
