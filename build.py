@@ -3391,6 +3391,8 @@ def _build_site():
     sitemap(entries)
     robots()
     shutil.copytree(STATIC, os.path.join(OUT, "assets"), dirs_exist_ok=True)
+    if not os.path.isfile(ZAKAT_RATES_PATH):
+        raise SystemExit("Required data/zakat-rates.json snapshot is missing; run scripts/update_zakat_rates.py")
     shutil.copyfile(ZAKAT_RATES_PATH, os.path.join(OUT, "assets", "zakat-rates.json"))
     # Publish the standalone EMI calculator through the generated-page pipeline.
     emi_source = "emi-calculator.html"
