@@ -2493,16 +2493,18 @@ html.dark #main .ca-tool-zakat-calculator #zakat-form label:not(.flex),
 html.dark #main .ca-tool-zakat-calculator #zakat-form .zakat-section h2 {
   color: #e3f4f0 !important;
 }
-#main .ca-tool-zakat-calculator #zakat-form button {
+/* Scope the solid teal fill to the Calculate action; the mode, currency and
+   rate buttons carry their own pressed/unpressed states. */
+#main .ca-tool-zakat-calculator #zakat-form #zakat-submit {
   background: #0f766e !important;
   border-color: #0f766e !important;
   color: #ffffff !important;
 }
-#main .ca-tool-zakat-calculator #zakat-form button:hover {
+#main .ca-tool-zakat-calculator #zakat-form #zakat-submit:hover {
   background: #0f5f57 !important;
   border-color: #0f5f57 !important;
 }
-html.dark #main .ca-tool-zakat-calculator #zakat-form button {
+html.dark #main .ca-tool-zakat-calculator #zakat-form #zakat-submit {
   background: #155e57 !important;
   border-color: #155e57 !important;
   color: #ffffff !important;
@@ -2751,4 +2753,77 @@ body:has(#main .ca-tool-zakat-calculator) #zakat-result:empty,
 }
 #main .ca-tool-tasbih-counter .ca-tasbih-shell #t-count {
   background: #103f34 !important;
+}
+
+/* Zakat: estimate-mode switch, quick panel and build-time rate snapshot. */
+#main .ca-tool-zakat-calculator .zakat-mode {
+  display: flex;
+  gap: 0.5rem;
+}
+#main .ca-tool-zakat-calculator .zakat-mode-button {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #a8a29e;
+  background: #ffffff;
+  color: #1c1917;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+#main .ca-tool-zakat-calculator .zakat-mode-button[aria-pressed="true"] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-mode-button {
+  background: #1c1917;
+  border-color: #57534e;
+  color: #e7e5e4;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-mode-button[aria-pressed="true"] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+#main .ca-tool-zakat-calculator .zakat-rate-chip {
+  min-height: 44px;
+  min-width: 3.25rem;
+  padding: 0 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid #a8a29e;
+  background: #ffffff;
+  color: #1c1917;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+#main .ca-tool-zakat-calculator .zakat-rate-chip[aria-pressed="true"] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-rate-chip {
+  background: #1c1917;
+  border-color: #57534e;
+  color: #e7e5e4;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-rate-chip[aria-pressed="true"] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+#main .ca-tool-zakat-calculator .zakat-rate-apply {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #0f766e;
+  background: #ffffff;
+  color: #0f5f58;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.dark #main .ca-tool-zakat-calculator .zakat-rate-apply {
+  background: #1c1917;
+  border-color: #14b8a6;
+  color: #99f6e4;
 }

@@ -534,6 +534,57 @@ let browser;
   // Deterministic 1,000-case viewport/input simulation for both locales.
   let simulationSeed = 20261121;
   function simulationRandom() { simulationSeed = (simulationSeed * 1664525 + 1013904223) >>> 0; return simulationSeed / 4294967296; }
+  // Build-time rate snapshot and the three-input quick estimate mode.
+  await page.goto(BASE_URL + "/zakat-calculator/", { waitUntil: "networkidle" });
+  const rateSnapshot = await page.evaluate(async () => {
+    const response = await fetch("/assets/zakat-rates.json");
+    return response.ok ? response.json() : null;
+  });
+  assert.ok(rateSnapshot && /^\d{4}-\d{2}-\d{2}$/.test(rateSnapshot.updated),
+    "The published rate snapshot must carry an ISO date: " + JSON.stringify(rateSnapshot && rateSnapshot.updated));
+  for (const code of ["PKR", "USD", "GBP", "SAR", "AED"]) {
+    const entry = (rateSnapshot.rates || {})[code];
+    assert.ok(entry && entry.gold > 0 && entry.silver > 0, "Rate snapshot must publish gold and silver for " + code);
+  }
+  assert.equal(await page.locator("[data-zakat-rate]").count(), 10,
+    "The quick panel and the metal-price section must each offer the five currency buttons");
+  assert.match(await page.locator("#zakat-rate-note").innerText(), new RegExp(rateSnapshot.updated),
+    "The rate note must show the snapshot date so the price is never mistaken for a live rate");
+  const expectedSilver = code => Math.round(rateSnapshot.rates[code].silver * 100) / 100;
+  await page.locator("[data-zakat-rate='PKR']").last().click();
+  assert.equal(await page.locator("#z-currency").inputValue(), "PKR", "PKR button must set the currency code");
+  assert.equal(Number(await page.locator("#z-silverprice").inputValue()), expectedSilver("PKR"),
+    "PKR button must fill the silver price from the snapshot");
+  await page.locator("[data-zakat-rate='AED']").last().click();
+  assert.equal(await page.locator("#z-currency").inputValue(), "AED", "AED button must set the currency code");
+  assert.equal(Number(await page.locator("#z-silverprice").inputValue()), expectedSilver("AED"),
+    "AED button must fill the silver price from the snapshot");
+  assert.equal(await page.locator("[data-zakat-rate='AED']").last().getAttribute("aria-pressed"), "true",
+    "The applied currency button must report its pressed state");
+  await page.locator("#z-silverprice").fill("2");
+  assert.equal(await page.locator("#z-silverprice").inputValue(), "2",
+    "A manually typed price must replace the snapshot value");
+  await page.locator("#z-currency").fill("USD");
+
+  await page.locator("#zakat-mode-quick").click();
+  assert.equal(await page.locator("#z-quick-panel").isVisible(), true, "Quick mode must reveal the three quick inputs");
+  assert.equal(await page.locator("#zakat-form details").isHidden(), true, "Quick mode must collapse the long asset list");
+  assert.equal(await page.locator("#zakat-mode-quick").getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator("#zakat-mode-detailed").getAttribute("aria-pressed"), "false");
+  await page.locator("#z-quick-cash").fill("200000");
+  await page.locator("#z-quick-silver").fill("300");
+  await page.locator("#z-quick-hawl").check();
+  assert.equal(await page.locator("#z-cash").inputValue(), "200000", "Quick cash must mirror into the full asset list");
+  assert.equal(await page.locator("#z-silverprice").inputValue(), "300", "Quick silver price must mirror into the metal-price field");
+  assert.equal(await page.locator("#z-hawl").isChecked(), true, "Quick hawl confirmation must mirror into the detailed form");
+  await page.locator("#zakat-submit").click();
+  await page.waitForTimeout(150);
+  assert.match(await page.locator("#zakat-result").innerText(), /5,000(?:\.00)?/,
+    "Quick estimate must return the same 2.5 percent result as the full form");
+  await page.locator("#zakat-mode-detailed").click();
+  assert.equal(await page.locator("#zakat-form details").isVisible(), true, "Full form mode must restore the asset list");
+  assert.equal(await page.locator("#zakat-mode-detailed").getAttribute("aria-pressed"), "true");
+
   for (const localePath of ["/zakat-calculator/", "/ur/zakat-calculator/"]) {
     await page.goto(BASE_URL + localePath, { waitUntil: "networkidle" });
     for (let i = 0; i < 500; i++) {

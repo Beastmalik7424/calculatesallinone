@@ -24,6 +24,9 @@
       zakatDue: "Zakat due at 2.5 percent.",
       zakatOverpaid: "The entered prior payment is higher than this calculated Zakat. Remaining balance is zero. Confirm any credit or excess payment with a qualified scholar.",
       zakatEngineError: "The calculator could not validate these entries. Check the currency code and selected metal price.",
+      zakatRateNote: "Snapshot {date}: gold {gold} / g, silver {silver} / g in {currency}. Spot reference; your jeweller may quote differently.",
+      zakatRateApplied: "Snapshot rate loaded for {currency}. Edit either price to use your own quote.",
+      zakatRateMissing: "No snapshot rate is stored for {currency}. Enter your own metal price.",
       bmiInput: "Enter a weight from 2 to 500 kg and a height from 50 to 300 cm.",
       bmiInputImp: "Enter a weight from 4 to 1100 lb, a height of 1 to 9 ft, and inches from 0 to 11.9.",
       bmiWeightError: "Enter a weight from 20 to 300 kg using digits and an optional decimal point.",
@@ -103,6 +106,9 @@
       zakatDue: "2.5 فیصد پر زکوٰۃ واجب ہے۔",
       zakatOverpaid: "درج کردہ پہلے کی ادائیگی اس حساب کی زکوٰۃ سے زیادہ ہے۔ باقی رقم صفر ہے۔ زائد ادائیگی کے حکم کے لیے مستند عالم سے تصدیق کریں۔",
       zakatEngineError: "کیلکولیٹر درج کردہ معلومات کی تصدیق نہیں کر سکا۔ کرنسی کوڈ اور منتخب دھات کی قیمت چیک کریں۔",
+      zakatRateNote: "اسنیپ شاٹ {date}: سونا {gold} فی گرام، چاندی {silver} فی گرام ({currency})۔ یہ اسپاٹ ریفرنس ہے؛ آپ کے سنار کا ریٹ مختلف ہو سکتا ہے۔",
+      zakatRateApplied: "{currency} کے لیے اسنیپ شاٹ ریٹ لوڈ ہو گیا۔ اپنی قیمت استعمال کرنے کے لیے کوئی بھی قیمت تبدیل کریں۔",
+      zakatRateMissing: "{currency} کے لیے کوئی اسنیپ شاٹ ریٹ محفوظ نہیں۔ اپنی دھاتی قیمت خود درج کریں۔",
       bmiInput: "وزن 2 سے 500 کلو گرام اور قد 50 سے 300 سینٹی میٹر کے درمیان لکھیں۔",
       bmiInputImp: "وزن 4 سے 1100 پاؤنڈ، قد 1 سے 9 فٹ، اور انچ 0 سے 11.9 کے درمیان لکھیں۔",
       bmiWeightError: "وزن 20 سے 300 کلوگرام کے درمیان درج کریں۔ عدد کے ساتھ زیادہ سے زیادہ ایک اعشاری نقطہ استعمال کریں۔",
@@ -578,6 +584,141 @@
       }
     }
     var submitButton = $("zakat-submit")
+    var quickPanel = $("z-quick-panel")
+    var quickCash = $("z-quick-cash")
+    var quickSilver = $("z-quick-silver")
+    var quickHawl = $("z-quick-hawl")
+    var quickRateStatus = $("z-quick-rate-status")
+    var currencyField = $("z-currency")
+    var silverField = $("z-silverprice")
+    var goldField = $("z-goldprice")
+    var hawlField = $("z-hawl")
+    var rateNote = $("zakat-rate-note")
+    var rateStatus = $("zakat-rate-status")
+    var rateApply = $("zakat-rate-apply")
+    var rateChips = typeof form.querySelectorAll === "function"
+      ? Array.prototype.slice.call(form.querySelectorAll("[data-zakat-rate]"))
+      : []
+    var modeButtons = typeof form.querySelectorAll === "function"
+      ? Array.prototype.slice.call(form.querySelectorAll("[data-zakat-mode]"))
+      : []
+    var estimateMode = "detailed"
+    var rateSnapshot = null
+    function unitGrams() {
+      var engine = window.ZakatCalculator || {}
+      var unit = unitField ? unitField.value : "gram"
+      if (unit === "tola") return engine.sindhStandardTolaGrams || 11.6638
+      if (unit === "ounce") return engine.troyOunceGrams || 31.1034768
+      return 1
+    }
+    function rateNumber(value) {
+      return new Intl.NumberFormat(lang() === "ur" ? "ur-PK" : "en-US", { maximumFractionDigits: 2 }).format(value)
+    }
+    function rateValue(value) {
+      return String(Math.round(value * 100) / 100)
+    }
+    function activeCurrency() {
+      return ((currencyField && currencyField.value) || "PKR").trim().toUpperCase()
+    }
+    function rateText(code) {
+      var entry = rateSnapshot && rateSnapshot.rates && rateSnapshot.rates[code]
+      if (!entry) return ""
+      return t("zakatRateNote", {
+        date: rateSnapshot.updated || "",
+        currency: code,
+        gold: rateNumber(entry.gold),
+        silver: rateNumber(entry.silver)
+      })
+    }
+    function refreshRateText() {
+      var code = activeCurrency()
+      var text = rateText(code)
+      if (rateNote) rateNote.textContent = text
+      if (quickRateStatus) quickRateStatus.textContent = text
+      rateChips.forEach(function (chip) {
+        chip.setAttribute("aria-pressed", chip.getAttribute("data-zakat-rate") === code ? "true" : "false")
+      })
+    }
+    function applySnapshotRate(code) {
+      var entry = rateSnapshot && rateSnapshot.rates && rateSnapshot.rates[code]
+      if (!entry) {
+        if (rateStatus) rateStatus.textContent = t("zakatRateMissing", { currency: code })
+        return false
+      }
+      if (currencyField) currencyField.value = code
+      var grams = unitGrams()
+      if (silverField) silverField.value = rateValue(entry.silver * grams)
+      if (goldField) goldField.value = rateValue(entry.gold * grams)
+      if (quickSilver) quickSilver.value = rateValue(entry.silver)
+      refreshRateText()
+      if (rateStatus) rateStatus.textContent = t("zakatRateApplied", { currency: code })
+      return true
+    }
+    function applyMode() {
+      var isJafari = !!(schoolField && schoolField.value === "jafari-sistani")
+      var quick = estimateMode === "quick" && !isJafari
+      if (quickPanel) quickPanel.hidden = !quick
+      var advanced = typeof form.querySelector === "function" ? form.querySelector("details") : null
+      if (advanced) advanced.hidden = quick
+      if (quick) {
+        if (sunniFields) sunniFields.hidden = true
+        if (nisabField) nisabField.value = "silver"
+        if (unitField) unitField.value = "gram"
+        if (quickHawl && hawlField) quickHawl.checked = hawlField.checked
+        if (quickSilver && !quickSilver.value) {
+          var entry = rateSnapshot && rateSnapshot.rates && rateSnapshot.rates[activeCurrency()]
+          if (entry) quickSilver.value = rateValue(entry.silver)
+        }
+      }
+      modeButtons.forEach(function (button) {
+        var name = button.getAttribute("data-zakat-mode")
+        var pressed = quick ? name === "quick" : name === "detailed"
+        button.setAttribute("aria-pressed", pressed ? "true" : "false")
+      })
+    }
+    function linkFields(first, second, eventName) {
+      if (!first || !second) return
+      first.addEventListener(eventName, function () {
+        if (second.value !== first.value) second.value = first.value
+      })
+      second.addEventListener(eventName, function () {
+        if (first.value !== second.value) first.value = second.value
+      })
+    }
+    linkFields(quickCash, $("z-cash"), "input")
+    linkFields(quickSilver, silverField, "input")
+    if (quickHawl && hawlField) {
+      quickHawl.addEventListener("change", function () { hawlField.checked = quickHawl.checked })
+      hawlField.addEventListener("change", function () { quickHawl.checked = hawlField.checked })
+    }
+    modeButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        estimateMode = button.getAttribute("data-zakat-mode") === "quick" ? "quick" : "detailed"
+        applyMode()
+        refreshRateText()
+      })
+    })
+    rateChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        applySnapshotRate(chip.getAttribute("data-zakat-rate"))
+      })
+    })
+    if (rateApply) rateApply.addEventListener("click", function () { applySnapshotRate(activeCurrency()) })
+    if (currencyField) {
+      currencyField.addEventListener("change", refreshRateText)
+      currencyField.addEventListener("input", refreshRateText)
+    }
+    if (typeof window.fetch === "function") {
+      window.fetch("/assets/zakat-rates.json", { credentials: "same-origin" })
+        .then(function (response) { return response.ok ? response.json() : null })
+        .then(function (data) {
+          if (!data || !data.rates) return
+          rateSnapshot = data
+          refreshRateText()
+          if (estimateMode === "quick" && quickSilver && !quickSilver.value) applyMode()
+        })
+        .catch(function () {})
+    }
     function zakatResultRow(labelKey, value) {
       var row = document.createElement("div")
       row.className = "zakat-result-row"
@@ -696,9 +837,11 @@
     if (schoolField) schoolField.addEventListener("change", function () {
       updateMethodUI(true)
       renderStep()
+      applyMode()
     })
     updateMethodUI(false)
     renderStep()
+    applyMode()
     form.addEventListener("submit", function (e) {
       e.preventDefault()
       if (!window.ZakatCalculator || typeof window.ZakatCalculator.calculate !== "function") {

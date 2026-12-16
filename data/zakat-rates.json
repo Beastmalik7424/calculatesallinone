@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "updated": "2026-12-16",
+  "fetchedAt": "2026-12-16T10:32:05Z",
+  "unit": "gram",
+  "purity": {
+    "gold": "24 karat (999)",
+    "silver": "999 fine"
+  },
+  "basis": "International spot converted at market FX, per gram",
+  "sources": [
+    {
+      "name": "gold-api.com spot gold",
+      "url": "https://api.gold-api.com/price/XAU"
+    },
+    {
+      "name": "gold-api.com spot silver",
+      "url": "https://api.gold-api.com/price/XAG"
+    },
+    {
+      "name": "exchangerate-api.com USD rates",
+      "url": "https://open.er-api.com/v6/latest/USD"
+    }
+  ],
+  "rates": {
+    "PKR": {
+      "gold": 32531.1943,
+      "silver": 373.0399
+    },
+    "USD": {
+      "gold": 117.5084,
+      "silver": 1.3475
+    },
+    "GBP": {
+      "gold": 91.5225,
+      "silver": 1.0495
+    },
+    "SAR": {
+      "gold": 440.6565,
+      "silver": 5.0531
+    },
+    "AED": {
+      "gold": 431.5496,
+      "silver": 4.9486
+    }
+  },
+  "disclaimer": "Spot reference for planning only. Pakistani Sarafa and jeweller quotes, making charges and local premiums differ. Confirm the rate you use with your own dealer before paying Zakat."
+}
