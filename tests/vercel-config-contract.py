@@ -64,4 +64,13 @@ for marker in (
 ):
     assert marker in build_source, f"Versioned asset source contract changed: {marker}"
 
-print("PASS: Vercel install/build split, output contract, security headers, CORS removal, and asset cache rules")
+
+# A7s loads its privacy script and posts analytics events to a7s.ai.
+script_src = next((part.split(None, 1)[1] for part in csp.split(";")
+                   if part.strip().startswith("script-src ")), "")
+connect_src = next((part.split(None, 1)[1] for part in csp.split(";")
+                    if part.strip().startswith("connect-src ")), "")
+assert "https://a7s.ai" in script_src.split(), "CSP script-src must allow the A7s privacy script"
+assert "https://a7s.ai" in connect_src.split(), "CSP connect-src must allow A7s analytics event requests"
+
+print("PASS: Vercel install/build split, output contract, security headers, A7s CSP, CORS removal, and asset cache rules")
