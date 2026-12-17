@@ -55,8 +55,21 @@ check(AFFILIATE_PHRASE in page_text("affiliate-disclosure"),
 
 
 privacy_text = page_text("privacy")
+privacy_html = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
 affiliate_text = page_text("affiliate-disclosure")
 terms_text = page_text("terms")
+check("Third-party analytics (A7s)" in privacy_text,
+      "/privacy/ must disclose the active A7s analytics provider.")
+check("a7s_vid" in privacy_text and "localStorage" in privacy_text,
+      "/privacy/ must disclose A7s browser storage and the visitor identifier.")
+check("outbound-link clicks" in privacy_text and "scroll-depth engagement" in privacy_text,
+      "/privacy/ must describe the active A7s events.")
+check("clicked external HTTP(S) destination URL" in privacy_text and "engagement time" in privacy_text,
+      "/privacy/ must describe the data carried by A7s outbound and scroll-depth events.")
+check("A7s does not display a consent banner" in privacy_text,
+      "/privacy/ must not imply A7s supplies a consent interface.")
+check("https://a7s.ai/privacy" in privacy_html and "https://a7s.ai/docs/privacy-options" in privacy_html,
+      "/privacy/ must link to the analytics provider's own privacy and configuration disclosures.")
 check("No Google AdSense ad units are currently displayed" in privacy_text,
       "/privacy/ must distinguish the current no-ad state from future advertising.")
 check("does not currently load the AdSense ad-serving script" in privacy_text,
@@ -74,8 +87,8 @@ for phrase in (
     "Jurisdiction: Punjab, Pakistan",
     "DoubleClick",
     "No advertising consent banner is active",
-    "November 28, 2026",
-    "Effective date: 28 November 2026",
+    "December 17, 2026",
+    "Effective date: 17 December 2026",
     "under 13",
     "This policy governs Google AdSense and DoubleClick advertising if and when ads are enabled",
 ):
