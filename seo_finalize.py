@@ -333,10 +333,10 @@ def main():
         # Remove any existing copy of this A7s script, then place the exact configured tag last in <head>.
         a7s_tag = '<script defer data-site="s_dohdeyaq" data-scroll-depth data-outbound-links data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>'
         raw = re.sub(
-            r"<script\\b(?=[^>]*\\bsrc=\"https://a7s\\.ai/js/a7s-privacy\\.js\")[^>]*>\\s*</script>\\s*",
+            r"<script\b(?=[^>]*\bsrc=\"https://a7s\.ai/js/a7s-privacy\.js\")[^>]*>\s*</script>\s*",
             "", raw, flags=re.I
         )
-        raw, a7s_head_count = re.subn(r"</head>", a7s_tag + "\\n</head>", raw, count=1, flags=re.I)
+        raw, a7s_head_count = re.subn(r"</head>", a7s_tag + "\n</head>", raw, count=1, flags=re.I)
         if a7s_head_count != 1:
             raise SystemExit("Missing or malformed head element while installing A7s: " + path)
         # Clean only the two audited pages. Preserve all tags, script data, CSS, and their order.
