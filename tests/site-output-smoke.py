@@ -729,7 +729,7 @@ for required_text in (
     "DoubleClick",
     "No advertising consent banner is active",
     "does not store an advertising-consent preference",
-    "November 28, 2026",
+    "December 17, 2026",
     "https://policies.google.com/technologies/partner-sites",
     "https://www.google.com/settings/ads",
     "https://www.aboutads.info",
