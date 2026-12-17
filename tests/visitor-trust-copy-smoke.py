@@ -134,7 +134,7 @@ class VisitorTrustCopyTests(unittest.TestCase):
         self.assertIn("does not currently load the AdSense ad-serving script", privacy)
         self.assertIn("No advertising consent banner is active", privacy)
         self.assertIn("no consent management platform is currently active", privacy)
-        self.assertIn("Effective date: 28 November 2026", privacy)
+        self.assertIn("Effective date: 17 December 2026", privacy)
 
     def test_about_and_terms_identify_responsibility_without_false_credentials(self):
         about = " ".join(parse_page(read_page("about")).parts)
