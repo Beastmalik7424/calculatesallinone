@@ -1687,3 +1687,18 @@ assert _static_paths == ["/about/", "/privacy/", "/methodology/", "/editorial-po
 assert _git_blob_sha((_repo / "extra_calculator_pages.py").read_text(encoding="utf-8")) == "510409bad9f261422b12687bbb83f51a5ac62075", "Additional calculator URL generator changed."
 assert _git_blob_sha((_repo / "hub_page.py").read_text(encoding="utf-8")) == "73b734e6c58eee2c50d55b46bb918692d1dae4b9", "Hub URL generator changed."
 print("PASS: PR #366 baseline locks preserve shared/inline CSS, all four calculator UI fragments, Vercel redirects and existing URL inventories.")
+# A7s analytics must be present exactly once in every generated HTML page.
+a7s_tag = '<script defer data-site="s_dohdeyaq" data-scroll-depth data-outbound-links data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>'
+generated_html_pages = [
+    path for path in ROOT.rglob("*.html")
+    if "<html" in path.read_text(encoding="utf-8").lower()
+]
+assert generated_html_pages, "No generated HTML pages available for A7s verification"
+for generated_page in generated_html_pages:
+    generated_html = generated_page.read_text(encoding="utf-8")
+    assert generated_html.count(a7s_tag) == 1, (
+        f"A7s privacy script must appear exactly once in {generated_page}"
+    )
+    assert generated_html.index(a7s_tag) < generated_html.lower().index("</head>"), (
+        f"A7s privacy script must be inside the document head in {generated_page}"
+    )
