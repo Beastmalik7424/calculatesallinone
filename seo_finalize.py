@@ -330,10 +330,10 @@ def main():
         robot_value = "noindex, follow" if path in noindex else "index, follow, max-snippet:-1"
         raw = re.sub(r'<meta name="robots" content="[^"]*"', '<meta name="robots" content="' + robot_value + '"', raw, count=1)
         # Install A7s once on every generated page, including intentional noindex pages.
-        # Remove only existing copies of this A7s script, then place the exact configured tag last in <head>.
+        # Remove any existing copy of this A7s script, then place the exact configured tag last in <head>.
         a7s_tag = '<script defer data-site="s_dohdeyaq" data-scroll-depth data-outbound-links data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>'
         raw = re.sub(
-            r'<script\\b(?=[^>]*\\bsrc=["\\']https://a7s\\.ai/js/a7s-privacy\\.js["\\'])[^>]*>\\s*</script>\\s*',
+            r"<script\\b(?=[^>]*\\bsrc=\"https://a7s\\.ai/js/a7s-privacy\\.js\")[^>]*>\\s*</script>\\s*",
             "", raw, flags=re.I
         )
         raw, a7s_head_count = re.subn(r"</head>", a7s_tag + "\\n</head>", raw, count=1, flags=re.I)
