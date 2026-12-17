@@ -64,6 +64,8 @@ check("a7s_vid" in privacy_text and "localStorage" in privacy_text,
       "/privacy/ must disclose A7s browser storage and the visitor identifier.")
 check("outbound-link clicks" in privacy_text and "scroll-depth engagement" in privacy_text,
       "/privacy/ must describe the active A7s events.")
+check("clicked external HTTP(S) destination URL" in privacy_text and "engagement time" in privacy_text,
+      "/privacy/ must describe the data carried by A7s outbound and scroll-depth events.")
 check("A7s does not display a consent banner" in privacy_text,
       "/privacy/ must not imply A7s supplies a consent interface.")
 check("https://a7s.ai/privacy" in privacy_html and "https://a7s.ai/docs/privacy-options" in privacy_html,
