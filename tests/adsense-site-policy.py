@@ -57,6 +57,16 @@ check(AFFILIATE_PHRASE in page_text("affiliate-disclosure"),
 privacy_text = page_text("privacy")
 affiliate_text = page_text("affiliate-disclosure")
 terms_text = page_text("terms")
+check("Third-party analytics (A7s)" in privacy_text,
+      "/privacy/ must disclose the active A7s analytics provider.")
+check("a7s_vid" in privacy_text and "localStorage" in privacy_text,
+      "/privacy/ must disclose A7s browser storage and the visitor identifier.")
+check("outbound-link clicks" in privacy_text and "scroll-depth engagement" in privacy_text,
+      "/privacy/ must describe the active A7s events.")
+check("A7s does not display a consent banner" in privacy_text,
+      "/privacy/ must not imply A7s supplies a consent interface.")
+check("https://a7s.ai/privacy" in privacy_text and "https://a7s.ai/docs/privacy-options" in privacy_text,
+      "/privacy/ must link to the analytics provider's own privacy and configuration disclosures.")
 check("No Google AdSense ad units are currently displayed" in privacy_text,
       "/privacy/ must distinguish the current no-ad state from future advertising.")
 check("does not currently load the AdSense ad-serving script" in privacy_text,
