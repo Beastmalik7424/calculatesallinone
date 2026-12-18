@@ -335,14 +335,6 @@ GUIDE_EXTRA.setdefault("compound-interest-calculator", []).extend([
     ]),
 ]);
 
-GUIDE_EXTRA.setdefault("bmi-calculator", []).append(
-    ("BMI formula: metric and imperial examples", [
-        "The metric formula is BMI = weight (kg) / height (m)^2. For example, 70 kg divided by 1.75 m squared is 70 / 3.0625 = 22.86 before display rounding. Convert height from centimetres to metres before squaring it: 175 cm is 1.75 m, not 175 m.",
-        "The imperial formula is BMI = 703 × weight (lb) / height (in)^2. For example, 154 lb at 69 inches gives 703 × 154 / (69 × 69), or approximately 22.74 before display rounding. The 703 factor is a rounded conversion factor, so a small difference can occur compared with converting the same inputs to metric first.",
-        "BMI is a weight-for-height screening measure, not a diagnosis or a direct measurement of body fat. Interpret the result with the age scope and limitations stated on this page, and discuss health decisions with a qualified clinician.",
-    ])
-)
-
 GUIDE_EXTRA.setdefault("date-calculator", []).append(
     ("Date difference: elapsed days and inclusive counting", [
         "Elapsed-day counting measures the duration between two dates. For example, the elapsed interval from 1 March to 2 March is one day. Inclusive counting includes both named calendar dates, so the same two-date range contains two calendar dates. These conventions answer different questions and should not be mixed.",

@@ -17,10 +17,6 @@ CASES = {
         "PKR 10,000",
         "PKR 10,616.78",
     ],
-    "bmi-calculator": [
-        "BMI formula: metric and imperial examples",
-        "BMI = weight (kg) / height (m)^2",
-    ],
     "date-calculator": [
         "Date difference: elapsed days and inclusive counting",
         "elapsed days",
@@ -49,6 +45,15 @@ for slug, required in CASES.items():
         occurrences = html.count(heading)
         if occurrences != 1:
             raise SystemExit(f"Expected one visible section on /{slug}/, found {occurrences}: {heading}")
+
+bmi_html = (ROOT / "public" / "bmi-calculator" / "index.html").read_text(encoding="utf-8")
+if bmi_html.count("BMI formula and unit conversions") != 1:
+    raise SystemExit("BMI page must keep one complete formula and unit-conversion section")
+if "BMI formula: metric and imperial examples" in bmi_html:
+    raise SystemExit("BMI page must not repeat its formula and worked-example guide")
+for phrase in ("Metric formula: BMI = weight in kilograms", "U.S. customary formula: BMI = 703", "22.8571 kg/m²"):
+    if phrase not in bmi_html:
+        raise SystemExit(f"BMI page lost canonical formula guidance: {phrase}")
 
 URDU_CASES = {
     "zakat-calculator": [
