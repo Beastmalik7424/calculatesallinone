@@ -263,8 +263,12 @@ GUIDE_EXTRA["years-to-days-calculator"] = [
 # without changing calculator controls, formulas, page URLs or first-screen layout.
 GUIDE_EXTRA.setdefault("tasbih-counter", []).append(
     ("Tasbih calculator and free online Tasbeeh counter", [
-        "People searching for a Tasbih calculator, a tasbih counter online, calculator tasbih or a free online Tasbeeh counter are usually looking for a simple way to record dhikr counts. This page records deliberate taps, supports preset or custom phrases and targets, and provides undo and reset controls.",
-        "It is a counting tool only. It does not listen to recitation, verify pronunciation or determine a religious ruling.",
+        "People searching for a tasbih calculator, a tasbih counter online, calculator tasbih or a free online Tasbeeh counter want a simple way to count dhikr. This page does that in your browser. Tap the Count one button to add one count. You can also press Space or Enter when focus is not on a button, field or link.",
+        "Choose a phrase from SubhanAllah, Alhamdulillah, Allahu Akbar, Astaghfirullah and La ilaha illallah, or select Custom phrase and type your own (up to 40 characters). Choose a target of 33, 99 or 100, or select Custom target and enter a whole number from 1 to 10,000. The progress line shows how many counts are left and confirms when the target is reached.",
+        "Undo removes the last count and never goes below zero. Reset sets the current count to zero after you confirm. The Lifetime counted total is a running total of every count you have added on this device, and it is not reduced by undo or reset.",
+        "The page stores the current count, the selected phrase, the target and the lifetime total in this browser's localStorage. Counts are not sent to our server. If the browser blocks saving, a note appears and your count and settings stay in memory only until you leave or reload this page.",
+        "When the target is reached for the first time, a supported phone vibrates briefly. Only adding a count causes this, so undo and reset do not trigger it.",
+        "It is a counting tool only. It does not listen to recitation, verify pronunciation or determine a religious ruling. It does not send reminders, does not play sounds and does not sync counts across devices.",
     ])
 )
 
