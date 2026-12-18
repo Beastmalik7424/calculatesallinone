@@ -80,6 +80,9 @@ def _decision_table():
         ("Find someone's exact age", "Age Calculator"),
         ("Convert between units of measure", "Unit Converter"),
         ("Check adult BMI", "BMI Calculator"),
+        ("Do everyday arithmetic or use scientific functions", "Standard Calculator"),
+        ("Estimate years with a fixed average or count an exact date interval", "Years to Days Calculator"),
+        ("Separate product markup from business operating profit", "Profit and Loss Calculator"),
     ]
     rows = "".join(
         '<tr><td class="' + TD + '">' + html.escape(task) + '</td><td class="' + TD + '">' + html.escape(tool) + "</td></tr>"
@@ -124,7 +127,7 @@ def build_hub_page(head, shell, write):
         + _tool_table()
         + '<h2 id="choose-tool" class="' + H2 + '">How do I choose the right calculator?</h2>'
         '<p class="' + P + '">Start with the question you want answered, not the category. Two tools can look similar but use different bases. '
-        "For example, percentage change measures growth from a starting value, while percentage difference compares two values with their average as the base.</p>"
+        "For example, percentage change measures growth from a starting value, while percentage difference compares two values with their average as the base. A standard calculator handles arithmetic expressions, while a years-to-days conversion can use a stated fixed-year average or an exact Gregorian date interval. For product pricing, markup uses cost as its base; a business operating-profit calculation also needs the relevant revenue and operating expenses.</p>"
         + _decision_table()
         + '<h2 id="money" class="' + H2 + '">What are the money calculators used for?</h2>'
         '<p class="' + P + '">The money tools cover loans, sales, profit, savings growth and Zakat. Each one depends on the inputs you enter. A discount calculator, for instance, '
