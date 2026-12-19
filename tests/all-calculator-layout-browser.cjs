@@ -177,7 +177,7 @@ function rect(element) {
             const primaryRects = primaryElements.map(element => element && element.getBoundingClientRect());
             const primaryVisible = !!zakatPrimary && primaryElements.every((element, index) =>
               visible(element) && primaryRects[index].top >= -1 && primaryRects[index].bottom <= innerHeight - 1
-            ) && zakatPrimary.getBoundingClientRect().bottom <= innerHeight - 1;
+            );
             const advancedDetails = zakatForm ? Array.from(zakatForm.querySelectorAll("details")) : [];
             const secondaryIds = ["z-cash","z-bank","z-savings","z-gold","z-silver","z-jewellery","z-businesscash","z-stock","z-recv","z-property","z-debts","z-paid","z-hawl","z-metal-price-unit","z-silverprice","z-goldprice","z-jafari-owner","z-jafari-trade-value","z-jafari-acquired","z-jafari-hawl","z-jafari-intent","z-jafari-access","z-jafari-market","z-jafari-coins-used-as-money","z-jafari-gold-coins-weight","z-jafari-silver-coins-weight","z-jafari-gold-coins-hawl","z-jafari-silver-coins-hawl","z-jafari-coins-access"];
             const zakatCoreInsideDetails = zakatForm ? secondaryIds.filter(id => {
