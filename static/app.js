@@ -516,10 +516,25 @@
       }
     }
     var submitButton = $("zakat-submit")
-    function showCalculatedResult(message) {
+    
+// ZAKAT_RESULT_CARD_V1
+function formatZakatResultHtml(panel, rawMessage) {
+  if (!panel || panel.id !== "zakat-result") return;
+  var parts = String(rawMessage || "").split("\n");
+  var headline = parts[0] || "";
+  var detail = parts.slice(1).join(" ").trim();
+  var html = '<div class="zakat-card-head">' + headline.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") + '</div>';
+  if (detail) {
+    html += '<div class="zakat-card-grid"><div>' + detail.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") + '</div></div>';
+  }
+  panel.innerHTML = html;
+}
+
+function showCalculatedResult(message) {
       var resultPanel = $("zakat-result")
       if (!resultPanel) {
         say("zakat-result", message)
+      formatZakatResultHtml(resultPanel, message)
         return
       }
       say("zakat-result", message)

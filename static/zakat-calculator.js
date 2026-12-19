@@ -5,7 +5,7 @@
   if (root) root.ZakatCalculator = api;
 })(typeof window !== "undefined" ? window : globalThis, function () {
   "use strict";
-  const SINDH_STANDARD_TOLA_GRAMS = 11.6638;
+  const PAKISTAN_STANDARD_TOLA_GRAMS = 11.6638;
   const TROY_OUNCE_GRAMS = 31.1034768;
   const NISAB = Object.freeze({
     silver: Object.freeze({ grams: 612.36, priceKey: "silverPricePerGram", label: "Silver 612.36 g (classical South Asian conversion)" }),
@@ -49,7 +49,7 @@
   function pricePerGram(input, priceKey, unit) {
     const raw = amount(input[priceKey], priceKey);
     if (raw <= 0) throw new RangeError("Enter a current metal price in the selected currency and unit");
-    const gramsPerUnit = unit === "tola" ? SINDH_STANDARD_TOLA_GRAMS : (unit === "ounce" ? TROY_OUNCE_GRAMS : 1);
+    const gramsPerUnit = unit === "tola" ? PAKISTAN_STANDARD_TOLA_GRAMS : (unit === "ounce" ? TROY_OUNCE_GRAMS : 1);
     return raw / gramsPerUnit;
   }
   function finishResult(values) {
@@ -68,7 +68,7 @@
     });
   }
   function gramsPerUnit(unit) {
-    return unit === "tola" ? SINDH_STANDARD_TOLA_GRAMS : (unit === "ounce" ? TROY_OUNCE_GRAMS : 1);
+    return unit === "tola" ? PAKISTAN_STANDARD_TOLA_GRAMS : (unit === "ounce" ? TROY_OUNCE_GRAMS : 1);
   }
   function weightInGrams(value, unit, name) {
     const grams = amount(value, name) * gramsPerUnit(unit);
@@ -249,7 +249,7 @@
     jafariNisabMethods: JAFARI_NISAB,
     jafariCoinNisabMethods: JAFARI_COIN_NISAB,
     sunniSchools: SUNNI_SCHOOLS,
-    sindhStandardTolaGrams: SINDH_STANDARD_TOLA_GRAMS,
+    pakistanStandardTolaGrams: PAKISTAN_STANDARD_TOLA_GRAMS,
     troyOunceGrams: TROY_OUNCE_GRAMS
   });
 });
