@@ -534,10 +534,10 @@ function showCalculatedResult(message) {
       var resultPanel = $("zakat-result")
       if (!resultPanel) {
         say("zakat-result", message)
-      formatZakatResultHtml(resultPanel, message)
         return
       }
       say("zakat-result", message)
+      formatZakatResultHtml(resultPanel, message)
       function scrollResultIntoView() {
         if (!resultPanel.isConnected || !resultPanel.textContent.trim()) return
         var prefersReducedMotion = !!(window.matchMedia &&
