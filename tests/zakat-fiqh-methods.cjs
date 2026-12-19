@@ -1,6 +1,6 @@
 "use strict";
 const assert = require("node:assert/strict");
-const { calculate, assetKeys, sunniSchools, nisabMethods, jafariNisabMethods, sindhStandardTolaGrams, troyOunceGrams } = require("../static/zakat-calculator.js");
+const { calculate, assetKeys, sunniSchools, nisabMethods, jafariNisabMethods, pakistanStandardTolaGrams, troyOunceGrams } = require("../static/zakat-calculator.js");
 
 const base = {
   currency: "PKR", nisabMethod: "silver", silverPricePerGram: 100,
@@ -10,7 +10,7 @@ const base = {
 
 assert.deepEqual(sunniSchools, ["sunni-hanafi"]);
 assert.deepEqual(Object.keys(nisabMethods).sort(), ["gold-87", "silver"]);
-assert.equal(sindhStandardTolaGrams, 11.6638);
+assert.equal(pakistanStandardTolaGrams, 11.6638);
 assert.equal(troyOunceGrams, 31.1034768);
 assert.equal(nisabMethods.silver.grams, 612.36);
 assert.equal(nisabMethods["gold-87"].grams, 87.48);
