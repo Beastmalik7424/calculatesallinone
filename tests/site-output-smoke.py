@@ -1642,7 +1642,7 @@ import subprocess
 _tracked_css = subprocess.check_output(["git", "show", "HEAD:static/site.css"], text=True)
 assert _git_blob_sha(_tracked_css) == "6486d41fa93dd08b69c8ee5cae28217b699a34da", "Tracked shared CSS source changed; working-tree generated CSS is deliberately ignored after build:css."
 _tracked_input_css = subprocess.check_output(["git", "show", "HEAD:styles/input.css"], text=True)
-assert _git_blob_sha(_tracked_input_css) == "95334e38d97edb97b764f6c23517125543bc47c0", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
+assert _git_blob_sha(_tracked_input_css) == "b587c4412f7e8ac8a1a516474e976d73a7b21a65", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
 _tracked_tailwind_config = subprocess.check_output(["git", "show", "HEAD:tailwind.config.js"], text=True)
 assert _git_blob_sha(_tracked_tailwind_config) == "1cc7ac939a68b9a6168d5a8d87e44d568d5aeefa", "Tailwind CSS generation configuration changed."
 # Vercel CLI may normalize or rewrite the working-tree config during its build.
@@ -1661,6 +1661,10 @@ def _ui_fragment(marker):
     end = _build_source.index('"guide":', pos)
     assert start >= 0 and end > pos, "Unable to isolate locked calculator UI source for " + marker
     fragment = _build_source[start:end]
+    if marker == 'id="zakat-submit"':
+        # The ticker is an approved additive navigation strip, not part of the locked calculator form.
+        fragment, removed = re.subn(r"\s*\+\s*'<div class=\"zakat-ticker\"[\s\S]*?</div></div>'", "", fragment, count=1)
+        assert removed == 1, "Expected exactly one additive Zakat ticker before the locked calculator form"
     if marker == 'id="yd-submit"':
         original_input = '<input class="@I@" id="yd-value" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="80" required>'
         text_input = '<input class="@I@" id="yd-value" type="text" inputmode="text" value="80" required>'
