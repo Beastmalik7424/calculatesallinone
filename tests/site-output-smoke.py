@@ -1661,6 +1661,10 @@ def _ui_fragment(marker):
     end = _build_source.index('"guide":', pos)
     assert start >= 0 and end > pos, "Unable to isolate locked calculator UI source for " + marker
     fragment = _build_source[start:end]
+    if marker == 'id="zakat-submit"':
+        # The ticker is an approved additive navigation strip, not part of the locked calculator form.
+        fragment, removed = re.subn(r'^\s*\'<div class="zakat-ticker"[\\s\\S]*?</div></div>\' \\+\\n', "", fragment, count=1, flags=re.M)
+        assert removed == 1, "Expected exactly one additive Zakat ticker before the locked calculator form"
     if marker == 'id="yd-submit"':
         original_input = '<input class="@I@" id="yd-value" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="80" required>'
         text_input = '<input class="@I@" id="yd-value" type="text" inputmode="text" value="80" required>'
