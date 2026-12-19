@@ -65,7 +65,7 @@ PAGES = {
     },
 }
 
-AI_CRAWLERS = ("Googlebot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot")
+AI_CRAWLERS = ("Googlebot", "Google-Extended", "Bingbot", "Applebot", "Applebot-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Meta-WebIndexer", "Meta-ExternalAgent", "Meta-ExternalFetcher", "CCBot")
 
 
 def word_count(text):

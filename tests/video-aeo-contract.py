@@ -62,7 +62,7 @@ QUESTION_HEADINGS = {
     ),
 }
 
-CRAWLERS = ("Googlebot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot")
+CRAWLERS = ("Googlebot", "Google-Extended", "Bingbot", "Applebot", "Applebot-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Meta-WebIndexer", "Meta-ExternalAgent", "Meta-ExternalFetcher", "CCBot")
 errors = []
 
 
