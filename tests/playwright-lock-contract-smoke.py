@@ -39,6 +39,7 @@ def validate_playwright_config(config):
         and config.get("ci_has_no_ad_hoc_install") is True
         and config.get("ci_installs_chromium") is True
         and config.get("first_screen_installs_locked_chromium") is True
+        and config.get("ci_checks_manifest_playwright_version") is True
     )
 
 def repository_playwright_config(root=ROOT):
@@ -67,6 +68,7 @@ def repository_playwright_config(root=ROOT):
         "ci_has_no_ad_hoc_install": "npm install --no-save" not in workflows,
         "ci_installs_chromium": "npx playwright install chromium" in ci and "npx playwright install --with-deps chromium" not in ci,
         "first_screen_installs_locked_chromium": "npx playwright install chromium" in first_screen and "npx playwright install --with-deps chromium" not in first_screen,
+        "ci_checks_manifest_playwright_version": all('require("./package.json").devDependencies.playwright' in workflow for workflow in (ci, first_screen)) and "1.65.1" not in ci + first_screen,
     }
 
 
@@ -88,6 +90,7 @@ class PlaywrightLockUnitTests(unittest.TestCase):
             "ci_has_no_ad_hoc_install": True,
             "ci_installs_chromium": True,
             "first_screen_installs_locked_chromium": True,
+            "ci_checks_manifest_playwright_version": True,
         }
 
     def test_accepts_exact_locked_playwright_version(self):
@@ -147,6 +150,11 @@ class PlaywrightLockUnitTests(unittest.TestCase):
     def test_rejects_missing_browser_install(self):
         config = self.valid_config()
         config["ci_installs_chromium"] = False
+        self.assertFalse(validate_playwright_config(config))
+
+    def test_rejects_hardcoded_playwright_workflow_version(self):
+        config = self.valid_config()
+        config["ci_checks_manifest_playwright_version"] = False
         self.assertFalse(validate_playwright_config(config))
 
     def test_rejects_missing_locked_chromium_install(self):
