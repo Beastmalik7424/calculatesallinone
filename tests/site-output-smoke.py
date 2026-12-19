@@ -1663,7 +1663,7 @@ def _ui_fragment(marker):
     fragment = _build_source[start:end]
     if marker == 'id="zakat-submit"':
         # The ticker is an approved additive navigation strip, not part of the locked calculator form.
-        fragment, removed = re.subn(r'^\s*\'<div class="zakat-ticker"[\\s\\S]*?</div></div>\' \\+\\n', "", fragment, count=1, flags=re.M)
+        fragment, removed = re.subn(r"^\s*'<div class=\"zakat-ticker\"[\s\S]*?</div></div>' \+\n", "", fragment, count=1, flags=re.M)
         assert removed == 1, "Expected exactly one additive Zakat ticker before the locked calculator form"
     if marker == 'id="yd-submit"':
         original_input = '<input class="@I@" id="yd-value" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="80" required>'
