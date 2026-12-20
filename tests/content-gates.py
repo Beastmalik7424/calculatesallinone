@@ -157,21 +157,31 @@ def main():
         standard_html = standard_path.read_text(encoding="utf-8")
         standard_text = visible_text(standard_path)
         standard_headings = h2_headings(standard_html)
-        for stale_heading in ("How it is calculated", "Percent key", "Errors"):
+        for stale_heading in ("How it is calculated", "Percent key", "Errors", "Who can use this free online calculator"):
             if stale_heading in standard_headings:
-                failures.append("/standard-calculator/ retains a duplicate section: " + stale_heading)
+                failures.append("/standard-calculator/ retains a redundant or generic section: " + stale_heading)
         if standard_text.count("The percent key divides the last number you entered by 100.") != 1:
             failures.append("/standard-calculator/ must explain percent-key behavior once")
-        if "Use parentheses to change the order of operations." not in standard_text:
-            failures.append("/standard-calculator/ must retain its distinct parentheses example")
+        if standard_text.count("Use parentheses to change the order of operations.") != 1:
+            failures.append("/standard-calculator/ must retain one authoritative parentheses explanation")
+        if "The calculator follows standard order of operations. Multiplication and division are done before addition and subtraction." in standard_text:
+            failures.append("/standard-calculator/ repeats operator precedence outside its detailed examples")
+        if "Use parentheses to group part of an expression." in standard_text:
+            failures.append("/standard-calculator/ repeats the parentheses guidance in its how-to section")
+        if "Students can check arithmetic and practise algebra or trigonometry." in standard_text:
+            failures.append("/standard-calculator/ retains generic audience copy without calculator-specific value")
         if "The calculator rejects division by zero, incomplete expressions and scientific operations" not in standard_text:
             failures.append("/standard-calculator/ must retain division-by-zero and invalid scientific-operation guidance")
         if "If you press equals with an unmatched opening parenthesis, the calculator closes it before evaluation" not in standard_text:
             failures.append("/standard-calculator/ must explain automatic closing of unmatched opening parentheses")
         if "an unmatched closing parenthesis remains invalid" not in standard_text:
             failures.append("/standard-calculator/ must explain that unmatched closing parentheses remain invalid")
-        if "Why does it show Error?" not in standard_text:
-            failures.append("/standard-calculator/ must retain its concise error FAQ")
+        if "Why does it show Error?" in standard_text:
+            failures.append("/standard-calculator/ repeats its error explanation in both limits and FAQ")
+        if "Is my data sent to a server?" not in standard_text:
+            failures.append("/standard-calculator/ must retain its distinct browser-privacy answer")
+        if "For important results, independently verify the formula, units, angle mode and assumptions." not in standard_text:
+            failures.append("/standard-calculator/ must retain practical high-stakes verification guidance")
 
     unit_path = ROOT / "unit-converter" / "index.html"
     if unit_path.is_file():
