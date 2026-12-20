@@ -25,6 +25,14 @@ CASES = {
         "Maintenance calories: what the estimate means",
         "Mifflin–St Jeor",
     ],
+    "standard-calculator": [
+        "Multiplication, division and explicit grouping",
+        "18 ÷ 3 × 2 = 12",
+        "2 × (3 + 4), not 2(3 + 4)",
+        "Worked percentage examples",
+        "200 × 15% = 30",
+        "200 − (200 × 15%) = 170",
+    ],
 }
 
 for slug, required in CASES.items():
