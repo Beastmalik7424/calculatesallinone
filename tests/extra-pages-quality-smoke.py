@@ -6,6 +6,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import extra_calculator_pages as page_content
+assert len(set(page_content.VERIFICATION_NOTES.values())) == len(page_content.VERIFICATION_NOTES), "Verification notes must be unique per page"
+
 
 ROOT = Path("public")
 CASES = {
@@ -166,7 +168,8 @@ for slug, spec in CASES.items():
     assert f'href="{spec["category"]}"' in source, f"Missing category breadcrumb: {slug}"
     assert 'id="extra-calculator-form"' in source and ">Calculate</button>" in source, f"Missing calculator form: {slug}"
     assert "Maintained by" in source and "Muhammad Fayyaz Adeel" in source and 'href="/about/"' in source, f"Missing honest maintainer byline: {slug}"
-    assert "representative results and invalid inputs are covered by automated tests" in source and "not an independent professional review" in source, f"Missing accurate verification disclosure: {slug}"
+    assert page_content.VERIFICATION_NOTES[slug] in source, f"Missing page-specific verification note: {slug}"
+    assert "representative results and invalid inputs are covered by automated tests" not in source, f"Generic verification template still present: {slug}"
     if slug in ("fraction-calculator", "compound-interest-calculator", "ratio-calculator"):
         assert source.index('id="extra-calculator-form"') < source.index("Maintained by"), f"Compact form must precede trust notes: {slug}"
         assert "grid-cols-2" in source, f"Missing compact two-column form: {slug}"

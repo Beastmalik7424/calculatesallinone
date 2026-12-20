@@ -205,6 +205,15 @@ SOURCE_LINKS = {
     ],
 }
 
+VERIFICATION_NOTES = {
+    "percentage-calculator": "Verification: percentage calculations on this page are checked against known values and against zero or invalid inputs, and this is not an independent professional review.",
+    "percentage-difference-calculator": "Verification: percentage difference results are checked against known number pairs and against invalid inputs, and this is not an independent professional review.",
+    "ratio-calculator": "Verification: ratio simplification, proportion solving and scaling are checked against known examples and invalid inputs, and this is not an independent professional review.",
+    "fraction-calculator": "Verification: fraction arithmetic is checked for exact intermediate values and boundary cases, and this is not an independent professional review.",
+    "compound-interest-calculator": "Verification: compound growth results are checked against known inputs and against invalid entries, and this is not an independent professional review.",
+    "date-calculator": "Verification: day counts are checked against exact calendar dates, including leap years and century years, and this is not an independent professional review.",
+}
+
 def build_extra_pages(head,shell,write):
     entries=[]
     site="https://calculateallinone.vercel.app"
@@ -217,8 +226,8 @@ def build_extra_pages(head,shell,write):
         mobile_columns = "grid-cols-2" if compact_mobile and slug != "date-calculator" else "grid-cols-1"
         trust_markup = (
             '<p class="mt-2 text-sm text-stone-700 dark:text-stone-300">Maintained by <a class="text-sky-800 underline dark:text-sky-300" href="/about/">Muhammad Fayyaz Adeel</a>. See the method, references and limitations below.</p>'
-            '<p class="mt-1 text-xs text-stone-600 dark:text-stone-400">Verification: representative results and invalid inputs are covered by automated tests. This is not an independent professional review.</p>'
         )
+        trust_markup += '<p class="mt-1 text-xs text-stone-600 dark:text-stone-400">'+html.escape(VERIFICATION_NOTES[slug])+'</p>'
         body='<nav aria-label="Breadcrumb" class="mb-2 text-sm text-stone-700 dark:text-stone-200"><ol class="flex flex-wrap gap-2"><li><a class="underline text-sky-800 dark:text-sky-300" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="underline text-sky-800 dark:text-sky-300" href="'+category_path+'">'+html.escape(category_name)+'</a></li><li aria-hidden="true">/</li><li aria-current="page">'+html.escape(title)+'</li></ol></nav>'
         body+='<section class="rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 '+section_padding+'">'
         body+='<h1 class="'+('text-xl sm:text-2xl' if compact_mobile else 'text-2xl')+' font-bold text-stone-900 dark:text-white">'+html.escape(title)+'</h1>'
