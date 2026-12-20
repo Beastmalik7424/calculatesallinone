@@ -620,20 +620,15 @@ TOOLS = [
         ),
         "guide": [
             ("How it calculates", [
-                "The calculator follows standard order of operations. Multiplication and division are done before addition and subtraction.",
                 "The percent key divides the last number you entered by 100. For example, 50 + 10% becomes 50 + 0.1.",
                 "A minus sign at the start of an expression makes the first number negative, for example -5 + 3 equals -2.",
             ]),
-            ("Worked example", [
-                "Enter 2 + 3 × 4. Multiplication happens first: 3 × 4 is 12, then 2 + 12 is 14.",
-            ]),
             ("Limits", [
-                "The calculator rejects division by zero, incomplete expressions and scientific operations with no real-number result, such as the square root of a negative number. If you press equals with an unmatched opening parenthesis, the calculator closes it before evaluation; an unmatched closing parenthesis remains invalid.",
+                "The calculator rejects division by zero, incomplete expressions and scientific operations with no real-number result, such as the square root of a negative number. If you press equals with an unmatched opening parenthesis, the calculator closes it before evaluation; an unmatched closing parenthesis remains invalid. For important results, independently verify the formula, units, angle mode and assumptions.",
             ]),
         ],
         "faq": [
             ("Is my data sent to a server?", "No. The calculation runs in your browser."),
-            ("Why does it show Error?", "The expression is incomplete, such as a trailing operator, or it contains a division by zero."),
         ],
         "sources": "Standard arithmetic order of operations.",
     },
@@ -1356,15 +1351,11 @@ for _t in TOOLS:
         _t["guide"] += [
             ("How to use the online standard and scientific calculator", [
                 "CalculatesAll is a free online calculator for everyday arithmetic and more advanced scientific calculations. Use the standard keypad for addition, subtraction, multiplication, division, percentages and brackets. Select Scientific Mode when you need trigonometry, powers, roots, logarithms, factorials, combinations or permutations. The calculator works in a modern browser on desktop and mobile, with large, touch-friendly keys.",
-                "Use parentheses to group part of an expression. Press clear to start again, or use backspace to remove the last character. Check the displayed expression before pressing equals.",
+                "Press clear to start a new calculation or use backspace to remove the last character. Check the displayed expression before pressing equals.",
             ]),
             ("Scientific calculator functions and angle modes", [
                 "Scientific Mode includes sine, cosine and tangent, inverse trigonometric functions, square roots, powers, constants such as pi and e, logarithms, factorials, combinations and permutations. Choose DEG when an angle is expressed in degrees, such as sin(30), which equals 0.5. Choose RAD when an angle is expressed in radians, such as sin(pi/2), which equals 1. Using the wrong angle mode is a common reason a trigonometry answer looks incorrect.",
-                "The calculator also provides an answer memory and basic memory controls to help with multi-step calculations. Check the displayed expression before pressing equals, especially when using negative exponents, nested brackets or logarithms with a custom base. Some inputs have no real-number result, such as dividing by zero or taking a square root of a negative number, so invalid operations should be corrected rather than treated as a numeric answer.",
-            ]),
-            ("Who can use this free online calculator", [
-                "Students can check arithmetic and practise algebra or trigonometry. Teachers and tutors can demonstrate order of operations, powers and angle conversion. Households can work out percentages, discounts and everyday totals, while office users can verify figures before entering them into a spreadsheet. These examples describe common uses, not a guarantee that a result is suitable for every professional task.",
-                "CalculatesAll performs calculations in the browser and is designed for quick access without installing an app. It is a practical calculation aid, not a substitute for independently checking high-stakes engineering, financial, medical or scientific work. For important results, verify the formula, units, rounding and assumptions with an authoritative source or qualified professional. If an answer seems unexpected, split the expression into smaller steps and compare the intermediate values.",
+                "The calculator also provides answer memory and basic memory controls for multi-step work. Check the displayed expression before pressing equals, especially with negative exponents, nested brackets or logarithms with a custom base.",
             ]),
         ]
 
