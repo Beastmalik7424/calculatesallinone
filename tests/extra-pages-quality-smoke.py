@@ -6,17 +6,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import extra_calculator_pages as page_content
+assert len(set(page_content.VERIFICATION_NOTES.values())) == len(page_content.VERIFICATION_NOTES), "Verification notes must be unique per page"
 
-# Page-specific verification notes. Each sentence names only checks that exist in the repository tests.
-VERIFICATION_NOTES = {
-    "percentage-calculator": "Verification: percentage calculations on this page are checked against known values and against zero or invalid inputs, and this is not an independent professional review.",
-    "percentage-difference-calculator": "Verification: percentage difference results are checked against known number pairs and against invalid inputs, and this is not an independent professional review.",
-    "ratio-calculator": "Verification: ratio simplification, proportion solving and scaling are checked against known examples and invalid inputs, and this is not an independent professional review.",
-    "fraction-calculator": "Verification: fraction arithmetic is checked for exact intermediate values and boundary cases, and this is not an independent professional review.",
-    "compound-interest-calculator": "Verification: compound growth results are checked against known inputs and against invalid entries, and this is not an independent professional review.",
-    "date-calculator": "Verification: day counts are checked against exact calendar dates, including leap years and century years, and this is not an independent professional review.",
-}
-assert len(set(VERIFICATION_NOTES.values())) == len(VERIFICATION_NOTES), "Verification notes must be unique per page"
 
 ROOT = Path("public")
 CASES = {
@@ -177,7 +168,7 @@ for slug, spec in CASES.items():
     assert f'href="{spec["category"]}"' in source, f"Missing category breadcrumb: {slug}"
     assert 'id="extra-calculator-form"' in source and ">Calculate</button>" in source, f"Missing calculator form: {slug}"
     assert "Maintained by" in source and "Muhammad Fayyaz Adeel" in source and 'href="/about/"' in source, f"Missing honest maintainer byline: {slug}"
-    assert VERIFICATION_NOTES[slug] in source, f"Missing page-specific verification note: {slug}"
+    assert page_content.VERIFICATION_NOTES[slug] in source, f"Missing page-specific verification note: {slug}"
     assert "representative results and invalid inputs are covered by automated tests" not in source, f"Generic verification template still present: {slug}"
     if slug in ("fraction-calculator", "compound-interest-calculator", "ratio-calculator"):
         assert source.index('id="extra-calculator-form"') < source.index("Maintained by"), f"Compact form must precede trust notes: {slug}"
