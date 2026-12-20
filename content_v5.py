@@ -61,6 +61,13 @@ GUIDE_EXTRA = {
             "Use parentheses to change the order of operations. For example, (2 + 3) multiplied by 4 is 20, while 2 + 3 multiplied by 4 is 14.",
             "Nested parentheses are also supported. For example, ((1 + 2) multiplied by (3 + 4)) is 21.",
         ]),
+        ("Multiplication, division and explicit grouping", [
+            "Multiplication and division have the same priority, so the calculator evaluates them from left to right. For example, 18 ÷ 3 × 2 = 12: first 18 ÷ 3 = 6, then 6 × 2 = 12. Addition and subtraction at the same priority are also evaluated from left to right.",
+            "For a basic calculator expression with parentheses, enter the multiplication sign explicitly. Use 2 × (3 + 4), not 2(3 + 4); Standard Mode does not infer multiplication when a number is placed directly beside an opening parenthesis. Parentheses also make different groupings clear: 6 ÷ 2 × (1 + 2) = 9, while 6 ÷ (2 × (1 + 2)) = 1.",
+        ]),
+        ("Worked percentage examples", [
+            "To find 15% of 200, enter 200 × 15% = 30. To apply a 15% discount to 200, enter 200 − (200 × 15%) = 170. These examples show the percentage amount and the final arithmetic explicitly, so you can check each step.",
+        ]),
     ],
     "stopwatch": [
         ("Accuracy and limits", [
