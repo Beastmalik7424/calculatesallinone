@@ -63,10 +63,37 @@ GUIDE_EXTRA = {
         ]),
         ("Multiplication, division and explicit grouping", [
             "Multiplication and division have the same priority, so the calculator evaluates them from left to right. For example, 18 ÷ 3 × 2 = 12: first 18 ÷ 3 = 6, then 6 × 2 = 12. Addition and subtraction at the same priority are also evaluated from left to right.",
-            "For a basic calculator expression with parentheses, enter the multiplication sign explicitly. Use 2 × (3 + 4), not 2(3 + 4); Standard Mode does not infer multiplication when a number is placed directly beside an opening parenthesis. Parentheses also make different groupings clear: 6 ÷ 2 × (1 + 2) = 9, while 6 ÷ (2 × (1 + 2)) = 1.",
+            "For a calculator expression with parentheses, enter the multiplication sign explicitly. Use 2 × (3 + 4), not 2(3 + 4); neither Standard nor Scientific Mode infers multiplication when a number is placed directly beside an opening parenthesis. Parentheses also make different groupings clear: 6 ÷ 2 × (1 + 2) = 9, while 6 ÷ (2 × (1 + 2)) = 1.",
         ]),
         ("Worked percentage examples", [
             "To find 15% of 200, enter 200 × 15% = 30. To apply a 15% discount to 200, enter 200 − (200 × 15%) = 170. These examples show the percentage amount and the final arithmetic explicitly, so you can check each step.",
+        ]),
+        ("Choose Standard or Scientific Mode", [
+            "Standard Mode covers addition, subtraction, multiplication, division, parentheses and the square-root key. Scientific Mode adds trigonometric, inverse and hyperbolic functions, powers, roots, logarithms, factorials, constants, memory and statistics. Switch modes with the mode button. Switching clears the expression currently on the display, so finish or note a calculation before changing modes.",
+        ]),
+        ("Degrees and radians for trigonometry", [
+            "Scientific Mode starts in DEG (degrees). In DEG mode, sin(30) = 0.5. Tap the DEG button to switch to RAD. In RAD mode, sin(π ÷ 6) = 0.5 because π/6 radians equals 30 degrees. The selected angle unit applies to sin, cos, tan and their inverse functions. Inverse trigonometric results are returned in the selected angle unit.",
+        ]),
+        ("Powers, roots, logarithms and constants", [
+            "Use xʸ or ^ for exponentiation, x² and x³ for shortcuts, √ for a square root, ∛ for a cube root, and ⁿ√ for an nth root. For example, 2^10 = 1024, √144 = 12, ∛27 = 3, and the cube root of −8 is −2. The log function is base 10 and ln is the natural logarithm: log(1000) = 3 and ln(e) = 1. The π and e keys insert mathematical constants.",
+        ]),
+        ("Memory and the previous answer", [
+            "M+ evaluates the current expression and stores that value in memory, replacing the previously stored value. It does not add to the old memory. MR inserts the stored value into the expression and MC clears memory. After calculating 2 + 3 = 5, use Ans followed by + 4 and = to calculate 9. Memory and Ans are held in page memory and reset when the page reloads.",
+            "The history line shows recent completed expressions. It is temporary and is not saved after a page reload.",
+        ]),
+        ("Statistics and integer functions", [
+            "mean(1, 2, 3) = 2 returns the average, while median(1, 3, 2) = 2 returns the middle value after sorting. stdev and var calculate sample standard deviation and variance. stdevp and varp calculate population standard deviation and variance. For values 2 and 4, stdevp(2, 4) = 1, while stdev(2, 4) is approximately 1.414213562373.",
+            "Other supported functions include sum, min, max, gcd, lcm, mod, nCr and nPr. For example, nCr(5, 2) = 10, nPr(5, 2) = 20, gcd(12, 18) = 6, lcm(4, 6) = 12, and mod(7, 4) = 3. GCD and LCM require whole-number inputs.",
+        ]),
+        ("Percentage behavior and common errors", [
+            "Standard Mode converts the last entered number to a decimal percentage. For example, 200 × 15% = 30. To calculate a 15% discount from 200, enter 200 − (200 × 15%) = 170. Scientific Mode treats % as a postfix percentage operator, so 15% represents 0.15 there too. For percentage increases or decreases, write the full arithmetic expression rather than expecting the percent key to infer a discount.",
+            "Division by zero displays Cannot divide by zero. In Scientific Mode, invalid inputs such as a negative square root, a logarithm of zero or a negative number, tangent at a singular angle, or inverse sine outside −1 to 1 display Math domain error. Standard Mode gives a separate message for a negative square root. The factorial function accepts non-negative whole numbers up to 170. Scientific Mode automatically closes unmatched opening parentheses when = is pressed, but explicit grouping is still recommended.",
+        ]),
+        ("Precision and result display", [
+            "The calculator uses JavaScript Number floating-point arithmetic, not arbitrary-precision decimal arithmetic. To keep ordinary results readable, values with an absolute magnitude below 1,000,000,000,000 are rounded to 12 decimal places for display. This display rule does not make a result exact for financial ledgers or scientific measurements. Use a dedicated high-precision tool when exact decimal arithmetic is required.",
+        ]),
+        ("Keyboard shortcuts and calculation history", [
+            "Use keyboard digits and the +, −, *, and / operators for basic entry. Press Enter or = to evaluate, Backspace to delete the last character, and Escape to clear the current expression. The history line displays recent completed calculations but does not persist after a page reload.",
         ]),
     ],
     "stopwatch": [
