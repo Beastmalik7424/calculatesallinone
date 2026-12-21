@@ -1204,7 +1204,7 @@ assert '<details id="ca-all-tools-menu"' in _urdu_all_tools_home and "تمام �
 assert 'href="/ur/zakat-calculator/"' in _urdu_all_tools_home, "Urdu All Tools menu must use the Urdu Zakat route"
 
 standard_tool_html = output_for_url(SITE + "/standard-calculator/").read_text(encoding="utf-8")
-assert '<title>Standard and Scientific Calculator | CalculatesAll</title>' in standard_tool_html, "Standard calculator title must not be cut off mid-word"
+assert '<title>Standard Calculator Online | Free Basic Calculator</title>' in standard_tool_html, "Standard calculator title must not be cut off mid-word"
 assert "ca-tool-main" not in standard_tool_html, "Standard Calculator tool route must not receive compact non-standard tool styling"
 standard_tool_h1_pos = standard_tool_html.find("<h1")
 standard_tool_lead_end = standard_tool_html.find("</p>", standard_tool_h1_pos)
