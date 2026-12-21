@@ -50,7 +50,7 @@ CASES = {
         "Standard Mode converts the last entered number to a decimal percentage.",
         "Scientific Mode treats % as a postfix percentage operator",
         "The factorial function accepts non-negative whole numbers up to 170.",
-        "switching modes clears the current expression",
+        "Switching modes clears the current expression",
     ],
 }
 
