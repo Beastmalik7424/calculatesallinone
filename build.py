@@ -1345,7 +1345,7 @@ TOOLS.append({
 })
 for _t in TOOLS:
     _t["guide"] = _t["guide"] + GUIDE_EXTRA.get(_t["slug"], [])
-    _t["sources"] = _t["sources"] + " " + REVIEW_STATUS.get(_t["slug"], "")
+    _t["sources"] = (_t["sources"] + " " + REVIEW_STATUS.get(_t["slug"], "")).strip()
     if _t["slug"] == "standard-calculator":
         _t["ui"] = CALC_UI
 
