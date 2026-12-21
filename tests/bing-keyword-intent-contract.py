@@ -14,8 +14,8 @@ SITE = "https://calculateallinone.vercel.app"
 
 EXPECTED = {
     "/standard-calculator/": {
-        "title": "Standard and Scientific Calculator | CalculatesAll",
-        "description": "Free basic calculator online for arithmetic, percentages and parentheses. Switch to Scientific Mode for trigonometry, powers, roots, logarithms and statistics.",
+        "title": "Standard Calculator Online | Free Basic Calculator",
+        "description": "Free online Standard Calculator for arithmetic, percentages and parentheses. Scientific Mode adds trigonometry, powers, roots, logarithms and statistics.",
         "h1": "Standard Calculator",
     },
     "/tasbih-counter/": {
