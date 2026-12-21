@@ -267,7 +267,7 @@ def normalize_meta(raw, path, lang):
     "/years-to-days-calculator/": "How many days are in 5 years? Convert years to days or days to years with 365, 365.25 or 365.2425. Exact dates count leap days.",
     "/profit-loss-calculator/": "Calculate product and business profit or loss, markup and margin from revenue, costs and expenses. Includes formulas and PKR examples.",
     "/worship/": "Use a browser-based tasbih counter for dhikr, set a target and keep your count on this device. The page explains local storage and reset behaviour.",
-    "/zakat-calculator/": "Zakat calculator online for PKR or another currency. Choose Hanafi or Sayyid Sistani's limited Ja'fari trading-goods method.",
+    "/zakat-calculator/": "PKR or other currencies: estimate Zakat for Pakistan and worldwide with Hanafi or Sayyid Sistani's limited Ja'fari method.",
 }
     urdu_description_overrides = {
     "/ur/age-calculator/": "تاریخ پیدائش اور مطلوبہ تاریخ درج کرکے عمر سال، مہینوں اور دنوں میں معلوم کریں۔ کل گزرے دن بھی دیکھیں اور کیلکولیٹر کے تاریخوں کے حساب کا طریقہ سمجھیں۔",
