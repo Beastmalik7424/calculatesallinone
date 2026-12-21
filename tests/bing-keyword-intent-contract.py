@@ -39,7 +39,7 @@ EXPECTED = {
     },
     "/zakat-calculator/": {
         "title": "Pakistan Zakat Calculator | Hanafi & Sistani Ja'fari",
-        "description": "Zakat calculator online for PKR or another currency. Choose Hanafi or Sayyid Sistani's limited Ja'fari trading-goods method.",
+        "description": "PKR or other currencies: estimate Zakat for Pakistan and worldwide with Hanafi or Sayyid Sistani's limited Ja'fari method.",
         "h1": "Zakat Calculator (Hanafi & Ja'fari)",
     },
 }
