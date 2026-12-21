@@ -32,6 +32,21 @@ CASES = {
         "Worked percentage examples",
         "200 × 15% = 30",
         "200 − (200 × 15%) = 170",
+        "Choose Standard or Scientific Mode",
+        "Degrees and radians for trigonometry",
+        "In DEG mode, sin(30) = 0.5.",
+        "In RAD mode, sin(π ÷ 6) = 0.5.",
+        "Powers, roots, logarithms and constants",
+        "Memory and the previous answer",
+        "M+ stores the evaluated expression in memory and replaces the previously stored value.",
+        "Statistics and integer functions",
+        "mean(1, 2, 3) = 2",
+        "nCr(5, 2) = 10",
+        "Percentage behavior and common errors",
+        "Standard Mode converts the last entered number to a decimal percentage.",
+        "Scientific Mode treats % as a postfix percentage operator.",
+        "The factorial function accepts non-negative whole numbers up to 170.",
+        "switching modes clears the current expression",
     ],
 }
 
@@ -48,6 +63,14 @@ for slug, required in CASES.items():
         "compound-interest-calculator": ["Compound interest formula and worked example"],
         "date-calculator": ["Date difference: elapsed days and inclusive counting"],
         "calorie-calculator": ["Maintenance calories: what the estimate means"],
+        "standard-calculator": [
+            "Choose Standard or Scientific Mode",
+            "Degrees and radians for trigonometry",
+            "Powers, roots, logarithms and constants",
+            "Memory and the previous answer",
+            "Statistics and integer functions",
+            "Percentage behavior and common errors",
+        ],
     }.get(slug, [])
     for heading in unique_sections:
         occurrences = html.count(heading)
