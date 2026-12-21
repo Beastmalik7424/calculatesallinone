@@ -281,3 +281,14 @@ for (const schoolOfThought of ["sunni-hanafi", "jafari-sistani"]) {
   }
 }
 console.log("Zakat engine: PASS (3,000 Hanafi + 1,500 Sistani deterministic scenarios, all three units and cross-unit equivalence)");
+
+// Regression contract: every supported locale must disclose the same payable-result context.
+const appSource = require("node:fs").readFileSync(require("node:path").join(__dirname, "../static/app.js"), "utf8");
+const dueMessages = Array.from(appSource.matchAll(/^\s*zakatDue: "([^"\\]*(?:\\.[^"\\]*)*)"/gm), match => match[1]);
+assert.equal(dueMessages.length, 6, "Expected one Zakat due message in each supported locale");
+for (const message of dueMessages) {
+  assert.match(message, /2\.5|2,5/, "Every locale must disclose the 2.5% Zakat rate");
+  for (const field of ["{amount}", "{net}", "{assets}", "{liabilities}", "{nisab}"]) {
+    assert.ok(message.includes(field), "Every locale's payable result must include " + field);
+  }
+}
