@@ -21,7 +21,7 @@ CASES = {
         "category": "/worship/",
         "related": ["/stopwatch/", "/zakat-calculator/", "/ur/tasbih-counter/"],
         "faq_min": 6,
-        "h1": "Free Online Tasbih Counter",
+        "h1": "Tasbih Counter",
     },
     "profit-loss-calculator": {
         "title": "Profit and Loss Calculator | Markup and Margin",
