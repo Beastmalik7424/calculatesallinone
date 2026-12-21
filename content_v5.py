@@ -69,7 +69,7 @@ GUIDE_EXTRA = {
             "To find 15% of 200, enter 200 × 15% = 30. To apply a 15% discount to 200, enter 200 − (200 × 15%) = 170. These examples show the percentage amount and the final arithmetic explicitly, so you can check each step.",
         ]),
         ("Choose Standard or Scientific Mode", [
-            "Standard Mode covers addition, subtraction, multiplication, division, parentheses and the square-root key. Scientific Mode adds trigonometric, inverse and hyperbolic functions, powers, roots, logarithms, factorials, constants, memory and statistics. Switch modes with the mode button. Switching modes clears the current expression from the display, so finish or note a calculation before changing modes.",
+            "Standard Mode covers addition, subtraction, multiplication, division and parentheses. Pressing √ evaluates the current expression and replaces it with its square root. Scientific Mode adds trigonometric, inverse and hyperbolic functions, powers, roots, logarithms, factorials, constants, memory and statistics. Switch modes with the mode button. Switching modes clears the current expression from the display, so finish or note a calculation before changing modes.",
         ]),
         ("Degrees and radians for trigonometry", [
             "Scientific Mode starts in DEG (degrees). In DEG mode, sin(30) = 0.5. Tap the DEG button to switch to RAD. In RAD mode, sin(π ÷ 6) = 0.5 because π/6 radians equals 30 degrees. The selected angle unit applies to sin, cos, tan and their inverse functions. Inverse trigonometric results are returned in the selected angle unit.",
@@ -82,8 +82,8 @@ GUIDE_EXTRA = {
             "The history line shows recent completed expressions. It is temporary and is not saved after a page reload.",
         ]),
         ("Statistics and integer functions", [
-            "mean(1, 2, 3) = 2 returns the average, while median(1, 3, 2) = 2 returns the middle value after sorting. stdev and var calculate sample standard deviation and variance. stdevp and varp calculate population standard deviation and variance. For values 2 and 4, stdevp(2, 4) = 1, while stdev(2, 4) is approximately 1.414213562373.",
-            "Other supported functions include sum, min, max, gcd, lcm, mod, nCr and nPr. For example, nCr(5, 2) = 10, nPr(5, 2) = 20, gcd(12, 18) = 6, lcm(4, 6) = 12, and mod(7, 4) = 3. GCD and LCM require whole-number inputs.",
+            "mean(1, 2, 3) = 2 returns the average, while median(1, 3, 2) = 2 returns the middle value after sorting. stdev and var calculate sample standard deviation and variance and require at least two values. stdevp and varp calculate population standard deviation and variance. For values 2 and 4, stdevp(2, 4) = 1, while stdev(2, 4) is approximately 1.414213562373.",
+            "Other supported functions include sum, min, max, gcd, lcm, mod, nCr and nPr. For example, nCr(5, 2) = 10, nPr(5, 2) = 20, gcd(12, 18) = 6, lcm(4, 6) = 12, and mod(7, 4) = 3. nCr and nPr require non-negative whole numbers, with the second input no greater than the first and the first no greater than 170. GCD and LCM require whole numbers with absolute values no greater than 1,000,000,000.",
         ]),
         ("Percentage behavior and common errors", [
             "Standard Mode converts the last entered number to a decimal percentage. For example, 200 × 15% = 30. To calculate a 15% discount from 200, enter 200 − (200 × 15%) = 170. Scientific Mode treats % as a postfix percentage operator, so 15% represents 0.15 there too. For percentage increases or decreases, write the full arithmetic expression rather than expecting the percent key to infer a discount.",
