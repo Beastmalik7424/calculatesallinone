@@ -69,7 +69,7 @@ GUIDE_EXTRA = {
             "To find 15% of 200, enter 200 × 15% = 30. To apply a 15% discount to 200, enter 200 − (200 × 15%) = 170. These examples show the percentage amount and the final arithmetic explicitly, so you can check each step.",
         ]),
         ("Choose Standard or Scientific Mode", [
-            "Standard Mode covers addition, subtraction, multiplication, division, parentheses and the square-root key. Scientific Mode adds trigonometric, inverse and hyperbolic functions, powers, roots, logarithms, factorials, constants, memory and statistics. Switch modes with the mode button. Switching clears the expression currently on the display, so finish or note a calculation before changing modes.",
+            "Standard Mode covers addition, subtraction, multiplication, division, parentheses and the square-root key. Scientific Mode adds trigonometric, inverse and hyperbolic functions, powers, roots, logarithms, factorials, constants, memory and statistics. Switch modes with the mode button. Switching modes clears the current expression from the display, so finish or note a calculation before changing modes.",
         ]),
         ("Degrees and radians for trigonometry", [
             "Scientific Mode starts in DEG (degrees). In DEG mode, sin(30) = 0.5. Tap the DEG button to switch to RAD. In RAD mode, sin(π ÷ 6) = 0.5 because π/6 radians equals 30 degrees. The selected angle unit applies to sin, cos, tan and their inverse functions. Inverse trigonometric results are returned in the selected angle unit.",
@@ -78,7 +78,7 @@ GUIDE_EXTRA = {
             "Use xʸ or ^ for exponentiation, x² and x³ for shortcuts, √ for a square root, ∛ for a cube root, and ⁿ√ for an nth root. For example, 2^10 = 1024, √144 = 12, ∛27 = 3, and the cube root of −8 is −2. The log function is base 10 and ln is the natural logarithm: log(1000) = 3 and ln(e) = 1. The π and e keys insert mathematical constants.",
         ]),
         ("Memory and the previous answer", [
-            "M+ evaluates the current expression and stores that value in memory, replacing the previously stored value. It does not add to the old memory. MR inserts the stored value into the expression and MC clears memory. After calculating 2 + 3 = 5, use Ans followed by + 4 and = to calculate 9. Memory and Ans are held in page memory and reset when the page reloads.",
+            "M+ stores the evaluated expression in memory and replaces the previously stored value. It does not add to the old memory. MR inserts the stored value into the expression and MC clears memory. After calculating 2 + 3 = 5, use Ans followed by + 4 and = to calculate 9. Memory and Ans are held in page memory and reset when the page reloads.",
             "The history line shows recent completed expressions. It is temporary and is not saved after a page reload.",
         ]),
         ("Statistics and integer functions", [
