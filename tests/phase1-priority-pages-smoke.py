@@ -202,7 +202,7 @@ def check_targeted_content():
             "Count dhikr on-device",
             "Set 33, 99, 100 or a custom target",
             "Undo subtracts one from the current count",
-            "does not listen to recitation",
+            "does not listen to or verify a recitation",
             "does not listen to recitation",
             "What is a digital Tasbih counter?",
             "How to use this online Tasbih counter",
