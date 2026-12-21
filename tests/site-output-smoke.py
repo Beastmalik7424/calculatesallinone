@@ -852,8 +852,8 @@ for url in urls:
             raise AssertionError(f"Invalid JSON-LD on {url}: {exc}") from exc
     assert not any(item.get("@type") in ("FAQPage", "HowTo") for item in parsed_schemas), f"Deprecated FAQ/HowTo rich-result markup must be absent: {url}"
     visible_summaries = {
-        html.unescape(re.sub(r"<[^>]+>", " ", value)).strip()
-        for value in re.findall(r"<summary[^>]*>(.*?)</summary>", raw, re.S | re.I)
+        html_lib.unescape(re.sub(r"<[^>]+>", " ", value)).strip()
+        for value in re.findall(r"<summary[^>]*>(.*?)</summary>", html, re.S | re.I)
     }
     if url == SITE + "/":
         expected = {
@@ -864,7 +864,7 @@ for url in urls:
         assert expected.issubset(visible_summaries), f"Homepage must keep its visible FAQ questions: {expected - visible_summaries}"
     if url.endswith("/emi-calculator/"):
         assert "How do I estimate the EMI for a 5 lakh loan?" in visible_summaries, "EMI 5-lakh FAQ must remain visible"
-        assert "The loan amount alone is not enough" in raw, "EMI 5-lakh answer must remain visible"
+        assert "The loan amount alone is not enough" in html, "EMI 5-lakh answer must remain visible"
         app_schemas = [item for item in parsed_schemas if item.get("@type") == "WebApplication"]
         assert len(app_schemas) == 1, "EMI page must publish one truthful WebApplication description"
         emi_app = app_schemas[0]
