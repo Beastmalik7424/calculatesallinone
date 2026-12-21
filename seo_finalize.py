@@ -243,7 +243,7 @@ def normalize_meta(raw, path, lang):
     if path == "/tasbih-counter/":
         title = "Online Tasbih Counter | Dhikr & Tasbeeh"
     if path == "/standard-calculator/":
-        title = "Standard and Scientific Calculator | CalculatesAll"
+        title = "Standard Calculator Online | Free Basic Calculator"
     if path == "/age-calculator/":
         title = "Age Calculator by Date of Birth | CalculatesAll"
     if path == "/unit-converter/":
@@ -253,7 +253,7 @@ def normalize_meta(raw, path, lang):
     "/about/": "Meet the CalculatesAll maintainer, explore free browser calculators, and review methods, privacy and contact information.",
     "/emi-calculator/": "EMI calculator Pakistan: estimate PKR payments, interest and repayment schedules. Compare loans and test prepayments before a lender quote.",
     "/affiliate-disclosure/": "How CalculatesAll is funded, how advertisements are labelled, and how any future affiliate links will be disclosed.",
-    "/standard-calculator/": "Free basic calculator online for arithmetic, percentages and parentheses. Switch to Scientific Mode for trigonometry, powers, roots, logarithms and statistics.",
+    "/standard-calculator/": "Free online Standard Calculator for arithmetic, percentages and parentheses. Scientific Mode adds trigonometry, powers, roots, logarithms and statistics.",
     "/percentage-calculator/": "Use this percent calculator to find a percentage of an amount. Enter the rate and base value, then check the formula and worked example.",
     "/bmi-calculator/": "Calculate adult BMI online with kg/cm or lb/ft. Review WHO categories and South Asian action points. BMI is a screening measure, not a diagnosis.",
     "/compound-interest-calculator/": "Estimate compound interest from your starting balance, annual rate, time and compounding frequency. Review the formula and see how growth accumulates.",
