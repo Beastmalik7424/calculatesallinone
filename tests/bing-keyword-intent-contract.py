@@ -59,11 +59,11 @@ def main():
         raw = page.read_text(encoding="utf-8")
         title = re.search(r"<title>(.*?)</title>", raw, re.S | re.I)
         description = re.search(r'<meta name="description" content="([^"]*)"', raw, re.I)
-        h1 = re.search(r"<h1\\b[^>]*>(.*?)</h1>", raw, re.S | re.I)
+        h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", raw, re.S | re.I)
         actual_title = html.unescape(title.group(1).strip()) if title else ""
         actual_description = html.unescape(description.group(1)) if description else ""
         actual_h1 = re.sub(r"<[^>]+>", " ", h1.group(1)) if h1 else ""
-        actual_h1 = re.sub(r"\\s+", " ", html.unescape(actual_h1)).strip()
+        actual_h1 = re.sub(r"\s+", " ", html.unescape(actual_h1)).strip()
         titles.append(actual_title)
         if actual_title != expected["title"]:
             failures.append(f"{route}: title mismatch: {actual_title!r}")
@@ -79,9 +79,9 @@ def main():
     tasbih_path = ROOT / "tasbih-counter" / "index.html"
     if tasbih_path.is_file():
         tasbih = tasbih_path.read_text(encoding="utf-8")
-        visible = re.sub(r"(?is)<(script|style|nav)\\b.*?</\\1>", " ", tasbih)
+        visible = re.sub(r"(?is)<(script|style|nav)\b.*?</\1>", " ", tasbih)
         visible = re.sub(r"<[^>]+>", " ", visible)
-        visible = re.sub(r"\\s+", " ", html.unescape(visible)).strip()
+        visible = re.sub(r"\s+", " ", html.unescape(visible)).strip()
         if "People searching for" in visible or "calculator tasbih" in visible.lower():
             failures.append("/tasbih-counter/: remove keyword-list wording; explain the actual counting task")
         for required in ("Count one", "Undo", "Reset", "Lifetime counted total", "localStorage"):
