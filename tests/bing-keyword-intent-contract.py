@@ -20,7 +20,7 @@ EXPECTED = {
     },
     "/tasbih-counter/": {
         "title": "Online Tasbih Counter | Dhikr & Tasbeeh",
-        "description": "Use a digital Tasbih counter for Dhikr in your browser. Set 33, 99, 100 or a custom target, undo taps and save progress on this device when available.",
+        "description": "Free online Tasbih calculator and digital Tasbih counter for Dhikr. Set 33, 99, 100 or a custom target, undo taps and save progress on this device.",
         "h1": "Tasbih Counter",
     },
     "/stopwatch/": {
