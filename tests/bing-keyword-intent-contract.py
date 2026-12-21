@@ -30,7 +30,7 @@ EXPECTED = {
     },
     "/percentage-calculator/": {
         "title": "Percentage Calculator: What Is X% of Y? | CalculatesAll",
-        "description": "Use this percent calculator to find a percentage of an amount, compare two numbers or calculate percentage change. Review formulas and worked examples.",
+        "description": "Use this percent calculator to find a percentage of an amount. Enter the rate and base value, then check the formula and worked example.",
     },
     "/bmi-calculator/": {
         "title": "BMI Calculator Online for Adults | CalculatesAll",
