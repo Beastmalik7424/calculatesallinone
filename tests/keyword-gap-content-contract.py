@@ -50,7 +50,7 @@ CASES = {
         "Division by zero displays Cannot divide by zero.",
         "JavaScript Number floating-point arithmetic",
         "Press Enter or = to evaluate",
-        "The Standard Mode percent key divides the last number entered by 100.",
+        "Standard Mode's percent key divides the last number entered by 100.",
         "Scientific Mode treats % as a postfix percentage operator",
         "Factorial accepts non-negative whole numbers up to 170.",
         "Scientific Mode automatically closes unmatched opening parentheses when = is pressed",
