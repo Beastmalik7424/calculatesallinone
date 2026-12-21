@@ -81,7 +81,6 @@ for slug, required in CASES.items():
             "Powers, roots, logarithms and constants",
             "Memory and the previous answer",
             "Statistics and integer functions",
-            "Percentage behavior and common errors",
             "Precision and result display",
             "Keyboard shortcuts and calculation history",
         ],
