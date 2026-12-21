@@ -256,7 +256,6 @@ def normalize_meta(raw, path, lang):
     "/standard-calculator/": "Free basic calculator online for arithmetic, percentages and parentheses. Switch to Scientific Mode for trigonometry, powers, roots, logarithms and statistics.",
     "/percentage-calculator/": "Use this percent calculator to find a percentage of an amount, compare two numbers or calculate percentage change. Review formulas and worked examples.",
     "/bmi-calculator/": "Calculate adult BMI online with kg/cm or lb/ft. Review WHO categories and South Asian action points. BMI is a screening measure, not a diagnosis.",
-    "/zakat-calculator/": "Zakat calculator online for PKR or another currency. Choose Hanafi or Sayyid Sistani's limited Ja'fari trading-goods method."
     "/compound-interest-calculator/": "Estimate compound interest from your starting balance, annual rate, time and compounding frequency. Review the formula and see how growth accumulates.",
     "/calorie-calculator/": "Estimate adult maintenance calories and TDEE with three formulas. Compare Mifflin–St Jeor, Revised Harris–Benedict and Katch–McArdle, plus activity assumptions.",
     "/contact/": "Contact CalculatesAll to report a calculator error, accessibility issue or translation problem. Include the page URL, inputs and expected result for review.",
@@ -268,7 +267,7 @@ def normalize_meta(raw, path, lang):
     "/years-to-days-calculator/": "How many days are in 5 years? Convert years to days or days to years with 365, 365.25 or 365.2425. Exact dates count leap days.",
     "/profit-loss-calculator/": "Calculate product and business profit or loss, markup and margin from revenue, costs and expenses. Includes formulas and PKR examples.",
     "/worship/": "Use a browser-based tasbih counter for dhikr, set a target and keep your count on this device. The page explains local storage and reset behaviour.",
-    "/zakat-calculator/": "Estimate Zakat in PKR or other currencies with Hanafi or Sayyid Sistani's limited Ja'fari method. Add cash, wallets, gold, silver and eligible debts."
+    "/zakat-calculator/": "Zakat calculator online for PKR or another currency. Choose Hanafi or Sayyid Sistani's limited Ja'fari trading-goods method.",
 }
     urdu_description_overrides = {
     "/ur/age-calculator/": "تاریخ پیدائش اور مطلوبہ تاریخ درج کرکے عمر سال، مہینوں اور دنوں میں معلوم کریں۔ کل گزرے دن بھی دیکھیں اور کیلکولیٹر کے تاریخوں کے حساب کا طریقہ سمجھیں۔",
