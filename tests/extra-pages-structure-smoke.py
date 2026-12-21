@@ -124,10 +124,7 @@ def main():
         assert items[0].get("item") == SITE + "/", f"Home breadcrumb mismatch: /{slug}/"
         assert items[1].get("item") == SITE + f'/{spec["hub"]}/', f"Hub breadcrumb mismatch: /{slug}/"
         assert items[2].get("item") == SITE + f'/{slug}/', f"Page breadcrumb mismatch: /{slug}/"
-        faq = [node for node in nodes if node.get("@type") == "FAQPage"]
-        assert len(faq) == 1, f"Expected one FAQPage schema: /{slug}/"
-        faq_questions = [item.get("name") for item in faq[0].get("mainEntity", [])]
-        assert faq_questions == spec["questions"], f"FAQ schema differs from visible questions: /{slug}/"
+        assert not any(node.get("@type") in ("FAQPage", "HowTo") for node in nodes), f"FAQ/HowTo rich-result schema must be omitted: /{slug}/"
         related = html[html.find('aria-label="Related calculators"'):] if 'aria-label="Related calculators"' in html else ""
         for target in spec["related"]:
             assert f'href="/{target}/"' in related, f"Missing related link /{target}/ from /{slug}/"

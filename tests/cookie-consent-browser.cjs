@@ -145,15 +145,11 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4174").replace(/\/$/, ""
           })
         );
         const apps = schemas.filter(node => node["@type"] === "WebApplication");
-        const faqs = schemas.filter(node => node["@type"] === "FAQPage");
+        const forbiddenRichResults = schemas.filter(node => ["FAQPage", "HowTo"].includes(node["@type"]));
         assert.equal(apps.length, 1, path + " must publish exactly one WebApplication schema");
-        assert.equal(faqs.length, 1, path + " must publish exactly one FAQPage schema");
-        const bodyText = await auditPage.locator("body").evaluate(node => node.textContent.replace(/\s+/g, " "));
-        for (const question of faqs[0].mainEntity) {
-          assert.ok(bodyText.includes(question.name), path + " must visibly include FAQ: " + question.name);
-          assert.ok(bodyText.includes(question.acceptedAnswer.text),
-            path + " FAQ answer must match visible content: " + question.name);
-        }
+        assert.equal(forbiddenRichResults.length, 0, path + " must omit FAQPage and HowTo rich-result markup");
+        const visibleQuestions = await auditPage.locator("summary").allTextContents();
+        assert.ok(visibleQuestions.length > 0, path + " must retain visible FAQ content");
       }
       await auditPage.close();
     }

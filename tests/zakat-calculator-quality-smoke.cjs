@@ -354,8 +354,10 @@ for (const [label, html] of [["English", en], ["Urdu", ur]]) {
     label + " rules table must compare at least eight rules");
   assert.ok((rules.match(/sistani\.org\/english\/book\/48\//g) || []).length >= 3,
     label + " rules section must cite the Sistani ruling pages");
-  assert.equal((html.match(/FAQPage/g) || []).length, 1,
-    label + " page must keep exactly one FAQPage schema");
+  assert.equal((html.match(/"@type":"(?:FAQPage|HowTo)"/g) || []).length, 0,
+    label + " page must not publish FAQPage or HowTo rich-result markup");
+  assert.ok((html.match(/<summary/g) || []).length >= 1,
+    label + " page must retain visible FAQ content");
 }
 assert.ok((en.match(/class="zakat-check /g) || []).length >= 7,
   "Sistani checklist must render as compact chips");

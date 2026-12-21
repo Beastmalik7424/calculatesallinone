@@ -450,15 +450,21 @@ def check_years_quick_reference():
 
 def check_years_ten_year_faq():
     source = read_page("years-to-days-calculator")
-    schemas = jsonld_documents(source, "years-to-days-calculator")
-    faq_schema = next((item for item in schemas if item.get("@type") == "FAQPage"), None)
-    assert faq_schema, "Years-to-Days page must retain its FAQPage structured data"
-    question = next(
-        (item for item in faq_schema.get("mainEntity", []) if item.get("name") == "How many days are in 10 years?"),
-        None,
-    )
-    assert question, "The 10-year question must have its own visible FAQ and FAQPage entry"
-    answer = question.get("acceptedAnswer", {}).get("text", "")
+    main_match = re.search(r"<main[^>]*>(.*?)</main>", source, re.S | re.I)
+    assert main_match, "Years-to-Days page main content is missing"
+    details = re.findall(r"<details[^>]*>(.*?)</details>", main_match.group(1), re.S | re.I)
+    visible_answers = {}
+    summaries = []
+    for detail in details:
+        summary_match = re.search(r"<summary[^>]*>(.*?)</summary>", detail, re.S | re.I)
+        if not summary_match:
+            continue
+        question = html.unescape(re.sub(r"<[^>]+>", " ", summary_match.group(1))).strip()
+        answer = html.unescape(re.sub(r"<[^>]+>", " ", detail[summary_match.end():]))
+        visible_answers[question] = " ".join(answer.split())
+        summaries.append(question)
+    assert "How many days are in 10 years?" in summaries, "10-year answer must be visible as a user-facing FAQ"
+    answer = visible_answers["How many days are in 10 years?"]
     for phrase in (
         "3,650 days",
         "3,652.425 days",
@@ -468,24 +474,16 @@ def check_years_ten_year_faq():
         "1 January 2020 to 1 January 2030",
         "1 January 2021 to 1 January 2031",
     ):
-        assert phrase in answer, "10-year FAQ must distinguish average methods from exact calendar intervals: " + phrase
-    main_match = re.search(r"<main\b[^>]*>(.*?)</main>", source, re.S | re.I)
-    assert main_match, "Years-to-Days page main content is missing"
-    summaries = [
-        html.unescape(re.sub(r"<[^>]+>", " ", value)).strip()
-        for value in re.findall(r"<summary\b[^>]*>(.*?)</summary>", main_match.group(1), re.S | re.I)
-    ]
-    assert "How many days are in 10 years?" in summaries, "10-year answer must be visible as a user-facing FAQ, not only mentioned in guide prose"
-    faq_questions = {item.get("name"): item for item in faq_schema.get("mainEntity", [])}
+        assert phrase in answer, "10-year visible FAQ must distinguish average methods from exact calendar intervals: " + phrase
     for query, answer_phrase in (
         ("How many days are in 2 years?", "730.485 days"),
         ("How many days are in 3 years?", "1,095.7275 days"),
         ("How many days are in 12 years?", "4,382.91 days"),
     ):
         assert query in summaries, f"Query-backed answer must be visible as a FAQ: {query}"
-        assert query in faq_questions, f"Query-backed FAQ must appear in FAQPage JSON-LD: {query}"
-        answer = faq_questions[query].get("acceptedAnswer", {}).get("text", "")
-        assert answer_phrase in answer, f"FAQPage answer must contain the verified arithmetic for {query}"
+        assert answer_phrase in visible_answers.get(query, ""), f"Visible FAQ answer must contain the verified arithmetic for {query}"
+    schemas = jsonld_documents(source, "years-to-days-calculator")
+    assert not any(item.get("@type") in ("FAQPage", "HowTo") for item in schemas), "Years-to-Days page must omit FAQPage and HowTo rich-result markup"
     content = visible_text("years-to-days-calculator").lower()
     for phrase in (
         "fixed 365-day convention",

@@ -620,17 +620,17 @@ TOOLS = [
         ),
         "guide": [
             ("How it calculates", [
-                "The percent key divides the last number you entered by 100. For example, 50 + 10% becomes 50 + 0.1.",
+                "Standard Mode's percent key divides the last number entered by 100. For example, 50 + 10% evaluates as 50.1. Scientific Mode treats % as a postfix percentage operator, so 15% represents 0.15. The percent key does not infer a discount or percentage increase. Enter the base amount and operation explicitly.",
                 "A minus sign at the start of an expression makes the first number negative, for example -5 + 3 equals -2.",
             ]),
             ("Limits", [
-                "The calculator rejects division by zero, incomplete expressions and scientific operations with no real-number result, such as the square root of a negative number. If you press equals with an unmatched opening parenthesis, the calculator closes it before evaluation; an unmatched closing parenthesis remains invalid. For important results, independently verify the formula, units, angle mode and assumptions.",
+                "Division by zero displays Cannot divide by zero. In Scientific Mode, invalid operations such as a negative square root, a logarithm of zero or a negative number, tangent at a singular angle, or inverse sine outside −1 to 1 display Math domain error. Standard Mode gives a separate message for a negative square root. Factorial accepts non-negative whole numbers up to 170. Scientific Mode automatically closes unmatched opening parentheses when = is pressed, while an unmatched closing parenthesis remains invalid. For important results, independently verify the formula, units, angle mode and assumptions.",
             ]),
         ],
         "faq": [
             ("Is my data sent to a server?", "No. The calculation runs in your browser."),
         ],
-        "sources": "Standard arithmetic order of operations.",
+        "sources": "",
     },
     {
         "slug": "tasbih-counter",
@@ -1348,16 +1348,6 @@ for _t in TOOLS:
     _t["sources"] = _t["sources"] + " " + REVIEW_STATUS.get(_t["slug"], "")
     if _t["slug"] == "standard-calculator":
         _t["ui"] = CALC_UI
-        _t["guide"] += [
-            ("How to use the online standard and scientific calculator", [
-                "CalculatesAll is a free online calculator for everyday arithmetic and more advanced scientific calculations. Use the standard keypad for addition, subtraction, multiplication, division, percentages and brackets. Select Scientific Mode when you need trigonometry, powers, roots, logarithms, factorials, combinations or permutations. The calculator works in a modern browser on desktop and mobile, with large, touch-friendly keys.",
-                "Press clear to start a new calculation or use backspace to remove the last character. Check the displayed expression before pressing equals.",
-            ]),
-            ("Scientific calculator functions and angle modes", [
-                "Scientific Mode includes sine, cosine and tangent, inverse trigonometric functions, square roots, powers, constants such as pi and e, logarithms, factorials, combinations and permutations. Choose DEG when an angle is expressed in degrees, such as sin(30), which equals 0.5. Choose RAD when an angle is expressed in radians, such as sin(pi/2), which equals 1. Using the wrong angle mode is a common reason a trigonometry answer looks incorrect.",
-                "The calculator also provides answer memory and basic memory controls for multi-step work. Check the displayed expression before pressing equals, especially with negative exponents, nested brackets or logarithms with a custom base.",
-            ]),
-        ]
 
 
 def home_extra_html(lang):
