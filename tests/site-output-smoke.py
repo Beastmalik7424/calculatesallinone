@@ -1109,7 +1109,8 @@ assert "Scientific" in titles[scientific_url], "Calculator page title must ident
 assert "scientific calculator" in descriptions[scientific_url].lower(), "Calculator meta description must describe scientific calculations"
 scientific_html = output_for_url(scientific_url).read_text(encoding="utf-8")
 assert "Scientific Mode" in scientific_html, "Scientific mode toggle must be present in generated HTML"
-assert "how to use the online standard and scientific calculator" in visible_main_text(scientific_html).lower(), "Scientific calculator guide must be visible to crawlers"
+assert "choose standard or scientific mode" in visible_main_text(scientific_html).lower(), "Specific Standard/Scientific mode guidance must be visible to crawlers"
+assert "degrees and radians for trigonometry" in visible_main_text(scientific_html).lower(), "Angle-mode guidance must be visible to crawlers"
 # Calculator-first layout contract: all tool pages except the standard calculator
 # put the working tool directly after the heading/short lead, before explanatory notes.
 calculator_slugs = (
