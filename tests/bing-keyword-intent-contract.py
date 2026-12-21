@@ -84,7 +84,7 @@ def main():
         visible = re.sub(r"\s+", " ", html.unescape(visible)).strip()
         if "People searching for" in visible or "calculator tasbih" in visible.lower():
             failures.append("/tasbih-counter/: remove keyword-list wording; explain the actual counting task")
-        for required in ("Count one", "Undo", "Reset", "Lifetime counted total", "localStorage"):
+        for required in ("Count one", "Undo", "Reset", "Lifetime counted total", "browser storage"):
             if required not in visible:
                 failures.append("/tasbih-counter/: preserve verified behaviour detail " + required)
 
