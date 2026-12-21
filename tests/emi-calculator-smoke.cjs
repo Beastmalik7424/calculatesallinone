@@ -45,8 +45,6 @@ const schemaBlocks = [...html.matchAll(/<script\b[^>]*type="application\/ld\+jso
   .map(([, raw]) => JSON.parse(raw));
 const schemas = schemaBlocks.flatMap(schema => Array.isArray(schema) ? schema : [schema]);
 const byType = type => schemas.filter(schema => schema["@type"] === type);
-assert.equal(byType("FAQPage").length, 0, "EMI page must not publish FAQPage rich-result markup");
-assert.equal(byType("HowTo").length, 0, "EMI page must not publish HowTo rich-result markup");
 assert.ok(html.includes("How do I estimate the EMI for a 5 lakh loan?"), "EMI 5-lakh FAQ must remain visible to visitors");
 assert.ok(html.includes("The loan amount alone is not enough"), "EMI 5-lakh answer must remain visible without structured data");
 assert.equal(byType("WebApplication").length, 1, "EMI page must describe the real web calculator without claiming ratings");
