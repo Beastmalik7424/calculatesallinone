@@ -16,12 +16,12 @@ EXPECTED = {
     "/standard-calculator/": {
         "title": "Standard and Scientific Calculator | CalculatesAll",
         "description": "Free basic calculator online for arithmetic, percentages and parentheses. Switch to Scientific Mode for trigonometry, powers, roots, logarithms and statistics.",
-        "h1": "Standard Calculator with Scientific Mode",
+        "h1": "Standard Calculator",
     },
     "/tasbih-counter/": {
         "title": "Online Tasbih Counter | Dhikr & Tasbeeh",
         "description": "Use a digital Tasbih counter for Dhikr in your browser. Set 33, 99, 100 or a custom target, undo taps and save progress on this device when available.",
-        "h1": "Free Online Tasbih Counter",
+        "h1": "Tasbih Counter",
     },
     "/stopwatch/": {
         "title": "Online Stopwatch | Start, Stop & Reset",
