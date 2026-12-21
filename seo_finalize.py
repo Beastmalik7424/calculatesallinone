@@ -140,6 +140,26 @@ def extract_faq_items(raw):
     return faq_items
 
 
+def remove_disallowed_rich_result_types(value):
+    forbidden = {"FAQPage", "HowTo"}
+    if isinstance(value, list):
+        cleaned = []
+        for item in value:
+            result = remove_disallowed_rich_result_types(item)
+            if result is not None:
+                cleaned.append(result)
+        return cleaned
+    if isinstance(value, dict):
+        schema_type = value.get("@type")
+        types = set(schema_type) if isinstance(schema_type, list) else {schema_type}
+        if types & forbidden:
+            return None
+        if isinstance(value.get("@graph"), list):
+            value["@graph"] = remove_disallowed_rich_result_types(value["@graph"])
+        return value
+    return value
+
+
 def word_count(value):
     return len(strip_tags(value).split())
 
@@ -437,10 +457,7 @@ def main():
                 else:
                     item.pop("dateModified", None)
         web_page["inLanguage"] = lang
-        faq_items = extract_faq_items(raw)
-        if faq_items:
-            schemas = [s for s in schemas if s.get("@type") != "FAQPage"]
-            schemas.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq_items})
+        schemas = remove_disallowed_rich_result_types(schemas)
         raw = re.sub(jsonld_script_pattern + r"[ \t\r\n]*", "", raw, flags=re.S | re.I)
         schema_html = "".join('<script type="application/ld+json">' + json.dumps(s, ensure_ascii=False, separators=(",", ":")) + '</script>\n' for s in schemas)
         raw = raw.replace("</head>", schema_html + "</head>", 1)

@@ -160,7 +160,7 @@ def main():
         for stale_heading in ("How it is calculated", "Percent key", "Errors", "Who can use this free online calculator"):
             if stale_heading in standard_headings:
                 failures.append("/standard-calculator/ retains a redundant or generic section: " + stale_heading)
-        if standard_text.count("The percent key divides the last number you entered by 100.") != 1:
+        if standard_text.count("Standard Mode's percent key divides the last number entered by 100.") != 1:
             failures.append("/standard-calculator/ must explain percent-key behavior once")
         if standard_text.count("Use parentheses to change the order of operations.") != 1:
             failures.append("/standard-calculator/ must retain one authoritative parentheses explanation")
@@ -170,9 +170,9 @@ def main():
             failures.append("/standard-calculator/ repeats the parentheses guidance in its how-to section")
         if "Students can check arithmetic and practise algebra or trigonometry." in standard_text:
             failures.append("/standard-calculator/ retains generic audience copy without calculator-specific value")
-        if "The calculator rejects division by zero, incomplete expressions and scientific operations" not in standard_text:
+        if "Division by zero displays Cannot divide by zero." not in standard_text or "Math domain error" not in standard_text:
             failures.append("/standard-calculator/ must retain division-by-zero and invalid scientific-operation guidance")
-        if "If you press equals with an unmatched opening parenthesis, the calculator closes it before evaluation" not in standard_text:
+        if "Scientific Mode automatically closes unmatched opening parentheses when = is pressed" not in standard_text:
             failures.append("/standard-calculator/ must explain automatic closing of unmatched opening parentheses")
         if "an unmatched closing parenthesis remains invalid" not in standard_text:
             failures.append("/standard-calculator/ must explain that unmatched closing parentheses remain invalid")

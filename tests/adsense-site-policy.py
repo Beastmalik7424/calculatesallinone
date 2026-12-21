@@ -94,7 +94,7 @@ for phrase in (
 ):
     check(phrase.casefold() in privacy_text.casefold(), "/privacy/ is missing required disclosure: " + phrase)
 # The four priority calculators must publish a truthful WebApplication entity,
-# one visible FAQPage, canonical metadata and the existing footer policy links.
+# visible FAQ content, canonical metadata and the existing footer policy links.
 for slug in ("emi-calculator", "tasbih-counter", "years-to-days-calculator", "zakat-calculator"):
     page_path = ROOT / slug / "index.html"
     raw = page_path.read_text(encoding="utf-8")
@@ -116,9 +116,11 @@ for slug in ("emi-calculator", "tasbih-counter", "years-to-days-calculator", "za
         except json.JSONDecodeError:
             check(False, f"/{slug}/ contains invalid JSON-LD.")
     applications = [node for node in parsed if isinstance(node, dict) and node.get("@type") == "WebApplication"]
-    faqs = [node for node in parsed if isinstance(node, dict) and node.get("@type") == "FAQPage"]
     check(len(applications) == 1, f"/{slug}/ must contain exactly one WebApplication entity.")
-    check(len(faqs) == 1, f"/{slug}/ must contain exactly one FAQPage entity.")
+    check(not any(node.get("@type") in ("FAQPage", "HowTo") for node in parsed if isinstance(node, dict)),
+          f"/{slug}/ must not publish FAQPage or HowTo rich-result markup.")
+    visible_questions = re.findall(r"<summary[^>]*>(.*?)</summary>", raw, re.S | re.I)
+    check(bool(visible_questions), f"/{slug}/ must retain visible FAQ content.")
     if applications:
         app = applications[0]
         check(app.get("url") == "https://calculateallinone.vercel.app/" + slug + "/",
@@ -138,16 +140,6 @@ for slug in ("emi-calculator", "tasbih-counter", "years-to-days-calculator", "za
     check(editorial_words >= 400,
           f"/{slug}/ must retain at least 400 words of original explanatory content outside its calculator form (found {editorial_words}).")
     print(f"CONTENT /{slug}/: {editorial_words} explanatory words outside calculator form")
-    if faqs:
-        visible = page_text(slug)
-        questions = faqs[0].get("mainEntity", [])
-        check(bool(questions), f"/{slug}/ FAQPage must contain visible questions.")
-        for question in questions:
-            check(question.get("name", "") in visible,
-                  f"/{slug}/ FAQPage question must match visible content: {question.get('name', '')}")
-            answer = question.get("acceptedAnswer", {}).get("text", "")
-            check(bool(answer) and answer in visible,
-                  f"/{slug}/ FAQPage answer must match visible content: {question.get('name', '')}")
 
 privacy_html = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
 check(re.search(r"""href=["']https://www.google.com/settings/ads["']""", privacy_html) is not None,

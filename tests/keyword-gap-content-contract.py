@@ -50,10 +50,10 @@ CASES = {
         "Division by zero displays Cannot divide by zero.",
         "JavaScript Number floating-point arithmetic",
         "Press Enter or = to evaluate",
-        "Percentage behavior and common errors",
-        "Standard Mode converts the last entered number to a decimal percentage.",
+        "Standard Mode's percent key divides the last number entered by 100.",
         "Scientific Mode treats % as a postfix percentage operator",
-        "The factorial function accepts non-negative whole numbers up to 170.",
+        "Factorial accepts non-negative whole numbers up to 170.",
+        "Scientific Mode automatically closes unmatched opening parentheses when = is pressed",
         "Switching modes clears the current expression",
     ],
 }
@@ -66,6 +66,10 @@ for slug, required in CASES.items():
     for phrase in required:
         if phrase not in html:
             raise SystemExit(f"Missing keyword-gap content on /{slug}/: {phrase}")
+    if slug == "standard-calculator":
+        assert "How to use the online standard and scientific calculator" not in html, "Generic calculator introduction must not duplicate the feature guide"
+        assert "Scientific calculator functions and angle modes" not in html, "Generic scientific-mode section must not duplicate the detailed angle guide"
+        assert "Sources</h2>" not in html, "Do not label a self-referential method note as an external source"
 
     unique_sections = {
         "compound-interest-calculator": ["Compound interest formula and worked example"],
@@ -77,7 +81,6 @@ for slug, required in CASES.items():
             "Powers, roots, logarithms and constants",
             "Memory and the previous answer",
             "Statistics and integer functions",
-            "Percentage behavior and common errors",
             "Precision and result display",
             "Keyboard shortcuts and calculation history",
         ],

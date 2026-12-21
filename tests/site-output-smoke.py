@@ -850,28 +850,21 @@ for url in urls:
             parsed_schemas.append(json.loads(block))
         except json.JSONDecodeError as exc:
             raise AssertionError(f"Invalid JSON-LD on {url}: {exc}") from exc
-    faq_schemas = [item for item in parsed_schemas if item.get("@type") == "FAQPage"]
-    assert len(faq_schemas) <= 1, f"Duplicate FAQPage JSON-LD blocks on {url}: {len(faq_schemas)}"
-    for faq_schema in faq_schemas:
-        questions = faq_schema.get("mainEntity", [])
-        assert questions and isinstance(questions, list), f"FAQPage must contain Question entities: {url}"
-        for question in questions:
-            name = question.get("name", "")
-            answer = question.get("acceptedAnswer", {}).get("text", "")
-            assert 1 <= len(name) <= 200, f"FAQ question name is empty or suspiciously long on {url}: {len(name)}"
-            assert name.rstrip().endswith(("?", "؟")), f"FAQ question name must be a concise visible question on {url}: {name[:100]!r}"
-            assert 1 <= len(answer) <= 3000, f"FAQ answer is empty or suspiciously long on {url}: {len(answer)}"
+    assert not any(item.get("@type") in ("FAQPage", "HowTo") for item in parsed_schemas), f"Deprecated FAQ/HowTo rich-result markup must be absent: {url}"
+    visible_summaries = {
+        html_lib.unescape(re.sub(r"<[^>]+>", " ", value)).strip()
+        for value in re.findall(r"<summary[^>]*>(.*?)</summary>", html, re.S | re.I)
+    }
     if url == SITE + "/":
-        assert len(faq_schemas) == 1, "Homepage must have one FAQPage schema"
-        names = {item.get("name") for item in faq_schemas[0].get("mainEntity", [])}
         expected = {
             "Are the calculators free?",
             "Do you store the numbers I enter?",
             "Are the results accurate enough for important decisions?",
         }
-        assert expected.issubset(names), f"Homepage FAQ schema must contain the concise visible questions: {expected - names}"
+        assert expected.issubset(visible_summaries), f"Homepage must keep its visible FAQ questions: {expected - visible_summaries}"
     if url.endswith("/emi-calculator/"):
-        assert len(faq_schemas) == 1, "EMI page must have exactly one FAQPage schema generated from visible FAQ content"
+        assert "How do I estimate the EMI for a 5 lakh loan?" in visible_summaries, "EMI 5-lakh FAQ must remain visible"
+        assert "The loan amount alone is not enough" in html, "EMI 5-lakh answer must remain visible"
         app_schemas = [item for item in parsed_schemas if item.get("@type") == "WebApplication"]
         assert len(app_schemas) == 1, "EMI page must publish one truthful WebApplication description"
         emi_app = app_schemas[0]
@@ -1116,7 +1109,8 @@ assert "Scientific" in titles[scientific_url], "Calculator page title must ident
 assert "scientific calculator" in descriptions[scientific_url].lower(), "Calculator meta description must describe scientific calculations"
 scientific_html = output_for_url(scientific_url).read_text(encoding="utf-8")
 assert "Scientific Mode" in scientific_html, "Scientific mode toggle must be present in generated HTML"
-assert "how to use the online standard and scientific calculator" in visible_main_text(scientific_html).lower(), "Scientific calculator guide must be visible to crawlers"
+assert "choose standard or scientific mode" in visible_main_text(scientific_html).lower(), "Specific Standard/Scientific mode guidance must be visible to crawlers"
+assert "degrees and radians for trigonometry" in visible_main_text(scientific_html).lower(), "Angle-mode guidance must be visible to crawlers"
 # Calculator-first layout contract: all tool pages except the standard calculator
 # put the working tool directly after the heading/short lead, before explanatory notes.
 calculator_slugs = (

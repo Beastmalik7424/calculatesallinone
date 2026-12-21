@@ -6,7 +6,6 @@ REVIEW_STATUS = {
     "discount-calculator": "Formulas follow the method stated on this page.",
     "age-calculator": "Calendar method counts whole years, months and days between the two dates entered.",
     "unit-converter": "Conversions use the factors shown in the worked examples on this page.",
-    "standard-calculator": "Expressions follow standard operator precedence, as shown in the examples on this page.",
 }
 
 GUIDE_EXTRA = {
@@ -84,10 +83,6 @@ GUIDE_EXTRA = {
         ("Statistics and integer functions", [
             "mean(1, 2, 3) = 2 returns the average, while median(1, 3, 2) = 2 returns the middle value after sorting. stdev and var calculate sample standard deviation and variance and require at least two values. stdevp and varp calculate population standard deviation and variance. For values 2 and 4, stdevp(2, 4) = 1, while stdev(2, 4) is approximately 1.414213562373.",
             "Other supported functions include sum, min, max, gcd, lcm, mod, nCr and nPr. For example, nCr(5, 2) = 10, nPr(5, 2) = 20, gcd(12, 18) = 6, lcm(4, 6) = 12, and mod(7, 4) = 3. nCr and nPr require non-negative whole numbers, with the second input no greater than the first and the first no greater than 170. GCD and LCM require whole numbers with absolute values no greater than 1,000,000,000.",
-        ]),
-        ("Percentage behavior and common errors", [
-            "Standard Mode converts the last entered number to a decimal percentage. For example, 200 × 15% = 30. To calculate a 15% discount from 200, enter 200 − (200 × 15%) = 170. Scientific Mode treats % as a postfix percentage operator, so 15% represents 0.15 there too. For percentage increases or decreases, write the full arithmetic expression rather than expecting the percent key to infer a discount.",
-            "Division by zero displays Cannot divide by zero. In Scientific Mode, invalid inputs such as a negative square root, a logarithm of zero or a negative number, tangent at a singular angle, or inverse sine outside −1 to 1 display Math domain error. Standard Mode gives a separate message for a negative square root. The factorial function accepts non-negative whole numbers up to 170. Scientific Mode automatically closes unmatched opening parentheses when = is pressed, but explicit grouping is still recommended.",
         ]),
         ("Precision and result display", [
             "The calculator uses JavaScript Number floating-point arithmetic, not arbitrary-precision decimal arithmetic. To keep ordinary results readable, values with an absolute magnitude below 1,000,000,000,000 are rounded to 12 decimal places for display. This display rule does not make a result exact for financial ledgers or scientific measurements. Use a dedicated high-precision tool when exact decimal arithmetic is required.",

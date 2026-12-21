@@ -81,10 +81,10 @@ def main():
         parsed = json.loads(match.group(1))
         schemas.extend(parsed if isinstance(parsed, list) else [parsed])
     page = next((item for item in schemas if item.get("@type") == "WebPage"), None)
-    faq = next((item for item in schemas if item.get("@type") == "FAQPage"), None)
     breadcrumb = next((item for item in schemas if item.get("@type") == "BreadcrumbList"), None)
     organization = next((item for item in schemas if item.get("@type") == "Organization"), None)
-    assert page and faq and breadcrumb and organization, "Missing WebPage, FAQPage, BreadcrumbList or Organization JSON-LD"
+    assert page and breadcrumb and organization, "Missing WebPage, BreadcrumbList or Organization JSON-LD"
+    assert not any(item.get("@type") in ("FAQPage", "HowTo") for item in schemas), "FAQPage and HowTo rich-result markup must be omitted"
     assert not any(item.get("@type") == "WebApplication" for item in schemas), "Ineligible SoftwareApplication rich-result markup must be omitted without genuine public ratings or reviews"
     assert "inLanguage" not in breadcrumb, "BreadcrumbList must not use the unsupported inLanguage property"
     assert "https://github.com/Beastmalik7424/calculatesallinone" in organization.get("sameAs", []), "Organization must link to its official source repository"
@@ -98,9 +98,7 @@ def main():
     visible_questions = [
         visible(q) for q in re.findall(r"<summary\b[^>]*>(.*?)</summary>", body, re.S | re.I)
     ]
-    schema_questions = [item.get("name") for item in faq.get("mainEntity", [])]
     assert len(visible_questions) >= 6, "Expected useful visible FAQ coverage"
-    assert schema_questions == visible_questions, "FAQ JSON-LD must exactly match visible FAQ questions"
     assert len(re.findall(r"<h2\b[^>]*>.*?\?</h2>", body, re.S | re.I)) >= 2, "Expected distinct question-led answer sections"
 
     print("PASS: Urdu BMI title, description, canonical and indexability")
