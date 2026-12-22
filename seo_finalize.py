@@ -229,7 +229,7 @@ def normalize_meta(raw, path, lang):
         "/health/": "Health Calculators and BMI Guide | CalculatesAll",
         "/calorie-calculator/": "Adult Calorie Calculator | TDEE | CalculatesAll",
         "/bmi-calculator/": "BMI Calculator Online for Adults | CalculatesAll",
-        "/stopwatch/": "Online Stopwatch | Start, Stop & Reset",
+        "/stopwatch/": "Free Online Stopwatch | CalculatesAll",
         "/terms/": "Terms of Use | CalculatesAll Free Tools",
         "/affiliate-disclosure/": "Advertising and Affiliate Disclosure | CalculatesAll",
         "/time/": "Date and Time Calculators | CalculatesAll",
