@@ -484,7 +484,7 @@ for url in urls:
         assert desc_match.group(1) == "Calculate your discount amount, final sale price and total savings from the original price and discount percentage. See the formula and a worked example."
     if url == SITE + "/stopwatch/":
         assert html_lib.unescape(title_match.group(1)) == "Free Online Stopwatch | CalculatesAll"
-        assert desc_match.group(1) == "Use a free online stopwatch in your browser with start, stop and reset controls. Measure elapsed time to hundredths of a second without installing an app."
+        assert desc_match.group(1) == "Use a digital stopwatch in your browser to measure one elapsed-time interval. Start, stop and reset. It is not a countdown timer."
     assert html.count("<h1") == 1, f"Expected exactly one primary heading: {url}"
     assert f'<link rel="canonical" href="{url}">' in html, f"Canonical mismatch: {url}"
     assert '<meta name="robots" content="index, follow, max-snippet:-1">' in html, f"Page not indexable: {url}"
