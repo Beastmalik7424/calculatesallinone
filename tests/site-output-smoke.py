@@ -454,10 +454,10 @@ for url in urls:
             "Profit and Loss title must be complete and descriptive."
         )
     if url == SITE + "/tasbih-counter/":
-        assert html_lib.unescape(title_match.group(1)) == "Tasbih Calculator Online | Dhikr Counter | CalculatesAll", (
+        assert html_lib.unescape(title_match.group(1)) == "Online Tasbih Counter | Dhikr & Tasbeeh", (
             "Tasbih title must reflect relevant user search intent without keyword stuffing."
         )
-        assert desc_match.group(1) == "Free Tasbih calculator and digital Tasbih counter for Zikr, Dhikr or Tasbeeh. Set 33, 99, 100, undo taps, save on-device when available.", (
+        assert desc_match.group(1) == "Free online Tasbih calculator and digital Tasbih counter for Dhikr. Set 33, 99, 100 or a custom target, undo taps and save progress on this device.", (
             "Tasbih description must be specific, useful and aligned with the page."
         )
     if url == SITE + "/age-calculator/":
