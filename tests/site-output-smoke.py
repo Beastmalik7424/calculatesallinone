@@ -438,7 +438,7 @@ for url in urls:
     descriptions[url] = desc_match.group(1)
     assert 70 <= len(descriptions[url]) <= 160, f"Meta description length outside 70-160 characters: {url} ({len(descriptions[url])})"
     if url == SITE + "/zakat-calculator/":
-        assert html_lib.unescape(descriptions[url]) == "Estimate Zakat in PKR or other currencies with Hanafi or Sayyid Sistani's limited Ja'fari method. Add cash, wallets, gold, silver and eligible debts.", "Zakat description must preserve the approved search-intent copy after HTML escaping"
+        assert html_lib.unescape(descriptions[url]) == "PKR or other currencies: estimate Zakat for Pakistan and worldwide with Hanafi or Sayyid Sistani's limited Ja'fari method.", "Zakat description must preserve the approved search-intent copy after HTML escaping"
     if url in {SITE + path for path in ("/age-calculator/", "/unit-converter/", "/profit-loss-calculator/", "/tasbih-counter/", "/discount-calculator/", "/stopwatch/")}:
         for attr, name, expected in (
             ("property", "og:title", title_match.group(1)),
@@ -454,10 +454,10 @@ for url in urls:
             "Profit and Loss title must be complete and descriptive."
         )
     if url == SITE + "/tasbih-counter/":
-        assert html_lib.unescape(title_match.group(1)) == "Tasbih Calculator Online | Dhikr Counter | CalculatesAll", (
+        assert html_lib.unescape(title_match.group(1)) == "Online Tasbih Counter | Dhikr & Tasbeeh", (
             "Tasbih title must reflect relevant user search intent without keyword stuffing."
         )
-        assert desc_match.group(1) == "Free Tasbih calculator and digital Tasbih counter for Zikr, Dhikr or Tasbeeh. Set 33, 99, 100, undo taps, save on-device when available.", (
+        assert desc_match.group(1) == "Free online Tasbih calculator and digital Tasbih counter for Dhikr. Set 33, 99, 100 or a custom target, undo taps and save progress on this device.", (
             "Tasbih description must be specific, useful and aligned with the page."
         )
     if url == SITE + "/age-calculator/":
@@ -484,7 +484,7 @@ for url in urls:
         assert desc_match.group(1) == "Calculate your discount amount, final sale price and total savings from the original price and discount percentage. See the formula and a worked example."
     if url == SITE + "/stopwatch/":
         assert html_lib.unescape(title_match.group(1)) == "Free Online Stopwatch | CalculatesAll"
-        assert desc_match.group(1) == "Use a free online stopwatch in your browser with start, stop and reset controls. Measure elapsed time to hundredths of a second without installing an app."
+        assert desc_match.group(1) == "Use a digital stopwatch in your browser to measure one elapsed-time interval. Start, stop and reset. It is not a countdown timer."
     assert html.count("<h1") == 1, f"Expected exactly one primary heading: {url}"
     assert f'<link rel="canonical" href="{url}">' in html, f"Canonical mismatch: {url}"
     assert '<meta name="robots" content="index, follow, max-snippet:-1">' in html, f"Page not indexable: {url}"
@@ -1204,7 +1204,7 @@ assert '<details id="ca-all-tools-menu"' in _urdu_all_tools_home and "تمام �
 assert 'href="/ur/zakat-calculator/"' in _urdu_all_tools_home, "Urdu All Tools menu must use the Urdu Zakat route"
 
 standard_tool_html = output_for_url(SITE + "/standard-calculator/").read_text(encoding="utf-8")
-assert '<title>Standard and Scientific Calculator | CalculatesAll</title>' in standard_tool_html, "Standard calculator title must not be cut off mid-word"
+assert '<title>Standard Calculator Online | Free Basic Calculator</title>' in standard_tool_html, "Standard calculator title must not be cut off mid-word"
 assert "ca-tool-main" not in standard_tool_html, "Standard Calculator tool route must not receive compact non-standard tool styling"
 standard_tool_h1_pos = standard_tool_html.find("<h1")
 standard_tool_lead_end = standard_tool_html.find("</p>", standard_tool_h1_pos)

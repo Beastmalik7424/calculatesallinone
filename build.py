@@ -590,8 +590,8 @@ TOOLS = [
         "name": "Standard & Scientific Calculator",
         "app": "UtilitiesApplication",
         "description": "Free online standard and scientific calculator with large buttons for addition, subtraction, percentages, trigonometry, square roots and logarithms.",
-        "h1": "Online Standard and Scientific Calculator",
-        "lead": "Use standard arithmetic or switch to Scientific Mode for trigonometry, powers, roots, logarithms and statistics. Calculations run in your browser.",
+        "h1": "Standard Calculator",
+        "lead": "Use this free basic calculator online for arithmetic, percentages and parentheses. Switch to Scientific Mode for trigonometry, powers, roots, logarithms and statistics. Calculations run in your browser.",
         "ui": (
             '<div class="max-w-sm mx-auto">'
             '<output id="calc-display" class="block text-right text-3xl font-semibold bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 rounded-xl px-4 py-5 min-h-[4rem] break-all" aria-live="polite">0</output>'
@@ -638,7 +638,7 @@ TOOLS = [
         "name": "Tasbih Counter",
         "app": "UtilitiesApplication",
         "description": "Free Tasbih calculator with 33, 99 or custom targets, Undo, Space/Enter counting and local saving when supported.",
-        "h1": "Free Online Tasbih Counter",
+        "h1": "Tasbih Counter",
         "lead": "Count dhikr on-device. Set 33, 99, 100 or a custom target (1–10,000). Undo taps. Press Space or Enter to count outside fields and controls.",
         "ui": (
             '<div class="ca-tasbih-shell max-w-lg mx-auto space-y-5" id="tasbih-app">'

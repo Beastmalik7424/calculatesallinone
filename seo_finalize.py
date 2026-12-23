@@ -228,6 +228,8 @@ def normalize_meta(raw, path, lang):
         "/contact/": "Contact CalculatesAll | Help and Feedback",
         "/health/": "Health Calculators and BMI Guide | CalculatesAll",
         "/calorie-calculator/": "Adult Calorie Calculator | TDEE | CalculatesAll",
+        "/bmi-calculator/": "BMI Calculator Online for Adults | CalculatesAll",
+        "/stopwatch/": "Free Online Stopwatch | CalculatesAll",
         "/terms/": "Terms of Use | CalculatesAll Free Tools",
         "/affiliate-disclosure/": "Advertising and Affiliate Disclosure | CalculatesAll",
         "/time/": "Date and Time Calculators | CalculatesAll",
@@ -239,9 +241,9 @@ def normalize_meta(raw, path, lang):
     if path == "/profit-loss-calculator/":
         title = "Profit and Loss Calculator | Markup and Margin"
     if path == "/tasbih-counter/":
-        title = "Tasbih Calculator Online | Dhikr Counter | CalculatesAll"
+        title = "Online Tasbih Counter | Dhikr & Tasbeeh"
     if path == "/standard-calculator/":
-        title = "Standard and Scientific Calculator | CalculatesAll"
+        title = "Standard Calculator Online | Free Basic Calculator"
     if path == "/age-calculator/":
         title = "Age Calculator by Date of Birth | CalculatesAll"
     if path == "/unit-converter/":
@@ -251,6 +253,9 @@ def normalize_meta(raw, path, lang):
     "/about/": "Meet the CalculatesAll maintainer, explore free browser calculators, and review methods, privacy and contact information.",
     "/emi-calculator/": "EMI calculator Pakistan: estimate PKR payments, interest and repayment schedules. Compare loans and test prepayments before a lender quote.",
     "/affiliate-disclosure/": "How CalculatesAll is funded, how advertisements are labelled, and how any future affiliate links will be disclosed.",
+    "/standard-calculator/": "Free online Standard Calculator for arithmetic, percentages and parentheses. Scientific Mode adds trigonometry, powers, roots, logarithms and statistics.",
+    "/percentage-calculator/": "Use this percent calculator to find a percentage of an amount. Enter the rate and base value, then check the formula and worked example.",
+    "/bmi-calculator/": "Calculate adult BMI online with kg/cm or lb/ft. Review WHO categories and South Asian action points. BMI is a screening measure, not a diagnosis.",
     "/compound-interest-calculator/": "Estimate compound interest from your starting balance, annual rate, time and compounding frequency. Review the formula and see how growth accumulates.",
     "/calorie-calculator/": "Estimate adult maintenance calories and TDEE with three formulas. Compare Mifflin–St Jeor, Revised Harris–Benedict and Katch–McArdle, plus activity assumptions.",
     "/contact/": "Contact CalculatesAll to report a calculator error, accessibility issue or translation problem. Include the page URL, inputs and expected result for review.",
@@ -258,11 +263,11 @@ def normalize_meta(raw, path, lang):
     "/discount-calculator/": "Calculate your discount amount, final sale price and total savings from the original price and discount percentage. See the formula and a worked example.",
     "/query-calculator/": "Query Calculator: ask time, date and simple math questions in plain language. Convert years and hours, calculate age from a birth date, and see the method.",
     "/fraction-calculator/": "Add, subtract, multiply or divide two fractions and get a simplified result. The calculator keeps a positive denominator and explains the arithmetic steps.",
-    "/stopwatch/": "Use a free online stopwatch in your browser with start, stop and reset controls. Measure elapsed time to hundredths of a second without installing an app.",
+    "/stopwatch/": "Use a digital stopwatch in your browser to measure one elapsed-time interval. Start, stop and reset. It is not a countdown timer.",
     "/years-to-days-calculator/": "How many days are in 5 years? Convert years to days or days to years with 365, 365.25 or 365.2425. Exact dates count leap days.",
     "/profit-loss-calculator/": "Calculate product and business profit or loss, markup and margin from revenue, costs and expenses. Includes formulas and PKR examples.",
     "/worship/": "Use a browser-based tasbih counter for dhikr, set a target and keep your count on this device. The page explains local storage and reset behaviour.",
-    "/zakat-calculator/": "Estimate Zakat in PKR or other currencies with Hanafi or Sayyid Sistani's limited Ja'fari method. Add cash, wallets, gold, silver and eligible debts."
+    "/zakat-calculator/": "PKR or other currencies: estimate Zakat for Pakistan and worldwide with Hanafi or Sayyid Sistani's limited Ja'fari method.",
 }
     urdu_description_overrides = {
     "/ur/age-calculator/": "تاریخ پیدائش اور مطلوبہ تاریخ درج کرکے عمر سال، مہینوں اور دنوں میں معلوم کریں۔ کل گزرے دن بھی دیکھیں اور کیلکولیٹر کے تاریخوں کے حساب کا طریقہ سمجھیں۔",
@@ -277,7 +282,7 @@ def normalize_meta(raw, path, lang):
 }
     desc = description_overrides.get(path, urdu_description_overrides.get(path, desc))
     if path == "/tasbih-counter/":
-        desc = "Free Tasbih calculator and digital Tasbih counter for Zikr, Dhikr or Tasbeeh. Set 33, 99, 100, undo taps, save on-device when available."
+        desc = "Free online Tasbih calculator and digital Tasbih counter for Dhikr. Set 33, 99, 100 or a custom target, undo taps and save progress on this device."
     if path == "/age-calculator/":
         desc = "Age calculator by date of birth: calculate exact years, months and days, plus total days lived as of today, with leap-year rules explained."
     if path == "/unit-converter/":

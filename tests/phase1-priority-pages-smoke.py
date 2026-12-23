@@ -15,13 +15,13 @@ SITE = "https://calculateallinone.vercel.app"
 
 CASES = {
     "tasbih-counter": {
-        "title": "Tasbih Calculator Online | Dhikr Counter | CalculatesAll",
-        "description": "Free Tasbih calculator and digital Tasbih counter for Zikr, Dhikr or Tasbeeh. Set 33, 99, 100, undo taps, save on-device when available.",
+        "title": "Online Tasbih Counter | Dhikr & Tasbeeh",
+        "description": "Free online Tasbih calculator and digital Tasbih counter for Dhikr. Set 33, 99, 100 or a custom target, undo taps and save progress on this device.",
         "form": 'id="tasbih-app"',
         "category": "/worship/",
         "related": ["/stopwatch/", "/zakat-calculator/", "/ur/tasbih-counter/"],
         "faq_min": 6,
-        "h1": "Free Online Tasbih Counter",
+        "h1": "Tasbih Counter",
     },
     "profit-loss-calculator": {
         "title": "Profit and Loss Calculator | Markup and Margin",
@@ -199,10 +199,10 @@ def check_targeted_content():
         ],
         "tasbih-counter": [
             "Maintained by Muhammad Fayyaz Adeel",
-            "Tasbih calculator and free online Tasbeeh counter",
-            "tasbih counter online",
-            "calculator tasbih",
-            "free online Tasbeeh counter",
+            "Count dhikr on-device",
+            "Set 33, 99, 100 or a custom target",
+            "Undo subtracts one from the current count",
+            "does not listen to or verify a recitation",
             "does not listen to recitation",
             "What is a digital Tasbih counter?",
             "How to use this online Tasbih counter",
