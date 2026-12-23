@@ -102,10 +102,10 @@
     }
   ],
   "routes": [
-    {
-      "src": "^/_(headers|redirects)/?$",
-      "status": 404
-    },
+    
+      
+    
+    
     {
       "src": "^/favicon\\.ico$",
       "headers": {
