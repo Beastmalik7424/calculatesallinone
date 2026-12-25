@@ -199,7 +199,7 @@ def check_targeted_content():
         ],
         "tasbih-counter": [
             "Maintained by Muhammad Fayyaz Adeel",
-            "does not listen to recitation",
+            "does not listen to or verify a recitation",
             "What is a digital Tasbih counter?",
             "How to use this online Tasbih counter",
             "Five phrases and plain meanings",
