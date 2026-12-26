@@ -1,0 +1,3 @@
+body:has(#main .ca-tool-zakat-calculator) .ca-calculator-track{animation:ca-calculator-marquee 48s linear infinite;transform:none}
+body:has(#main .ca-tool-zakat-calculator) .ca-calculator-link{font-size:.78rem}
+body:has(#main .ca-tool-zakat-calculator) .ca-calculator-link:after{content:none}

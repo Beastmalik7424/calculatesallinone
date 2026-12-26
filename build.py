@@ -268,7 +268,6 @@ TOOLS = [
         + '</div>'
         + '<button id="zakat-submit" type="submit" class="@B@ mt-2 w-full min-h-[44px]">Calculate Zakat</button>'
         + result("zakat-result", False)
-        + '<div class="zakat-ticker" role="region" aria-label="Zakat quick links"><div class="zakat-ticker__track"><a class="zakat-ticker__item" href="/zakat-calculator/">Silver Nisab 612.36 g (52.5 Tola)</a><a class="zakat-ticker__item" href="/zakat-calculator/">Gold Nisab 87.48 g (7.5 Tola)</a><a class="zakat-ticker__item" href="/zakat-calculator/">Pakistan Tola 11.6638 g • 2.5%</a><a class="zakat-ticker__item" href="/percentage-calculator/">2.5% Quick Check</a><a class="zakat-ticker__item" href="/tasbih-counter/">Tasbih Counter</a></div></div>'
         + '</div>'
         + '<p class="mt-2 text-xs leading-tight text-stone-700 dark:text-stone-300">2.5% applies only when the selected Nisab threshold and Hawl conditions are met. Prices are converted to per-gram rates before Nisab is calculated. This is an estimate, not a fatwa.</p>'
         + '</form>'
@@ -1752,6 +1751,7 @@ def head(title, desc, path, schema, lang="en", noindex=False, alternates=None):
         + '<meta name="theme-color" content="#f0f9ff">\n'
         + theme_script
         + '<link rel="stylesheet" href="/assets/site.css?v=' + CSS_ASSET_VERSION + '">\n'
+        + ('<link rel="stylesheet" href="/assets/zakat-ticker-fix.css">\n' if path == '/zakat-calculator/' else '')
         + ld + ads + "</head>\n"
     )
 
