@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 ROOT = Path(os.environ.get("PUBLIC_ROOT", "public"))
-SITE = os.environ.get("SITE_URL", "https://calculatesallinone.malikadeelbhatti.workers.dev").rstrip("/")
+SITE = os.environ.get("SITE_URL", "https://calculateallinone.malikadeelbhatti.workers.dev").rstrip("/")
 HUB_PATHS = {"/money/", "/health/", "/math/", "/time/", "/worship/"}
 # These homepage translations are not yet confirmed by a competent native-language reviewer.
 # Keep them accessible to visitors but out of search results until the translated journey is checked.

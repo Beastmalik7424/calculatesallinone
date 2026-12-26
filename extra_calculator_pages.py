@@ -216,7 +216,7 @@ VERIFICATION_NOTES = {
 
 def build_extra_pages(head,shell,write):
     entries=[]
-    site="https://calculatesallinone.malikadeelbhatti.workers.dev"
+    site="https://calculateallinone.malikadeelbhatti.workers.dev"
     for slug,title,description,fields,explanation in PAGES:
         path="/"+slug+"/"
         category_path,category_name=CATEGORY[slug]
