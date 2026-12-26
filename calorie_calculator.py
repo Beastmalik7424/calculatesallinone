@@ -3,7 +3,7 @@ import html
 
 def build_calorie_page(head, shell, write):
     path = "/calorie-calculator/"
-    site = "https://calculateallinone.vercel.app"
+    site = "https://calculatesallinone.malikadeelbhatti.workers.dev"
     title = "Adult Calorie Calculator | TDEE | CalculatesAll"
     description = "Estimate adult maintenance calories and TDEE with Mifflin–St Jeor, Revised Harris–Benedict or Katch–McArdle. Compare formulas and activity assumptions."
     sources = [

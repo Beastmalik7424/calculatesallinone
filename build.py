@@ -15,7 +15,7 @@ REVIEWERS_PATH = "reviewers.json"
 REVIEWERS = json.load(open(REVIEWERS_PATH, encoding="utf-8")) if os.path.exists(REVIEWERS_PATH) else {}
 from datetime import date
 
-SITE_URL = os.environ.get("SITE_URL", "https://calculateallinone.vercel.app").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://calculatesallinone.malikadeelbhatti.workers.dev").rstrip("/")
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "ca-pub-9453966537556063").strip()
 ADSENSE_SLOT = os.environ.get("ADSENSE_SLOT", "").strip()
 # Explicitly fail closed until the publisher confirms account-side consent setup.
@@ -3269,7 +3269,7 @@ def _build_site():
     static_pages = [
         ("/about/", "About CalculatesAll | Project, Methods & Privacy", "Meet the CalculatesAll maintainer, explore free browser calculators, and review methods, privacy and contact information.", "About CalculatesAll", ABOUT_EXTRA),
         ("/privacy/", "Privacy Policy | CalculatesAll", "Read how CalculatesAll handles calculator inputs, local browser storage, advertising technologies, cookies and privacy choices.", "Privacy Policy", [
-            "This policy explains what information CalculatesAll handles when you use the website. It applies to every page on calculateallinone.vercel.app.",
+            "This policy explains what information CalculatesAll handles when you use the website. It applies to every page on calculatesallinone.malikadeelbhatti.workers.dev.",
             "<strong>Site operator:</strong> Muhammad Fayyaz Adeel, operating CalculateAllInOne (also presented as CalculatesAll). Contact: " + '<a class=\'underline text-sky-800 dark:text-sky-300\' href=\'mailto:' + CONTACT_EMAIL + '\'>' + CONTACT_EMAIL + '</a>' + ". Jurisdiction: Punjab, Pakistan.",
             "<strong>Calculator entries.</strong> The numbers and dates you type into a calculator are processed by JavaScript in your own browser. They are not sent to our server and we do not keep a copy of them.",
             "<strong>Data stored on your device.</strong> The Tasbih counter saves your current count, chosen phrase and target in this browser's localStorage, and the dark-mode setting is saved the same way. This information stays on your device. You can remove it at any time by clearing this site's data in your browser settings.",

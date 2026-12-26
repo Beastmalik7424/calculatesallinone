@@ -107,11 +107,11 @@ def _faq():
 def build_hub_page(head, shell, write):
     schema = [
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": TITLE,
-         "url": "https://calculateallinone.vercel.app" + PATH, "description": DESC},
+         "url": "https://calculatesallinone.malikadeelbhatti.workers.dev" + PATH, "description": DESC},
         {"@context": "https://schema.org", "@type": "ItemList", "name": "Free online calculators",
          "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "name": name,
-              "url": "https://calculateallinone.vercel.app" + href}
+              "url": "https://calculatesallinone.malikadeelbhatti.workers.dev" + href}
              for i, (name, href, _c, _d, _k) in enumerate(TOOLS)
          ]},
     ]
