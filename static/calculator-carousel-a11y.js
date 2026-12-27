@@ -9,7 +9,25 @@
       var track = carousel && carousel.querySelector(".ca-calculator-track");
       var duplicate = track && track.querySelector('.ca-calculator-group[data-tool-set="duplicate"]');
 
-      if (!carousel || !track || !duplicate) return;
+      if (!carousel || !track) return;
+
+      // The Zakat page has one shortcut group. On narrow screens, reveal its
+      // current-page shortcut without changing DOM or keyboard focus order.
+      var isZakatPage = !!document.querySelector("#main .ca-tool-zakat-calculator");
+      if (isZakatPage && window.matchMedia && window.matchMedia("(max-width: 600px)").matches) {
+        var activeShortcut = track.querySelector('.ca-calculator-group[data-tool-set="primary"] a[aria-current="page"]');
+        if (activeShortcut) {
+          window.requestAnimationFrame(function () {
+            var carouselBounds = carousel.getBoundingClientRect();
+            var activeBounds = activeShortcut.getBoundingClientRect();
+            if (activeBounds.left < carouselBounds.left || activeBounds.right > carouselBounds.right) {
+              carousel.scrollLeft = Math.max(0, carousel.scrollLeft + activeBounds.left - carouselBounds.left);
+            }
+          });
+        }
+      }
+
+      if (!duplicate) return;
 
       // The duplicated marquee group is visual-only. Keep its links out of the
       // accessibility tree and sequential keyboard navigation at all times.
