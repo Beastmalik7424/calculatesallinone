@@ -13,6 +13,25 @@ assert config.get("framework") is None, "Keep this static Python-generated site 
 assert config.get("outputDirectory") == "public"
 assert config.get("cleanUrls") is False
 
+# Restrict the legacy-host redirect to the old Vercel hostname and preserve
+# the requested path in the destination. Query-string behavior still needs
+# a live HTTP/browser verification; this static contract does not claim it.
+legacy_host = "calculateallinone.vercel.app"
+legacy_redirects = [
+    rule for rule in config.get("redirects", [])
+    if any(
+        condition.get("type") == "host" and condition.get("value") == legacy_host
+        for condition in rule.get("has", [])
+    )
+]
+assert len(legacy_redirects) == 1, "Expected one redirect scoped to the legacy Vercel hostname"
+legacy_redirect = legacy_redirects[0]
+assert legacy_redirect.get("source") == "/:path*", "Legacy redirect must match the requested path"
+assert legacy_redirect.get("destination") == (
+    "https://calculateallinone.malikadeelbhatti.workers.dev/:path*"
+), "Legacy redirect must forward the path to the Cloudflare Worker"
+assert legacy_redirect.get("permanent") is True, "Legacy-host redirect must be permanent"
+
 global_rules = [rule for rule in config.get("headers", []) if rule.get("source") == "/(.*)"]
 assert len(global_rules) == 1, "Expected one global security-header rule"
 global_headers = {item["key"].lower(): item["value"] for item in global_rules[0].get("headers", [])}
