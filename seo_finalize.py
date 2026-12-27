@@ -218,6 +218,8 @@ def normalize_meta(raw, path, lang):
         "/ur/zakat-calculator/": "آن لائن زکوٰۃ کیلکولیٹر | حنفی اور سیستانی جعفری نصاب",
         "/query-calculator/": "Time & Date Query Calculator | CalculatesAll",
         "/percentage-calculator/": "Percentage Calculator: What Is X% of Y? | CalculatesAll",
+        "/percentage-difference-calculator/": "Percentage Difference Calculator: Compare Values 2026",
+        "/ratio-calculator/": "Ratio Calculator: Simplify and Solve Ratios 2026",
         "/fraction-calculator/": "Fraction Calculator with Simplified Answers | CalculatesAll",
         "/compound-interest-calculator/": "Compound Interest Calculator Online | CalculatesAll",
         "/date-calculator/": "Date Difference Calculator | Days Between Dates",
