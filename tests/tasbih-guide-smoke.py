@@ -58,7 +58,7 @@ if not meta or not (120 <= len(html_lib.unescape(meta.group(1))) <= 160):
     fails.append("meta description length outside 120-160")
 if 'name="robots" content="noindex' in s:
     fails.append("tasbih page must stay indexable")
-if 'rel="canonical" href="https://calculateallinone.vercel.app/tasbih-counter/"' not in s:
+if 'rel="canonical" href="https://calculateallinone.malikadeelbhatti.workers.dev/tasbih-counter/"' not in s:
     fails.append("canonical changed or missing")
 
 print("FAILURES:", len(fails))

@@ -39,7 +39,7 @@ for agent, rules in groups.items():
     if any(r.replace(" ", "") == "Disallow:/" for r in rules):
         fails.append(f"site-wide Disallow found for {agent}")
 
-if "Sitemap: https://calculateallinone.vercel.app/sitemap.xml" not in robots:
+if "Sitemap: https://calculateallinone.malikadeelbhatti.workers.dev/sitemap.xml" not in robots:
     fails.append("sitemap line missing from robots.txt")
 
 print("user-agent groups:", len(groups), "| required:", len(REQUIRED))

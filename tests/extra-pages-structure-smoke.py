@@ -3,7 +3,7 @@ import json
 import re
 
 ROOT = Path("public")
-SITE = "https://calculateallinone.vercel.app"
+SITE = "https://calculateallinone.malikadeelbhatti.workers.dev"
 PAGES = {
     "percentage-calculator": {
         "hub": "math",

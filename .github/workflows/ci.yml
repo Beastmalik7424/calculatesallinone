@@ -86,7 +86,7 @@ jobs:
           python -c "import struct; p=open('public/assets/og-image.png', 'rb').read(24); assert p[:8] == bytes([137,80,78,71,13,10,26,10]) and struct.unpack('>II', p[16:24]) == (1200,630)"
           test -s public/assets/og-image.svg
           grep -q '/standard-calculator/' public/sitemap.xml
-          grep -q 'href="https://calculateallinone.vercel.app/standard-calculator/"' public/standard-calculator/index.html
+          grep -q 'href="https://calculateallinone.malikadeelbhatti.workers.dev/standard-calculator/"' public/standard-calculator/index.html
           grep -q 'href="/ur/zakat-calculator/"' public/zakat-calculator/index.html
           grep -q 'href="/zakat-calculator/"' public/ur/zakat-calculator/index.html
           grep -q 'PRIVATE BY DESIGN' public/index.html
@@ -139,7 +139,7 @@ jobs:
           mkdir -p /tmp/calculateall-live-a11y
           for path in / /contact/ /calorie-calculator/ /zakat-calculator/ /bmi-calculator/; do
             slug=$(echo "$path" | tr -cd '[:alnum:]')
-            npx --yes lighthouse@12.8.2 "https://calculateallinone.vercel.app$path" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=accessibility --output=json --output-path="/tmp/calculateall-live-a11y/$slug.json"
+            npx --yes lighthouse@12.8.2 "https://calculateallinone.malikadeelbhatti.workers.dev$path" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu" --only-categories=accessibility --output=json --output-path="/tmp/calculateall-live-a11y/$slug.json"
           done
           node -e 'const fs=require("node:fs"); const dir="/tmp/calculateall-live-a11y"; for(const file of fs.readdirSync(dir).filter(x=>x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync(dir+"/"+file,"utf8")); const failed=Object.entries(r.audits).filter(([,a])=>a.score===0 && a.details?.type!=="opportunity").map(([id,a])=>({id,summary:a.description,title:a.title})); console.log("LIVE_LIGHTHOUSE_A11Y "+file+" score="+Math.round(r.categories.accessibility.score*100)+"/100 failed="+JSON.stringify(failed));}'
       - name: Lighthouse SEO audit on built pages

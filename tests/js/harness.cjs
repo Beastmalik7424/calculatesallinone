@@ -8,7 +8,7 @@ const APP_JS = fs.readFileSync(path.join(ROOT, "public", "assets", "app.js"), "u
 function load(slug, opts = {}) {
   const html = fs.readFileSync(path.join(ROOT, "public", slug, "index.html"), "utf8");
   const dom = new JSDOM(html, {
-    url: "https://calculateallinone.vercel.app/" + slug + "/",
+    url: "https://calculateallinone.malikadeelbhatti.workers.dev/" + slug + "/",
     runScripts: "outside-only",
     pretendToBeVisual: true,
   });

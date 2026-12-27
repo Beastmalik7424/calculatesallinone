@@ -1,0 +1,65 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build site and Cloudflare files
+        run: |
+          npm run build:css
+          python3 build.py
+          python3 seo_finalize.py
+          python3 video_aeo_finalize.py
+          python3 trust_pages_finalize.py
+          python3 tools/gen_cloudflare_files.py
+          python3 tests/cloudflare-files-contract.py
+          test -s public/index.html
+          test -s public/sitemap.xml
+          test -s public/robots.txt
+          test -s public/llms.txt
+          test -s public/_headers
+          test -s public/_redirects
+          if grep -rq "calculateallinone.vercel.app" public/; then echo "Old Vercel host found in public output"; exit 1; fi
+          if grep -rq "calculatesallinone.malikadeelbhatti" public/; then echo "Old workers host found in public output"; exit 1; fi
+      - name: Deploy Worker with static assets
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: c792aa19f5c8e7bb3d8d27929ac38414
+          wranglerVersion: "4"
+          workingDirectory: .
+      - name: Verify production host
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculateallinone.malikadeelbhatti.workers.dev/)
+            echo "attempt $attempt HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 5
+          done
+          echo "Production host did not return HTTP 200"
+          exit 1

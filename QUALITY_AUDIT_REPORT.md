@@ -1,7 +1,7 @@
 # CalculateAllInOne Production Quality Audit
 
 **Audit date:** 2026-10-19  
-**Production URL:** https://calculateallinone.vercel.app/  
+**Production URL:** https://calculateallinone.malikadeelbhatti.workers.dev/  
 **Repository:** https://github.com/Beastmalik7424/calculatesallinone  
 **Production deployment:** READY, commit `995f9db4f534992a597ee4ec71d78394744128c8`
 

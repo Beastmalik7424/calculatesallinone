@@ -32,9 +32,9 @@ assert.equal((html.match(/500 \+ 22 × fat-free mass/g)||[]).length,1,"Cunningha
 assert.match(html,/Is this calculator suitable during pregnancy or breastfeeding\?<\/summary><p[^>]*>No\. This calculator is for adults aged 18 or older and does not estimate energy needs during pregnancy or breastfeeding\./);
 assert.match(html,/does not constitute medical or dietary advice/i);assert.doesNotMatch(html,/does not constitute financial, tax, or medical advice/i);
 assert.doesNotMatch(html,/id="cal-(?:eligibility|pregnancy|breastfeeding|life-stage)/i);assert.doesNotMatch(html,/National Academies DRI 2023|cal-pregnancy-weeks|cal-breastfeeding-stage/i);
-assert.match(html,/<link rel="canonical" href="https:\/\/calculateallinone\.vercel\.app\/calorie-calculator\/">/);assert.match(html,/calorie-calculator\.js/);assert.doesNotMatch(html,/<form[^>]+action=/i);assert.doesNotMatch(html,/name="(weight|height|age|calorie)"[^>]*value=/i);
+assert.match(html,/<link rel="canonical" href="https:\/\/calculateallinone\.malikadeelbhatti\.workers\.dev\/calorie-calculator\/">/);assert.match(html,/calorie-calculator\.js/);assert.doesNotMatch(html,/<form[^>]+action=/i);assert.doesNotMatch(html,/name="(weight|height|age|calorie)"[^>]*value=/i);
 const calculatorJs=fs.readFileSync(path.join(__dirname,"..","static","calorie-calculator.js"),"utf8");assert.doesNotMatch(calculatorJs,/pregnan|breast.?feed|lifeStage|DRI_ACTIVITY/i);
-const sitemap=fs.readFileSync(path.join(__dirname,"..","public","sitemap.xml"),"utf8");assert.match(sitemap,/https:\/\/calculateallinone\.vercel\.app\/calorie-calculator\//);
+const sitemap=fs.readFileSync(path.join(__dirname,"..","public","sitemap.xml"),"utf8");assert.match(sitemap,/https:\/\/calculateallinone\.malikadeelbhatti\.workers\.dev\/calorie-calculator\//);
 const hub=fs.readFileSync(path.join(__dirname,"..","public","health","index.html"),"utf8");assert.match(hub,/href="\/calorie-calculator\//);
 const home=fs.readFileSync(path.join(__dirname,"..","public","index.html"),"utf8");assert.match(home,/href="\/calorie-calculator\//);assert.ok(!fs.existsSync(path.join(__dirname,"..","public","ur","calorie-calculator","index.html")));
 console.log("Adult-only calorie formulas, validation, UI, SEO metadata and site integration: PASS");

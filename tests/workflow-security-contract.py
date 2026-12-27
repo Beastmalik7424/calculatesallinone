@@ -21,6 +21,7 @@ WORKFLOWS = (
     ".github/workflows/query-calculator-independent.yml",
     ".github/workflows/zakat-focused.yml",
     ".github/workflows/zakat-calculator-qa.yml",
+    ".github/workflows/deploy-cloudflare.yml",
 )
 EXPECTED = {"contents": "read"}
 
@@ -127,6 +128,7 @@ PINNED_ACTIONS = {
     "actions/setup-node": ("949feb2413d6458794dcd2491c4babbbce0c15c1", "v7"),
     "actions/setup-python": ("6d4fd22b20465ccc0f7354476588e8df7c9ca0e0", "v7"),
     "actions/upload-artifact": ("cf430e030ddbb5b0abf93d22962f4752f3646cd9", "v7"),
+    "cloudflare/wrangler-action": ("953926a2e2182532811c01a25e53647d93bf07c0", "v4"),
 }
 
 ACTION_USE_LINE = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)(?:\s+#\s*(\S+))?\s*$")

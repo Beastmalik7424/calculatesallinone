@@ -34,7 +34,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           SEO_AUDIT_OUTPUT_DIR: artifacts/seo-audit/production
-        run: bash scripts/run-seo-audit.sh "https://calculateallinone.vercel.app/"
+        run: bash scripts/run-seo-audit.sh "https://calculateallinone.malikadeelbhatti.workers.dev/"
       - name: Install project dependencies for pull-request source audit
         if: github.event_name == 'pull_request'
         run: npm ci

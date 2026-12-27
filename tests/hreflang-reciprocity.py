@@ -6,7 +6,7 @@ import os, sys
 from html.parser import HTMLParser
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-BASE = "https://calculateallinone.vercel.app"
+BASE = "https://calculateallinone.malikadeelbhatti.workers.dev"
 SLUGS = ["tasbih-counter", "stopwatch", "years-to-days-calculator", "query-calculator"]
 
 class Alternates(HTMLParser):

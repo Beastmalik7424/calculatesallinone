@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 PAGE = Path("public/ur/bmi-calculator/index.html")
-SITE = "https://calculateallinone.vercel.app"
+SITE = "https://calculateallinone.malikadeelbhatti.workers.dev"
 EXPECTED_TITLE = "بالغ BMI کیلکولیٹر اردو میں | وزن اور قد | CalculatesAll"
 EXPECTED_DESCRIPTION = "بالغوں کا BMI اردو میں نکالیں۔ وزن kg/lb اور قد cm یا فٹ/انچ درج کریں، فارمولا اور WHO حدود سمجھیں۔ BMI اسکریننگ ہے، تشخیص نہیں۔"
 

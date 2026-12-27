@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-SITE_URL="${1:-https://calculateallinone.vercel.app/}"
+SITE_URL="${1:-https://calculateallinone.malikadeelbhatti.workers.dev/}"
 OUTPUT_DIR="${SEO_AUDIT_OUTPUT_DIR:-artifacts/seo-audit}"
 mkdir -p "$OUTPUT_DIR"
 

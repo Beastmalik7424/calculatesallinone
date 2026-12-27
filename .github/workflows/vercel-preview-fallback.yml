@@ -96,7 +96,7 @@ jobs:
           done
           if [[ "$DEPLOY_ENV" == "production" ]]; then
             for path in /zakat-calculator/ /ur/zakat-calculator/; do
-              code=$(curl --retry 3 --retry-delay 2 --location --silent --output /dev/null --write-out '%{http_code}' "https://calculateallinone.vercel.app$path")
+              code=$(curl --retry 3 --retry-delay 2 --location --silent --output /dev/null --write-out '%{http_code}' "https://calculateallinone.malikadeelbhatti.workers.dev$path")
               echo "Production alias $path HTTP $code"
               test "$code" = 200 || { echo "Production alias verification failed: $path"; exit 1; }
             done
@@ -116,5 +116,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Verify live Zakat browser flow
         env:
-          BASE_URL: ${{ env.DEPLOY_ENV == 'production' && 'https://calculateallinone.vercel.app' || steps.deploy.outputs.deployment_url }}
+          BASE_URL: ${{ env.DEPLOY_ENV == 'production' && 'https://calculateallinone.malikadeelbhatti.workers.dev' || steps.deploy.outputs.deployment_url }}
         run: node tests/zakat-calculator-browser.cjs

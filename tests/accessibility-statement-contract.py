@@ -27,5 +27,5 @@ for relative in (
     assert 'href="/accessibility/"' in html, f"{relative} is missing the footer Accessibility Statement link"
 
 sitemap = (OUT / "sitemap.xml").read_text(encoding="utf-8")
-assert "https://calculateallinone.vercel.app/accessibility/" in sitemap
+assert "https://calculateallinone.malikadeelbhatti.workers.dev/accessibility/" in sitemap
 print("PASS: accessibility statement page, honest status, contact method, footer links and sitemap entry are generated.")

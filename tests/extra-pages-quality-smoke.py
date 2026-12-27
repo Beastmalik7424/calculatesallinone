@@ -133,7 +133,7 @@ for slug, spec in CASES.items():
     decoded = unescape(source)
     title = re.search(r"<title>(.*?)</title>", source, re.S)
     description = re.search(r'<meta name="description" content="([^"]*)"', source)
-    canonical = f'<link rel="canonical" href="https://calculateallinone.vercel.app/{slug}/">'
+    canonical = f'<link rel="canonical" href="https://calculateallinone.malikadeelbhatti.workers.dev/{slug}/">'
     title_text = unescape(title.group(1)) if title else ""
     title_limit = 60
     assert title and 25 <= len(title_text) <= title_limit, f"Invalid title: {slug}"
@@ -206,10 +206,10 @@ for slug, spec in CASES.items():
     assert expected_domain in decoded, f"Missing authoritative reference link: {slug}"
     assert any(schema.get("@type") == "WebPage" and expected_domain in " ".join(schema.get("citation", [])) for schema in schemas), f"Missing structured source citations: {slug}"
     page_node = next(schema for schema in schemas if schema.get("@type") == "WebPage")
-    assert page_node.get("@id") == f"https://calculateallinone.vercel.app/{slug}/#webpage", f"Missing stable WebPage @id: {slug}"
-    assert page_node.get("publisher", {}).get("@id") == "https://calculateallinone.vercel.app/#organization", f"Missing publisher entity link: {slug}"
-    assert page_node.get("isPartOf", {}).get("@id") == "https://calculateallinone.vercel.app/#website", f"Missing WebSite entity link: {slug}"
-    assert page_node.get("breadcrumb", {}).get("@id") == f"https://calculateallinone.vercel.app/{slug}/#breadcrumb", f"Missing linked breadcrumb entity: {slug}"
+    assert page_node.get("@id") == f"https://calculateallinone.malikadeelbhatti.workers.dev/{slug}/#webpage", f"Missing stable WebPage @id: {slug}"
+    assert page_node.get("publisher", {}).get("@id") == "https://calculateallinone.malikadeelbhatti.workers.dev/#organization", f"Missing publisher entity link: {slug}"
+    assert page_node.get("isPartOf", {}).get("@id") == "https://calculateallinone.malikadeelbhatti.workers.dev/#website", f"Missing WebSite entity link: {slug}"
+    assert page_node.get("breadcrumb", {}).get("@id") == f"https://calculateallinone.malikadeelbhatti.workers.dev/{slug}/#breadcrumb", f"Missing linked breadcrumb entity: {slug}"
     breadcrumb_nodes = [schema for schema in schemas if schema.get("@type") == "BreadcrumbList"]
     assert len(breadcrumb_nodes) == 1, f"Expected exactly one BreadcrumbList entity: {slug}"
     assert breadcrumb_nodes[0].get("@id") == page_node["breadcrumb"]["@id"], (

@@ -20,7 +20,7 @@ assert.ok(scheduleRegion, "EMI repayment schedule must have a scrollable table r
 assert.match(scheduleRegion[1], /\btabindex="0"/, "Scrollable EMI schedule must be keyboard focusable");
 assert.match(scheduleRegion[1], /\brole="region"/, "Scrollable EMI schedule must expose a named region landmark");
 assert.match(scheduleRegion[1], /\baria-label="Repayment schedule"/, "Scrollable EMI schedule must have an accessible name");
-assert.ok(html.includes('property="og:image" content="https://calculateallinone.vercel.app/assets/og-image.png"'), "EMI page must use the generated canonical social preview image");
+assert.ok(html.includes('property="og:image" content="https://calculateallinone.malikadeelbhatti.workers.dev/assets/og-image.png"'), "EMI page must use the generated canonical social preview image");
 assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), "EMI page must expose a large social preview");
 assert.ok(html.includes("For a 5 lakh loan EMI estimate, enter 500,000 as the loan amount"), "EMI page must answer the observed 5 lakh loan EMI query without assuming a rate or term");
 assert.match(html, /<summary>How do I estimate the EMI for a 5 lakh loan\?<\/summary>/, "EMI FAQ must answer the observed 5 lakh loan query");
@@ -49,7 +49,7 @@ assert.ok(html.includes("How do I estimate the EMI for a 5 lakh loan?"), "EMI 5-
 assert.ok(html.includes("The loan amount alone is not enough"), "EMI 5-lakh answer must remain visible without structured data");
 assert.equal(byType("WebApplication").length, 1, "EMI page must describe the real web calculator without claiming ratings");
 const emiApplication = byType("WebApplication")[0];
-assert.equal(emiApplication.url, "https://calculateallinone.vercel.app/emi-calculator/");
+assert.equal(emiApplication.url, "https://calculateallinone.malikadeelbhatti.workers.dev/emi-calculator/");
 assert.equal(emiApplication.offers.price, "0");
 assert.equal("aggregateRating" in emiApplication, false);
 assert.equal("review" in emiApplication, false);
@@ -59,30 +59,30 @@ assert.equal(byType("Person").length, 1, "EMI page must link to the named mainta
 assert.equal(byType("WebPage").length, 1, "EMI page must declare exactly one WebPage entity");
 assert.equal(byType("BreadcrumbList").length, 1, "EMI page must describe its visible breadcrumb trail");
 const siteSchema = byType("WebSite")[0];
-assert.equal(siteSchema["@id"], "https://calculateallinone.vercel.app/#website");
-assert.equal(siteSchema.url, "https://calculateallinone.vercel.app/");
-assert.equal(siteSchema.publisher["@id"], "https://calculateallinone.vercel.app/#organization");
+assert.equal(siteSchema["@id"], "https://calculateallinone.malikadeelbhatti.workers.dev/#website");
+assert.equal(siteSchema.url, "https://calculateallinone.malikadeelbhatti.workers.dev/");
+assert.equal(siteSchema.publisher["@id"], "https://calculateallinone.malikadeelbhatti.workers.dev/#organization");
 const organizationSchema = byType("Organization")[0];
-assert.equal(organizationSchema["@id"], "https://calculateallinone.vercel.app/#organization");
-assert.equal(organizationSchema.url, "https://calculateallinone.vercel.app/");
+assert.equal(organizationSchema["@id"], "https://calculateallinone.malikadeelbhatti.workers.dev/#organization");
+assert.equal(organizationSchema.url, "https://calculateallinone.malikadeelbhatti.workers.dev/");
 assert.ok(organizationSchema.sameAs.includes("https://github.com/Beastmalik7424/calculatesallinone"));
 const personSchema = byType("Person")[0];
-assert.equal(personSchema["@id"], "https://calculateallinone.vercel.app/#maintainer");
+assert.equal(personSchema["@id"], "https://calculateallinone.malikadeelbhatti.workers.dev/#maintainer");
 assert.equal(personSchema.worksFor["@id"], organizationSchema["@id"]);
 const pageSchema = byType("WebPage")[0];
-assert.equal(pageSchema.url, "https://calculateallinone.vercel.app/emi-calculator/");
+assert.equal(pageSchema.url, "https://calculateallinone.malikadeelbhatti.workers.dev/emi-calculator/");
 assert.equal(pageSchema.author["@id"], personSchema["@id"]);
 assert.equal(pageSchema.publisher["@id"], organizationSchema["@id"]);
 assert.equal(pageSchema.isPartOf["@id"], siteSchema["@id"]);
-assert.equal(pageSchema.breadcrumb["@id"], "https://calculateallinone.vercel.app/emi-calculator/#breadcrumb");
+assert.equal(pageSchema.breadcrumb["@id"], "https://calculateallinone.malikadeelbhatti.workers.dev/emi-calculator/#breadcrumb");
 const breadcrumbSchema = byType("BreadcrumbList")[0];
-assert.equal(breadcrumbSchema["@id"], "https://calculateallinone.vercel.app/emi-calculator/#breadcrumb");
+assert.equal(breadcrumbSchema["@id"], "https://calculateallinone.malikadeelbhatti.workers.dev/emi-calculator/#breadcrumb");
 assert.deepEqual(
   breadcrumbSchema.itemListElement.map(item => [item.position, item.name, item.item]),
   [
-    [1, "Browse all free calculators", "https://calculateallinone.vercel.app/"],
-    [2, "Money and Business", "https://calculateallinone.vercel.app/money/"],
-    [3, "EMI Calculator", "https://calculateallinone.vercel.app/emi-calculator/"]
+    [1, "Browse all free calculators", "https://calculateallinone.malikadeelbhatti.workers.dev/"],
+    [2, "Money and Business", "https://calculateallinone.malikadeelbhatti.workers.dev/money/"],
+    [3, "EMI Calculator", "https://calculateallinone.malikadeelbhatti.workers.dev/emi-calculator/"]
   ],
   "Breadcrumb JSON-LD must match the visible Home > Money and Business > EMI Calculator trail"
 );
@@ -98,7 +98,7 @@ if (fs.existsSync(generatedEmiPath)) {
   assert.equal(generatedTypes("FAQPage").length, 0, "Generated EMI page must omit FAQPage rich-result markup");
   assert.equal(generatedTypes("HowTo").length, 0, "Generated EMI page must omit HowTo rich-result markup");
   assert.equal(generatedTypes("WebApplication").length, 1, "Generated EMI page must retain its truthful WebApplication entity");
-  assert.equal(generatedTypes("WebApplication")[0].url, "https://calculateallinone.vercel.app/emi-calculator/");
+  assert.equal(generatedTypes("WebApplication")[0].url, "https://calculateallinone.malikadeelbhatti.workers.dev/emi-calculator/");
 }
 
 // Regression guard: the standalone EMI page must retain global site navigation and a centered, responsive calculator column.
