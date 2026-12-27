@@ -32,3 +32,8 @@ coverage/
 .nyc_output/
 playwright-report/
 test-results/
+__pycache__/
+*.pyc
+*.bak
+*.bak2
+.public-build-*/
