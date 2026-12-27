@@ -11,6 +11,8 @@ const results = document.getElementById("calculator-directory-search-status");
 const tbody = document.getElementById("calculator-directory-results");
 
 assert.ok(input, "directory must expose a labeled calculator search input");
+assert.equal(document.querySelector('label[for="calculator-directory-search"]')?.textContent.trim(), "Search calculators");
+assert.match(html, /<script src="\\/assets\\/calculator-directory-search\\.js" defer><\\/script>/);
 assert.ok(results, "directory must expose a live result count");
 assert.ok(tbody, "directory must expose a stable results table body");
 assert.equal(input.getAttribute("type"), "search");

@@ -60,17 +60,13 @@ def _tool_table():
             '<td class="' + TD + '">' + html.escape(check) + "</td></tr>"
         )
     return (
-        '<div class="mt-4 max-w-xl">'
-        '<label class="block text-sm font-medium text-stone-800 dark:text-stone-200 mb-1" for="calculator-directory-search">Search calculators</label>'
-        '<input id="calculator-directory-search" type="search" aria-controls="calculator-directory-results" aria-describedby="calculator-directory-search-status" class="w-full rounded-lg border border-stone-400 dark:border-stone-400 bg-white dark:bg-stone-900 px-3 py-3 text-base min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800" placeholder="Search by calculator, category or task" autocomplete="off">'
-        '<p id="calculator-directory-search-status" class="mt-2 text-sm text-stone-700 dark:text-stone-300" role="status" aria-live="polite">'
-        + str(len(TOOLS)) + ' calculators available.</p></div>'
-        + '<div class="mt-4 overflow-x-auto"><table id="calculator-directory-table" class="w-full border-collapse text-sm">'
-        + '<caption class="mb-2 text-left font-semibold text-stone-900 dark:text-stone-100">All free calculators on CalculatesAll</caption>'
-        + '<thead><tr><th scope="col" class="' + TH + '">Calculator</th><th scope="col" class="' + TH + '">Category</th>'
-        + '<th scope="col" class="' + TH + '">What it calculates</th><th scope="col" class="' + TH + '">Check before you rely on it</th></tr></thead>'
-        + '<tbody id="calculator-directory-results">' + "".join(rows) + '</tbody></table></div>'
+        '<div class="mt-4 overflow-x-auto"><table class="w-full border-collapse text-sm">'
+        '<caption class="mb-2 text-left font-semibold text-stone-900 dark:text-stone-100">All free calculators on CalculatesAll</caption>'
+        '<thead><tr><th scope="col" class="' + TH + '">Calculator</th><th scope="col" class="' + TH + '">Category</th>'
+        '<th scope="col" class="' + TH + '">What it calculates</th><th scope="col" class="' + TH + '">Check before you rely on it</th></tr></thead>'
+        "<tbody>" + "".join(rows) + "</tbody></table></div>"
     )
+
 
 def _decision_table():
     items = [
@@ -151,7 +147,6 @@ def build_hub_page(head, shell, write):
         '<p class="' + P + '">If you are new to the site, start with the <a class="' + LINK + '" href="/zakat-calculator/">Zakat Calculator</a>, the <a class="' + LINK + '" href="/emi-calculator/">EMI Calculator</a> '
         'or the <a class="' + LINK + '" href="/percentage-calculator/">Percentage Calculator</a>. Each page explains its inputs and gives an example you can reproduce by hand. '
         'Questions about results can be sent through the <a class="' + LINK + '" href="/contact/">contact page</a>.</p>'
-        '<script src="/assets/calculator-directory-search.js" defer></script>'
     )
     write(PATH, head(TITLE, DESC, PATH, schema) + shell(body))
     return [(PATH, [])]
