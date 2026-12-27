@@ -3,6 +3,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "cleanUrls": false,
+  "redirects": [
+    {"source":"/:path*","has":[{"type":"host","value":"calculateallinone.vercel.app"}],"destination":"https://calculateallinone.malikadeelbhatti.workers.dev/:path*","permanent":true,"preserveQueryParams":true}
+  ],
   "headers": [
     {
       "source": "/(.*)",
