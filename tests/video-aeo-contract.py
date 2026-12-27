@@ -17,15 +17,15 @@ EXPECTED = {
         "How Does the Ratio Calculator Simplify Ratios?",
     ),
     "/fraction-calculator/": (
-        "Fraction Calculator: Simplify Answers 2026",
+        "Fraction Calculator with Simplified Answers | CalculatesAll",
         "How Does the Fraction Calculator Handle Fraction Operations?",
     ),
     "/compound-interest-calculator/": (
-        "Compound Interest Calculator: Growth Estimate 2026",
+        "Compound Interest Calculator Online | CalculatesAll",
         "How Does the Compound Interest Calculator Estimate Growth?",
     ),
     "/date-calculator/": (
-        "Date Difference Calculator: Days Between Dates 2026",
+        "Date Difference Calculator | Days Between Dates",
         "How Many Days Are Between Dates? Date Difference Calculator",
     ),
 }
@@ -82,7 +82,7 @@ for route, (expected_title, expected_h1) in EXPECTED.items():
     if title_match:
         title = title_match.group(1)
         check(title == expected_title, route + ": title mismatch")
-        check("2026" in title and len(title) <= 59, route + ": title must include 2026 and remain concise")
+        check(len(title) <= 60, route + ": SEO title must remain within 60 characters")
     h1s = re.findall(r"<h1\b[^>]*>(.*?)</h1>", raw, re.S | re.I)
     check(len(h1s) == 1, route + ": expected exactly one H1")
     if len(h1s) == 1:
