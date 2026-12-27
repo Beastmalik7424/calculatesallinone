@@ -4,6 +4,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CSS = (ROOT / "static" / "site.css").read_text(encoding="utf-8")
+FIX_CSS = (ROOT / "static" / "zakat-ticker-fix.css").read_text(encoding="utf-8")
 BUILD = (ROOT / "build.py").read_text(encoding="utf-8")
 TRACK = "body:has(#main .ca-tool-zakat-calculator) .ca-calculator-track"
 LINK = "body:has(#main .ca-tool-zakat-calculator) .ca-calculator-link"
@@ -11,7 +12,7 @@ LINK = "body:has(#main .ca-tool-zakat-calculator) .ca-calculator-link"
 
 def base_rules(selector):
     # Keep only normal rules. Reduced-motion overrides use !important and are intentionally kept.
-    bodies = [m.group(1) for m in re.finditer(re.escape(selector) + r"\{([^}]*)\}", CSS)]
+    bodies = [m.group(1) for m in re.finditer(re.escape(selector) + r"\\{([^}]*)\\}", CSS)]
     return [b for b in bodies if "!important" not in b]
 
 
@@ -25,6 +26,23 @@ class ZakatTickerCssTests(unittest.TestCase):
         rules = base_rules(LINK)
         self.assertEqual(len(rules), 1)
         self.assertNotIn("font-size:0", rules[0])
+
+    def test_keyboard_focus_stops_zakat_shortcut_motion(self):
+        self.assertRegex(
+            FIX_CSS,
+            r"\\.ca-calculator-carousel:focus-within \\.ca-calculator-track\\{[^}]*animation:none!important"
+        )
+
+    def test_narrow_phones_pin_current_zakat_shortcut_first(self):
+        self.assertIn("@media(max-width:600px)", FIX_CSS)
+        self.assertRegex(
+            FIX_CSS,
+            r'\\.ca-calculator-link\\[aria-current="page"\\]\\{order:-1\\}'
+        )
+        self.assertRegex(
+            FIX_CSS,
+            r"@media\\(max-width:600px\\)\\{[^}]*\\.ca-calculator-track\\{animation:none!important"
+        )
 
 
 class ZakatTickerBuildTests(unittest.TestCase):
