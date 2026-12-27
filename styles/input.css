@@ -1765,7 +1765,7 @@ header nav:has(.ca-site-nav-topline) > div { min-width: 0; }
   height: 100%;
 }
 /* The marquee is safe only when the track contains a second visual group. */
-body:has(.ca-calculator-group[data-tool-set="duplicate"]) .ca-calculator-track {
+.ca-calculator-track:has(> .ca-calculator-group[data-tool-set="duplicate"]) {
   animation: ca-calculator-marquee 48s linear infinite;
 }
 .ca-calculator-group {
