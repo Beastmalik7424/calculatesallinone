@@ -3,8 +3,7 @@ body:has(#main .ca-tool-zakat-calculator) .ca-calculator-link{font-size:.78rem}
 body:has(#main .ca-tool-zakat-calculator) .ca-calculator-link:after{content:none}
 /* Keyboard users must be able to follow the moving shortcuts without motion. */
 body:has(#main .ca-tool-zakat-calculator) .ca-calculator-carousel:focus-within .ca-calculator-track{animation:none!important;transform:none!important}
-/* On narrow phones, put the current calculator first so its shortcut is visible on load. */
+/* Keep the active shortcut stationary and scroll it into view on narrow phones. */
 @media(max-width:600px){
 body:has(#main .ca-tool-zakat-calculator) .ca-calculator-track{animation:none!important;transform:none!important}
-body:has(#main .ca-tool-zakat-calculator) .ca-calculator-link[aria-current="page"]{order:-1}
 }
