@@ -29,7 +29,7 @@ function search(query) {
 }
 
 let visible = search("percentage");
-assert.equal(visible.length, 2, "percentage search should find both percentage tools");
+assert.equal(visible.length, 4, "percentage search should find every tool whose directory text mentions percentages");
 assert.ok(visible.every((row) => /percentage/i.test(row.textContent)));
 
 visible = search("HEALTH");
