@@ -309,7 +309,7 @@ const enTitle = en.match(/<title>(.*?)<\/title>/i);
 const urTitle = ur.match(/<title>(.*?)<\/title>/i);
 const enDescription = en.match(/<meta name="description" content="([^"]*)"/i);
 const decodeMeta = (value) => value.replace(/&#x27;|&#39;/gi, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
-assert.ok(enTitle && decodeMeta(enTitle[1]) === "Pakistan Zakat Calculator | Hanafi & Sistani Ja'fari", "English title must target Pakistan search intent and the supported methods");
+assert.ok(enTitle && decodeMeta(enTitle[1]) === "Zakat Calculator Pakistan | PKR Nisab 2026", "English title must match the approved Pakistan and PKR Nisab search intent");
 assert.ok(urTitle && decodeMeta(urTitle[1]).includes("آن لائن زکوٰۃ کیلکولیٹر"), "Urdu title must identify the online Zakat calculator");
 assert.ok(enDescription && decodeMeta(enDescription[1]).includes("PKR or other currencies") && decodeMeta(enDescription[1]).includes("limited Ja'fari method"), "English description must disclose Pakistan and international scope and the limited Sistani method");
 assert.ok(urText.includes("احتیاطِ واجب کی بنا پر"), "Urdu Sistani guidance must explicitly retain the obligatory-precaution qualification");
