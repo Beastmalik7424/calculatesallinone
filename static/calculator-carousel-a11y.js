@@ -11,8 +11,8 @@
 
       if (!carousel || !track) return;
 
-      // The Zakat page has one shortcut group. Reveal its current-page shortcut
-      // on narrow screens without changing DOM order or keyboard focus order.
+      // The Zakat page has one shortcut group. On narrow screens, reveal its
+      // current-page shortcut without changing DOM or keyboard focus order.
       var isZakatPage = !!document.querySelector("#main .ca-tool-zakat-calculator");
       if (isZakatPage && window.matchMedia && window.matchMedia("(max-width: 600px)").matches) {
         var activeShortcut = track.querySelector('.ca-calculator-group[data-tool-set="primary"] a[aria-current="page"]');

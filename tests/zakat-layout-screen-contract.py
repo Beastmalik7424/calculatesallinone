@@ -4,6 +4,8 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CSS = (ROOT / "static" / "site.css").read_text(encoding="utf-8")
+FIX_CSS = (ROOT / "static" / "zakat-ticker-fix.css").read_text(encoding="utf-8")
+CAROUSEL_JS = (ROOT / "static" / "calculator-carousel-a11y.js").read_text(encoding="utf-8")
 BUILD = (ROOT / "build.py").read_text(encoding="utf-8")
 TRACK = "body:has(#main .ca-tool-zakat-calculator) .ca-calculator-track"
 LINK = "body:has(#main .ca-tool-zakat-calculator) .ca-calculator-link"
@@ -25,6 +27,26 @@ class ZakatTickerCssTests(unittest.TestCase):
         rules = base_rules(LINK)
         self.assertEqual(len(rules), 1)
         self.assertNotIn("font-size:0", rules[0])
+
+    def test_keyboard_focus_stops_zakat_shortcut_motion(self):
+        self.assertRegex(
+            FIX_CSS,
+            r"\.ca-calculator-carousel:focus-within \.ca-calculator-track\{[^}]*animation:none!important"
+        )
+
+    def test_narrow_phone_ticker_is_stationary_without_reordering_links(self):
+        self.assertIn("@media(max-width:600px)", FIX_CSS)
+        self.assertRegex(
+            FIX_CSS,
+            r"@media\(max-width:600px\)\{[^}]*\.ca-calculator-track\{animation:none!important"
+        )
+        self.assertNotIn("order:-1", FIX_CSS)
+
+    def test_narrow_phone_scrolls_current_zakat_shortcut_into_view(self):
+        self.assertIn('#main .ca-tool-zakat-calculator', CAROUSEL_JS)
+        self.assertIn('window.matchMedia("(max-width: 600px)")', CAROUSEL_JS)
+        self.assertIn('a[aria-current="page"]', CAROUSEL_JS)
+        self.assertIn('carousel.scrollLeft = Math.max(0, carousel.scrollLeft + activeBounds.left - carouselBounds.left);', CAROUSEL_JS)
 
 
 class ZakatTickerBuildTests(unittest.TestCase):
