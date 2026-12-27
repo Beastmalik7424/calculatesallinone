@@ -1,3 +1,9 @@
 body:has(#main .ca-tool-zakat-calculator) .ca-calculator-track{animation:ca-calculator-marquee 48s linear infinite;transform:none}
 body:has(#main .ca-tool-zakat-calculator) .ca-calculator-link{font-size:.78rem}
 body:has(#main .ca-tool-zakat-calculator) .ca-calculator-link:after{content:none}
+/* Keyboard users must be able to follow the moving shortcuts without motion. */
+body:has(#main .ca-tool-zakat-calculator) .ca-calculator-carousel:focus-within .ca-calculator-track{animation:none!important;transform:none!important}
+/* Keep the active shortcut stationary and scroll it into view on narrow phones. */
+@media(max-width:600px){
+body:has(#main .ca-tool-zakat-calculator) .ca-calculator-track{animation:none!important;transform:none!important}
+}
