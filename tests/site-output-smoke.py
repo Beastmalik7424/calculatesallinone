@@ -490,12 +490,12 @@ for url in urls:
     assert '<meta name="robots" content="index, follow, max-snippet:-1">' in html, f"Page not indexable: {url}"
 # Keep titles specific to each calculator's actual job, without promising unsupported features.
 EXPECTED_INTENT_TITLES = {
-    "/zakat-calculator/": "Pakistan Zakat Calculator | Hanafi & Sistani Ja'fari",
+    "/zakat-calculator/": "Zakat Calculator Pakistan | PKR Nisab 2026",
     "/query-calculator/": "Time & Date Query Calculator | CalculatesAll",
     "/percentage-calculator/": "Percentage Calculator: What Is X% of Y? | CalculatesAll",
-    "/fraction-calculator/": "Fraction Calculator: Simplify Answers 2026",
-    "/compound-interest-calculator/": "Compound Interest Calculator: Growth Estimate 2026",
-    "/date-calculator/": "Date Difference Calculator: Days Between Dates 2026",
+    "/fraction-calculator/": "Fraction Calculator with Simplified Answers | CalculatesAll",
+    "/compound-interest-calculator/": "Compound Interest Calculator Online | CalculatesAll",
+    "/date-calculator/": "Date Difference Calculator | Days Between Dates",
     "/money/": "Money Calculators: EMI, Zakat, Profit | CalculatesAll",
     "/math/": "Math Calculators and Unit Converters | CalculatesAll",
 }

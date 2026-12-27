@@ -4,6 +4,39 @@ import os
 
 
 SECTIONS = {
+    "zakat-calculator": [
+        (
+            "How to calculate Zakat on cash, gold and savings in PKR",
+            [
+                "Add cash at home, bank balance, savings, gold, silver and other eligible assets that have stayed with you for one lunar year. Subtract only the debts and immediate liabilities that your selected method allows. If the net amount reaches the Nisab threshold, Zakat is 2.5 percent of the net amount. Example: net eligible wealth of PKR 800,000 gives Zakat of PKR 20,000 because 800,000 multiplied by 0.025 equals 20,000.",
+                "Check the Nisab basis before calculating. This page lets you enter current gold and silver prices yourself so the threshold matches the price you trust. Do not use a bank deduction threshold as a personal Nisab rule. For a personal ruling, confirm the method with a qualified scholar.",
+            ],
+        ),
+        (
+            "Zakat on gold silver cash and business assets",
+            [
+                "Cash and bank savings are counted together with gold and silver value when the total reaches Nisab. Business stock held for trade is valued at its sale value on the Zakat date. Loans you have given to others count only when recovery is expected under the rules of your method. Write down each asset separately so you can check the total before applying 2.5 percent.",
+            ],
+        ),
+    ],
+    "age-calculator": [
+        (
+            "How old am I today in years months and days",
+            [
+                "Age today is the time from your date of birth to today. This calculator shows years, months and days together with total days lived. Example: a person born on 15 August 2000 is 26 years old on 27 December 2026, with extra months and days counted from the last birthday. The exact extra months and days depend on calendar month lengths and leap years.",
+                "For forms that ask for age in years only, use the completed years value. For school, job or exam forms, check whether the form wants completed years on a specific date. Enter that required date as the age-at date instead of using today.",
+            ],
+        ),
+    ],
+    "bmi-calculator": [
+        (
+            "BMI categories for adults at a glance",
+            [
+                "For adults, WHO categories are underweight below 18.5, normal weight from 18.5 to 24.9, overweight from 25.0 to 29.9, and obesity from 30.0 and above. South Asian adults can face higher health risk at lower BMI values, so clinicians often use lower action points when advising South Asian patients. This page shows the standard adult categories and explains the South Asian context separately.",
+                "BMI is a screening measure based only on height and weight. It does not measure body fat directly and it does not assess children. Muscle mass, age, waist size and medical history change what the same BMI number means for a person.",
+            ],
+        ),
+    ],
     "percentage-calculator": [
         (
             "Convert a percentage to a decimal or fraction",

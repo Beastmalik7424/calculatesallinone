@@ -213,8 +213,8 @@ def normalize_meta(raw, path, lang):
     title = html.unescape(title_match.group(1).strip())
     title_overrides = {
         "/about/": "About CalculatesAll | Project, Methods & Privacy",
-        "/emi-calculator/": "EMI Calculator Pakistan | Monthly Installment & Schedule",
-        "/zakat-calculator/": "Pakistan Zakat Calculator | Hanafi & Sistani Ja'fari",
+        "/emi-calculator/": "EMI Calculator Pakistan | PKR Loan Installment",
+        "/zakat-calculator/": "Zakat Calculator Pakistan | PKR Nisab 2026",
         "/ur/zakat-calculator/": "آن لائن زکوٰۃ کیلکولیٹر | حنفی اور سیستانی جعفری نصاب",
         "/query-calculator/": "Time & Date Query Calculator | CalculatesAll",
         "/percentage-calculator/": "Percentage Calculator: What Is X% of Y? | CalculatesAll",
