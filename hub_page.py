@@ -150,7 +150,8 @@ def build_hub_page(head, shell, write):
         + '<h2 id="next" class="' + H2 + '">Where should I go next?</h2>'
         '<p class="' + P + '">If you are new to the site, start with the <a class="' + LINK + '" href="/zakat-calculator/">Zakat Calculator</a>, the <a class="' + LINK + '" href="/emi-calculator/">EMI Calculator</a> '
         'or the <a class="' + LINK + '" href="/percentage-calculator/">Percentage Calculator</a>. Each page explains its inputs and gives an example you can reproduce by hand. '
-        'Questions about results can be sent through the <a class="' + LINK + '" href="/contact/">contact page</a>.</p>'\n        '<script src="/assets/calculator-directory-search.js" defer></script>'
+        'Questions about results can be sent through the <a class="' + LINK + '" href="/contact/">contact page</a>.</p>'
+        '<script src="/assets/calculator-directory-search.js" defer></script>'
     )
     write(PATH, head(TITLE, DESC, PATH, schema) + shell(body))
     return [(PATH, [])]
