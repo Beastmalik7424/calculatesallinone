@@ -171,4 +171,13 @@ jobs:
             exit 1
           fi
           code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculators.ma.workers.dev/)
-          test "$code" = "200" || { echo "Target host health regressed after old Worker deletion."; exit 1; }
+          if [ "$code" != "200" ]; then
+            echo "Target host health regressed after old Worker deletion; restoring the previous account subdomain."
+            api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+            curl --silent --show-error -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" >/dev/null
+            restore=$(curl --silent --show-error -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"malikadeelbhatti"}' "$api")
+            jq -e '.success == true and .result.subdomain == "malikadeelbhatti"' >/dev/null <<<"$restore" || { echo "CRITICAL: previous subdomain restoration failed."; exit 1; }
+            old_code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculators.malikadeelbhatti.workers.dev/)
+            test "$old_code" = "200" || { echo "CRITICAL: restored hostname is not healthy."; exit 1; }
+            exit 1
+          fi
