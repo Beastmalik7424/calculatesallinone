@@ -26,7 +26,7 @@ class Scripts(HTMLParser):
                 self.scripts.append("".join(self.parts))
             self.inline = False
 
-config = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
+config = json.loads(Path("cloudflare-site.json").read_text(encoding="utf-8"))
 policies = [h["value"] for rule in config.get("headers", [])
             if rule.get("source") == "/(.*)" for h in rule.get("headers", [])
             if h.get("key", "").lower() == "content-security-policy"]
