@@ -128,6 +128,8 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
             "SITE_URL: https://calculators.malikadeelbhatti.workers.dev",
             "Verify new Worker on the current account hostname",
             "Verify final Cloudflare host and SEO signals",
+            "CanonicalParser(HTMLParser)",
+            "Canonical mismatch:",
             "Unavailable ma hostname found in public output",
         ):
             self.assertIn(required, workflow, "Missing approved-host safeguard: " + required)

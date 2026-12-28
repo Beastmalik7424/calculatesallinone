@@ -102,7 +102,26 @@ jobs:
             echo "$path HTTP $code"
             test "$code" = "200" || { echo "Final production verification failed: $path"; exit 1; }
           done
-          curl --fail --silent --show-error "$base/" | grep -Fq '<link rel="canonical" href="https://calculators.malikadeelbhatti.workers.dev/">'
+          python3 - "$base" <<'PY'
+          from html.parser import HTMLParser
+          from urllib.request import urlopen
+          import sys
+          base = sys.argv[1].rstrip("/")
+          class CanonicalParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.urls = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "link":
+                      values = dict(attrs)
+                      if "canonical" in values.get("rel", "").lower().split():
+                          self.urls.append(values.get("href"))
+          parser = CanonicalParser()
+          parser.feed(urlopen(base + "/", timeout=20).read().decode("utf-8"))
+          expected = [base + "/"]
+          if parser.urls != expected:
+              raise SystemExit(f"Canonical mismatch: expected {expected}, got {parser.urls}")
+          PY
           curl --fail --silent --show-error "$base/sitemap.xml" | grep -Fq '<loc>https://calculators.malikadeelbhatti.workers.dev/</loc>'
           curl --fail --silent --show-error "$base/robots.txt" | grep -Fq 'Sitemap: https://calculators.malikadeelbhatti.workers.dev/sitemap.xml'
           if curl --fail --silent --show-error "$base/" | grep -Fq 'calculateallinone.malikadeelbhatti.workers.dev'; then
