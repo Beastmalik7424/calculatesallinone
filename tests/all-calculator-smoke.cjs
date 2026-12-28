@@ -64,7 +64,7 @@ const document = {
   execCommand(command) { window.legacyCopied = command === "copy"; return window.legacyCopied; }
 };
 class FakeMutationObserver { constructor(callback) { this.callback = callback; observers.push(this); } observe(target) { this.target = target; } disconnect() {} }
-const window = { location: { href: "https://calculators.ma.workers.dev/bmi-calculator/" }, navigator: { async share(data) { window.sharedData = data; } , clipboard: { async writeText(text) { window.copiedText = text; } } }, localStorage: { getItem(k) { return storage.has(k) ? storage.get(k) : null; }, setItem(k,v) { storage.set(k,String(v)); } } };
+const window = { location: { href: "https://calculators.malikadeelbhatti.workers.dev/bmi-calculator/" }, navigator: { async share(data) { window.sharedData = data; } , clipboard: { async writeText(text) { window.copiedText = text; } } }, localStorage: { getItem(k) { return storage.has(k) ? storage.get(k) : null; }, setItem(k,v) { storage.set(k,String(v)); } } };
 elements["calc-display"].textContent = "0";
 const context = {
   document, window, console, isFinite, Number, String, Math, Date: FixedDate, MutationObserver: FakeMutationObserver,
@@ -598,7 +598,7 @@ console.log("PASS: 3+ input examples each for Zakat, BMI, profit/loss, age, disc
   await bmiShare._handlers.click();
   assert.equal(window.sharedData.title, "CalculatesAll Test");
   assert.match(window.sharedData.text, /BMI result: 24.2 normal weight/);
-  assert.equal(window.sharedData.url, "https://calculators.ma.workers.dev/bmi-calculator/");
+  assert.equal(window.sharedData.url, "https://calculators.malikadeelbhatti.workers.dev/bmi-calculator/");
 
   const zakatObserver = observers.find(observer => observer.target === elements["zakat-result"]);
   assert.ok(zakatObserver, "Zakat result must be observed for result changes");

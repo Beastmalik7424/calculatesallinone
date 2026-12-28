@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 ROOT = Path("public")
-SITE = "https://calculators.ma.workers.dev"
+SITE = "https://calculators.malikadeelbhatti.workers.dev"
 
 CASES = {
     "tasbih-counter": {
