@@ -102,7 +102,7 @@ class VisitorTrustCopyTests(unittest.TestCase):
                 )
                 self.assertIsNotNone(title, f"/{route}/ must have a title")
                 self.assertEqual(len(canonical), 1, f"/{route}/ must have one canonical")
-                self.assertEqual(canonical[0], f"https://calculateallinone.malikadeelbhatti.workers.dev/{route}/")
+                self.assertEqual(canonical[0], f"https://calculators.ma.workers.dev/{route}/")
                 self.assertIsNotNone(robots, f"/{route}/ must declare its robots policy")
                 self.assertNotIn("noindex", robots.group(1).casefold(),
                                  f"/{route}/ is intended to remain indexable")
