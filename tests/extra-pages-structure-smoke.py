@@ -3,7 +3,7 @@ import json
 import re
 
 ROOT = Path("public")
-SITE = "https://calculators.ma.workers.dev"
+SITE = "https://calculators.malikadeelbhatti.workers.dev"
 PAGES = {
     "percentage-calculator": {
         "hub": "math",
