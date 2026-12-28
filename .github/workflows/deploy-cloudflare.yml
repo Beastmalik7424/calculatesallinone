@@ -123,14 +123,8 @@ jobs:
               exit 1
             fi
           done
-          curl --fail --silent --show-error "$base/" | grep -Fq '<link rel="canonical" href="https://calculators.ma.workers.dev/">'
-          curl --fail --silent --show-error "$base/sitemap.xml" | grep -Fq '<loc>https://calculators.ma.workers.dev/</loc>'
-          curl --fail --silent --show-error "$base/robots.txt" | grep -Fq 'Sitemap: https://calculators.ma.workers.dev/sitemap.xml'
-          if curl --fail --silent --show-error "$base/" | grep -Fq 'calculateallinone.malikadeelbhatti.workers.dev'; then
-            echo "Old Worker hostname remains in the published homepage."
-            exit 1
-          fi
       - name: Verify final Cloudflare host and SEO signals
+        id: final_verify
         run: |
           base="https://calculators.ma.workers.dev"
           for path in / /sitemap.xml /robots.txt /ads.txt /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
@@ -144,6 +138,23 @@ jobs:
           if curl --fail --silent --show-error "$base/" | grep -Fq 'calculateallinone.malikadeelbhatti.workers.dev'; then
             echo "Old Worker hostname remains in the published homepage."
             exit 1
+          fi
+      - name: Restore previous workers.dev subdomain if final verification fails
+        if: failure() && steps.final_verify.outcome == 'failure'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: c792aa19f5c8e7bb3d8d27929ac38414
+        run: |
+          set -euo pipefail
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          current=$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" | jq -r '.result.subdomain // empty')
+          if [ "$current" = "ma" ]; then
+            code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api")
+            test "$code" = "204" || { echo "CRITICAL: could not release ma for rollback."; exit 1; }
+            restore=$(curl --silent --show-error -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"malikadeelbhatti"}' "$api")
+            jq -e '.success == true and .result.subdomain == "malikadeelbhatti"' >/dev/null <<<"$restore" || { echo "CRITICAL: previous subdomain restoration failed."; exit 1; }
+            old_code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculators.malikadeelbhatti.workers.dev/)
+            test "$old_code" = "200" || { echo "CRITICAL: restored hostname is not healthy."; exit 1; }
           fi
       - name: Remove the obsolete Cloudflare Worker after target verification
         env:
