@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Guard Cloudflare build, security-header, and safe asset-cache contracts."""
+"""Guard Cloudflare build, security-header, custom-404, and safe asset-cache contracts."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 config = json.loads((ROOT / "cloudflare-site.json").read_text(encoding="utf-8"))
-
+wrangler = json.loads((ROOT / "wrangler.jsonc").read_text(encoding="utf-8"))
+assets_config = wrangler.get("assets", {})
+assert assets_config.get("directory") == "./public", "Cloudflare must publish the generated public directory"
+assert assets_config.get("not_found_handling") == "404-page", (
+    "Workers Static Assets must serve the generated custom 404.html with HTTP 404"
+)
 
 global_rules = [rule for rule in config.get("headers", []) if rule.get("source") == "/(.*)"]
 assert len(global_rules) == 1, "Expected one global security-header rule"
@@ -57,4 +62,4 @@ connect_src = next((part.split(None, 1)[1] for part in csp.split(";")
 assert "https://a7s.ai" in script_src.split(), "CSP script-src must allow the A7s privacy script"
 assert "https://a7s.ai" in connect_src.split(), "CSP connect-src must allow A7s analytics event requests"
 
-print("PASS: Cloudflare security headers, A7s CSP, CORS policy and asset-cache contracts")
+print("PASS: Cloudflare security headers, A7s CSP, custom 404, CORS policy and asset-cache contracts")
