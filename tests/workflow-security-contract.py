@@ -124,6 +124,8 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
             "id: account_subdomain",
             "malikadeelbhatti|ma",
             "Verify new Worker on the current account hostname",
+            "for attempt in $(seq 1 12)",
+            "Staging root did not become healthy",
             "if: steps.account_subdomain.outputs.current_subdomain == 'malikadeelbhatti'",
             "Change account workers.dev subdomain with rollback protection",
             "restoring the previous workers.dev subdomain",
