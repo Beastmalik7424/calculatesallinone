@@ -130,7 +130,9 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
         ):
             self.assertIn(required, workflow, "Missing approved-host safeguard: " + required)
         self.assertNotIn("Change account workers.dev subdomain", workflow)
-        self.assertNotIn("workers/subdomain", workflow)
+        self.assertIn("workers/subdomain", workflow)
+        self.assertNotIn("-X DELETE", workflow)
+        self.assertNotIn("-X PUT", workflow)
         self.assertNotIn("Remove the obsolete Cloudflare Worker", workflow)
         self.assertNotIn("workers/scripts/calculateallinone", workflow)
         self.assertLess(

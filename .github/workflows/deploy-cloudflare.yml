@@ -41,6 +41,7 @@ jobs:
           python3 seo_finalize.py
           python3 video_aeo_finalize.py
           python3 trust_pages_finalize.py
+          python3 hostname_finalize.py
           python3 tools/gen_cloudflare_files.py
           python3 tests/cloudflare-files-contract.py
           test -s public/index.html

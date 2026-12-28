@@ -27,6 +27,12 @@ from pathlib import Path
 from urllib.parse import urlparse
 ROOT = Path("public")
 SITE = "https://calculators.malikadeelbhatti.workers.dev"
+for generated_file in ROOT.rglob("*"):
+    if generated_file.is_file() and generated_file.suffix.lower() in {".html", ".xml", ".txt", ".json", ".svg", ".webmanifest"}:
+        generated_text = generated_file.read_text(encoding="utf-8")
+        assert "calculators.ma.workers.dev" not in generated_text, f"Unavailable hostname leaked into {generated_file}"
+        assert "calculateallinone.malikadeelbhatti.workers.dev" not in generated_text, f"Legacy hostname leaked into {generated_file}"
+        assert "calculateallinone.vercel.app" not in generated_text, f"Vercel hostname leaked into {generated_file}"
 css_asset = ROOT / "assets" / "site.css"
 assert css_asset.is_file(), "Built site must include the deployed CSS asset"
 css_version = hashlib.sha256(css_asset.read_bytes()).hexdigest()[:16]
