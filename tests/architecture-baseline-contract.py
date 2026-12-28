@@ -107,6 +107,7 @@ class RepositoryBaselineIntegrationTests(unittest.TestCase):
     def test_cloudflare_static_output_contract_matches_worker_config(self):
         wrangler = json.loads((ROOT / "wrangler.jsonc").read_text(encoding="utf-8"))
         self.assertEqual(wrangler.get("name"), "calculators")
+        self.assertIs(wrangler.get("workers_dev"), True)
         self.assertEqual(wrangler.get("assets", {}).get("directory"), "./public")
         config = json.loads((ROOT / "cloudflare-site.json").read_text(encoding="utf-8"))
         self.assertTrue(config.get("headers"), "Cloudflare security headers must remain configured")
