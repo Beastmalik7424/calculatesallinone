@@ -1,8 +1,4 @@
 {
-  "framework": null,
-  "buildCommand": "npm run build",
-  "outputDirectory": "public",
-  "cleanUrls": false,
   "headers": [
     {
       "source": "/(.*)",
@@ -179,7 +175,5 @@
       },
       "status": 308
     }
-  ],
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm ci"
+  ]
 }

@@ -10,70 +10,70 @@ This index helps automated systems discover the site's pages. It is not a replac
 
 ## Main entry points
 
-- [Homepage](https://calculateallinone.malikadeelbhatti.workers.dev/): Overview of the available tools.
-- [Free online calculators guide](https://calculateallinone.malikadeelbhatti.workers.dev/free-online-calculators/): Complete list of all free calculators, how to choose one, and answers to common questions.
-- [About CalculatesAll](https://calculateallinone.malikadeelbhatti.workers.dev/about/): Maintainer, purpose, tools, methods, privacy and limitations.
-- [Calculation methodology](https://calculateallinone.malikadeelbhatti.workers.dev/methodology/): Formulas, conversion factors, worked examples and assumptions.
-- [Editorial policy](https://calculateallinone.malikadeelbhatti.workers.dev/editorial-policy/): How content is researched, checked, corrected and updated.
-- [Accessibility statement](https://calculateallinone.malikadeelbhatti.workers.dev/accessibility/): Accessibility status, known limitations and how to report a barrier.
-- [Contact](https://calculateallinone.malikadeelbhatti.workers.dev/contact/): Report calculation, accessibility or translation issues.
-- [Privacy policy](https://calculateallinone.malikadeelbhatti.workers.dev/privacy/): Browser processing, technical data and advertising disclosures.
-- [Terms of use](https://calculateallinone.malikadeelbhatti.workers.dev/terms/): Scope and limitations of the tools.
-- [Advertising disclosure](https://calculateallinone.malikadeelbhatti.workers.dev/affiliate-disclosure/): Advertising and commercial relationship disclosure.
+- [Homepage](https://calculators.ma.workers.dev/): Overview of the available tools.
+- [Free online calculators guide](https://calculators.ma.workers.dev/free-online-calculators/): Complete list of all free calculators, how to choose one, and answers to common questions.
+- [About CalculatesAll](https://calculators.ma.workers.dev/about/): Maintainer, purpose, tools, methods, privacy and limitations.
+- [Calculation methodology](https://calculators.ma.workers.dev/methodology/): Formulas, conversion factors, worked examples and assumptions.
+- [Editorial policy](https://calculators.ma.workers.dev/editorial-policy/): How content is researched, checked, corrected and updated.
+- [Accessibility statement](https://calculators.ma.workers.dev/accessibility/): Accessibility status, known limitations and how to report a barrier.
+- [Contact](https://calculators.ma.workers.dev/contact/): Report calculation, accessibility or translation issues.
+- [Privacy policy](https://calculators.ma.workers.dev/privacy/): Browser processing, technical data and advertising disclosures.
+- [Terms of use](https://calculators.ma.workers.dev/terms/): Scope and limitations of the tools.
+- [Advertising disclosure](https://calculators.ma.workers.dev/affiliate-disclosure/): Advertising and commercial relationship disclosure.
 
 ## Calculator categories
 
-- [Money and Business](https://calculateallinone.malikadeelbhatti.workers.dev/money/): EMI, Zakat, profit and loss, discounts and compound interest, with worked examples and assumptions.
-- [Math and Converters](https://calculateallinone.malikadeelbhatti.workers.dev/math/): Standard and scientific arithmetic, percentages, ratios, fractions and unit conversion.
-- [Date and Time](https://calculateallinone.malikadeelbhatti.workers.dev/time/): Age, years-to-days, date difference and stopwatch tools.
-- [Health](https://calculateallinone.malikadeelbhatti.workers.dev/health/): Adult BMI screening, maintenance-calorie estimates and their limitations.
-- [Worship](https://calculateallinone.malikadeelbhatti.workers.dev/worship/): Tasbih and Zakat tools, with stated method and limitations.
+- [Money and Business](https://calculators.ma.workers.dev/money/): EMI, Zakat, profit and loss, discounts and compound interest, with worked examples and assumptions.
+- [Math and Converters](https://calculators.ma.workers.dev/math/): Standard and scientific arithmetic, percentages, ratios, fractions and unit conversion.
+- [Date and Time](https://calculators.ma.workers.dev/time/): Age, years-to-days, date difference and stopwatch tools.
+- [Health](https://calculators.ma.workers.dev/health/): Adult BMI screening, maintenance-calorie estimates and their limitations.
+- [Worship](https://calculators.ma.workers.dev/worship/): Tasbih and Zakat tools, with stated method and limitations.
 
 ## Money calculators
 
-- [EMI Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/emi-calculator/): Monthly instalment estimate, repayment schedule and prepayment scenarios. Not a bank offer or loan approval.
-- [Zakat Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/zakat-calculator/): Estimates Hanafi Zakat on eligible cash, gold, silver, trade stock and recoverable receivables using a selectable silver or gold Nisab, or applies the limited Ja'fari trading-goods method published by Sayyid Sistani. Metal prices are entered by the user. Not a religious ruling for every school or circumstance.
-- [Profit and Loss Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/profit-loss-calculator/): Business gross/net operating profit and product profit calculations.
-- [Discount Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/discount-calculator/): Discount amount and reduced price.
-- [Compound Interest Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/compound-interest-calculator/): Growth from a starting balance, nominal annual rate, duration and compounding frequency. Excludes recurring deposits, withdrawals, fees and tax unless stated otherwise.
+- [EMI Calculator](https://calculators.ma.workers.dev/emi-calculator/): Monthly instalment estimate, repayment schedule and prepayment scenarios. Not a bank offer or loan approval.
+- [Zakat Calculator](https://calculators.ma.workers.dev/zakat-calculator/): Estimates Hanafi Zakat on eligible cash, gold, silver, trade stock and recoverable receivables using a selectable silver or gold Nisab, or applies the limited Ja'fari trading-goods method published by Sayyid Sistani. Metal prices are entered by the user. Not a religious ruling for every school or circumstance.
+- [Profit and Loss Calculator](https://calculators.ma.workers.dev/profit-loss-calculator/): Business gross/net operating profit and product profit calculations.
+- [Discount Calculator](https://calculators.ma.workers.dev/discount-calculator/): Discount amount and reduced price.
+- [Compound Interest Calculator](https://calculators.ma.workers.dev/compound-interest-calculator/): Growth from a starting balance, nominal annual rate, duration and compounding frequency. Excludes recurring deposits, withdrawals, fees and tax unless stated otherwise.
 
 ## Math and conversion calculators
 
-- [Standard Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/standard-calculator/): Everyday arithmetic and scientific mode.
-- [Percentage Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/percentage-calculator/): Percentage of a number, percentage share and percentage increase/decrease.
-- [Percentage Difference Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/percentage-difference-calculator/): Compare two non-negative values using the absolute difference divided by their average. Includes a worked example and explains how percentage difference differs from percentage change.
-- [Ratio Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/ratio-calculator/): Simplify two- or three-term ratios, scale equivalent two-term ratios and solve a proportion when one positive value is missing.
-- [Fraction Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/fraction-calculator/): Add, subtract, multiply and divide fractions with simplified results.
-- [Unit Converter](https://calculateallinone.malikadeelbhatti.workers.dev/unit-converter/): Weight, length and temperature conversions with stated factors.
+- [Standard Calculator](https://calculators.ma.workers.dev/standard-calculator/): Everyday arithmetic and scientific mode.
+- [Percentage Calculator](https://calculators.ma.workers.dev/percentage-calculator/): Percentage of a number, percentage share and percentage increase/decrease.
+- [Percentage Difference Calculator](https://calculators.ma.workers.dev/percentage-difference-calculator/): Compare two non-negative values using the absolute difference divided by their average. Includes a worked example and explains how percentage difference differs from percentage change.
+- [Ratio Calculator](https://calculators.ma.workers.dev/ratio-calculator/): Simplify two- or three-term ratios, scale equivalent two-term ratios and solve a proportion when one positive value is missing.
+- [Fraction Calculator](https://calculators.ma.workers.dev/fraction-calculator/): Add, subtract, multiply and divide fractions with simplified results.
+- [Unit Converter](https://calculators.ma.workers.dev/unit-converter/): Weight, length and temperature conversions with stated factors.
 
 ## Date and time calculators
 
-- [Age Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/age-calculator/): Age in years, months and days and total elapsed days.
-- [Years to Days Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/years-to-days-calculator/): Convert years to days or days to years using simple 365-day, Gregorian-average or exact calendar-year methods.
-- [Date Difference Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/date-calculator/): Elapsed Gregorian calendar days between two dates, including leap days.
-- [Stopwatch](https://calculateallinone.malikadeelbhatti.workers.dev/stopwatch/): Browser-based elapsed-time tool for everyday timing.
+- [Age Calculator](https://calculators.ma.workers.dev/age-calculator/): Age in years, months and days and total elapsed days.
+- [Years to Days Calculator](https://calculators.ma.workers.dev/years-to-days-calculator/): Convert years to days or days to years using simple 365-day, Gregorian-average or exact calendar-year methods.
+- [Date Difference Calculator](https://calculators.ma.workers.dev/date-calculator/): Elapsed Gregorian calendar days between two dates, including leap days.
+- [Stopwatch](https://calculators.ma.workers.dev/stopwatch/): Browser-based elapsed-time tool for everyday timing.
 
 ## Health tools
 
-- [Adult Calorie Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/calorie-calculator/): Browser-based adult maintenance-calorie estimate with Mifflin–St Jeor, Revised Harris–Benedict and Katch–McArdle formula options. Katch uses an entered body-fat estimate. It does not calculate pregnancy or breastfeeding energy needs. Not a medical prescription or a dynamic weight-loss model.
-- [Adult BMI Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/bmi-calculator/): Adult BMI screening calculation. It is not a diagnosis.
+- [Adult Calorie Calculator](https://calculators.ma.workers.dev/calorie-calculator/): Browser-based adult maintenance-calorie estimate with Mifflin–St Jeor, Revised Harris–Benedict and Katch–McArdle formula options. Katch uses an entered body-fat estimate. It does not calculate pregnancy or breastfeeding energy needs. Not a medical prescription or a dynamic weight-loss model.
+- [Adult BMI Calculator](https://calculators.ma.workers.dev/bmi-calculator/): Adult BMI screening calculation. It is not a diagnosis.
 
 ## Other tools
 
-- [Time & Date Query Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/query-calculator/): Defined plain-language time-unit conversions, mean Gregorian year and average-month estimates, Gregorian birth-date age, simple addition/subtraction, and a fixed Pakistan Independence Day lookup. Unsupported questions are rejected rather than guessed.
-- [Tasbih Counter](https://calculateallinone.malikadeelbhatti.workers.dev/tasbih-counter/): Online tasbih calculator and dhikr counter with phrase and target selection, undo and reset controls. Counts stay on this device when browser storage is available.
+- [Time & Date Query Calculator](https://calculators.ma.workers.dev/query-calculator/): Defined plain-language time-unit conversions, mean Gregorian year and average-month estimates, Gregorian birth-date age, simple addition/subtraction, and a fixed Pakistan Independence Day lookup. Unsupported questions are rejected rather than guessed.
+- [Tasbih Counter](https://calculators.ma.workers.dev/tasbih-counter/): Online tasbih calculator and dhikr counter with phrase and target selection, undo and reset controls. Counts stay on this device when browser storage is available.
 
 ## Urdu tools
 
-- [Urdu Age Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/ur/age-calculator/): Urdu-language age calculation in Gregorian years, months and days, with total elapsed days.
-- [Urdu BMI Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/ur/bmi-calculator/): Adult BMI screening in Urdu with kg/lb and cm/feet-and-inches inputs, WHO categories and a clear not-a-diagnosis limitation.
-- [Urdu Discount Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/ur/discount-calculator/): Calculates the discount amount, savings and final sale price from the original price and discount rate.
-- [Urdu Profit and Loss Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/ur/profit-loss-calculator/): Calculates product profit or loss and business operating profit from revenue, costs and expenses.
-- [Urdu Standard Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/ur/standard-calculator/): Browser-based arithmetic and scientific functions, including percentages, parentheses, roots and logarithms.
-- [Urdu Stopwatch](https://calculateallinone.malikadeelbhatti.workers.dev/ur/stopwatch/): Browser stopwatch with start, stop and reset controls; displayed precision depends on device and browser performance.
-- [Urdu Tasbih Counter](https://calculateallinone.malikadeelbhatti.workers.dev/ur/tasbih-counter/): Urdu-language dhikr counter with count, target and reset controls; local storage is used when available.
-- [Urdu Unit Converter](https://calculateallinone.malikadeelbhatti.workers.dev/ur/unit-converter/): Converts supported weight, length and temperature units with stated conversion methods.
-- [Urdu Zakat Calculator](https://calculateallinone.malikadeelbhatti.workers.dev/ur/zakat-calculator/): Urdu guidance for the stated Hanafi method and Sayyid Sistani's limited Ja'fari trading-goods method; metal prices are entered by the user.
+- [Urdu Age Calculator](https://calculators.ma.workers.dev/ur/age-calculator/): Urdu-language age calculation in Gregorian years, months and days, with total elapsed days.
+- [Urdu BMI Calculator](https://calculators.ma.workers.dev/ur/bmi-calculator/): Adult BMI screening in Urdu with kg/lb and cm/feet-and-inches inputs, WHO categories and a clear not-a-diagnosis limitation.
+- [Urdu Discount Calculator](https://calculators.ma.workers.dev/ur/discount-calculator/): Calculates the discount amount, savings and final sale price from the original price and discount rate.
+- [Urdu Profit and Loss Calculator](https://calculators.ma.workers.dev/ur/profit-loss-calculator/): Calculates product profit or loss and business operating profit from revenue, costs and expenses.
+- [Urdu Standard Calculator](https://calculators.ma.workers.dev/ur/standard-calculator/): Browser-based arithmetic and scientific functions, including percentages, parentheses, roots and logarithms.
+- [Urdu Stopwatch](https://calculators.ma.workers.dev/ur/stopwatch/): Browser stopwatch with start, stop and reset controls; displayed precision depends on device and browser performance.
+- [Urdu Tasbih Counter](https://calculators.ma.workers.dev/ur/tasbih-counter/): Urdu-language dhikr counter with count, target and reset controls; local storage is used when available.
+- [Urdu Unit Converter](https://calculators.ma.workers.dev/ur/unit-converter/): Converts supported weight, length and temperature units with stated conversion methods.
+- [Urdu Zakat Calculator](https://calculators.ma.workers.dev/ur/zakat-calculator/): Urdu guidance for the stated Hanafi method and Sayyid Sistani's limited Ja'fari trading-goods method; metal prices are entered by the user.
 
 ## Usage and accuracy notes
 

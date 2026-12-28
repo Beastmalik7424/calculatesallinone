@@ -1,17 +1,11 @@
 #!/usr/bin/env python3
-"""Guard Vercel build, security-header, and versioned-asset cache contracts."""
+"""Guard Cloudflare build, security-header, and versioned-asset cache contracts."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+config = json.loads((ROOT / "cloudflare-site.json").read_text(encoding="utf-8"))
 
-assert config.get("$schema") == "https://openapi.vercel.sh/vercel.json"
-assert config.get("installCommand") == "npm ci", "Vercel install phase must run npm ci exactly once"
-assert config.get("buildCommand") == "npm run build", "Build command must not reinstall dependencies"
-assert config.get("framework") is None, "Keep this static Python-generated site framework-neutral"
-assert config.get("outputDirectory") == "public"
-assert config.get("cleanUrls") is False
 
 global_rules = [rule for rule in config.get("headers", []) if rule.get("source") == "/(.*)"]
 assert len(global_rules) == 1, "Expected one global security-header rule"
@@ -73,4 +67,4 @@ connect_src = next((part.split(None, 1)[1] for part in csp.split(";")
 assert "https://a7s.ai" in script_src.split(), "CSP script-src must allow the A7s privacy script"
 assert "https://a7s.ai" in connect_src.split(), "CSP connect-src must allow A7s analytics event requests"
 
-print("PASS: Vercel install/build split, output contract, security headers, A7s CSP, CORS removal, and asset cache rules")
+print("PASS: Cloudflare security headers, A7s CSP, CORS policy and asset-cache contracts")

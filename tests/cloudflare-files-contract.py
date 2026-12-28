@@ -1,11 +1,11 @@
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+cfg = json.loads((ROOT / "cloudflare-site.json").read_text(encoding="utf-8"))
 out = ROOT / "public"
 H = (out / "_headers").read_text(encoding="utf-8").splitlines()
 R = (out / "_redirects").read_text(encoding="utf-8").splitlines()
 csp = [h["value"] for r in cfg["headers"] if r["source"] == "/(.*)" for h in r["headers"] if h["key"] == "Content-Security-Policy"][0]
-assert "  Content-Security-Policy: " + csp in H, "CSP must match vercel.json exactly"
+assert "  Content-Security-Policy: " + csp in H, "CSP must match Cloudflare site config exactly"
 assert all(len(l.encode("utf-8")) <= 2000 for l in H), "_headers line over 2000 characters"
 assert sum(1 for l in H if l and not l.startswith(" ")) <= 100, "more than 100 header rules"
 assert all(len(l.encode("utf-8")) <= 1000 for l in R), "redirect line over 1000 characters"

@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path("public")
-SITE = "https://calculateallinone.malikadeelbhatti.workers.dev"
+SITE = "https://calculators.ma.workers.dev"
 EXPECTED = {
     "/percentage-difference-calculator/": (
         "Percentage Difference Calculator: Compare Values 2026",

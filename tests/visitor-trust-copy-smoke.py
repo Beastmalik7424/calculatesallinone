@@ -102,7 +102,7 @@ class VisitorTrustCopyTests(unittest.TestCase):
                 )
                 self.assertIsNotNone(title, f"/{route}/ must have a title")
                 self.assertEqual(len(canonical), 1, f"/{route}/ must have one canonical")
-                self.assertEqual(canonical[0], f"https://calculateallinone.malikadeelbhatti.workers.dev/{route}/")
+                self.assertEqual(canonical[0], f"https://calculators.ma.workers.dev/{route}/")
                 self.assertIsNotNone(robots, f"/{route}/ must declare its robots policy")
                 self.assertNotIn("noindex", robots.group(1).casefold(),
                                  f"/{route}/ is intended to remain indexable")
@@ -115,14 +115,17 @@ class VisitorTrustCopyTests(unittest.TestCase):
     def test_contact_and_privacy_describe_request_data_consistently(self):
         contact_raw = read_page("contact")
         contact = " ".join(parse_page(contact_raw).parts)
-        privacy = " ".join(parse_page(read_page("privacy")).parts)
+        privacy_raw = read_page("privacy")
+        privacy = " ".join(parse_page(privacy_raw).parts)
         self.assertIn("Calculator inputs are processed in your browser", contact)
         self.assertIn("standard request logs", contact)
         self.assertIn("IP address", contact)
         self.assertIn("browser type", contact)
         self.assertIn("requested page and request time", contact)
-        self.assertIn("Vercel", privacy)
-        self.assertIn("standard server request logs", privacy)
+        self.assertIn("Cloudflare", privacy)
+        self.assertIn("Cloudflare Privacy Policy", privacy)
+        self.assertIn("https://www.cloudflare.com/privacypolicy-update/", privacy_raw)
+        self.assertIn("standard request metadata", privacy)
         for detail in ("IP address", "browser type", "requested page", "request time"):
             self.assertIn(detail, privacy)
         self.assertIn("mailto:", contact_raw)
@@ -134,7 +137,7 @@ class VisitorTrustCopyTests(unittest.TestCase):
         self.assertIn("does not currently load the AdSense ad-serving script", privacy)
         self.assertIn("No advertising consent banner is active", privacy)
         self.assertIn("no consent management platform is currently active", privacy)
-        self.assertIn("Effective date: 17 December 2026", privacy)
+        self.assertIn("Effective date: 28 December 2026", privacy)
 
     def test_about_and_terms_identify_responsibility_without_false_credentials(self):
         about = " ".join(parse_page(read_page("about")).parts)

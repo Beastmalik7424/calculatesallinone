@@ -1,16 +1,16 @@
 # SEO and GEO audit setup
 
-This repository uses the open-source [SEO Skill CLI](https://github.com/iannuttall/seo) for repeatable technical crawls. The workflow is separate from the Vercel build configuration and does not write into `public/`.
+This repository uses the open-source [SEO Skill CLI](https://github.com/iannuttall/seo) for repeatable technical crawls. The workflow is separate from the Cloudflare Workers deployment configuration and does not write into `public/`.
 
 ## What runs
 
-- Weekly production crawl of `https://calculateallinone.vercel.app/` (Monday at 05:23 UTC).
+- Weekly production crawl of `https://calculators.ma.workers.dev/` (Monday at 05:23 UTC).
 - Manual runs through **Actions → SEO and GEO crawl → Run workflow**.
 - On pull requests targeting `main`, a production crawl plus the repository's normal `npm ci` and `npm run build`, followed by a crawl of the generated `public/` output served locally.
 - Crawl JSON is uploaded as a GitHub Actions artifact for 14 days.
 - The SEO CLI is pinned to `seo@0.11.0` so workflow runs do not silently change package versions.
 
-The production crawl is read-only. The pull-request build uses the existing production build command and does not deploy or publish to Vercel.
+The production crawl is read-only. The pull-request build uses the existing production build command and does not deploy or publish to Cloudflare Workers.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ Requirements: Node.js 22 or newer (the repository build currently requires Node.
 ```bash
 npm install --global seo@0.11.0
 seo --help
-bash scripts/run-seo-audit.sh https://calculateallinone.vercel.app/
+bash scripts/run-seo-audit.sh https://calculators.ma.workers.dev/
 ```
 
 By default, the JSON report is written under `artifacts/seo-audit/`, which is outside `public/`. Override the destination with `SEO_AUDIT_OUTPUT_DIR`.
@@ -67,4 +67,4 @@ A crawl reports observed technical evidence. It does not establish Google rankin
 
 Before changing page metadata, schema or internal links, verify each finding against the source generator and existing regression tests. Generated files under `public/` must only be produced by `npm run build`, never edited by hand. Preserve calculator formulas, UI structure, page positioning, CSS, URLs, canonical/hreflang directives, robots policy and sitemap coverage unless a separately reviewed change proves a specific correction is necessary.
 
-The workflow does not deploy to Vercel and has read-only repository permissions.
+The workflow does not deploy to Cloudflare Workers and has read-only repository permissions.

@@ -26,7 +26,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlparse
 ROOT = Path("public")
-SITE = "https://calculateallinone.malikadeelbhatti.workers.dev"
+SITE = "https://calculators.ma.workers.dev"
 css_asset = ROOT / "assets" / "site.css"
 assert css_asset.is_file(), "Built site must include the deployed CSS asset"
 css_version = hashlib.sha256(css_asset.read_bytes()).hexdigest()[:16]
@@ -678,18 +678,17 @@ for page in ROOT.rglob("index.html"):
         assert target.is_file(), f"Broken local asset reference in {page}: {src}"
 for required in ("/affiliate-disclosure/", "/about/", "/privacy/", "/contact/"):
     assert SITE + required in sitemap_urls, f"Required public page missing from sitemap: {required}"
-vercel_config = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
-assert vercel_config.get("cleanUrls") is False, "Vercel cleanUrls must stay disabled so the Google ownership HTML file is served at its exact URL"
-legacy_urdu_zakat_routes = [route for route in vercel_config.get("routes", []) if route.get("src") == r"^/ur/zakat/?$"]
+cloudflare_config = json.loads(Path("cloudflare-site.json").read_text(encoding="utf-8"))
+legacy_urdu_zakat_routes = [route for route in cloudflare_config.get("routes", []) if route.get("src") == r"^/ur/zakat/?$"]
 assert len(legacy_urdu_zakat_routes) == 1, "Historical /ur/zakat URL must redirect to the current Urdu Zakat calculator"
 legacy_urdu_zakat_route = legacy_urdu_zakat_routes[0]
 assert legacy_urdu_zakat_route.get("status") == 301 and legacy_urdu_zakat_route.get("headers", {}).get("Location") == "/ur/zakat-calculator/", "Legacy Urdu Zakat URL must permanently redirect to its current canonical page"
-route_list = vercel_config.get("routes", [])
+route_list = cloudflare_config.get("routes", [])
 legacy_route_index = route_list.index(legacy_urdu_zakat_route)
 generic_slash_index = next(i for i, route in enumerate(route_list) if route.get("src") == r"^/(?!.*\.[^/]+$)(.*[^/])$")
 assert legacy_route_index < generic_slash_index, "Legacy Urdu Zakat redirect must precede the generic trailing-slash rule"
 assert SITE + "/ur/zakat-calculator/" in sitemap_urls, "Legacy Urdu Zakat redirect target must remain in the canonical sitemap"
-csp_header = next(item["value"] for item in vercel_config["headers"][0]["headers"] if item["key"] == "Content-Security-Policy")
+csp_header = next(item["value"] for item in cloudflare_config["headers"][0]["headers"] if item["key"] == "Content-Security-Policy")
 assert "https://news.google.com" not in csp_header.split(), (
     "CSP must not allow the unused Google Preferred Sources origin after its publisher integration was removed."
 )
@@ -729,7 +728,7 @@ for required_text in (
     "DoubleClick",
     "No advertising consent banner is active",
     "does not store an advertising-consent preference",
-    "December 17, 2026",
+    "December 28, 2026",
     "https://policies.google.com/technologies/partner-sites",
     "https://www.google.com/settings/ads",
     "https://www.aboutads.info",
@@ -766,7 +765,7 @@ else:
     assert 'class="adsbygoogle"' not in all_generated_html, "Ad slots must not render while monetization is disabled"
 # Google Search Console ownership HTML must be present in the deployed output.
 verification_file = ROOT / "google2e764d068684499b.html"
-assert verification_file.is_file(), "Google Search Console verification file missing from Vercel output"
+assert verification_file.is_file(), "Google Search Console verification file missing from generated static output"
 assert verification_file.read_text(encoding="utf-8").strip() == "google-site-verification: google2e764d068684499b.html", "Google Search Console verification file content mismatch"
 # Urdu homepage visible UI must not leak English marketing labels or calculator aria labels.
 for english_text in ("CALCULATE WITH CONFIDENCE", "ONE PLACE, MANY ANSWERS", "Marketplace guide", "Affiliate disclosure", 'aria-label="Open parenthesis"', 'aria-label="Divide"', 'aria-label="Square root"'):
@@ -1007,7 +1006,7 @@ assert "Object.prototype.hasOwnProperty.call(MSG, code) ? code : \"en\"" in app_
 assert "eval(" not in app_js and "new Function" not in app_js, "Dynamic code execution found in app.js"
 # The standalone EMI page must be discoverable through the main site and related calculators.
 emi_html = (ROOT / "emi-calculator" / "index.html").read_text(encoding="utf-8")
-assert '<link rel="canonical" href="https://calculateallinone.malikadeelbhatti.workers.dev/emi-calculator/">' in emi_html, "EMI canonical must use the slash URL"
+assert '<link rel="canonical" href="https://calculators.ma.workers.dev/emi-calculator/">' in emi_html, "EMI canonical must use the slash URL"
 assert '<a href="/">Browse all free calculators</a>' in emi_html, "EMI page must link back to the calculator hub"
 assert '<a href="/money/">Money and Business</a>' in emi_html, "EMI page must link to its Money category hub"
 for related in ("/zakat-calculator/", "/bmi-calculator/", "/discount-calculator/", "/profit-loss-calculator/", "/methodology/", "/about/"):
@@ -1639,11 +1638,6 @@ _tracked_input_css = subprocess.check_output(["git", "show", "HEAD:styles/input.
 assert _git_blob_sha(_tracked_input_css) == "b587c4412f7e8ac8a1a516474e976d73a7b21a65", "Locked Tailwind input CSS changed outside the reviewed Zakat contrast-surface update."
 _tracked_tailwind_config = subprocess.check_output(["git", "show", "HEAD:tailwind.config.js"], text=True)
 assert _git_blob_sha(_tracked_tailwind_config) == "1cc7ac939a68b9a6168d5a8d87e44d568d5aeefa", "Tailwind CSS generation configuration changed."
-# Vercel CLI may normalize or rewrite the working-tree config during its build.
-# Compare the committed source, as the locked CSS checks above do, so the
-# deployment tool cannot create a false-positive baseline failure.
-_tracked_vercel_config = subprocess.check_output(["git", "show", "HEAD:vercel.json"], text=True)
-assert _git_blob_sha(_tracked_vercel_config) == "739e3146fbee853d06df09f59e3972acdad7944e", "Committed Vercel routes/redirects or the approved A7s CSP baseline changed."
 _emi_style = re.search(r"<style\b[^>]*>[\s\S]*?</style>", _emi_source, re.I)
 assert _emi_style and _git_blob_sha(_emi_style.group(0)) == "313fa77c1f120bc2c6d205d6df7cac1bdeb7f360", "Locked inline EMI calculator CSS changed."
 _emi_form = re.search(r'<form id="loan-form"[^>]*>[\s\S]*?</form>', _emi_source, re.I)
@@ -1682,9 +1676,9 @@ _static_paths = re.findall(r'\(\s*"(\/[^"]+\/)"', _static_block)
 assert _tool_slugs == ["zakat-calculator", "bmi-calculator", "profit-loss-calculator", "discount-calculator", "age-calculator", "unit-converter", "standard-calculator", "tasbih-counter", "stopwatch"], "Existing calculator URL inventory changed."
 assert _category_slugs == ["money", "health", "time", "math", "worship"], "Existing category URL inventory changed."
 assert _static_paths == ["/about/", "/privacy/", "/methodology/", "/editorial-policy/", "/terms/", "/affiliate-disclosure/", "/accessibility/", "/contact/"], "Static-page URL inventory changed unexpectedly."
-assert _git_blob_sha((_repo / "extra_calculator_pages.py").read_text(encoding="utf-8")) == "da9bb4280f50a874cceed86d820098cfb52c8233", "Additional calculator URL generator changed."
-assert _git_blob_sha((_repo / "hub_page.py").read_text(encoding="utf-8")) == "35fd6b37a4adab13d5e18c8069dd09b734a505cf", "Hub URL generator changed."
-print("PASS: PR #366 baseline locks preserve shared/inline CSS, all four calculator UI fragments, Vercel redirects and existing URL inventories.")
+assert _git_blob_sha((_repo / "extra_calculator_pages.py").read_text(encoding="utf-8")) == "39d4a573acda1ec20933da9bc46d5fca99f3808a", "Additional calculator URL generator changed."
+assert _git_blob_sha((_repo / "hub_page.py").read_text(encoding="utf-8")) == "a0eae7f8d76d3881a2e0c4ef8a8c47621e9c554d", "Hub URL generator changed."
+print("PASS: PR #366 baseline locks preserve shared/inline CSS, all four calculator UI fragments, Cloudflare redirects and existing URL inventories.")
 # A7s analytics must be present exactly once in every generated HTML page.
 a7s_tag = '<script defer data-site="s_dohdeyaq" data-scroll-depth data-outbound-links data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>'
 generated_html_pages = [

@@ -87,8 +87,8 @@ for phrase in (
     "Jurisdiction: Punjab, Pakistan",
     "DoubleClick",
     "No advertising consent banner is active",
-    "December 17, 2026",
-    "Effective date: 17 December 2026",
+    "December 28, 2026",
+    "Effective date: 28 December 2026",
     "under 13",
     "This policy governs Google AdSense and DoubleClick advertising if and when ads are enabled",
 ):
@@ -101,7 +101,7 @@ for slug in ("emi-calculator", "tasbih-counter", "years-to-days-calculator", "za
     check(len(re.findall(r"<h1\b", raw, re.I)) == 1,
           f"/{slug}/ must contain exactly one H1.")
     canonical = re.search(r"<link\b[^>]*rel=['\"]canonical['\"][^>]*href=['\"]([^'\"]+)", raw, re.I)
-    check(canonical is not None and canonical.group(1) == "https://calculateallinone.malikadeelbhatti.workers.dev/" + slug + "/",
+    check(canonical is not None and canonical.group(1) == "https://calculators.ma.workers.dev/" + slug + "/",
           f"/{slug}/ must have its exact self-referencing canonical.")
     footer_match = re.search(r"<footer\b[^>]*>([\s\S]*?)</footer>", raw, re.I)
     footer_html = footer_match.group(1) if footer_match else ""
@@ -123,7 +123,7 @@ for slug in ("emi-calculator", "tasbih-counter", "years-to-days-calculator", "za
     check(bool(visible_questions), f"/{slug}/ must retain visible FAQ content.")
     if applications:
         app = applications[0]
-        check(app.get("url") == "https://calculateallinone.malikadeelbhatti.workers.dev/" + slug + "/",
+        check(app.get("url") == "https://calculators.ma.workers.dev/" + slug + "/",
               f"/{slug}/ WebApplication URL must match the canonical.")
         check(bool(app.get("name")) and bool(app.get("applicationCategory")) and app.get("operatingSystem") == "Any",
               f"/{slug}/ WebApplication must describe the actual browser calculator.")

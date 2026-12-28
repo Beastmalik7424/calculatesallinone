@@ -3,7 +3,6 @@ name: Deploy to Cloudflare Workers
 on:
   push:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -30,6 +29,11 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Build site and Cloudflare files
+        env:
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT || 'ca-pub-9453966537556063' }}
+          ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
+          ADSENSE_CONSENT_READY: ${{ vars.ADSENSE_CONSENT_READY }}
+          ADSENSE_CMP_VERIFIED: ${{ vars.ADSENSE_CMP_VERIFIED }}
         run: |
           npm run build:css
           python3 build.py
@@ -45,7 +49,19 @@ jobs:
           test -s public/_headers
           test -s public/_redirects
           if grep -rq "calculateallinone.vercel.app" public/; then echo "Old Vercel host found in public output"; exit 1; fi
-          if grep -rq "calculatesallinone.malikadeelbhatti" public/; then echo "Old workers host found in public output"; exit 1; fi
+          if grep -rq "calculateallinone.malikadeelbhatti.workers.dev" public/; then echo "Old workers host found in public output"; exit 1; fi
+      - name: Read current account workers.dev subdomain safely
+        id: account_subdomain
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: c792aa19f5c8e7bb3d8d27929ac38414
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          current=$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" | jq -r '.result.subdomain // empty')
+          case "$current" in
+            malikadeelbhatti|ma) echo "current_subdomain=$current" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unexpected workers.dev subdomain; refusing account changes."; exit 1 ;;
+          esac
       - name: Deploy Worker with static assets
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
         env:
@@ -56,13 +72,117 @@ jobs:
           accountId: c792aa19f5c8e7bb3d8d27929ac38414
           wranglerVersion: "4"
           workingDirectory: .
-      - name: Verify production host
+      - name: Verify new Worker on the current account hostname
+        env:
+          CURRENT_SUBDOMAIN: ${{ steps.account_subdomain.outputs.current_subdomain }}
         run: |
-          for attempt in 1 2 3 4 5 6; do
-            code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculateallinone.malikadeelbhatti.workers.dev/)
-            echo "attempt $attempt HTTP $code"
-            if [ "$code" = "200" ]; then exit 0; fi
+          base="https://calculators.$CURRENT_SUBDOMAIN.workers.dev"
+          for path in / /sitemap.xml /robots.txt /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' "$base$path")
+            echo "$path HTTP $code"
+            test "$code" = "200" || { echo "Staging verification failed; account hostname remains unchanged."; exit 1; }
+          done
+      - name: Change account workers.dev subdomain with rollback protection
+        if: steps.account_subdomain.outputs.current_subdomain == 'malikadeelbhatti'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: c792aa19f5c8e7bb3d8d27929ac38414
+        run: |
+          set -euo pipefail
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          old="malikadeelbhatti"
+          current=$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" | jq -r '.result.subdomain // empty')
+          test "$current" = "$old" || { echo "Account subdomain changed since preflight; refusing to overwrite it."; exit 1; }
+          delete_code=$(curl --silent --show-error --output /tmp/subdomain-delete.json --write-out '%{http_code}' -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api")
+          test "$delete_code" = "204" || { echo "Could not safely release the existing workers.dev subdomain (HTTP $delete_code)."; exit 1; }
+          create_response=$(curl --silent --show-error -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"ma"}' "$api")
+          if ! jq -e '.success == true and .result.subdomain == "ma"' >/dev/null <<<"$create_response"; then
+            echo "Target subdomain creation failed; restoring the previous account subdomain."
+            restore=$(curl --silent --show-error -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"malikadeelbhatti"}' "$api")
+            jq -e '.success == true and .result.subdomain == "malikadeelbhatti"' >/dev/null <<<"$restore" || { echo "CRITICAL: automatic restoration failed; account subdomain needs Cloudflare dashboard recovery."; exit 1; }
+            exit 1
+          fi
+          base="https://calculators.ma.workers.dev"
+          verified=false
+          for attempt in $(seq 1 24); do
+            root_code=$(curl --silent --output /dev/null --write-out '%{http_code}' "$base/")
+            echo "target host attempt $attempt HTTP $root_code"
+            if [ "$root_code" = "200" ]; then verified=true; break; fi
             sleep 5
           done
-          echo "Production host did not return HTTP 200"
-          exit 1
+          if [ "$verified" != "true" ]; then
+            echo "Target host did not become healthy; restoring the previous workers.dev subdomain."
+            curl --silent --show-error -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" >/dev/null
+            restore=$(curl --silent --show-error -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"malikadeelbhatti"}' "$api")
+            jq -e '.success == true and .result.subdomain == "malikadeelbhatti"' >/dev/null <<<"$restore" || { echo "CRITICAL: automatic restoration failed; account subdomain needs Cloudflare dashboard recovery."; exit 1; }
+            exit 1
+          fi
+          for path in /sitemap.xml /robots.txt /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' "$base$path")
+            echo "$path HTTP $code"
+            if [ "$code" != "200" ]; then
+              echo "A required production route failed; restoring the previous workers.dev subdomain."
+              curl --silent --show-error -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" >/dev/null
+              restore=$(curl --silent --show-error -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"malikadeelbhatti"}' "$api")
+              jq -e '.success == true and .result.subdomain == "malikadeelbhatti"' >/dev/null <<<"$restore" || { echo "CRITICAL: automatic restoration failed; account subdomain needs Cloudflare dashboard recovery."; exit 1; }
+              exit 1
+            fi
+          done
+      - name: Verify final Cloudflare host and SEO signals
+        id: final_verify
+        run: |
+          base="https://calculators.ma.workers.dev"
+          for path in / /sitemap.xml /robots.txt /ads.txt /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' "$base$path")
+            echo "$path HTTP $code"
+            test "$code" = "200" || { echo "Final production verification failed: $path"; exit 1; }
+          done
+          curl --fail --silent --show-error "$base/" | grep -Fq '<link rel="canonical" href="https://calculators.ma.workers.dev/">'
+          curl --fail --silent --show-error "$base/sitemap.xml" | grep -Fq '<loc>https://calculators.ma.workers.dev/</loc>'
+          curl --fail --silent --show-error "$base/robots.txt" | grep -Fq 'Sitemap: https://calculators.ma.workers.dev/sitemap.xml'
+          if curl --fail --silent --show-error "$base/" | grep -Fq 'calculateallinone.malikadeelbhatti.workers.dev'; then
+            echo "Old Worker hostname remains in the published homepage."
+            exit 1
+          fi
+      - name: Restore previous workers.dev subdomain if final verification fails
+        if: failure() && steps.final_verify.outcome == 'failure'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: c792aa19f5c8e7bb3d8d27929ac38414
+        run: |
+          set -euo pipefail
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          current=$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" | jq -r '.result.subdomain // empty')
+          if [ "$current" = "ma" ]; then
+            code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api")
+            test "$code" = "204" || { echo "CRITICAL: could not release ma for rollback."; exit 1; }
+            restore=$(curl --silent --show-error -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"malikadeelbhatti"}' "$api")
+            jq -e '.success == true and .result.subdomain == "malikadeelbhatti"' >/dev/null <<<"$restore" || { echo "CRITICAL: previous subdomain restoration failed."; exit 1; }
+            old_code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculators.malikadeelbhatti.workers.dev/)
+            test "$old_code" = "200" || { echo "CRITICAL: restored hostname is not healthy."; exit 1; }
+          fi
+      - name: Remove the obsolete Cloudflare Worker after target verification
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: c792aa19f5c8e7bb3d8d27929ac38414
+        run: |
+          response_code=$(curl --silent --show-error --output /tmp/old-worker-delete.json --write-out '%{http_code}' -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/calculateallinone")
+          if [ "$response_code" = "200" ]; then
+            jq -e '.success == true' /tmp/old-worker-delete.json >/dev/null
+          elif [ "$response_code" = "404" ]; then
+            echo "Obsolete Worker was already removed."
+          else
+            echo "New host is live, but obsolete Worker deletion failed (HTTP $response_code)."
+            exit 1
+          fi
+          code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculators.ma.workers.dev/)
+          if [ "$code" != "200" ]; then
+            echo "Target host health regressed after old Worker deletion; restoring the previous account subdomain."
+            api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+            curl --silent --show-error -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" >/dev/null
+            restore=$(curl --silent --show-error -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"malikadeelbhatti"}' "$api")
+            jq -e '.success == true and .result.subdomain == "malikadeelbhatti"' >/dev/null <<<"$restore" || { echo "CRITICAL: previous subdomain restoration failed."; exit 1; }
+            old_code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculators.malikadeelbhatti.workers.dev/)
+            test "$old_code" = "200" || { echo "CRITICAL: restored hostname is not healthy."; exit 1; }
+            exit 1
+          fi

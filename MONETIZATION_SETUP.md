@@ -10,11 +10,10 @@
 
 ## Enable Google AdSense after approval
 
-1. Open the Vercel project for this site.
-2. Go to **Settings → Environment Variables**.
-3. Add `ADSENSE_CLIENT` with the exact publisher ID Google gives you, such as the format `ca-pub-1234567890123456`.
-4. Add `ADSENSE_SLOT` with the numeric ad-unit slot ID from the ad unit you created in AdSense.
-5. Apply the variables to Production, then redeploy.
+1. Open the GitHub repository **Settings → Secrets and variables → Actions → Variables**.
+2. Add `ADSENSE_CLIENT` with the exact publisher ID Google gives you, such as `ca-pub-1234567890123456`.
+3. Add `ADSENSE_SLOT` with the numeric ad-unit slot ID from the ad unit you created in AdSense.
+4. The Cloudflare deployment workflow reads these repository variables on the next deployment.
 
 The values above are examples of the format only. Do not use them as real IDs. The build validates the publisher ID and numeric slot format. Ad serving still depends on Google approval, consent requirements, policy compliance, and Google being able to serve ads.
 

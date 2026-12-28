@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
-config = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
-assert "trailingSlash" not in config, "Remove Vercel auto trailingSlash redirect so explicit 301 routes can run"
+config = json.loads(Path("cloudflare-site.json").read_text(encoding="utf-8"))
+assert "trailingSlash" not in config, "Cloudflare static redirects are explicit and independent of generated page paths"
 routes = config.get("routes", [])
 by_src = {item.get("src"): item for item in routes}
 favicon = by_src.get(r"^/favicon\.ico$")

@@ -14,7 +14,6 @@ WORKFLOWS = (
     ".github/workflows/ci.yml",
     ".github/workflows/site-build.yml",
     ".github/workflows/first-screen-audit.yml",
-    ".github/workflows/vercel-preview-fallback.yml",
     ".github/workflows/workflow-security.yml",
     ".github/workflows/secret-scan.yml",
     ".github/workflows/seo-audit.yml",
@@ -115,11 +114,36 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
                 failures.append(relative_path + ": expected top-level permissions: contents: read and no job override")
         self.assertEqual(failures, [], "\n".join(failures))
 
-    def test_vercel_prebuilt_fallback_is_manual_only(self):
-        path = ROOT / ".github/workflows/vercel-preview-fallback.yml"
-        content = path.read_text(encoding="utf-8")
-        self.assertRegex(content, r"(?m)^  workflow_dispatch:")
-        self.assertNotRegex(content, r"(?m)^  push\s*:", "Vercel Git integration handles normal pushes; the credentialed fallback is manual-only")
+
+    def test_cloudflare_hostname_migration_is_main_only_guarded_and_ordered(self):
+        workflow = (ROOT / ".github/workflows/deploy-cloudflare.yml").read_text(encoding="utf-8")
+        self.assertIn("branches: [main]", workflow)
+        self.assertNotIn("pull_request:", workflow)
+        self.assertNotIn("workflow_dispatch:", workflow)
+        for required in (
+            "id: account_subdomain",
+            "malikadeelbhatti|ma",
+            "Verify new Worker on the current account hostname",
+            "if: steps.account_subdomain.outputs.current_subdomain == 'malikadeelbhatti'",
+            "Change account workers.dev subdomain with rollback protection",
+            "restoring the previous workers.dev subdomain",
+            "Verify final Cloudflare host and SEO signals",
+            "Remove the obsolete Cloudflare Worker after target verification",
+            "https://calculators.ma.workers.dev/sitemap.xml",
+        ):
+            self.assertIn(required, workflow, "Missing Cloudflare migration safeguard: " + required)
+        self.assertLess(
+            workflow.index("Verify new Worker on the current account hostname"),
+            workflow.index("Change account workers.dev subdomain with rollback protection"),
+        )
+        self.assertLess(
+            workflow.index("Change account workers.dev subdomain with rollback protection"),
+            workflow.index("Verify final Cloudflare host and SEO signals"),
+        )
+        self.assertLess(
+            workflow.index("Verify final Cloudflare host and SEO signals"),
+            workflow.index("Remove the obsolete Cloudflare Worker after target verification"),
+        )
 
 
 
