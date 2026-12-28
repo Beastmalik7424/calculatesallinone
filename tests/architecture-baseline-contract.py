@@ -113,6 +113,14 @@ class RepositoryBaselineIntegrationTests(unittest.TestCase):
         self.assertTrue(config.get("headers"), "Cloudflare security headers must remain configured")
         self.assertTrue(config.get("routes"), "Cloudflare redirect rules must remain configured")
 
+    def test_site_origin_defaults_match_the_active_cloudflare_hostname(self):
+        expected = "https://calculators.malikadeelbhatti.workers.dev"
+        for relative in ("build.py", "seo_finalize.py", "video_aeo_finalize.py"):
+            content = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn(expected, content, relative + " must default to the active production hostname")
+            self.assertNotIn("calculators.ma.workers.dev", content,
+                             relative + " must not retain the rejected hostname")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
