@@ -67,4 +67,4 @@ connect_src = next((part.split(None, 1)[1] for part in csp.split(";")
 assert "https://a7s.ai" in script_src.split(), "CSP script-src must allow the A7s privacy script"
 assert "https://a7s.ai" in connect_src.split(), "CSP connect-src must allow A7s analytics event requests"
 
-print("PASS: Cloudflare security-header, A7s CSP, CORS and asset-cache contracts, security headers, A7s CSP, CORS removal, and asset cache rules")
+print("PASS: Cloudflare security headers, A7s CSP, CORS policy and asset-cache contracts")
