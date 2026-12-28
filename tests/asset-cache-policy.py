@@ -4,9 +4,9 @@ import json
 import re
 from pathlib import Path
 
-config = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
+config = json.loads(Path("cloudflare-site.json").read_text(encoding="utf-8"))
 rules = [rule for rule in config.get("headers", []) if rule.get("source") == "/assets/(.*)"]
-assert len(rules) == 1, "vercel.json must define exactly one static asset header rule"
+assert len(rules) == 1, "Cloudflare site config must define exactly one static asset header rule"
 headers = {item.get("key", "").lower(): item.get("value", "") for item in rules[0].get("headers", [])}
 cache_control = headers.get("cache-control", "")
 match = re.search(r"(?:^|,)\s*max-age=(\d+)(?:,|$)", cache_control, re.I)
