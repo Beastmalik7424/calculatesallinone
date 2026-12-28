@@ -14,4 +14,4 @@ assert match, "static assets must declare a numeric Cache-Control max-age"
 assert int(match.group(1)) == 86400, "static assets must use a one-day browser cache"
 assert "immutable" not in cache_control.lower(), "do not mark query-versioned asset paths immutable in _headers"
 assert "has" not in rules[0] and "missing" not in rules[0], "Cloudflare _headers cannot filter query parameters"
-print("PASS: static assets have at least one-day browser caching without unsafe immutable caching")
+print("PASS: static assets use one-day browser caching without immutable query-condition rules")
