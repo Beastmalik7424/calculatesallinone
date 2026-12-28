@@ -58,6 +58,7 @@ const FOCUSABLE = [
           carouselFound: !!carousel,
           trackFound: !!track,
           duplicateFound: !!duplicate,
+          initialAnimationName: track && getComputedStyle(track).animationName,
           duplicateAriaHidden: duplicate && duplicate.getAttribute("aria-hidden") === "true",
           duplicateInert: duplicate && duplicate.inert === true,
           primaryLinksInNav: nav ? nav.querySelectorAll('.ca-calculator-group[data-tool-set="primary"] a[href]').length : 0
@@ -67,6 +68,9 @@ const FOCUSABLE = [
       if (navInit.navFound) {
         assert.equal(navInit.carouselFound, true, route + " site navigation must expose its calculator shortcut carousel");
         assert.equal(navInit.trackFound, true, route + " calculator shortcut carousel must expose its track");
+        if (!navInit.duplicateFound) {
+          assert.equal(navInit.initialAnimationName, "none", route + " single-group shortcut carousel must not run the duplicate-group marquee");
+        }
         if (navInit.navFound) {
         assert.equal(navInit.primaryLinksInNav, 17, route + " pages with the calculator shortcut navigation must expose all 17 primary links");
       } else {
