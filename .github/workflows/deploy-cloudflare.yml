@@ -29,6 +29,11 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Build site and Cloudflare files
+        env:
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT || 'ca-pub-9453966537556063' }}
+          ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
+          ADSENSE_CONSENT_READY: ${{ vars.ADSENSE_CONSENT_READY }}
+          ADSENSE_CMP_VERIFIED: ${{ vars.ADSENSE_CMP_VERIFIED }}
         run: |
           npm run build:css
           python3 build.py
