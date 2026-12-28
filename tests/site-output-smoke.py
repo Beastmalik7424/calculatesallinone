@@ -678,7 +678,7 @@ for page in ROOT.rglob("index.html"):
         assert target.is_file(), f"Broken local asset reference in {page}: {src}"
 for required in ("/affiliate-disclosure/", "/about/", "/privacy/", "/contact/"):
     assert SITE + required in sitemap_urls, f"Required public page missing from sitemap: {required}"
-cloudflare_config = json.loads(Path("cloudflare-site.json".read_text(encoding="utf-8"))
+cloudflare_config = json.loads(Path("cloudflare-site.json").read_text(encoding="utf-8"))
 legacy_urdu_zakat_routes = [route for route in cloudflare_config.get("routes", []) if route.get("src") == r"^/ur/zakat/?$"]
 assert len(legacy_urdu_zakat_routes) == 1, "Historical /ur/zakat URL must redirect to the current Urdu Zakat calculator"
 legacy_urdu_zakat_route = legacy_urdu_zakat_routes[0]
