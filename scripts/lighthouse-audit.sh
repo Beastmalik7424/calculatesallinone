@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Run after the site is live. Needs Node 22 and Google Chrome installed on your machine.
-# Usage: bash scripts/lighthouse-audit.sh https://calculateallinone.malikadeelbhatti.workers.dev
+# Usage: bash scripts/lighthouse-audit.sh https://calculators.ma.workers.dev
 set -euo pipefail
-SITE="${1:-https://calculateallinone.malikadeelbhatti.workers.dev}"
+SITE="${1:-https://calculators.ma.workers.dev}"
 OUT="lighthouse-reports"
 mkdir -p "$OUT"
 PAGES=("/" "/zakat-calculator/" "/bmi-calculator/" "/profit-loss-calculator/" "/ur/" "/ur/zakat-calculator/" "/money/" "/about/")
