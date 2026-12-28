@@ -122,6 +122,7 @@ class VisitorTrustCopyTests(unittest.TestCase):
         self.assertIn("browser type", contact)
         self.assertIn("requested page and request time", contact)
         self.assertIn("Cloudflare", privacy)
+        self.assertIn("https://www.cloudflare.com/privacypolicy-update/", privacy)
         self.assertIn("standard request metadata", privacy)
         for detail in ("IP address", "browser type", "requested page", "request time"):
             self.assertIn(detail, privacy)
