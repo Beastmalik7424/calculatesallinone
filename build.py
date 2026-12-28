@@ -3092,7 +3092,7 @@ def og_and_favicon():
         f.write(favicon)
 
     # Generate a real 1200x630 PNG with Python's standard library only.
-    # This avoids optional Pillow dependencies and works on a clean Vercel build.
+    # This avoids optional Pillow dependencies and works in a clean build.
     width, height = 1200, 630
     pixels = bytearray(width * height * 3)
     top, middle, bottom = (12, 74, 110), (49, 46, 129), (6, 95, 70)
@@ -3273,7 +3273,7 @@ def _build_site():
             "<strong>Site operator:</strong> Muhammad Fayyaz Adeel, operating CalculateAllInOne (also presented as CalculatesAll). Contact: " + '<a class=\'underline text-sky-800 dark:text-sky-300\' href=\'mailto:' + CONTACT_EMAIL + '\'>' + CONTACT_EMAIL + '</a>' + ". Jurisdiction: Punjab, Pakistan.",
             "<strong>Calculator entries.</strong> The numbers and dates you type into a calculator are processed by JavaScript in your own browser. They are not sent to our server and we do not keep a copy of them.",
             "<strong>Data stored on your device.</strong> The Tasbih counter saves your current count, chosen phrase and target in this browser's localStorage, and the dark-mode setting is saved the same way. This information stays on your device. You can remove it at any time by clearing this site's data in your browser settings.",
-            "<strong>No accounts or first-party analytics.</strong> CalculatesAll does not offer user accounts or operate its own analytics platform, and it does not sell personal information. Like most websites, our hosting provider (Vercel) may process standard server request logs, including IP address, browser type, requested page and request time, to deliver and secure the site.",
+            "<strong>No accounts or first-party analytics.</strong> CalculatesAll does not offer user accounts or operate its own analytics platform, and it does not sell personal information. Like most websites, our hosting provider (Cloudflare) may process standard request metadata, including IP address, browser type, requested page and request time, to deliver and secure the site.",
             "<strong>Third-party analytics (A7s).</strong> The site loads the A7s privacy analytics script on its pages to measure page views, outbound-link clicks and scroll-depth engagement. The script sends the page address, referring origin, browser-window width, an automation signal and a random site-specific visitor identifier. Each outbound event also includes the clicked external HTTP(S) destination URL after the same URL-privacy filtering; the scroll-depth event includes the observed scroll depth and engagement time, and is sent once when the visitor leaves or navigates away. In standard URL-privacy mode, it retains the page host and path, up to five campaign parameters (utm_source, utm_medium, utm_campaign, utm_content and utm_term), and presence markers for recognised advertising click identifiers; it removes URL fragments and other query values, and sends at most the referrer's origin. By default, the script stores a random identifier named a7s_vid in this browser's localStorage to recognise return visits on this site. A7s stores a one-way hash of that identifier, not the raw identifier. A7s says it uses the request IP address while handling the request to derive country and prevent abuse, but does not store IP addresses with analytics events. A7s derives browser, operating system and device type rather than retaining the full user-agent string. A7s analytics data is stored on servers in the United States. Read the <a class='underline text-sky-800 dark:text-sky-300' href='https://a7s.ai/privacy' target='_blank' rel='noopener noreferrer'>A7s Privacy Policy</a> and <a class='underline text-sky-800 dark:text-sky-300' href='https://a7s.ai/docs/privacy-options' target='_blank' rel='noopener noreferrer'>A7s privacy options</a>. Clearing this site's browser data removes the local visitor identifier. A7s does not display a consent banner; this site currently has no separate A7s analytics consent control. The site operator must assess and meet any notice or consent requirements that apply to visitors.",
 
             "<strong>Advertising and cookies.</strong> No Google AdSense ad units are currently displayed on CalculatesAll, and the site does not currently load the AdSense ad-serving script. Ads may be introduced after Google approval and configuration. This policy governs Google AdSense and DoubleClick advertising if and when ads are enabled. Google and other third-party vendors use advertising cookies to serve and measure ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve personalized or non-personalized ads, manage frequency and protect advertising. DoubleClick and other Google advertising services may set or read cookies on your browser. Google and its partners may also use web beacons, IP addresses and device identifiers for advertising measurement and security. Read <a class='underline text-sky-800 dark:text-sky-300' href='https://policies.google.com/technologies/partner-sites' target='_blank' rel='noopener noreferrer'>how Google uses information from sites that use its services</a> and the <a class='underline text-sky-800 dark:text-sky-300' href='https://policies.google.com/technologies/ads' target='_blank' rel='noopener noreferrer'>Google advertising technologies page</a>.",
@@ -3413,8 +3413,8 @@ def _build_site():
         emi_html = emi_html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="google-adsense-account" content="' + html.escape(ADSENSE_CLIENT, quote=True) + '">', 1)
     with open(os.path.join(emi_output, "index.html"), "w", encoding="utf-8") as f:
         f.write(emi_html)
-    # Preserve the Google Search Console HTML ownership token in Vercel output.
-    # The repo root is not deployed because Vercel publishes only the public/ directory.
+    # Preserve the Google Search Console HTML ownership token in the deployed static output.
+    # The Cloudflare Worker publishes the generated public/ directory as static assets.
     google_verification = "google2e764d068684499b.html"
     if os.path.isfile(google_verification):
         shutil.copy2(google_verification, os.path.join(OUT, google_verification))
@@ -3481,7 +3481,7 @@ def verify_csp_hashes():
     import hashlib
     import base64
     import re as _re
-    cfg = json.load(open("vercel.json", encoding="utf-8"))
+    cfg = json.load(open("cloudflare-site.json", encoding="utf-8"))
     csp = ""
     for h in cfg["headers"][0]["headers"]:
         if h["key"] == "Content-Security-Policy":
@@ -3491,7 +3491,7 @@ def verify_csp_hashes():
         for body in _re.findall(r'<script(?![^>]*src=)(?![^>]*type="application/ld\+json")[^>]*>(.*?)</script>', raw, _re.S):
             digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode()
             if ("'sha256-" + digest + "'") not in csp:
-                raise SystemExit("CSP hash missing for an inline script in " + p + ". Update vercel.json with sha256-" + digest)
+                raise SystemExit("CSP hash missing for an inline script in " + p + ". Update cloudflare-site.json with sha256-" + digest)
     print("CSP inline script hashes verified")
 
 
