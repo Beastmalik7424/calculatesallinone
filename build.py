@@ -15,7 +15,7 @@ REVIEWERS_PATH = "reviewers.json"
 REVIEWERS = json.load(open(REVIEWERS_PATH, encoding="utf-8")) if os.path.exists(REVIEWERS_PATH) else {}
 from datetime import date
 
-SITE_URL = os.environ.get("SITE_URL", "https://calculateallinone.malikadeelbhatti.workers.dev").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://calculators.ma.workers.dev").rstrip("/")
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "ca-pub-9453966537556063").strip()
 ADSENSE_SLOT = os.environ.get("ADSENSE_SLOT", "").strip()
 # Explicitly fail closed until the publisher confirms account-side consent setup.
