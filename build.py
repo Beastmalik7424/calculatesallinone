@@ -3394,6 +3394,8 @@ def _build_site():
     inject_keyword_gap_content(OUT)
     from hub_page import build_hub_page
     entries.extend(build_hub_page(head, shell, write))
+    from calculator_directory_search_finalize import inject_directory_search
+    inject_directory_search(OUT)
     entries.append(("/emi-calculator/", []))
     not_found()
     normalize_internal_page_links()
