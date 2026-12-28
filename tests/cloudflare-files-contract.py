@@ -13,4 +13,27 @@ assert len(R) <= 2000, "more than 2000 redirects"
 for want in ["/favicon.ico /assets/favicon.svg 301", "/contact /contact/ 301", "/marketplaces / 301", "/ur/zakat /ur/zakat-calculator/ 301", "/ur/zakat/ /ur/zakat-calculator/ 301", "/emi-calculator.html /emi-calculator/ 301"]:
     assert want in R, "missing redirect: " + want
 assert not any(" has" in l or "missing" in l for l in H + R), "query conditions leaked into output"
-print("PASS: _headers and _redirects match the verified mapping")
+
+# Parse the actual Cloudflare _headers artifact, not only its source config.
+header_blocks = []
+current_pattern = None
+for line in H:
+    if line and not line[0].isspace():
+        current_pattern = line.strip()
+        header_blocks.append((current_pattern, []))
+    elif current_pattern and ":" in line:
+        key, value = line.strip().split(":", 1)
+        header_blocks[-1][1].append((key.lower(), value.strip()))
+
+asset_cache_rules = [
+    (pattern, value)
+    for pattern, values in header_blocks
+    if pattern.startswith("/assets")
+    for key, value in values
+    if key == "cache-control"
+]
+assert asset_cache_rules == [("/assets/*", "public, max-age=86400")], (
+    "Generated _headers must apply exactly one safe one-day cache rule to all assets; "
+    f"found {asset_cache_rules!r}"
+)
+print("PASS: _headers and _redirects match the verified mapping and asset cache behavior")
