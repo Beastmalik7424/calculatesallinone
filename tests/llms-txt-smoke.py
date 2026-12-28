@@ -2,7 +2,7 @@ from pathlib import Path
 import re
 import sys
 
-SITE = "https://calculateallinone.malikadeelbhatti.workers.dev"
+SITE = "https://calculators.ma.workers.dev"
 llms_path = Path("public/llms.txt")
 sitemap_path = Path("public/sitemap.xml")
 robots_path = Path("public/robots.txt")
@@ -35,7 +35,7 @@ assert "Unsupported questions are rejected rather than guessed." in llms, "llms.
 assert "not a diagnosis" in llms
 assert "not a religious ruling" in llms
 assert "CalculatesAll is the public website brand. CalculateAllInOne is the source-project and repository name." in llms, "llms.txt must reconcile the public brand with the source-project identity"
-tasbih_entries = [line for line in llms.splitlines() if "https://calculateallinone.malikadeelbhatti.workers.dev/tasbih-counter/" in line]
+tasbih_entries = [line for line in llms.splitlines() if "https://calculators.ma.workers.dev/tasbih-counter/" in line]
 assert len(tasbih_entries) == 1 and "tasbih calculator" in tasbih_entries[0].lower(), "llms.txt must describe the Tasbih page using its observed calculator search intent"
 assert "undo and reset" in tasbih_entries[0].lower() and "browser storage" in tasbih_entries[0].lower(), "llms.txt must accurately describe the Tasbih controls and local-storage limitation"
 
