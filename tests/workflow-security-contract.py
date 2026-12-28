@@ -121,32 +121,19 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
         self.assertNotIn("pull_request:", workflow)
         self.assertNotIn("workflow_dispatch:", workflow)
         for required in (
-            "id: account_subdomain",
-            "malikadeelbhatti|ma",
-            "Verify new Worker on the current account hostname",
-            "for attempt in $(seq 1 12)",
-            "Staging root did not become healthy",
-            "if: steps.account_subdomain.outputs.current_subdomain == 'malikadeelbhatti'",
-            "Change account workers.dev subdomain with rollback protection",
-            "restoring the previous workers.dev subdomain",
+            "SITE_URL: https://calculators.malikadeelbhatti.workers.dev",
             "Verify final Cloudflare host and SEO signals",
-            "Remove the obsolete Cloudflare Worker after target verification",
-            "https://calculators.ma.workers.dev/sitemap.xml",
+            "https://calculators.malikadeelbhatti.workers.dev/sitemap.xml",
+            "Sitemap: https://calculators.malikadeelbhatti.workers.dev/sitemap.xml",
+            "for path in / /sitemap.xml /robots.txt /ads.txt",
         ):
-            self.assertIn(required, workflow, "Missing Cloudflare migration safeguard: " + required)
-        self.assertLess(
-            workflow.index("Verify new Worker on the current account hostname"),
-            workflow.index("Change account workers.dev subdomain with rollback protection"),
-        )
-        self.assertLess(
-            workflow.index("Change account workers.dev subdomain with rollback protection"),
-            workflow.index("Verify final Cloudflare host and SEO signals"),
-        )
-        self.assertLess(
-            workflow.index("Verify final Cloudflare host and SEO signals"),
-            workflow.index("Remove the obsolete Cloudflare Worker after target verification"),
-        )
-
+            self.assertIn(required, workflow, "Missing active-host deployment safeguard: " + required)
+        self.assertNotIn("calculators.ma.workers.dev", workflow)
+        self.assertNotIn("/workers/subdomain", workflow,
+                         "Production deploy must never mutate the account-level workers.dev subdomain")
+        self.assertNotIn("Remove the obsolete Cloudflare Worker", workflow,
+                         "Keep the legacy Worker available until a separately verified redirect migration exists")
+        self.assertNotIn("/workers/scripts/calculateallinone", workflow)
 
 
 PINNED_ACTIONS = {
