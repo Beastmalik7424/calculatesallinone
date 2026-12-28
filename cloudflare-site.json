@@ -34,65 +34,11 @@
       ]
     },
     {
-      "source": "/assets/site.css",
-      "has": [
-        {
-          "type": "query",
-          "key": "v",
-          "value": "[a-f0-9]{16}"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/assets/app.js",
-      "has": [
-        {
-          "type": "query",
-          "key": "v",
-          "value": "[a-f0-9]{16}"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/assets/zakat-calculator.js",
-      "has": [
-        {
-          "type": "query",
-          "key": "v",
-          "value": "[a-f0-9]{16}"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
+      "source": "/assets/*",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400"
-        }
-      ],
-      "missing": [
-        {
-          "type": "query",
-          "key": "v"
         }
       ]
     }

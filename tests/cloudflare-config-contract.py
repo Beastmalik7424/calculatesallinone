@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard Cloudflare build, security-header, and versioned-asset cache contracts."""
+"""Guard Cloudflare build, security-header, and safe asset-cache contracts."""
 import json
 from pathlib import Path
 
@@ -22,30 +22,20 @@ for key, expected in (
 ):
     assert global_headers.get(key) == expected, f"Security header changed unexpectedly: {key}"
 
-versioned_assets = ("/assets/site.css", "/assets/app.js", "/assets/zakat-calculator.js")
 rules = config.get("headers", [])
-for asset in versioned_assets:
-    matches = [rule for rule in rules if rule.get("source") == asset]
-    assert len(matches) == 1, f"Missing versioned asset cache rule: {asset}"
-    rule = matches[0]
-    query_v = [item for item in rule.get("has", [])
-               if item.get("type") == "query" and item.get("key") == "v"]
-    assert len(query_v) == 1 and query_v[0].get("value") == "[a-f0-9]{16}", (
-        f"{asset} must be cached immutably only with its 16-character content version"
-    )
-    values = [h["value"] for h in rule.get("headers", []) if h.get("key", "").lower() == "cache-control"]
-    assert values == ["public, max-age=31536000, immutable"], (
-        f"{asset} must use one-year immutable caching only for versioned URLs"
-    )
-
-generic_assets = [rule for rule in rules if rule.get("source") == "/assets/(.*)"]
-assert len(generic_assets) == 1, "Keep one fallback cache rule for other static assets"
-missing_v = [item for item in generic_assets[0].get("missing", [])
-             if item.get("type") == "query" and item.get("key") == "v"]
-assert len(missing_v) == 1, "Fallback asset caching must exclude URLs carrying a version query"
-generic_values = [h["value"] for h in generic_assets[0].get("headers", [])
-                  if h.get("key", "").lower() == "cache-control"]
-assert generic_values == ["public, max-age=86400"]
+asset_rules = [rule for rule in rules if rule.get("source", "").startswith("/assets")]
+assert len(asset_rules) == 1, "Use one wildcard rule for all static assets"
+asset_rule = asset_rules[0]
+assert asset_rule.get("source") == "/assets/*", "Cloudflare _headers requires a supported wildcard path"
+assert "has" not in asset_rule and "missing" not in asset_rule, (
+    "Cloudflare _headers does not support query-string conditions"
+)
+asset_values = [h["value"] for h in asset_rule.get("headers", [])
+                if h.get("key", "").lower() == "cache-control"]
+assert asset_values == ["public, max-age=86400"], (
+    "All static assets must use a safe one-day browser cache; query-specific "
+    "immutable caching is not supported by Cloudflare _headers"
+)
 
 build_source = (ROOT / "build.py").read_text(encoding="utf-8")
 for marker in (
