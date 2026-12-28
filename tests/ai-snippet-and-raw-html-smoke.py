@@ -8,7 +8,7 @@ import re
 import sys
 
 sitemap = open("public/sitemap.xml", encoding="utf-8").read()
-urls = re.findall(r"<loc>https://calculators\.ma\.workers\.dev(/[^<]*)</loc>", sitemap)
+urls = re.findall(r"<loc>https://calculators\.malikadeelbhatti\.workers\.dev(/[^<]*)</loc>", sitemap)
 fails = []
 
 for u in urls:
