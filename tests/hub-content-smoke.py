@@ -15,7 +15,7 @@ def page(slug):
     crumbs = [node for node in nodes if node.get("@type") == "BreadcrumbList"]
     assert len(crumbs) == 1, f"Expected one BreadcrumbList on /{slug}/"
     items = crumbs[0].get("itemListElement", [])
-    assert len(items) == 2 and items[0].get("item") == "https://calculateallinone.malikadeelbhatti.workers.dev/" and items[1].get("item") == f"https://calculateallinone.malikadeelbhatti.workers.dev/{slug}/", f"Invalid breadcrumb schema on /{slug}/"
+    assert len(items) == 2 and items[0].get("item") == "https://calculators.ma.workers.dev/" and items[1].get("item") == f"https://calculators.ma.workers.dev/{slug}/", f"Invalid breadcrumb schema on /{slug}/"
     return html
 
 for slug in ("money", "math", "health", "time", "worship"):
