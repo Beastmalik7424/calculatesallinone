@@ -111,7 +111,7 @@ jobs:
         if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
         run: python3 tests/validate-html.py
       - name: Validate explicit HTTP 301 redirect configuration
-        run: python tests/vercel-redirect-config-smoke.py
+        run: python tests/cloudflare-redirect-config-smoke.py
       - name: Prepare Chrome for Lighthouse
         run: |
           CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
@@ -190,6 +190,5 @@ jobs:
           node tests/tool-pages-contrast-browser.cjs
           node tests/cookie-consent-browser.cjs
           node tests/404-search-browser.cjs
-      # Protected Vercel previews are verified separately through the authenticated Vercel connector.
-      - name: Test safe monetization configuration
+            - name: Test safe monetization configuration
         run: python tests/monetization-smoke.py
