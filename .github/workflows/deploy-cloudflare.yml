@@ -86,7 +86,6 @@ jobs:
           set -euo pipefail
           api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
           old="malikadeelbhatti"
-          new="ma"
           current=$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" | jq -r '.result.subdomain // empty')
           test "$current" = "$old" || { echo "Account subdomain changed since preflight; refusing to overwrite it."; exit 1; }
           delete_code=$(curl --silent --show-error --output /tmp/subdomain-delete.json --write-out '%{http_code}' -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api")
@@ -123,6 +122,21 @@ jobs:
               jq -e '.success == true and .result.subdomain == "malikadeelbhatti"' >/dev/null <<<"$restore" || { echo "CRITICAL: automatic restoration failed; account subdomain needs Cloudflare dashboard recovery."; exit 1; }
               exit 1
             fi
+          done
+          curl --fail --silent --show-error "$base/" | grep -Fq '<link rel="canonical" href="https://calculators.ma.workers.dev/">'
+          curl --fail --silent --show-error "$base/sitemap.xml" | grep -Fq '<loc>https://calculators.ma.workers.dev/</loc>'
+          curl --fail --silent --show-error "$base/robots.txt" | grep -Fq 'Sitemap: https://calculators.ma.workers.dev/sitemap.xml'
+          if curl --fail --silent --show-error "$base/" | grep -Fq 'calculateallinone.malikadeelbhatti.workers.dev'; then
+            echo "Old Worker hostname remains in the published homepage."
+            exit 1
+          fi
+      - name: Verify final Cloudflare host and SEO signals
+        run: |
+          base="https://calculators.ma.workers.dev"
+          for path in / /sitemap.xml /robots.txt /ads.txt /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' "$base$path")
+            echo "$path HTTP $code"
+            test "$code" = "200" || { echo "Final production verification failed: $path"; exit 1; }
           done
           curl --fail --silent --show-error "$base/" | grep -Fq '<link rel="canonical" href="https://calculators.ma.workers.dev/">'
           curl --fail --silent --show-error "$base/sitemap.xml" | grep -Fq '<loc>https://calculators.ma.workers.dev/</loc>'
