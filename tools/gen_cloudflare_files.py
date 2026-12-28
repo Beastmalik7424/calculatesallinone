@@ -1,7 +1,7 @@
 import json, re, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
-cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+cfg = json.loads((ROOT / "cloudflare-site.json").read_text(encoding="utf-8"))
 skipped = []
 header_out = []
 for rule in cfg.get("headers", []):
