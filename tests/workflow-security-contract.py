@@ -6,6 +6,8 @@ No workflow or job may override that policy with write access. Every external ac
 """
 import random
 import re
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -115,6 +117,33 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
         self.assertEqual(failures, [], "\n".join(failures))
 
 
+    def test_canonical_verifier_accepts_attribute_order_without_network_access(self):
+        verifier = ROOT / "scripts/verify-canonical.py"
+        expected = "https://calculators.malikadeelbhatti.workers.dev/"
+        valid_html = (
+            f'<link rel="canonical" href="{expected}">',
+            f'<link href="{expected}" rel="canonical"/>',
+        )
+        for html in valid_html:
+            result = subprocess.run(
+                [sys.executable, str(verifier), expected],
+                input=html,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+        wrong_html = '<link rel="canonical" href="https://wrong.example/">'
+        result = subprocess.run(
+            [sys.executable, str(verifier), expected],
+            input=wrong_html,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertNotEqual(result.returncode, 0)
+
     def test_cloudflare_hostname_migration_is_fixed_to_approved_account_subdomain(self):
         workflow = (ROOT / ".github/workflows/deploy-cloudflare.yml").read_text(encoding="utf-8")
         self.assertIn("branches: [main]", workflow)
@@ -128,8 +157,7 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
             "SITE_URL: https://calculators.malikadeelbhatti.workers.dev",
             "Verify new Worker on the current account hostname",
             "Verify final Cloudflare host and SEO signals",
-            "CanonicalParser(HTMLParser)",
-            "Canonical mismatch:",
+            "python3 scripts/verify-canonical.py",
             "Unavailable ma hostname found in public output",
         ):
             self.assertIn(required, workflow, "Missing approved-host safeguard: " + required)
