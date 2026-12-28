@@ -566,7 +566,7 @@ console.log("PASS: 3+ input examples each for Zakat, BMI, profit/loss, age, disc
   assert.match(generated, /id="yd-exact-fields"/);
   assert.match(generated, /id="yd-start-date"/);
   assert.match(generated, /id="yd-calendar-option" value="calendar"/);
-  assert.match(generated, /href="https:\/\/calculators\.ma\.workers\.dev\/years-to-days-calculator\/"/);
+  assert.match(generated, /href="https:\/\/calculators\.malikadeelbhatti\.workers\.dev\/years-to-days-calculator\/"/);
   assert.match(generated, /\/assets\/zakat-calculator\.js\?v=[a-f0-9]{16}/);
   assert.match(generated, /\/assets\/app\.js\?v=[a-f0-9]{16}/);
   console.log("PASS: exact calendar day count, leap years, invalid dates and generated controls");
@@ -607,7 +607,7 @@ console.log("PASS: 3+ input examples each for Zakat, BMI, profit/loss, age, disc
   window.navigator.share = undefined;
   await zakatShare._handlers.click();
   assert.match(window.copiedText, /Zakat payable: 25/);
-  assert.match(window.copiedText, /https:\/\/calculators\.ma\.workers\.dev\/bmi-calculator\//);
+  assert.match(window.copiedText, /https:\/\/calculators\.malikadeelbhatti\.workers\.dev\/bmi-calculator\//);
   window.navigator.clipboard.writeText = async function () { throw new Error("Clipboard API rejected"); };
   await zakatShare._handlers.click();
   assert.equal(window.legacyCopied, true, "legacy copy fallback must run when the Clipboard API rejects");
