@@ -45,7 +45,7 @@ jobs:
           test -s public/_headers
           test -s public/_redirects
           if grep -rq "calculateallinone.vercel.app" public/; then echo "Old Vercel host found in public output"; exit 1; fi
-          if grep -rq "calculatesallinone.malikadeelbhatti" public/; then echo "Old workers host found in public output"; exit 1; fi
+          if grep -rq "calculateallinone.malikadeelbhatti.workers.dev" public/; then echo "Old workers host found in public output"; exit 1; fi
       - name: Deploy Worker with static assets
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
         env:
@@ -59,7 +59,7 @@ jobs:
       - name: Verify production host
         run: |
           for attempt in 1 2 3 4 5 6; do
-            code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculateallinone.malikadeelbhatti.workers.dev/)
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculators.ma.workers.dev/)
             echo "attempt $attempt HTTP $code"
             if [ "$code" = "200" ]; then exit 0; fi
             sleep 5
