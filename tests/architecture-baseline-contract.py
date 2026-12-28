@@ -109,6 +109,7 @@ class RepositoryBaselineIntegrationTests(unittest.TestCase):
         self.assertEqual(wrangler.get("name"), "calculators")
         self.assertIs(wrangler.get("workers_dev"), True)
         self.assertEqual(wrangler.get("assets", {}).get("directory"), "./public")
+        self.assertEqual(wrangler.get("assets", {}).get("html_handling"), "auto-trailing-slash")
         config = json.loads((ROOT / "cloudflare-site.json").read_text(encoding="utf-8"))
         self.assertTrue(config.get("headers"), "Cloudflare security headers must remain configured")
         self.assertTrue(config.get("routes"), "Cloudflare redirect rules must remain configured")
