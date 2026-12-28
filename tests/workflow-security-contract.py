@@ -115,36 +115,31 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
         self.assertEqual(failures, [], "\n".join(failures))
 
 
-    def test_cloudflare_hostname_migration_is_main_only_guarded_and_ordered(self):
+    def test_cloudflare_hostname_migration_is_fixed_to_approved_account_subdomain(self):
         workflow = (ROOT / ".github/workflows/deploy-cloudflare.yml").read_text(encoding="utf-8")
         self.assertIn("branches: [main]", workflow)
+        ci_workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        self.assertIn("\n      - name: Test safe monetization configuration\n        run: python tests/monetization-smoke.py", ci_workflow)
         self.assertNotIn("pull_request:", workflow)
         self.assertNotIn("workflow_dispatch:", workflow)
         for required in (
-            "id: account_subdomain",
-            "malikadeelbhatti|ma",
+            "malikadeelbhatti) echo",
+            "https://calculators.malikadeelbhatti.workers.dev",
+            "SITE_URL: https://calculators.malikadeelbhatti.workers.dev",
             "Verify new Worker on the current account hostname",
-            "for attempt in $(seq 1 12)",
-            "Staging root did not become healthy",
-            "if: steps.account_subdomain.outputs.current_subdomain == 'malikadeelbhatti'",
-            "Change account workers.dev subdomain with rollback protection",
-            "restoring the previous workers.dev subdomain",
             "Verify final Cloudflare host and SEO signals",
-            "Remove the obsolete Cloudflare Worker after target verification",
-            "https://calculators.ma.workers.dev/sitemap.xml",
+            "Unavailable ma hostname found in public output",
         ):
-            self.assertIn(required, workflow, "Missing Cloudflare migration safeguard: " + required)
+            self.assertIn(required, workflow, "Missing approved-host safeguard: " + required)
+        self.assertNotIn("Change account workers.dev subdomain", workflow)
+        self.assertIn("workers/subdomain", workflow)
+        self.assertNotIn("-X DELETE", workflow)
+        self.assertNotIn("-X PUT", workflow)
+        self.assertNotIn("Remove the obsolete Cloudflare Worker", workflow)
+        self.assertNotIn("workers/scripts/calculateallinone", workflow)
         self.assertLess(
             workflow.index("Verify new Worker on the current account hostname"),
-            workflow.index("Change account workers.dev subdomain with rollback protection"),
-        )
-        self.assertLess(
-            workflow.index("Change account workers.dev subdomain with rollback protection"),
             workflow.index("Verify final Cloudflare host and SEO signals"),
-        )
-        self.assertLess(
-            workflow.index("Verify final Cloudflare host and SEO signals"),
-            workflow.index("Remove the obsolete Cloudflare Worker after target verification"),
         )
 
 
