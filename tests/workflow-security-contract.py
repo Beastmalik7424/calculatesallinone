@@ -129,6 +129,8 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
             "if: steps.account_subdomain.outputs.current_subdomain == 'malikadeelbhatti'",
             "Change account workers.dev subdomain with rollback protection",
             "restoring the previous workers.dev subdomain",
+            "Sanitized API response",
+            "Cloudflare API \\(.code): \\(.message)",
             "Verify final Cloudflare host and SEO signals",
             "Remove the obsolete Cloudflare Worker after target verification",
             "https://calculators.ma.workers.dev/sitemap.xml",
