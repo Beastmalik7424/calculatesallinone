@@ -6,7 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path("public")
-SITE = "https://calculateallinone.malikadeelbhatti.workers.dev"
+SITE = "https://calculators.ma.workers.dev"
 page = ROOT / "404.html"
 assert page.is_file(), "The build must generate the custom root 404.html"
 html = page.read_text(encoding="utf-8")
