@@ -104,13 +104,13 @@ class RepositoryBaselineIntegrationTests(unittest.TestCase):
         self.assertEqual(len(routes), len(set(routes)), "approved route baseline contains duplicates")
         self.assertEqual(routes, sorted(routes), "approved route baseline must use deterministic sorted order")
 
-    def test_vercel_static_output_contract_matches_snapshot(self):
-        self.assertTrue(BASELINE.is_file(), "approved build baseline is missing")
-        snapshot = json.loads(BASELINE.read_text(encoding="utf-8"))
-        vercel = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
-        self.assertEqual(vercel.get("installCommand"), snapshot["vercel"]["installCommand"])
-        self.assertEqual(vercel.get("buildCommand"), snapshot["vercel"]["buildCommand"])
-        self.assertEqual(vercel.get("outputDirectory"), snapshot["vercel"]["outputDirectory"])
+    def test_cloudflare_static_output_contract_matches_worker_config(self):
+        wrangler = json.loads((ROOT / "wrangler.jsonc").read_text(encoding="utf-8"))
+        self.assertEqual(wrangler.get("name"), "calculators")
+        self.assertEqual(wrangler.get("assets", {}).get("directory"), "./public")
+        config = json.loads((ROOT / "cloudflare-site.json").read_text(encoding="utf-8"))
+        self.assertTrue(config.get("headers"), "Cloudflare security headers must remain configured")
+        self.assertTrue(config.get("routes"), "Cloudflare redirect rules must remain configured")
 
 
 if __name__ == "__main__":
