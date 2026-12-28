@@ -124,8 +124,8 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
             "SITE_URL: https://calculators.malikadeelbhatti.workers.dev",
             "Verify final Cloudflare host and SEO signals",
             "https://calculators.malikadeelbhatti.workers.dev/sitemap.xml",
-            "https://calculators.malikadeelbhatti.workers.dev/robots.txt",
-            "https://calculators.malikadeelbhatti.workers.dev/ads.txt",
+            "Sitemap: https://calculators.malikadeelbhatti.workers.dev/sitemap.xml",
+            "for path in / /sitemap.xml /robots.txt /ads.txt",
         ):
             self.assertIn(required, workflow, "Missing active-host deployment safeguard: " + required)
         self.assertNotIn("calculators.ma.workers.dev", workflow)
