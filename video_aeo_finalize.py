@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(os.environ.get("PUBLIC_ROOT", "public"))
-SITE = os.environ.get("SITE_URL", "https://calculateallinone.malikadeelbhatti.workers.dev").rstrip("/")
+SITE = os.environ.get("SITE_URL", "https://calculators.ma.workers.dev").rstrip("/")
 
 PAGES = {
     "/percentage-difference-calculator/": {
