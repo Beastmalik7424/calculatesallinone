@@ -77,10 +77,18 @@ jobs:
           CURRENT_SUBDOMAIN: ${{ steps.account_subdomain.outputs.current_subdomain }}
         run: |
           base="https://calculators.$CURRENT_SUBDOMAIN.workers.dev"
-          for path in / /sitemap.xml /robots.txt /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
-            code=$(curl --silent --output /dev/null --write-out '%{http_code}' "$base$path")
+          root_code=0
+          for attempt in $(seq 1 12); do
+            root_code=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 15 "$base/")
+            echo "staging root attempt $attempt HTTP $root_code"
+            if [ "$root_code" = "200" ]; then break; fi
+            sleep 5
+          done
+          test "$root_code" = "200" || { echo "Staging root did not become healthy; account hostname remains unchanged."; exit 1; }
+          for path in /sitemap.xml /robots.txt /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 15 "$base$path")
             echo "$path HTTP $code"
-            test "$code" = "200" || { echo "Staging verification failed; account hostname remains unchanged."; exit 1; }
+            test "$code" = "200" || { echo "Staging route verification failed; account hostname remains unchanged."; exit 1; }
           done
       - name: Change account workers.dev subdomain with rollback protection
         if: steps.account_subdomain.outputs.current_subdomain == 'malikadeelbhatti'
