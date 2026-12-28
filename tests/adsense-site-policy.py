@@ -87,7 +87,7 @@ for phrase in (
     "Jurisdiction: Punjab, Pakistan",
     "DoubleClick",
     "No advertising consent banner is active",
-    "December 17, 2026",
+    "December 28, 2026",
     "Effective date: 28 December 2026",
     "under 13",
     "This policy governs Google AdSense and DoubleClick advertising if and when ads are enabled",
