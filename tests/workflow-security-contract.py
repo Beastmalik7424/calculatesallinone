@@ -118,6 +118,7 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
     def test_cloudflare_hostname_migration_is_fixed_to_approved_account_subdomain(self):
         workflow = (ROOT / ".github/workflows/deploy-cloudflare.yml").read_text(encoding="utf-8")
         self.assertIn("branches: [main]", workflow)
+        self.assertIn("\\n      - name: Test safe monetization configuration\\n        run: python tests/monetization-smoke.py", workflow)
         self.assertNotIn("pull_request:", workflow)
         self.assertNotIn("workflow_dispatch:", workflow)
         for required in (

@@ -190,5 +190,5 @@ jobs:
           node tests/tool-pages-contrast-browser.cjs
           node tests/cookie-consent-browser.cjs
           node tests/404-search-browser.cjs
-            - name: Test safe monetization configuration
+      - name: Test safe monetization configuration
         run: python tests/monetization-smoke.py
