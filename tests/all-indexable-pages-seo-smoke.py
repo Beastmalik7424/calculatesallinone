@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path("public")
-SITE = "https://calculateallinone.malikadeelbhatti.workers.dev"
+SITE = "https://calculators.ma.workers.dev"
 INDEXABLE_FILE = Path("indexable.txt")
 NOINDEX_FILE = Path("noindex.txt")
 ERRORS = []
