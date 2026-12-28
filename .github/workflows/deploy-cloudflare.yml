@@ -105,6 +105,8 @@ jobs:
           test "$delete_code" = "204" || { echo "Could not safely release the existing workers.dev subdomain (HTTP $delete_code)."; exit 1; }
           create_response=$(curl --silent --show-error -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"ma"}' "$api")
           if ! jq -e '.success == true and .result.subdomain == "ma"' >/dev/null <<<"$create_response"; then
+            echo "Cloudflare rejected the requested account subdomain. Sanitized API response:"
+            jq -r '(.errors[]?, .messages[]?) | "Cloudflare API (.code): (.message)"' <<<"$create_response" || true
             echo "Target subdomain creation failed; restoring the previous account subdomain."
             restore=$(curl --silent --show-error -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"subdomain":"malikadeelbhatti"}' "$api")
             jq -e '.success == true and .result.subdomain == "malikadeelbhatti"' >/dev/null <<<"$restore" || { echo "CRITICAL: automatic restoration failed; account subdomain needs Cloudflare dashboard recovery."; exit 1; }
