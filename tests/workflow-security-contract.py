@@ -119,7 +119,7 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/deploy-cloudflare.yml").read_text(encoding="utf-8")
         self.assertIn("branches: [main]", workflow)
         ci_workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-        self.assertIn("\\n      - name: Test safe monetization configuration\\n        run: python tests/monetization-smoke.py", ci_workflow)
+        self.assertIn("\n      - name: Test safe monetization configuration\n        run: python tests/monetization-smoke.py", ci_workflow)
         self.assertNotIn("pull_request:", workflow)
         self.assertNotIn("workflow_dispatch:", workflow)
         for required in (
