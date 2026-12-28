@@ -1,0 +1,179 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://a7s.ai 'sha256-le9Uh/C89+syw6sAq1UMBp1jlOUPd1tL7j9rZIgeqa0=' 'sha256-a0vlo9RqrJ2aMGlVgE7YLcLmmIYIpLV8fht58LgyoR4=' 'sha256-215x/lKjZjuApt4d3heEJwq59EqLPSs1ZVPYvnkceew=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://adservice.google.com https://*.doubleclick.net https://www.googletagservices.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://fazier.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://*.google.com https://*.gstatic.com https://ep1.adtrafficquality.google https://*.adtrafficquality.google; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://a7s.ai https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://*.adtrafficquality.google; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/site.css",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": "[a-f0-9]{16}"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/app.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": "[a-f0-9]{16}"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/zakat-calculator.js",
+      "has": [
+        {
+          "type": "query",
+          "key": "v",
+          "value": "[a-f0-9]{16}"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "src": "^/favicon\\.ico$",
+      "headers": {
+        "Location": "/assets/favicon.svg"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/emi-calculator\\.html$",
+      "headers": {
+        "Location": "/emi-calculator/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/ur/emi-calculator/?$",
+      "headers": {
+        "Location": "/emi-calculator/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/contact$",
+      "headers": {
+        "Location": "/contact/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/editorial-policy$",
+      "headers": {
+        "Location": "/editorial-policy/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/methodology$",
+      "headers": {
+        "Location": "/methodology/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/privacy$",
+      "headers": {
+        "Location": "/privacy/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/terms$",
+      "headers": {
+        "Location": "/terms/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/marketplaces/?$",
+      "headers": {
+        "Location": "/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/ur/zakat/?$",
+      "headers": {
+        "Location": "/ur/zakat-calculator/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/(?!.*\\.[^/]+$)(.*[^/])$",
+      "headers": {
+        "Location": "/$1/"
+      },
+      "status": 308
+    }
+  ]
+}
