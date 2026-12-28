@@ -22,6 +22,7 @@ for key, expected in (
 ):
     assert global_headers.get(key) == expected, f"Security header changed unexpectedly: {key}"
 
+rules = config.get("headers", [])
 asset_rules = [rule for rule in rules if rule.get("source", "").startswith("/assets")]
 assert len(asset_rules) == 1, "Use one wildcard rule for all static assets"
 asset_rule = asset_rules[0]
