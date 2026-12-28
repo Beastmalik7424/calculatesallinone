@@ -67,4 +67,4 @@ A crawl reports observed technical evidence. It does not establish Google rankin
 
 Before changing page metadata, schema or internal links, verify each finding against the source generator and existing regression tests. Generated files under `public/` must only be produced by `npm run build`, never edited by hand. Preserve calculator formulas, UI structure, page positioning, CSS, URLs, canonical/hreflang directives, robots policy and sitemap coverage unless a separately reviewed change proves a specific correction is necessary.
 
-The workflow does not deploy to Vercel and has read-only repository permissions.
+The workflow does not deploy to Cloudflare Workers and has read-only repository permissions.
