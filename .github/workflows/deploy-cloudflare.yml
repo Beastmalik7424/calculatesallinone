@@ -94,7 +94,7 @@ jobs:
           fi
           base="https://calculators.ma.workers.dev"
           verified=false
-          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+          for attempt in $(seq 1 24); do
             root_code=$(curl --silent --output /dev/null --write-out '%{http_code}' "$base/")
             echo "target host attempt $attempt HTTP $root_code"
             if [ "$root_code" = "200" ]; then verified=true; break; fi
@@ -118,12 +118,19 @@ jobs:
               exit 1
             fi
           done
+          curl --fail --silent --show-error "$base/" | grep -Fq '<link rel="canonical" href="https://calculators.ma.workers.dev/">'
+          curl --fail --silent --show-error "$base/sitemap.xml" | grep -Fq '<loc>https://calculators.ma.workers.dev/</loc>'
+          curl --fail --silent --show-error "$base/robots.txt" | grep -Fq 'Sitemap: https://calculators.ma.workers.dev/sitemap.xml'
+          if curl --fail --silent --show-error "$base/" | grep -Fq 'calculateallinone.malikadeelbhatti.workers.dev'; then
+            echo "Old Worker hostname remains in the published homepage."
+            exit 1
+          fi
       - name: Remove the obsolete Cloudflare Worker after target verification
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: c792aa19f5c8e7bb3d8d27929ac38414
         run: |
           response_code=$(curl --silent --show-error --output /tmp/old-worker-delete.json --write-out '%{http_code}' -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/calculateallinone")
-          test "$response_code" = "200" || { echo "New host is live, but obsolete Worker deletion failed (HTTP $response_code)."; exit 1; }
+          test "$response_code" = "200" && jq -e '.success == true' /tmp/old-worker-delete.json >/dev/null || { echo "New host is live, but obsolete Worker deletion failed (HTTP $response_code)."; exit 1; }
           code=$(curl --silent --output /dev/null --write-out '%{http_code}' https://calculators.ma.workers.dev/)
           test "$code" = "200" || { echo "Target host health regressed after old Worker deletion."; exit 1; }
