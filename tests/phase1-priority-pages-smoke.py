@@ -199,11 +199,7 @@ def check_targeted_content():
         ],
         "tasbih-counter": [
             "Maintained by Muhammad Fayyaz Adeel",
-            "Tasbih calculator and free online Tasbeeh counter",
-            "tasbih counter online",
-            "calculator tasbih",
-            "free online Tasbeeh counter",
-            "does not listen to recitation",
+            "does not listen to or verify a recitation",
             "What is a digital Tasbih counter?",
             "How to use this online Tasbih counter",
             "Five phrases and plain meanings",
@@ -313,6 +309,8 @@ def check_tasbih_content_structure():
     assert len(questions) == 7, f"Tasbih page should have seven distinct FAQs, got {len(questions)}"
     assert len({question.casefold() for question in questions}) == len(questions), "Tasbih FAQ questions must not be duplicated"
     content = visible_text("tasbih-counter")
+    assert "Tasbih calculator and free online Tasbeeh counter" not in content, "Redundant keyword-focused Tasbih guide must not be regenerated"
+    assert "People searching for a tasbih calculator" not in content, "Tasbih page must not repeat the keyword-targeting introduction"
     assert "Set 33, 99, 100 or a custom target (1–10,000)" in content, "Tasbih introduction must foreground preset and custom targets"
     assert "Space or Enter" in content and "Undo" in content, "Tasbih introduction must foreground keyboard counting and Undo"
     assert content.casefold().count("three groups of 33 presses") == 1, "The 99-count worked example must appear once"
