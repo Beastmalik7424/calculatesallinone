@@ -1,0 +1,40 @@
+name: Cloudflare production uptime monitor
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-production-uptime
+  cancel-in-progress: true
+
+jobs:
+  uptime:
+    name: Check live production routes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check production endpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://calculators.malikadeelbhatti.workers.dev"
+          tmp="$(mktemp)"
+          trap 'rm -f "$tmp"' EXIT
+
+          for path in / /sitemap.xml /robots.txt /ads.txt /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
+            code="$(curl --silent --show-error --location --retry 2 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 25 --output "$tmp" --write-out '%{http_code}' "$base$path")"
+            if [ "$code" != "200" ]; then
+              echo "::error title=Production uptime check failed::$path returned HTTP $code"
+              exit 1
+            fi
+            echo "PASS $path HTTP $code"
+          done
+
+          curl --fail --silent --show-error --location --max-time 25 "$base/sitemap.xml" | grep -Fq '<loc>https://calculators.malikadeelbhatti.workers.dev/</loc>'
+          curl --fail --silent --show-error --location --max-time 25 "$base/robots.txt" | grep -Fq 'Sitemap: https://calculators.malikadeelbhatti.workers.dev/sitemap.xml'
+          echo "PASS sitemap and robots reference the exact production hostname."
