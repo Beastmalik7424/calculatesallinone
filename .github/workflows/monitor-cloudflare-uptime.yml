@@ -2,7 +2,8 @@ name: Cloudflare production uptime monitor
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # Keep the 15-minute cadence while avoiding the top-of-hour Actions load spike.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,7 +33,11 @@ jobs:
               echo "::error title=Production uptime check failed::$path returned HTTP $code"
               exit 1
             fi
-            echo "PASS $path HTTP $code"
+            if [ ! -s "$tmp" ]; then
+              echo "::error title=Production uptime check failed::$path returned an empty response"
+              exit 1
+            fi
+            echo "PASS $path HTTP $code with non-empty response"
           done
 
           curl --fail --silent --show-error --location --max-time 25 "$base/sitemap.xml" | grep -Fq '<loc>https://calculators.malikadeelbhatti.workers.dev/</loc>'
