@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Validate the homepage and scoped HTML files with the Nu HTML Checker."""
 import json
+import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -29,6 +31,7 @@ VALIDATOR_ENDPOINTS = (ENDPOINT, ALTERNATE_ENDPOINT, THIRD_ENDPOINT)
 REQUEST_TIMEOUT_SECONDS = 15
 REQUEST_INTERVAL_SECONDS = 5
 RETRYABLE_HTTP_CODES = {307, 308, 429, 500, 502, 503, 504}
+VNU_BINARY = os.environ.get("VNU_BINARY")
 
 
 def fetch_validator_result(path, opener=None):
@@ -59,9 +62,52 @@ def fetch_validator_result(path, opener=None):
                 f"HTML VALIDATION FALLBACK {path}: {endpoint} returned {last_error}; "
                 f"trying independent checker {VALIDATOR_ENDPOINTS[index + 1]}"
             )
-    raise RuntimeError(
-        f"all {len(VALIDATOR_ENDPOINTS)} online Nu HTML Checker instances failed for {path}: {last_error}"
+    print(
+        f"HTML VALIDATION OFFLINE FALLBACK {path}: all online Nu HTML Checker "
+        f"instances failed ({last_error}); using the pinned local Nu CLI"
     )
+    return run_offline_validator(path, binary_path=VNU_BINARY)
+
+
+def run_offline_validator(path, binary_path=None, runner=None):
+    """Run the pinned official Nu CLI and parse its JSON even when document errors exit 1."""
+    executable = binary_path or VNU_BINARY
+    if not executable:
+        raise RuntimeError("VNU_BINARY is not configured; offline Nu HTML Checker is unavailable")
+    run = runner or subprocess.run
+    command = [str(executable), "--format", "json", "--stdout", str(path)]
+    try:
+        completed = run(
+            command,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
+    except OSError as exc:
+        raise RuntimeError(f"could not execute pinned Nu HTML Checker CLI: {exc}") from exc
+
+    if completed.returncode not in (0, 1):
+        detail = (completed.stderr or completed.stdout or "").strip()
+        raise RuntimeError(
+            f"pinned Nu HTML Checker CLI execution failed with exit "
+            f"{completed.returncode}: {detail[:1000]}"
+        )
+    try:
+        result = json.loads(completed.stdout)
+    except (TypeError, json.JSONDecodeError) as exc:
+        detail = (completed.stderr or completed.stdout or "").strip()
+        raise RuntimeError(
+            f"pinned Nu HTML Checker CLI returned invalid JSON: {detail[:1000]}"
+        ) from exc
+    if not isinstance(result, dict) or not isinstance(result.get("messages"), list):
+        raise RuntimeError("pinned Nu HTML Checker CLI returned an unexpected JSON structure")
+    if completed.returncode == 1 and not html_errors(result["messages"]):
+        raise RuntimeError(
+            "pinned Nu HTML Checker CLI exited 1 without reporting an HTML error"
+        )
+    return result
 
 
 def html_errors(messages):
