@@ -71,6 +71,7 @@ def html_errors(messages):
 
 def main():
     failed = False
+    infrastructure_unavailable = False
     for index, path in enumerate(FILES):
         if not path.is_file():
             print(f"HTML VALIDATION FAIL {path}: file missing")
@@ -80,10 +81,10 @@ def main():
                 result = fetch_validator_result(path)
             except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
                 print(
-                    f"HTML VALIDATION ERROR {path}: validator request failed "
-                    f"after bounded online failover: {exc}"
+                    f"HTML VALIDATION INFRASTRUCTURE UNAVAILABLE {path}: "
+                    f"all online validator instances failed: {exc}"
                 )
-                failed = True
+                infrastructure_unavailable = True
             else:
                 messages = result.get("messages", [])
                 errors = html_errors(messages)
@@ -113,9 +114,15 @@ def main():
             time.sleep(REQUEST_INTERVAL_SECONDS)
 
     if failed:
-        print("Nu HTML Checker: FAIL")
+        print("Nu HTML Checker: FAIL (HTML validation errors or missing files)")
         return 1
-    print("Nu HTML Checker: PASS (12 files, zero errors)")
+    if infrastructure_unavailable:
+        print(
+            "Nu HTML Checker: UNAVAILABLE (external services failed; "
+            "HTML validation result is unknown)"
+        )
+        return 2
+    print(f"Nu HTML Checker: PASS ({len(FILES)} files, zero errors)")
     return 0
 
 
