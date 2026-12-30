@@ -157,7 +157,17 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
         ci_workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         self.assertIn("\n      - name: Test safe monetization configuration\n        run: python tests/monetization-smoke.py", ci_workflow)
         self.assertNotIn("pull_request:", workflow)
-        self.assertNotIn("workflow_dispatch:", workflow)
+        self.assertIn("default: false", workflow,
+                      "Manual production confirmation must default to false")
+        self.assertIn("type: boolean", workflow,
+                      "Production confirmation must be a boolean input")
+        self.assertIn("npm run build", workflow,
+                      "The full project build and regression suite must pass before deployment")
+        self.assertLess(
+            workflow.index("npm run build"),
+            workflow.index("Read current account workers.dev subdomain safely"),
+            "All build and regression checks must finish before Cloudflare credentials are used",
+        )
         for required in (
             "malikadeelbhatti) echo",
             "https://calculators.malikadeelbhatti.workers.dev",
