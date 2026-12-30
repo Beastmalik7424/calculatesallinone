@@ -23,8 +23,8 @@ jobs:
         run: |
           set -euo pipefail
           host="calculators.malikadeelbhatti.workers.dev"
-          base="https://$host"
-          http_base="http://$host"
+          base="https://calculators.malikadeelbhatti.workers.dev"
+          http_base="http://calculators.malikadeelbhatti.workers.dev"
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
 
