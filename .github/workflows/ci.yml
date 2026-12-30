@@ -118,7 +118,7 @@ jobs:
           test -x "$validator"
           "$validator" --version
           echo "VNU_BINARY=$validator" >> "$GITHUB_ENV"
-      - name: Test online and offline Nu HTML validator failover
+      - name: Test offline Nu HTML Checker CLI behavior
         run: python3 tests/validate-html-retry-smoke.py
       - name: Validate HTML for homepage and ten scoped pages
         if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
