@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+assert not (ROOT / "vercel.json").exists(), "Vercel deployment configuration must be absent; Cloudflare is the sole hosting platform"
+gitignore_lines = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+assert ".vercel/" not in gitignore_lines, "Remove obsolete Vercel local-artifact ignore entry"
 config = json.loads((ROOT / "cloudflare-site.json").read_text(encoding="utf-8"))
 wrangler = json.loads((ROOT / "wrangler.jsonc").read_text(encoding="utf-8"))
 assets_config = wrangler.get("assets", {})
