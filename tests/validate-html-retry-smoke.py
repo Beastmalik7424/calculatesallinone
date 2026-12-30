@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Regression tests for online Nu HTML Checker failover."""
+"""Regression tests for deterministic offline Nu HTML Checker CLI validation."""
 import importlib.util
 import io
-import urllib.error
+import subprocess
+from contextlib import redirect_stdout
 from pathlib import Path
 
 SCRIPT = Path(__file__).with_name("validate-html.py")
@@ -11,137 +12,113 @@ MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
 
-class FakeResponse:
-    def __init__(self, body):
-        self.body = body
+def test_local_cli_success_returns_json():
+    calls = []
 
-    def __enter__(self):
-        return self
+    def runner(command, **kwargs):
+        calls.append((command, kwargs))
+        return subprocess.CompletedProcess(command, 0, stdout='{"messages":[]}', stderr="")
 
-    def __exit__(self, exc_type, exc, traceback):
-        return False
-
-    def read(self):
-        return self.body
-
-
-def unavailable(request, code):
-    return urllib.error.HTTPError(
-        request.full_url, code, "Service Unavailable", {}, io.BytesIO(b"unavailable")
-    )
+    result = MODULE.run_offline_validator(SCRIPT, binary_path="/tmp/vnu/bin/vnu", runner=runner)
+    assert result == {"messages": []}, result
+    assert calls[0][0] == ["/tmp/vnu/bin/vnu", "--format", "json", "--stdout", str(SCRIPT)]
+    assert calls[0][1]["timeout"] == 120
 
 
-def test_primary_rate_limit_falls_back_to_alternate():
-    attempts = []
+def test_local_cli_document_errors_are_preserved_on_exit_one():
+    error = {"type": "error", "lastLine": 7, "message": "Invalid HTML"}
 
-    def opener(request, timeout):
-        attempts.append(request.full_url)
-        if request.full_url.startswith(MODULE.ENDPOINT):
-            raise urllib.error.HTTPError(
-                request.full_url, 429, "Too Many Requests",
-                {"Retry-After": "120"}, io.BytesIO(b"rate limited")
-            )
-        return FakeResponse(b'{"messages":[]}')
-
-    result = MODULE.fetch_validator_result(SCRIPT, opener=opener)
-    assert result == {"messages": []}
-    assert attempts == [MODULE.ENDPOINT, MODULE.ALTERNATE_ENDPOINT], attempts
-
-
-def test_primary_and_alternate_outage_falls_back_to_third_checker():
-    attempts = []
-
-    def opener(request, timeout):
-        attempts.append(request.full_url)
-        if request.full_url == MODULE.THIRD_ENDPOINT:
-            return FakeResponse(b'{"messages":[]}')
-        raise unavailable(request, 503)
-
-    result = MODULE.fetch_validator_result(SCRIPT, opener=opener)
-    assert result == {"messages": []}
-    assert attempts == list(MODULE.VALIDATOR_ENDPOINTS), attempts
-
-
-def test_non_retryable_http_error_fails_without_fallback():
-    attempts = []
-
-    def opener(request, timeout):
-        attempts.append(request.full_url)
-        raise urllib.error.HTTPError(
-            request.full_url, 400, "Bad Request", {}, io.BytesIO(b"invalid request")
+    def runner(command, **kwargs):
+        return subprocess.CompletedProcess(
+            command, 1, stdout='{"messages":[{"type":"error","lastLine":7,"message":"Invalid HTML"}]}', stderr=""
         )
 
+    result = MODULE.run_offline_validator(SCRIPT, binary_path="/tmp/vnu", runner=runner)
+    assert MODULE.html_errors(result["messages"]) == [error], result
+
+
+def test_local_cli_unexpected_exit_code_fails_closed():
+    def runner(command, **kwargs):
+        return subprocess.CompletedProcess(command, 2, stdout="", stderr="JVM failed")
+
     try:
-        MODULE.fetch_validator_result(SCRIPT, opener=opener)
-    except urllib.error.HTTPError as exc:
-        assert exc.code == 400, exc.code
+        MODULE.run_offline_validator(SCRIPT, binary_path="/tmp/vnu", runner=runner)
+    except RuntimeError as exc:
+        assert "execution failed with exit 2" in str(exc), exc
     else:
-        raise AssertionError("HTTP 400 must fail without accepting a fallback result")
-    assert attempts == [MODULE.ENDPOINT], attempts
+        raise AssertionError("A broken local validator must not pass HTML validation")
 
 
-def test_removed_preferred_source_marker_is_reported_as_an_html_error():
-    google_marker = {
-        "type": "error",
-        "message": "Attribute “google-add-preferred-source-btn” not allowed on element “div” at this point."
-    }
-    unrelated_error = {
-        "type": "error",
-        "message": "Attribute “unexpected-custom-attribute” not allowed on element “div” at this point."
-    }
-    warning = {"type": "info", "subType": "warning", "message": "A warning"}
-    assert MODULE.html_errors([google_marker, unrelated_error, warning]) == [
-        google_marker, unrelated_error
-    ]
+def test_local_cli_malformed_json_fails_closed():
+    def runner(command, **kwargs):
+        return subprocess.CompletedProcess(command, 0, stdout="not-json", stderr="")
+
+    try:
+        MODULE.run_offline_validator(SCRIPT, binary_path="/tmp/vnu", runner=runner)
+    except RuntimeError as exc:
+        assert "invalid JSON" in str(exc), exc
+    else:
+        raise AssertionError("Malformed validator output must fail closed")
 
 
+def test_local_cli_unexpected_json_shape_fails_closed():
+    def runner(command, **kwargs):
+        return subprocess.CompletedProcess(command, 0, stdout='{"messages":null}', stderr="")
+
+    try:
+        MODULE.run_offline_validator(SCRIPT, binary_path="/tmp/vnu", runner=runner)
+    except RuntimeError as exc:
+        assert "unexpected JSON structure" in str(exc), exc
+    else:
+        raise AssertionError("Unexpected validator JSON must fail closed")
 
 
-def test_main_reports_validator_outage_as_infrastructure_status(tmp_path=None):
-    from contextlib import redirect_stdout
-    from pathlib import Path
-    import tempfile
+def test_local_cli_timeout_fails_closed():
+    def runner(command, **kwargs):
+        raise subprocess.TimeoutExpired(command, kwargs["timeout"])
 
-    with tempfile.TemporaryDirectory() as directory:
-        html_file = Path(directory) / "index.html"
-        html_file.write_text("<!doctype html><html><head></head><body></body></html>", encoding="utf-8")
-        original_files = MODULE.FILES
-        original_fetch = MODULE.fetch_validator_result
-        original_sleep = MODULE.time.sleep
+    try:
+        MODULE.run_offline_validator(SCRIPT, binary_path="/tmp/vnu", runner=runner)
+    except RuntimeError as exc:
+        assert "120-second timeout" in str(exc), exc
+    else:
+        raise AssertionError("A timed-out local validator must fail closed")
+
+
+def test_missing_binary_fails_closed():
+    original_binary = MODULE.VNU_BINARY
+    try:
+        MODULE.VNU_BINARY = None
         try:
-            MODULE.FILES = [html_file]
-            MODULE.fetch_validator_result = lambda path: (_ for _ in ()).throw(
-                RuntimeError("all online validator instances unavailable")
-            )
-            MODULE.time.sleep = lambda seconds: None
-            output = io.StringIO()
-            with redirect_stdout(output):
-                status = MODULE.main()
-            assert status == 2, output.getvalue()
-            assert "INFRASTRUCTURE UNAVAILABLE" in output.getvalue(), output.getvalue()
-        finally:
-            MODULE.FILES = original_files
-            MODULE.fetch_validator_result = original_fetch
-            MODULE.time.sleep = original_sleep
+            MODULE.run_offline_validator(SCRIPT, binary_path=None, runner=lambda *a, **k: None)
+        except RuntimeError as exc:
+            assert "VNU_BINARY is not configured" in str(exc), exc
+        else:
+            raise AssertionError("Missing local validator must not pass HTML validation")
+    finally:
+        MODULE.VNU_BINARY = original_binary
+
+
+def test_html_errors_excludes_warnings():
+    error = {"type": "error", "message": "Invalid HTML"}
+    fatal = {"type": "fatal", "message": "Fatal parse error"}
+    warning = {"type": "info", "subType": "warning", "message": "A warning"}
+    assert MODULE.html_errors([error, fatal, warning]) == [error, fatal]
 
 
 def test_main_keeps_real_html_errors_fatal():
-    from contextlib import redirect_stdout
-    from pathlib import Path
-    import tempfile
+    from tempfile import TemporaryDirectory
 
-    with tempfile.TemporaryDirectory() as directory:
+    with TemporaryDirectory() as directory:
         html_file = Path(directory) / "index.html"
         html_file.write_text("<!doctype html><html><head></head><body></body></html>", encoding="utf-8")
         original_files = MODULE.FILES
-        original_fetch = MODULE.fetch_validator_result
-        original_sleep = MODULE.time.sleep
+        original_validate = MODULE.run_offline_validator
         try:
             MODULE.FILES = [html_file]
-            MODULE.fetch_validator_result = lambda path: {
+            MODULE.run_offline_validator = lambda path: {
                 "messages": [{"type": "error", "message": "Invalid HTML"}]
             }
-            MODULE.time.sleep = lambda seconds: None
             output = io.StringIO()
             with redirect_stdout(output):
                 status = MODULE.main()
@@ -149,15 +126,41 @@ def test_main_keeps_real_html_errors_fatal():
             assert "HTML VALIDATION FAIL" in output.getvalue(), output.getvalue()
         finally:
             MODULE.FILES = original_files
-            MODULE.fetch_validator_result = original_fetch
-            MODULE.time.sleep = original_sleep
+            MODULE.run_offline_validator = original_validate
+
+
+def test_main_fails_when_local_cli_unavailable():
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory() as directory:
+        html_file = Path(directory) / "index.html"
+        html_file.write_text("<!doctype html><html><head></head><body></body></html>", encoding="utf-8")
+        original_files = MODULE.FILES
+        original_validate = MODULE.run_offline_validator
+        try:
+            MODULE.FILES = [html_file]
+            MODULE.run_offline_validator = lambda path: (_ for _ in ()).throw(
+                RuntimeError("local CLI unavailable")
+            )
+            output = io.StringIO()
+            with redirect_stdout(output):
+                status = MODULE.main()
+            assert status == 2, output.getvalue()
+            assert "UNAVAILABLE" in output.getvalue(), output.getvalue()
+        finally:
+            MODULE.FILES = original_files
+            MODULE.run_offline_validator = original_validate
 
 
 if __name__ == "__main__":
-    test_primary_rate_limit_falls_back_to_alternate()
-    test_primary_and_alternate_outage_falls_back_to_third_checker()
-    test_non_retryable_http_error_fails_without_fallback()
-    test_removed_preferred_source_marker_is_reported_as_an_html_error()
-    test_main_reports_validator_outage_as_infrastructure_status()
+    test_local_cli_success_returns_json()
+    test_local_cli_document_errors_are_preserved_on_exit_one()
+    test_local_cli_unexpected_exit_code_fails_closed()
+    test_local_cli_malformed_json_fails_closed()
+    test_local_cli_unexpected_json_shape_fails_closed()
+    test_local_cli_timeout_fails_closed()
+    test_missing_binary_fails_closed()
+    test_html_errors_excludes_warnings()
     test_main_keeps_real_html_errors_fatal()
-    print("Nu HTML Checker online failover regression: PASS")
+    test_main_fails_when_local_cli_unavailable()
+    print("Nu HTML Checker offline CLI regression: PASS")
