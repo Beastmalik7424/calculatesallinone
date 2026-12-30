@@ -84,7 +84,10 @@ def run_offline_validator(path, binary_path=None, runner=None):
             encoding="utf-8",
             errors="replace",
             check=False,
+            timeout=120,
         )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("pinned Nu HTML Checker CLI exceeded the 120-second timeout") from exc
     except OSError as exc:
         raise RuntimeError(f"could not execute pinned Nu HTML Checker CLI: {exc}") from exc
 
