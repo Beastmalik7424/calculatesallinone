@@ -25,7 +25,9 @@ jobs:
           set -euo pipefail
           base="https://calculators.malikadeelbhatti.workers.dev"
           tmp="$(mktemp)"
-          trap 'rm -f "$tmp"' EXIT
+          sitemap_tmp="$(mktemp)"
+          robots_tmp="$(mktemp)"
+          trap 'rm -f "$tmp" "$sitemap_tmp" "$robots_tmp"' EXIT
 
           for path in / /sitemap.xml /robots.txt /ads.txt /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
             code="$(curl --silent --show-error --location --retry 2 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 25 --output "$tmp" --write-out '%{http_code}' "$base$path")"
@@ -40,6 +42,16 @@ jobs:
             echo "PASS $path HTTP $code with non-empty response"
           done
 
-          curl --fail --silent --show-error --location --max-time 25 "$base/sitemap.xml" | grep -Fq '<loc>https://calculators.malikadeelbhatti.workers.dev/</loc>'
-          curl --fail --silent --show-error --location --max-time 25 "$base/robots.txt" | grep -Fq 'Sitemap: https://calculators.malikadeelbhatti.workers.dev/sitemap.xml'
+          curl --fail --silent --show-error --location --max-time 25 --output "$sitemap_tmp" "$base/sitemap.xml"
+          if ! grep -Fq '<loc>https://calculators.malikadeelbhatti.workers.dev/</loc>' "$sitemap_tmp"; then
+            echo "::error title=Production sitemap check failed::Expected canonical production homepage URL was not found."
+            exit 1
+          fi
+
+          curl --fail --silent --show-error --location --max-time 25 --output "$robots_tmp" "$base/robots.txt"
+          if ! grep -Fq 'Sitemap: https://calculators.malikadeelbhatti.workers.dev/sitemap.xml' "$robots_tmp"; then
+            echo "::error title=Production robots check failed::Expected production sitemap URL was not found."
+            exit 1
+          fi
+
           echo "PASS sitemap and robots reference the exact production hostname."
