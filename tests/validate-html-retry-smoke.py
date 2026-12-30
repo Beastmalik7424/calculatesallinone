@@ -93,6 +93,7 @@ def test_all_online_outages_use_official_local_cli_fallback():
         "/tmp/vnu-runtime-image/bin/vnu", "--format", "json", "--stdout", str(SCRIPT)
     ], cli_calls
     assert cli_calls[0][1]["capture_output"] is True
+    assert cli_calls[0][1]["timeout"] == 120
 
 
 def test_local_cli_runtime_failure_is_not_treated_as_valid_html():
@@ -107,6 +108,20 @@ def test_local_cli_runtime_failure_is_not_treated_as_valid_html():
         assert "execution failed with exit 2" in str(exc), exc
     else:
         raise AssertionError("A broken local validator must not pass HTML validation")
+
+
+def test_local_cli_timeout_is_not_treated_as_valid_html():
+    import subprocess
+
+    def runner(command, **kwargs):
+        raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+
+    try:
+        MODULE.run_offline_validator(SCRIPT, binary_path="/tmp/vnu", runner=runner)
+    except RuntimeError as exc:
+        assert "120-second timeout" in str(exc), exc
+    else:
+        raise AssertionError("A timed-out local validator must fail closed")
 
 
 def test_local_cli_malformed_json_is_not_treated_as_valid_html():
@@ -220,6 +235,7 @@ if __name__ == "__main__":
     test_all_online_outages_use_official_local_cli_fallback()
     test_local_cli_runtime_failure_is_not_treated_as_valid_html()
     test_local_cli_malformed_json_is_not_treated_as_valid_html()
+    test_local_cli_timeout_is_not_treated_as_valid_html()
     test_non_retryable_http_error_fails_without_fallback()
     test_removed_preferred_source_marker_is_reported_as_an_html_error()
     test_main_reports_validator_outage_as_infrastructure_status()
