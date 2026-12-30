@@ -1,12 +1,7 @@
-#!/usr/bin/env python3
-"""Validate the homepage and scoped HTML files with the Nu HTML Checker."""
 import json
 import os
 import subprocess
 import sys
-import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 FILES = [
@@ -118,58 +113,100 @@ def html_errors(messages):
     return [message for message in messages if message.get("type") in ("error", "fatal")]
 
 
+def run_offline_validator(path, binary_path=None, runner=None):
+    """Run the pinned official Nu CLI and parse its JSON even when document errors exit 1."""
+    executable = binary_path or VNU_BINARY
+    if not executable:
+        raise RuntimeError("VNU_BINARY is not configured; offline Nu HTML Checker is unavailable")
+    run = runner or subprocess.run
+    command = [str(executable), "--format", "json", "--stdout", str(path)]
+    try:
+        completed = run(
+            command,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+            timeout=120,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("pinned Nu HTML Checker CLI exceeded the 120-second timeout") from exc
+    except OSError as exc:
+        raise RuntimeError(f"could not execute pinned Nu HTML Checker CLI: {exc}") from exc
+
+    if completed.returncode not in (0, 1):
+        detail = (completed.stderr or completed.stdout or "").strip()
+        raise RuntimeError(
+            f"pinned Nu HTML Checker CLI execution failed with exit "
+            f"{completed.returncode}: {detail[:1000]}"
+        )
+    try:
+        result = json.loads(completed.stdout)
+    except (TypeError, json.JSONDecodeError) as exc:
+        detail = (completed.stderr or completed.stdout or "").strip()
+        raise RuntimeError(
+            f"pinned Nu HTML Checker CLI returned invalid JSON: {detail[:1000]}"
+        ) from exc
+    if not isinstance(result, dict) or not isinstance(result.get("messages"), list):
+        raise RuntimeError("pinned Nu HTML Checker CLI returned an unexpected JSON structure")
+    if completed.returncode == 1 and not html_errors(result["messages"]):
+        raise RuntimeError(
+            "pinned Nu HTML Checker CLI exited 1 without reporting an HTML error"
+        )
+    return result
+
+
+def html_errors(messages):
+    """Return every Nu Checker error or fatal diagnostic without vendor-specific exceptions."""
+    return [message for message in messages if message.get("type") in ("error", "fatal")]
+
+
 def main():
     failed = False
     infrastructure_unavailable = False
-    for index, path in enumerate(FILES):
+    for path in FILES:
         if not path.is_file():
             print(f"HTML VALIDATION FAIL {path}: file missing")
             failed = True
-        else:
-            try:
-                result = fetch_validator_result(path)
-            except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
+            continue
+        try:
+            result = run_offline_validator(path)
+        except RuntimeError as exc:
+            print(f"HTML VALIDATION INFRASTRUCTURE UNAVAILABLE {path}: {exc}")
+            infrastructure_unavailable = True
+            continue
+
+        messages = result["messages"]
+        errors = html_errors(messages)
+        warnings = [
+            message for message in messages
+            if message.get("type") == "info" and message.get("subType") == "warning"
+        ]
+        if errors:
+            print(
+                f"HTML VALIDATION FAIL {path}: "
+                f"{len(errors)} errors, {len(warnings)} warnings"
+            )
+            for item in errors:
+                line = item.get("lastLine", item.get("firstLine", "?"))
+                col = item.get("lastColumn", item.get("firstColumn", "?"))
                 print(
-                    f"HTML VALIDATION INFRASTRUCTURE UNAVAILABLE {path}: "
-                    f"all online validator instances failed: {exc}"
+                    f"  line {line}, col {col}: "
+                    f"{item.get('message', 'Unspecified HTML error')}"
                 )
-                infrastructure_unavailable = True
-            else:
-                messages = result.get("messages", [])
-                errors = html_errors(messages)
-                warnings = [
-                    m for m in messages
-                    if m.get("type") == "info" and m.get("subType") == "warning"
-                ]
-                if errors:
-                    print(
-                        f"HTML VALIDATION FAIL {path}: "
-                        f"{len(errors)} errors, {len(warnings)} warnings"
-                    )
-                    for item in errors:
-                        line = item.get("lastLine", item.get("firstLine", "?"))
-                        col = item.get("lastColumn", item.get("firstColumn", "?"))
-                        print(
-                            f"  line {line}, col {col}: "
-                            f"{item.get('message', 'Unspecified HTML error')}"
-                        )
-                    failed = True
-                else:
-                    print(
-                        f"HTML VALIDATION PASS {path}: "
-                        f"0 errors, {len(warnings)} warnings"
-                    )
-        if index < len(FILES) - 1:
-            time.sleep(REQUEST_INTERVAL_SECONDS)
+            failed = True
+        else:
+            print(
+                f"HTML VALIDATION PASS {path}: "
+                f"0 errors, {len(warnings)} warnings"
+            )
 
     if failed:
         print("Nu HTML Checker: FAIL (HTML validation errors or missing files)")
         return 1
     if infrastructure_unavailable:
-        print(
-            "Nu HTML Checker: UNAVAILABLE (external services failed; "
-            "HTML validation result is unknown)"
-        )
+        print("Nu HTML Checker: UNAVAILABLE (local CLI execution or output failed)")
         return 2
     print(f"Nu HTML Checker: PASS ({len(FILES)} files, zero errors)")
     return 0
