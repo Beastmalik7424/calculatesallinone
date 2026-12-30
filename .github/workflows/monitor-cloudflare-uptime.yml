@@ -107,14 +107,20 @@ jobs:
             echo "PASS HEAD $path HTTP 200"
           done
 
-          request GET "$base/sitemap.xml" 200 "sitemap" >/dev/null
-          content_type "$tmp/headers" "xml" "sitemap"
-          grep -Fq "<loc>$base/</loc>" "$tmp/body" || fail "Sitemap does not contain the exact production homepage URL"
+          sitemap_tmp="$tmp/sitemap.xml"
+          sitemap_headers="$tmp/sitemap-headers"
+          sitemap_code="$(curl --silent --show-error --max-redirs 0 --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 --dump-header "$sitemap_headers" --output "$sitemap_tmp" --write-out '%{http_code}' "$base/sitemap.xml")" || fail "Sitemap request failed"
+          [ "$sitemap_code" = "200" ] || fail "Sitemap expected HTTP 200, received HTTP $sitemap_code"
+          content_type "$sitemap_headers" "xml" "sitemap"
+          grep -Fq "<loc>$base/</loc>" "$sitemap_tmp" || fail "Sitemap does not contain the exact production homepage URL"
           echo "PASS sitemap XML and production hostname"
 
-          request GET "$base/robots.txt" 200 "robots.txt" >/dev/null
-          content_type "$tmp/headers" "text/plain" "robots.txt"
-          grep -Fq "Sitemap: $base/sitemap.xml" "$tmp/body" || fail "robots.txt does not reference the exact production sitemap"
+          robots_tmp="$tmp/robots.txt"
+          robots_headers="$tmp/robots-headers"
+          robots_code="$(curl --silent --show-error --max-redirs 0 --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 --dump-header "$robots_headers" --output "$robots_tmp" --write-out '%{http_code}' "$base/robots.txt")" || fail "robots.txt request failed"
+          [ "$robots_code" = "200" ] || fail "robots.txt expected HTTP 200, received HTTP $robots_code"
+          content_type "$robots_headers" "text/plain" "robots.txt"
+          grep -Fq "Sitemap: $base/sitemap.xml" "$robots_tmp" || fail "robots.txt does not reference the exact production sitemap"
           echo "PASS robots.txt and production sitemap URL"
 
           request GET "$base/ads.txt" 200 "ads.txt" >/dev/null
