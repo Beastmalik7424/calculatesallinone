@@ -62,6 +62,67 @@ def test_primary_and_alternate_outage_falls_back_to_third_checker():
     assert attempts == list(MODULE.VALIDATOR_ENDPOINTS), attempts
 
 
+def test_all_online_outages_use_official_local_cli_fallback():
+    import subprocess
+
+    attempts = []
+    cli_calls = []
+
+    def opener(request, timeout):
+        attempts.append(request.full_url)
+        raise unavailable(request, 503)
+
+    def cli_runner(command, **kwargs):
+        cli_calls.append((command, kwargs))
+        return subprocess.CompletedProcess(
+            command,
+            1,
+            stdout='{"messages":[{"type":"error","lastLine":7,"message":"Invalid HTML"}]}',
+            stderr="",
+        )
+
+    result = MODULE.fetch_validator_result(
+        SCRIPT,
+        opener=opener,
+        offline_runner=cli_runner,
+        binary_path="/tmp/vnu-runtime-image/bin/vnu",
+    )
+    assert len(attempts) == 3, attempts
+    assert result["messages"][0]["message"] == "Invalid HTML", result
+    assert cli_calls[0][0] == [
+        "/tmp/vnu-runtime-image/bin/vnu", "--format", "json", "--stdout", str(SCRIPT)
+    ], cli_calls
+    assert cli_calls[0][1]["capture_output"] is True
+
+
+def test_local_cli_runtime_failure_is_not_treated_as_valid_html():
+    import subprocess
+
+    def runner(command, **kwargs):
+        return subprocess.CompletedProcess(command, 2, stdout="", stderr="JVM failed")
+
+    try:
+        MODULE.run_offline_validator(SCRIPT, binary_path="/tmp/vnu", runner=runner)
+    except RuntimeError as exc:
+        assert "execution failed with exit 2" in str(exc), exc
+    else:
+        raise AssertionError("A broken local validator must not pass HTML validation")
+
+
+def test_local_cli_malformed_json_is_not_treated_as_valid_html():
+    import subprocess
+
+    def runner(command, **kwargs):
+        return subprocess.CompletedProcess(command, 0, stdout="not-json", stderr="")
+
+    try:
+        MODULE.run_offline_validator(SCRIPT, binary_path="/tmp/vnu", runner=runner)
+    except RuntimeError as exc:
+        assert "invalid JSON" in str(exc), exc
+    else:
+        raise AssertionError("Malformed validator output must fail closed")
+
+
 def test_non_retryable_http_error_fails_without_fallback():
     attempts = []
 
@@ -156,6 +217,9 @@ def test_main_keeps_real_html_errors_fatal():
 if __name__ == "__main__":
     test_primary_rate_limit_falls_back_to_alternate()
     test_primary_and_alternate_outage_falls_back_to_third_checker()
+    test_all_online_outages_use_official_local_cli_fallback()
+    test_local_cli_runtime_failure_is_not_treated_as_valid_html()
+    test_local_cli_malformed_json_is_not_treated_as_valid_html()
     test_non_retryable_http_error_fails_without_fallback()
     test_removed_preferred_source_marker_is_reported_as_an_html_error()
     test_main_reports_validator_outage_as_infrastructure_status()
