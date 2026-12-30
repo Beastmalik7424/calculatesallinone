@@ -25,8 +25,10 @@ require("http://calculators.malikadeelbhatti.workers.dev" in workflow,
         "Monitor must explicitly test the production HTTP endpoint.")
 require("--max-redirs 0" in workflow,
         "Monitor must inspect redirects without automatically following them.")
-require("Location:" in workflow,
+require("location:" in workflow.lower(),
         "Monitor must validate the complete redirect Location header.")
+require("--location" not in workflow,
+        "Monitor must not automatically follow redirects and hide intermediate responses.")
 require("Content-Type" in workflow,
         "Monitor must validate endpoint content types, not only non-empty bodies.")
 require("HEAD" in workflow,
