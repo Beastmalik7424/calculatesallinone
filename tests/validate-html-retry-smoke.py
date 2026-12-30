@@ -86,12 +86,17 @@ def test_local_cli_timeout_fails_closed():
 
 
 def test_missing_binary_fails_closed():
+    original_binary = MODULE.VNU_BINARY
     try:
-        MODULE.run_offline_validator(SCRIPT, binary_path=None, runner=lambda *a, **k: None)
-    except RuntimeError as exc:
-        assert "VNU_BINARY is not configured" in str(exc), exc
-    else:
-        raise AssertionError("Missing local validator must not pass HTML validation")
+        MODULE.VNU_BINARY = None
+        try:
+            MODULE.run_offline_validator(SCRIPT, binary_path=None, runner=lambda *a, **k: None)
+        except RuntimeError as exc:
+            assert "VNU_BINARY is not configured" in str(exc), exc
+        else:
+            raise AssertionError("Missing local validator must not pass HTML validation")
+    finally:
+        MODULE.VNU_BINARY = original_binary
 
 
 def test_html_errors_excludes_warnings():
