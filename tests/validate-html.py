@@ -34,7 +34,7 @@ RETRYABLE_HTTP_CODES = {307, 308, 429, 500, 502, 503, 504}
 VNU_BINARY = os.environ.get("VNU_BINARY")
 
 
-def fetch_validator_result(path, opener=None):
+def fetch_validator_result(path, opener=None, offline_runner=None, binary_path=None):
     """Try three independent online Nu checker instances, failing over on transient outages."""
     open_url = opener or urllib.request.urlopen
     last_error = None
@@ -66,7 +66,7 @@ def fetch_validator_result(path, opener=None):
         f"HTML VALIDATION OFFLINE FALLBACK {path}: all online Nu HTML Checker "
         f"instances failed ({last_error}); using the pinned local Nu CLI"
     )
-    return run_offline_validator(path, binary_path=VNU_BINARY)
+    return run_offline_validator(path, binary_path=binary_path or VNU_BINARY, runner=offline_runner)
 
 
 def run_offline_validator(path, binary_path=None, runner=None):
