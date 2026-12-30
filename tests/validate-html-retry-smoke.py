@@ -95,9 +95,69 @@ def test_removed_preferred_source_marker_is_reported_as_an_html_error():
     ]
 
 
+
+
+def test_main_reports_validator_outage_as_infrastructure_status(tmp_path=None):
+    from contextlib import redirect_stdout
+    from pathlib import Path
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as directory:
+        html_file = Path(directory) / "index.html"
+        html_file.write_text("<!doctype html><html><head></head><body></body></html>", encoding="utf-8")
+        original_files = MODULE.FILES
+        original_fetch = MODULE.fetch_validator_result
+        original_sleep = MODULE.time.sleep
+        try:
+            MODULE.FILES = [html_file]
+            MODULE.fetch_validator_result = lambda path: (_ for _ in ()).throw(
+                RuntimeError("all online validator instances unavailable")
+            )
+            MODULE.time.sleep = lambda seconds: None
+            output = io.StringIO()
+            with redirect_stdout(output):
+                status = MODULE.main()
+            assert status == 2, output.getvalue()
+            assert "INFRASTRUCTURE UNAVAILABLE" in output.getvalue(), output.getvalue()
+        finally:
+            MODULE.FILES = original_files
+            MODULE.fetch_validator_result = original_fetch
+            MODULE.time.sleep = original_sleep
+
+
+def test_main_keeps_real_html_errors_fatal():
+    from contextlib import redirect_stdout
+    from pathlib import Path
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as directory:
+        html_file = Path(directory) / "index.html"
+        html_file.write_text("<!doctype html><html><head></head><body></body></html>", encoding="utf-8")
+        original_files = MODULE.FILES
+        original_fetch = MODULE.fetch_validator_result
+        original_sleep = MODULE.time.sleep
+        try:
+            MODULE.FILES = [html_file]
+            MODULE.fetch_validator_result = lambda path: {
+                "messages": [{"type": "error", "message": "Invalid HTML"}]
+            }
+            MODULE.time.sleep = lambda seconds: None
+            output = io.StringIO()
+            with redirect_stdout(output):
+                status = MODULE.main()
+            assert status == 1, output.getvalue()
+            assert "HTML VALIDATION FAIL" in output.getvalue(), output.getvalue()
+        finally:
+            MODULE.FILES = original_files
+            MODULE.fetch_validator_result = original_fetch
+            MODULE.time.sleep = original_sleep
+
+
 if __name__ == "__main__":
     test_primary_rate_limit_falls_back_to_alternate()
     test_primary_and_alternate_outage_falls_back_to_third_checker()
     test_non_retryable_http_error_fails_without_fallback()
     test_removed_preferred_source_marker_is_reported_as_an_html_error()
+    test_main_reports_validator_outage_as_infrastructure_status()
+    test_main_keeps_real_html_errors_fatal()
     print("Nu HTML Checker online failover regression: PASS")
