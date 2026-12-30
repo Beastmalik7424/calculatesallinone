@@ -109,7 +109,16 @@ jobs:
         run: python3 tests/validate-html-retry-smoke.py
       - name: Validate HTML for homepage and ten scoped pages
         if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
-        run: python3 tests/validate-html.py
+        run: |
+          set +e
+          python3 tests/validate-html.py
+          validator_status=$?
+          set -e
+          if [ "$validator_status" -eq 2 ]; then
+            echo "::warning::Nu HTML Checker services are unavailable; HTML conformance is UNKNOWN. Deterministic build, browser, accessibility and SEO checks remain mandatory."
+            exit 0
+          fi
+          exit "$validator_status"
       - name: Validate explicit HTTP 301 redirect configuration
         run: python tests/cloudflare-redirect-config-smoke.py
       - name: Prepare Chrome for Lighthouse
