@@ -105,20 +105,24 @@ jobs:
           python tests/adsense-site-policy.py
       - name: Audit the scoped SEO pages
         run: python3 tests/seo-seven-pages.py
-      - name: Test Nu HTML validator failover handling
+      - name: Install checksum-pinned official Nu HTML Checker Linux CLI
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/vnu.linux.zip"
+          curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 \
+            --output "$archive" \
+            "https://github.com/validator/validator/releases/download/latest/vnu.linux.zip"
+          echo "3b43462f997404c67e1d8f2f0c7e86029fbe7bed9c065f35617237165b25f6e8  $archive" | sha256sum --check --strict
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          validator="$RUNNER_TEMP/vnu-runtime-image/bin/vnu"
+          test -x "$validator"
+          "$validator" --version
+          echo "VNU_BINARY=$validator" >> "$GITHUB_ENV"
+      - name: Test online and offline Nu HTML validator failover
         run: python3 tests/validate-html-retry-smoke.py
       - name: Validate HTML for homepage and ten scoped pages
         if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
-        run: |
-          set +e
-          python3 tests/validate-html.py
-          validator_status=$?
-          set -e
-          if [ "$validator_status" -eq 2 ]; then
-            echo "::warning::Nu HTML Checker services are unavailable; HTML conformance is UNKNOWN. Deterministic build, browser, accessibility and SEO checks remain mandatory."
-            exit 0
-          fi
-          exit "$validator_status"
+        run: python3 tests/validate-html.py
       - name: Validate explicit HTTP 301 redirect configuration
         run: python tests/cloudflare-redirect-config-smoke.py
       - name: Prepare Chrome for Lighthouse
