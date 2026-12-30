@@ -144,6 +144,14 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
         )
         self.assertNotEqual(result.returncode, 0)
 
+    def test_uptime_monitor_avoids_curl_grep_sigpipe(self):
+        workflow = (ROOT / ".github/workflows/monitor-cloudflare-uptime.yml").read_text(encoding="utf-8")
+        self.assertIn('--output "$tmp" "$base/sitemap.xml"', workflow)
+        self.assertIn('grep -Fq \'<loc>https://calculators.malikadeelbhatti.workers.dev/</loc>\' "$tmp"', workflow)
+        self.assertIn('--output "$tmp" "$base/robots.txt"', workflow)
+        self.assertIn('grep -Fq \'Sitemap: https://calculators.malikadeelbhatti.workers.dev/sitemap.xml\' "$tmp"', workflow)
+        self.assertNotRegex(workflow, r"curl[^\\n]*\\|\\s*grep\\s+-Fq")
+
     def test_cloudflare_hostname_migration_is_fixed_to_approved_account_subdomain(self):
         workflow = (ROOT / ".github/workflows/deploy-cloudflare.yml").read_text(encoding="utf-8")
         self.assertIn("branches: [main]", workflow)
