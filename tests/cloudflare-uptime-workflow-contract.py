@@ -7,6 +7,13 @@ def require(condition, message):
     if not condition:
         raise AssertionError(message)
 
+require("  push:\n    branches: [main]" in workflow,
+        "Production uptime monitor must run immediately after every main-branch update.")
+require("  schedule:\n" in workflow,
+        "Production uptime monitor must retain its scheduled checks.")
+require("workflow_dispatch:" in workflow,
+        "Production uptime monitor must remain manually runnable.")
+
 require("sitemap_tmp=" in workflow, "Sitemap response must be stored before content validation.")
 require("robots_tmp=" in workflow, "Robots response must be stored before content validation.")
 require(re.search(r'curl[^\n]*--output "\$sitemap_tmp"', workflow) is not None,
