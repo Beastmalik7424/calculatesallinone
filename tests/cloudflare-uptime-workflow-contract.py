@@ -20,4 +20,22 @@ require(re.search(r'grep -Fq [^\n]*"\$robots_tmp"', workflow) is not None,
 require(not re.search(r'curl[^\n]*\|\s*grep\s+-Fq', workflow),
         "Do not pipe curl into grep -Fq; early grep exit can cause curl exit 23 under pipefail.")
 
-print("Cloudflare uptime workflow pipefail regression contract: PASS")
+# Live route checks must inspect first-hop responses rather than hiding redirects.
+require("http://calculators.malikadeelbhatti.workers.dev" in workflow,
+        "Monitor must explicitly test the production HTTP endpoint.")
+require("--max-redirs 0" in workflow,
+        "Monitor must inspect redirects without automatically following them.")
+require("location:" in workflow.lower(),
+        "Monitor must validate the complete redirect Location header.")
+require("--location" not in workflow,
+        "Monitor must not automatically follow redirects and hide intermediate responses.")
+require("Content-Type" in workflow,
+        "Monitor must validate endpoint content types, not only non-empty bodies.")
+require("HEAD" in workflow,
+        "Monitor must include HEAD behaviour for canonical production routes.")
+require("404" in workflow,
+        "Monitor must verify the custom 404 response.")
+require("query" in workflow.lower(),
+        "Monitor must verify query-string preservation across redirects.")
+
+print("Cloudflare uptime workflow redirect and response contract: PASS")

@@ -2,7 +2,6 @@ name: Cloudflare production uptime monitor
 
 on:
   schedule:
-    # Keep the 15-minute cadence while avoiding the top-of-hour Actions load spike.
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
@@ -15,43 +14,135 @@ concurrency:
 
 jobs:
   uptime:
-    name: Check live production routes
+    name: Check live production routes and redirects
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check production endpoints
+      - name: Check first-hop redirects and production endpoints
         shell: bash
         run: |
           set -euo pipefail
+          host="calculators.malikadeelbhatti.workers.dev"
           base="https://calculators.malikadeelbhatti.workers.dev"
-          tmp="$(mktemp)"
-          sitemap_tmp="$(mktemp)"
-          robots_tmp="$(mktemp)"
-          trap 'rm -f "$tmp" "$sitemap_tmp" "$robots_tmp"' EXIT
+          http_base="http://calculators.malikadeelbhatti.workers.dev"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
 
-          for path in / /sitemap.xml /robots.txt /ads.txt /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
-            code="$(curl --silent --show-error --location --retry 2 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 25 --output "$tmp" --write-out '%{http_code}' "$base$path")"
-            if [ "$code" != "200" ]; then
-              echo "::error title=Production uptime check failed::$path returned HTTP $code"
-              exit 1
+          fail() {
+            echo "::error title=Cloudflare production verification failed::$*"
+            exit 1
+          }
+
+          request() {
+            local method="$1" url="$2" expected="$3" label="$4"
+            local headers="$tmp/headers" body="$tmp/body" code
+            : > "$headers"
+            : > "$body"
+            if [ "$method" = "HEAD" ]; then
+              code="$(curl --silent --show-error --request HEAD --max-redirs 0 \
+                --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 \
+                --dump-header "$headers" --output "$body" --write-out '%{http_code}' "$url")" \
+                || fail "$label: curl HEAD request failed"
+            else
+              code="$(curl --silent --show-error --max-redirs 0 \
+                --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 \
+                --dump-header "$headers" --output "$body" --write-out '%{http_code}' "$url")" \
+                || fail "$label: curl GET request failed"
             fi
-            if [ ! -s "$tmp" ]; then
-              echo "::error title=Production uptime check failed::$path returned an empty response"
-              exit 1
-            fi
-            echo "PASS $path HTTP $code with non-empty response"
+            [ "$code" = "$expected" ] || fail "$label: expected HTTP $expected, received HTTP $code"
+            printf '%s\n' "$code"
+          }
+
+          content_type() {
+            local headers="$1" expected="$2" label="$3" actual
+            actual="$(awk 'BEGIN { IGNORECASE=1 } /^content-type:/ { sub(/^[^:]*:[[:space:]]*/, ""); print }' "$headers" | tail -n 1)"
+            case "$actual" in
+              *"$expected"*) ;;
+              *) fail "$label: expected Content-Type containing '$expected', received '$actual'";;
+            esac
+          }
+
+          # The first HTTP response must redirect to the exact HTTPS origin,
+          # retaining the original path and query. Do not follow the redirect.
+          probe="ca_uptime_probe=20261231"
+          http_headers="$tmp/http-headers"
+          http_body="$tmp/http-body"
+          http_code="$(curl --silent --show-error --max-redirs 0 --connect-timeout 10 --max-time 25 \
+            --dump-header "$http_headers" --output "$http_body" --write-out '%{http_code}' \
+            "$http_base/?$probe")" || fail "HTTP-to-HTTPS probe failed at the transport layer"
+          case "$http_code" in 301|302|307|308) ;; *) fail "HTTP homepage must redirect to HTTPS; first response was HTTP $http_code";; esac
+          http_location="$(awk 'BEGIN { IGNORECASE=1 } /^location:/ { sub(/^[^:]*:[[:space:]]*/, ""); sub(/\r$/, ""); print }' "$http_headers" | tail -n 1)"
+          [ "$http_location" = "$base/?$probe" ] || fail "HTTP-to-HTTPS Location mismatch; expected $base/?$probe, received '$http_location'"
+          echo "PASS HTTP first hop $http_code -> $http_location"
+
+          # Cloudflare Static Assets auto-trailing-slash intentionally uses
+          # 307 for folder-style paths. Validate the exact target and query.
+          slash_headers="$tmp/slash-headers"
+          slash_body="$tmp/slash-body"
+          slash_probe="$probe"
+          slash_code="$(curl --silent --show-error --max-redirs 0 --connect-timeout 10 --max-time 25 \
+            --dump-header "$slash_headers" --output "$slash_body" --write-out '%{http_code}' \
+            "$base/bmi-calculator?$slash_probe")" || fail "BMI slash redirect probe failed"
+          [ "$slash_code" = "307" ] || fail "Expected Cloudflare auto-trailing-slash HTTP 307 for /bmi-calculator, received HTTP $slash_code"
+          slash_location="$(awk 'BEGIN { IGNORECASE=1 } /^location:/ { sub(/^[^:]*:[[:space:]]*/, ""); sub(/\r$/, ""); print }' "$slash_headers" | tail -n 1)"
+          case "$slash_location" in
+            "/bmi-calculator/?$slash_probe"|"$base/bmi-calculator/?$slash_probe") ;;
+            *) fail "BMI 307 Location must preserve the path and query; received '$slash_location'";;
+          esac
+          echo "PASS expected Cloudflare 307 slash canonicalization -> $slash_location"
+
+          # Canonical HTTPS routes must serve directly with no hidden redirect.
+          for path in / /zakat-calculator/ /bmi-calculator/ /emi-calculator/ /ur/zakat-calculator/; do
+            request GET "$base$path" 200 "GET $path" >/dev/null
+            [ -s "$tmp/body" ] || fail "$path returned an empty body"
+            content_type "$tmp/headers" "text/html" "$path"
+            echo "PASS GET $path HTTP 200 with HTML content"
           done
 
-          curl --fail --silent --show-error --location --max-time 25 --output "$sitemap_tmp" "$base/sitemap.xml"
-          if ! grep -Fq '<loc>https://calculators.malikadeelbhatti.workers.dev/</loc>' "$sitemap_tmp"; then
-            echo "::error title=Production sitemap check failed::Expected canonical production homepage URL was not found."
-            exit 1
-          fi
+          # HEAD is checked on canonical HTML routes; it must not silently
+          # redirect or fail while GET succeeds.
+          for path in / /bmi-calculator/; do
+            request HEAD "$base$path" 200 "HEAD $path" >/dev/null
+            content_type "$tmp/headers" "text/html" "HEAD $path"
+            echo "PASS HEAD $path HTTP 200"
+          done
 
-          curl --fail --silent --show-error --location --max-time 25 --output "$robots_tmp" "$base/robots.txt"
-          if ! grep -Fq 'Sitemap: https://calculators.malikadeelbhatti.workers.dev/sitemap.xml' "$robots_tmp"; then
-            echo "::error title=Production robots check failed::Expected production sitemap URL was not found."
-            exit 1
-          fi
+          sitemap_tmp="$tmp/sitemap.xml"
+          sitemap_headers="$tmp/sitemap-headers"
+          sitemap_code="$(curl --silent --show-error --max-redirs 0 --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 --dump-header "$sitemap_headers" --output "$sitemap_tmp" --write-out '%{http_code}' "$base/sitemap.xml")" || fail "Sitemap request failed"
+          [ "$sitemap_code" = "200" ] || fail "Sitemap expected HTTP 200, received HTTP $sitemap_code"
+          content_type "$sitemap_headers" "xml" "sitemap"
+          grep -Fq "<loc>$base/</loc>" "$sitemap_tmp" || fail "Sitemap does not contain the exact production homepage URL"
+          echo "PASS sitemap XML and production hostname"
 
-          echo "PASS sitemap and robots reference the exact production hostname."
+          robots_tmp="$tmp/robots.txt"
+          robots_headers="$tmp/robots-headers"
+          robots_code="$(curl --silent --show-error --max-redirs 0 --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 --dump-header "$robots_headers" --output "$robots_tmp" --write-out '%{http_code}' "$base/robots.txt")" || fail "robots.txt request failed"
+          [ "$robots_code" = "200" ] || fail "robots.txt expected HTTP 200, received HTTP $robots_code"
+          content_type "$robots_headers" "text/plain" "robots.txt"
+          grep -Fq "Sitemap: $base/sitemap.xml" "$robots_tmp" || fail "robots.txt does not reference the exact production sitemap"
+          echo "PASS robots.txt and production sitemap URL"
+
+          request GET "$base/ads.txt" 200 "ads.txt" >/dev/null
+          content_type "$tmp/headers" "text/plain" "ads.txt"
+          grep -Fq "google.com, pub-9453966537556063, DIRECT, f08c47fec0942fa0" "$tmp/body" || fail "ads.txt publisher record is missing or incorrect"
+          echo "PASS ads.txt publisher record"
+
+          request GET "$base/assets/site.css" 200 "site CSS asset" >/dev/null
+          content_type "$tmp/headers" "text/css" "site CSS asset"
+          [ -s "$tmp/body" ] || fail "site CSS asset is empty"
+          echo "PASS static CSS asset"
+
+          request GET "$base/__uptime_probe_missing_20261231__/" 404 "custom 404" >/dev/null
+          [ -s "$tmp/body" ] || fail "Custom 404 response body is empty"
+          echo "PASS custom 404 returns HTTP 404 with a body"
+
+          # Confirm generated page canonicals and important page content.
+          curl --silent --show-error --max-redirs 0 --connect-timeout 10 --max-time 25 \
+            --output "$tmp/home.html" "$base/" || fail "Homepage content fetch failed"
+          grep -Fq "<link rel=\"canonical\" href=\"$base/\"" "$tmp/home.html" || fail "Homepage canonical does not match production hostname"
+          curl --silent --show-error --max-redirs 0 --connect-timeout 10 --max-time 25 \
+            --output "$tmp/bmi.html" "$base/bmi-calculator/" || fail "BMI page content fetch failed"
+          grep -Fq "BMI Calculator for Adults" "$tmp/bmi.html" || fail "BMI page content marker missing"
+          grep -Fq "<link rel=\"canonical\" href=\"$base/bmi-calculator/\"" "$tmp/bmi.html" || fail "BMI canonical does not match production hostname"
+          echo "PASS homepage and BMI canonical/content checks"
