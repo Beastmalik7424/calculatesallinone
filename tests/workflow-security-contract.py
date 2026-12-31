@@ -146,14 +146,14 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
 
     def test_cloudflare_hostname_migration_is_fixed_to_approved_account_subdomain(self):
         workflow = (ROOT / ".github/workflows/deploy-cloudflare.yml").read_text(encoding="utf-8")
+        self.assertIn("push:\\n    branches: [\\\"main\\\"]", workflow,
+                      "A merge or push to main must trigger the Cloudflare production deployment workflow")
         self.assertIn("workflow_dispatch:", workflow,
-                      "Production deployment must require an explicit manual dispatch")
-        self.assertNotIn("push:", workflow,
-                         "A push to main must never deploy directly to production")
+                      "Production deployment must retain an explicit manual dispatch path")
         self.assertIn("environment: production", workflow,
                       "Production deployment must use a protected GitHub environment")
-        self.assertIn("if: github.ref == 'refs/heads/main' && inputs.confirm_production", workflow,
-                      "Production deployment must require main and explicit confirmation")
+        self.assertIn("if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm_production)", workflow,
+                      "Main pushes deploy automatically; manual dispatch still requires explicit confirmation")
         ci_workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         self.assertIn("\n      - name: Test safe monetization configuration\n        run: python tests/monetization-smoke.py", ci_workflow)
         self.assertNotIn("pull_request:", workflow)
