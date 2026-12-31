@@ -3242,6 +3242,12 @@ def normalize_internal_page_links():
                     target.write(normalized)
 
 
+def write_redirects():
+    rules = ["/index.html / 301"]
+    with open(os.path.join(OUT, "_redirects"), "w", encoding="utf-8") as f:
+        f.write("\n".join(rules) + "\n")
+
+
 def _build_site():
     os.makedirs(OUT, exist_ok=True)
     entries = []
@@ -3399,6 +3405,7 @@ def _build_site():
     entries.append(("/emi-calculator/", []))
     not_found()
     normalize_internal_page_links()
+    write_redirects()
     og_and_favicon()
     sitemap(entries)
     robots()
