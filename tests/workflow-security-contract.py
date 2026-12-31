@@ -146,9 +146,8 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
 
     def test_cloudflare_hostname_migration_is_fixed_to_approved_account_subdomain(self):
         workflow = (ROOT / ".github/workflows/deploy-cloudflare.yml").read_text(encoding="utf-8")
-        self.assertRegex(workflow, r"(?m)^  push:\s*$",
-                         "A push trigger must be configured for the Cloudflare production deployment workflow")
-        self.assertRegex(workflow, r'(?m)^    branches:\s*\["main"\]\s*
+        self.assertIn('  push:\n    branches: ["main"]', workflow,
+                      "A merge or push to main must trigger the Cloudflare production deployment workflow")
         self.assertIn("workflow_dispatch:", workflow,
                       "Production deployment must retain an explicit manual dispatch path")
         self.assertIn("environment: production", workflow,
