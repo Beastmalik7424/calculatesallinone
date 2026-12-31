@@ -11,6 +11,9 @@ config = json.loads((ROOT / "cloudflare-site.json").read_text(encoding="utf-8"))
 wrangler = json.loads((ROOT / "wrangler.jsonc").read_text(encoding="utf-8"))
 assets_config = wrangler.get("assets", {})
 assert assets_config.get("directory") == "./public", "Cloudflare must publish the generated public directory"
+assert wrangler.get("main") == "./worker.mjs", "Cloudflare must use the HTTPS-enforcing Worker entrypoint"
+assert assets_config.get("binding") == "ASSETS", "Static assets must be exposed through the ASSETS binding"
+assert assets_config.get("run_worker_first") is True, "Worker must inspect requests before static assets are served"
 assert assets_config.get("not_found_handling") == "404-page", (
     "Workers Static Assets must serve the generated custom 404.html with HTTP 404"
 )
