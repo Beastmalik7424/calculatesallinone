@@ -146,11 +146,28 @@ class RepositoryWorkflowPermissionsIntegrationTests(unittest.TestCase):
 
     def test_cloudflare_hostname_migration_is_fixed_to_approved_account_subdomain(self):
         workflow = (ROOT / ".github/workflows/deploy-cloudflare.yml").read_text(encoding="utf-8")
-        self.assertIn("branches: [main]", workflow)
+        self.assertIn("workflow_dispatch:", workflow,
+                      "Production deployment must require an explicit manual dispatch")
+        self.assertNotIn("push:", workflow,
+                         "A push to main must never deploy directly to production")
+        self.assertIn("environment: production", workflow,
+                      "Production deployment must use a protected GitHub environment")
+        self.assertIn("if: github.ref == 'refs/heads/main' && inputs.confirm_production", workflow,
+                      "Production deployment must require main and explicit confirmation")
         ci_workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         self.assertIn("\n      - name: Test safe monetization configuration\n        run: python tests/monetization-smoke.py", ci_workflow)
         self.assertNotIn("pull_request:", workflow)
-        self.assertNotIn("workflow_dispatch:", workflow)
+        self.assertIn("default: false", workflow,
+                      "Manual production confirmation must default to false")
+        self.assertIn("type: boolean", workflow,
+                      "Production confirmation must be a boolean input")
+        self.assertIn("npm run build", workflow,
+                      "The full project build and regression suite must pass before deployment")
+        self.assertLess(
+            workflow.index("npm run build"),
+            workflow.index("Read current account workers.dev subdomain safely"),
+            "All build and regression checks must finish before Cloudflare credentials are used",
+        )
         for required in (
             "malikadeelbhatti) echo",
             "https://calculators.malikadeelbhatti.workers.dev",

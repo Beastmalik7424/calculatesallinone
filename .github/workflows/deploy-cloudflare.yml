@@ -1,8 +1,13 @@
 name: Deploy to Cloudflare Workers
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: "Confirm deployment to the live Cloudflare production Worker"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,6 +18,8 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirm_production
+    environment: production
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -36,14 +43,7 @@ jobs:
           ADSENSE_CMP_VERIFIED: ${{ vars.ADSENSE_CMP_VERIFIED }}
           SITE_URL: https://calculators.malikadeelbhatti.workers.dev
         run: |
-          npm run build:css
-          python3 build.py
-          python3 seo_finalize.py
-          python3 video_aeo_finalize.py
-          python3 trust_pages_finalize.py
-          python3 hostname_finalize.py
-          python3 tools/gen_cloudflare_files.py
-          python3 tests/cloudflare-files-contract.py
+          npm run build
           test -s public/index.html
           test -s public/sitemap.xml
           test -s public/robots.txt
