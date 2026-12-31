@@ -7,9 +7,9 @@ def require(condition, message):
     if not condition:
         raise AssertionError(message)
 
-require("  push:\\n    branches: [main]" in workflow,
+require("  push:\n    branches: [main]" in workflow,
         "Production uptime monitor must run immediately after every main-branch update.")
-require("  schedule:\\n" in workflow,
+require("  schedule:\n" in workflow,
         "Production uptime monitor must retain its scheduled checks.")
 require("workflow_dispatch:" in workflow,
         "Production uptime monitor must remain manually runnable.")
