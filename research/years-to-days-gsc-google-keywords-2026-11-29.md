@@ -1,8 +1,8 @@
 # Years to Days Calculator: GSC queries and Google autocomplete research
 
 - Research date: 2026-11-29
-- Property: `https://calculateallinone.vercel.app/`
-- Page: `https://calculateallinone.vercel.app/years-to-days-calculator/`
+- Property: `[historical hostname omitted]`
+- Page: `[historical hostname omitted]`
 - GSC reporting window returned by the connected account: 2026-11-24 to 2026-11-26
 - GSC page totals: 0 clicks, 126 impressions, 0.00% CTR, average position 52.62
 - GSC access is `free_recent_three_days`, so these are the complete query rows returned for the available 3-day window, not a claim of lifetime or 28-day completeness.
