@@ -149,13 +149,13 @@ The current source deliberately fails closed: AdSense ad units remain disabled b
 
 ## Verification evidence and boundaries
 
-- Historical repository baseline (2026-11): `main` at `b0e54cd33c3507cad98cb74e45539fc72961d1bf`; the production host at that time was Vercel. Current hosting is Cloudflare Workers.
+- Historical repository baseline (2026-11): `main` at `b0e54cd33c3507cad98cb74e45539fc72961d1bf`; the production host at that time was previous hosting provider. Current hosting is Cloudflare Workers.
 - PR #422 passed all 11 GitHub check-runs. Its built output reported 43 indexable pages, 5 noindex pages, 43 sitemap URLs, 48 generated HTML pages and 268 JSON-LD blocks.
 - Lighthouse 12.8.2 reported SEO 100/100 for the homepage, BMI, Zakat, calorie and Years-to-Days pages. The mobile 404 scored 97/100 performance and 100/100 accessibility. Its SEO score was 63/100, expected for the intentionally noindex recovery page.
 - The scoped 10-page Lighthouse SEO audit passed. The only expected crawlability findings were on intentionally noindex language hubs. The Lighthouse network-requests audit was unavailable in that build, so the workflow used a Playwright comparison of third-party requests on the 404 and homepage as an alternative.
 - No fresh Search Console export, keyword-volume dataset, ranking report, backlink analysis, analytics engagement report or AI-engine response test was retrieved. Treat query clusters and competitor opportunities above as hypotheses, not measured demand. Google's current AI optimization guide recommends using the Generative AI performance report in Search Console to monitor AI-feature visibility when it is available for the property; that report was not accessed in this review. It also cautions that third-party tools do not have access to Google's internal ranking or AI systems.
 - No AdSense account or Policy Center review was accessed. Automated publisher-policy checks do not guarantee account approval.
-- Direct manual inspection of SSO-protected Vercel previews was not available. The CI browser and viewport tests ran against the local built output. The production crawl check passed.
+- Direct manual inspection of SSO-protected previous hosting provider previews was not available. The CI browser and viewport tests ran against the local built output. The production crawl check passed.
 
 ## Sources
 
