@@ -12,10 +12,5 @@
     "/zakat-calculator/"
   ],
   "noindex": ["/ar/", "/es/", "/fr/", "/hi/", "/ur/"],
-  "no_slash": ["/contact", "/editorial-policy", "/methodology", "/privacy", "/terms"],
-  "vercel": {
-    "installCommand": "npm ci",
-    "buildCommand": "npm run build",
-    "outputDirectory": "public"
-  }
+  "no_slash": ["/contact", "/editorial-policy", "/methodology", "/privacy", "/terms"]
 }
