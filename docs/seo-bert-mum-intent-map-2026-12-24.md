@@ -1,7 +1,7 @@
 # Search intent and semantic coverage map: BERT and MUM
 
 **Repository:** `Beastmalik7424/calculatesallinone`  
-**Production URL:** https://calculators.malikadeelbhatti.workers.dev  
+**Production URL:** https://calculators.malikadeelbhatti.workers.dev
 **Prepared:** 24 December 2026  
 **Base commit reviewed:** `1550641adb30ab26d23ece92590415c64f3fe88d`  
 **Branch:** `seo/bert-mum-intent-map`
