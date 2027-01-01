@@ -1,7 +1,7 @@
 # Years to Days Calculator: search-intent and AdSense readiness audit
 
 - Audit date: 2026-11-30
-- Target: https://calculateallinone.vercel.app/years-to-days-calculator/
+- Target: [historical hostname omitted]
 - Production baseline before this PR: b195f4aab248c54068e2d515117be3a3069aa92a
 - Scope: content, metadata and reference-data only. Calculator UI, DOM structure, inputs, formulas, button/result behavior, CSS, URL, canonical, hreflang and navigation are protected.
 
