@@ -1,7 +1,7 @@
 # CalculatesAll all-indexable-page SEO and query audit
 
 **Audit date:** 2026-11-13 UTC  
-**Production property:** https://calculateallinone.vercel.app/  
+**Production property:** [historical hostname omitted]  
 **Repository:** https://github.com/Beastmalik7424/calculatesallinone  
 **Indexable scope:** 42 URLs from the generated `indexable.txt` and sitemap  
 **Search Console data window:** 2026-11-08 through 2026-11-10 (SMEPost free access: latest three finalized days only; no comparison window)
@@ -113,7 +113,7 @@ The query is informational. The Urdu page should explain what BMI means, its adu
 
 ### Homepage
 
-The returned query sample included `national standard calculator.vercel.app` (3 impressions, 1 click, position 4). This appears unrelated to the site's core brand intent and should not be adopted as a target keyword.
+The returned query sample included `national standard calculator.previous hosting provider.app` (3 impressions, 1 click, position 4). This appears unrelated to the site's core brand intent and should not be adopted as a target keyword.
 
 ## Opportunity shortlist from the connected Search Console integration
 
