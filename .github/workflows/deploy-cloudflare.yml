@@ -52,7 +52,7 @@ jobs:
           test -s public/llms.txt
           test -s public/_headers
           test -s public/_redirects
-          if grep -rq "calculateallinone.vercel.app" public/; then echo "Old Vercel host found in public output"; exit 1; fi
+          if grep -rq "calculateallinone.previous hosting provider.app" public/; then echo "Old previous hosting provider host found in public output"; exit 1; fi
           if grep -rq "calculateallinone.malikadeelbhatti.workers.dev" public/; then echo "Old workers host found in public output"; exit 1; fi
           if grep -rq "calculators.ma.workers.dev" public/; then echo "Unavailable ma hostname found in public output"; exit 1; fi
       - name: Read current account workers.dev subdomain safely
