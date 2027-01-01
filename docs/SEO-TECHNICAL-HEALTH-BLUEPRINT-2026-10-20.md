@@ -1,7 +1,7 @@
 # CalculateAllInOne SEO, AI visibility and technical-health blueprint
 
 Audit date: 2026-10-20  
-Production URL: https://calculateallinone.vercel.app/  
+Production URL: [historical hostname omitted]  
 Repository: Beastmalik7424/calculatesallinone  
 Purpose: prioritize changes by user impact, Google Search eligibility, correctness and regression risk. This is an implementation plan, not a guarantee of rankings or a claim that every page/device has been tested.
 
@@ -40,7 +40,7 @@ Sources:
 - Validate each calculator with boundary and representative test vectors, including invalid/empty inputs, decimals, unit changes, leap dates, zero denominators, negative results where valid, and rounding.
 - Check browser console errors, keyboard-only use, mobile viewport overflow, and form validation for every calculator.
 - Never alter calculator formulas as part of copy/SEO work without independent expected-value tests.
-- Verify security headers from the deployed response, not merely from vercel.json. Review Content-Security-Policy changes against all required scripts, styles, fonts, images, frames and network calls before modifying it.
+- Verify security headers from the deployed response, not merely from hosting configuration. Review Content-Security-Policy changes against all required scripts, styles, fonts, images, frames and network calls before modifying it.
 
 ### P1 — Google Search eligibility and crawl integrity
 - Use Search Console URL Inspection for homepage and every priority calculator page. Record indexed status, Google-selected canonical, live-test result, rendered HTML and blocked resources.
@@ -93,5 +93,5 @@ Sources:
 - Search Console index status, sitemap processing state and live URL Inspection results require access to the verified property and have not been confirmed by this external audit.
 - Production PageSpeed Insights lab checks after the fix returned mobile 100/100 with LCP 1.1 s and desktop 99/100 with LCP 0.3 s; a second mobile run matched. CrUX field data availability and real-user Core Web Vitals have not been verified, so lab scores must not be presented as real-user outcomes.
 - A recent homepage link audit checked 31 links and found 31 working, but this is not a complete all-page or external-link crawl.
-- A live security scan reported valid SSL, HTTPS redirection, HSTS and CSP. Its 47/100 aggregate score is primarily reduced by missing email-authentication/DNS records (SPF, DKIM, DMARC, MTA-STS, DNSSEC and CAA) on the Vercel-managed `.vercel.app` subdomain, plus variable response-time scoring. These are not confirmed application vulnerabilities and the site owner cannot directly publish DNS records for Vercel's managed subdomain.
+- A live security scan reported valid SSL, HTTPS redirection, HSTS and CSP. Its 47/100 aggregate score is primarily reduced by missing email-authentication/DNS records (SPF, DKIM, DMARC, MTA-STS, DNSSEC and CAA) on the previous hosting provider-managed `.previous hosting provider.app` subdomain, plus variable response-time scoring. These are not confirmed application vulnerabilities and the site owner cannot directly publish DNS records for previous hosting provider's managed subdomain.
 - Full cross-browser/mobile manual testing, independent review of every formula, and a live browser-console sweep remain outstanding. The EMI engine is now covered by automated deterministic regression tests, but automated tests do not prove every possible input or device.
