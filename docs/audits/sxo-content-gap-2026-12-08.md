@@ -79,6 +79,6 @@ Google states that trust is central to E-E-A-T and that main content can include
 
 ## Verification required before merge
 
-Run the repository's full `npm ci` and `npm run build` workflow on this exact branch head. Review all changed files and the Vercel Preview deployment. Confirm the existing calculator controls, layout, formulas, routes, canonical/hreflang, robots policy and sitemap remain unchanged. Verify About, Contact, Privacy and Terms on the preview, and compare the priority calculator first screen with Production.
+Run the repository's full `npm ci` and `npm run build` workflow on this exact branch head. Review all changed files and the previous hosting provider Preview deployment. Confirm the existing calculator controls, layout, formulas, routes, canonical/hreflang, robots policy and sitemap remain unchanged. Verify About, Contact, Privacy and Terms on the preview, and compare the priority calculator first screen with Production.
 
-The Vercel Preview's `X-Robots-Tag: noindex` is expected. Do not merge or deploy to Production as part of this branch.
+The previous hosting provider Preview's `X-Robots-Tag: noindex` is expected. Do not merge or deploy to Production as part of this branch.

@@ -76,7 +76,7 @@ Additional regression evidence:
 - The calorie test suite includes 1,000 Mifflin-St Jeor simulations and 1,000 DRI 2023 life-stage simulations, checked against independently transcribed equations.
 - Generated output checks covered 47 pages and 260 JSON-LD blocks. Sitemap, canonical, internal-link and structured-data checks passed.
 
-The Vercel preview deployment for the verified implementation commit reached **READY**. Direct external inspection of the protected preview returned a Vercel login requirement, so the browser-visible preview could not be opened anonymously. The local generated-output, browser, HTML, SEO and regression workflows passed.
+The previous hosting provider preview deployment for the verified implementation commit reached **READY**. Direct external inspection of the protected preview returned a previous hosting provider login requirement, so the browser-visible preview could not be opened anonymously. The local generated-output, browser, HTML, SEO and regression workflows passed.
 
 ## Originality and review limitations
 

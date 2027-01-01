@@ -4,16 +4,16 @@
 
 **Goal:** Upgrade the existing static calculator platform into a maintainable, testable and release-safe architecture without changing user-visible calculator behavior, public URLs or the zero-backend deployment model.
 
-**Architecture:** Retain Python static generation, Tailwind CSS, vanilla JavaScript, GitHub Actions and Vercel. Introduce a single configuration and route registry, split the large build pipeline by responsibility behind compatibility entrypoints, separate calculation engines from UI wiring where existing code permits, and make generated output atomic. Deliver each change as a small independently tested pull request.
+**Architecture:** Retain Python static generation, Tailwind CSS, vanilla JavaScript, GitHub Actions and previous hosting provider. Introduce a single configuration and route registry, split the large build pipeline by responsibility behind compatibility entrypoints, separate calculation engines from UI wiring where existing code permits, and make generated output atomic. Deliver each change as a small independently tested pull request.
 
-**Tech Stack:** Python 3.12, Node.js 26 LTS (subject to Vercel compatibility verification), Tailwind CSS 3.4.19 initially, vanilla JavaScript, Playwright, GitHub Actions and Vercel static output.
+**Tech Stack:** Python 3.12, Node.js 26 LTS (subject to previous hosting provider compatibility verification), Tailwind CSS 3.4.19 initially, vanilla JavaScript, Playwright, GitHub Actions and previous hosting provider static output.
 
 ## Global Constraints
 
 - Preserve every existing public URL, trailing-slash behavior, canonical URL, redirect, sitemap membership, hreflang relationship, robots/noindex decision and structured-data contract unless a separately reviewed test-proven defect requires a change.
 - Preserve calculator formulas, input IDs, result IDs, accessibility labels, interaction behavior and calculator placement. Do not rewrite formulas as part of modularization.
 - Keep `build.py` and `seo_finalize.py` as compatibility entrypoints until all callers and CI jobs are proven to use the new internal interfaces.
-- Keep Vercel's static output directory as `public`, the current build command contract, and current security headers/CSP/redirect rules during the initial architecture work.
+- Keep previous hosting provider's static output directory as `public`, the current build command contract, and current security headers/CSP/redirect rules during the initial architecture work.
 - No database, server runtime, framework migration, paid service or new recurring cost is introduced by this plan.
 - Do not merge to `main`, deploy production or request AdSense review while any required test, security check or release gate is failing.
 - Apply TDD to behavior changes: focused failing test first, record the expected failure, minimum implementation, identical focused test passing, then affected integration tests.
@@ -40,7 +40,7 @@ Observed on the repository default branch during the 2026-11-14 read-only audit:
 - `.github/workflows/ci.yml` uses Node.js 20 and installs Playwright 1.64.1 ad hoc with `npm install --no-save --package-lock=false`.
 - The CI workflow does not declare an explicit least-privilege `permissions` block.
 - Existing tests cover generated output, calculator smoke behavior, content/SEO, CSP, redirects, Lighthouse and several browser flows, but there is no formal `unit`, `integration`, `e2e` and `regression` command taxonomy.
-- `vercel.json` currently uses `public` as output directory and contains the live CSP, security headers and redirect rules. These are protected contracts.
+- `hosting configuration` currently uses `public` as output directory and contains the live CSP, security headers and redirect rules. These are protected contracts.
 - The current Tailwind configuration and package lock are tied to Tailwind CSS 3.4.19. Do not upgrade Tailwind as incidental cleanup.
 
 ## Target Architecture
@@ -112,10 +112,10 @@ Root-level existing modules remain in place until a dedicated move task proves i
 - Create: `docs/architecture/overview.md`.
 - Create: `docs/architecture/decisions/0001-preserve-static-stack.md`.
 - Modify: `package.json` only to add test scripts after their commands exist.
-- Inspect, do not rewrite: `tests/`, `build.py`, `seo_finalize.py`, `static/app.js`, `vercel.json`, `package-lock.json`.
+- Inspect, do not rewrite: `tests/`, `build.py`, `seo_finalize.py`, `static/app.js`, `hosting configuration`, `package-lock.json`.
 
 **Interfaces:**
-- Consumes: current build command `npm run build`, existing Python and Node smoke tests, current public route inventory and current Vercel output contract.
+- Consumes: current build command `npm run build`, existing Python and Node smoke tests, current public route inventory and current previous hosting provider output contract.
 - Produces: a machine-readable baseline manifest for routes, canonical URLs, sitemap URLs, noindex routes, calculator DOM IDs and selected known-answer calculator fixtures. The manifest is a regression oracle, not a replacement for source definitions.
 
 - [ ] **Step 1: Add focused baseline-contract tests**
@@ -124,7 +124,7 @@ Root-level existing modules remain in place until a dedicated move task proves i
   - Assert sitemap uniqueness and exact current membership.
   - Assert intentional noindex routes remain noindex.
   - Assert selected calculator form/result IDs and button IDs remain present.
-  - Assert current `vercel.json` output directory, redirect targets and CSP header remain unchanged.
+  - Assert current `hosting configuration` output directory, redirect targets and CSP header remain unchanged.
 - [ ] **Step 2: Verify the tests detect a deliberate fixture mutation**
   - Run: `python3 -m unittest discover -s tests/unit -v` after the initial test package is created.
   - Expected: the new tests fail when a fixture route, calculator ID or canonical is deliberately changed in a temporary test fixture, and pass with the unmodified baseline.
@@ -132,7 +132,7 @@ Root-level existing modules remain in place until a dedicated move task proves i
   - Run: `npm ci`, `npm run build`, `python3 tests/site-output-smoke.py`, `python3 tests/all-indexable-pages-seo-smoke.py`, `python3 tests/csp-inline-hash-smoke.py`, and existing browser suites available in CI.
   - Capture exact outputs, generated route count, sitemap count, test names and any existing failures. Do not assume historical CI status is current.
 - [ ] **Step 4: Add architecture overview and ADR**
-  - Document current runtime flow, existing builder modules, SEO finalizer flow, static asset flow, CI workflow, Vercel output and protected contracts.
+  - Document current runtime flow, existing builder modules, SEO finalizer flow, static asset flow, CI workflow, previous hosting provider output and protected contracts.
   - Record why the static stack is retained and why framework/backend migration is out of scope.
 - [ ] **Step 5: Verify baseline suite**
   - Run: `npm run build` and the exact focused regression commands above.
@@ -145,11 +145,11 @@ Root-level existing modules remain in place until a dedicated move task proves i
 **Files:**
 - Modify: `.github/workflows/ci.yml`.
 - Modify: `package.json` and `package-lock.json` to pin Playwright as a development dependency.
-- Create: `.nvmrc` or `.node-version` only after selecting the runtime version used by both CI and Vercel.
-- Modify: `vercel.json` only if a repository-level runtime declaration is supported and required. Do not add unsupported keys.
+- Create: `.nvmrc` or `.node-version` only after selecting the runtime version used by both CI and previous hosting provider.
+- Modify: `hosting configuration` only if a repository-level runtime declaration is supported and required. Do not add unsupported keys.
 
 **Interfaces:**
-- Consumes: existing CI build and browser commands, current npm lockfile, current Vercel project runtime setting.
+- Consumes: existing CI build and browser commands, current npm lockfile, current previous hosting provider project runtime setting.
 - Produces: reproducible Node and Playwright versions, explicit minimum GitHub Actions token permissions, separate test commands and one clear execution owner per test.
 
 - [ ] **Step 1: Add CI configuration contract tests**
@@ -164,7 +164,7 @@ Root-level existing modules remain in place until a dedicated move task proves i
 - [ ] **Step 3: Verify Node 26 before selecting it**
   - Test the existing locked dependency install and full build under Node 26 LTS.
   - Run a compatibility matrix on Node 24 and Node 26 while migration is being evaluated.
-  - Confirm the Vercel project build runtime setting through Vercel project settings or an actual preview build. If it cannot be read, report it as unverified and do not assume compatibility.
+  - Confirm the previous hosting provider project build runtime setting through previous hosting provider project settings or an actual preview build. If it cannot be read, report it as unverified and do not assume compatibility.
   - Select Node 26 only if `npm ci`, CSS build, Python site build, all smoke tests and preview deployment succeed. Otherwise use Node 24 LTS as the supported fallback and document the exact Node 26 blocker.
 - [ ] **Step 4: Pin Playwright and harden CI**
   - Add the currently used Playwright version as an exact development dependency and regenerate the lockfile with the selected Node version.
@@ -242,12 +242,12 @@ Root-level existing modules remain in place until a dedicated move task proves i
   - Run all build-stage and SEO finalization checks against staging.
   - Publish only after validation succeeds, using a backup-and-rename sequence with rollback if replacement fails.
   - Keep the existing `public/` directory intact until the new output is fully validated.
-  - Preserve generated relative asset paths and Vercel output path.
+  - Preserve generated relative asset paths and previous hosting provider output path.
 - [ ] **Step 4: Verify focused green**
   - Run the same unit and integration tests.
   - Expected: previous output survives injected generation/finalization failures and a successful build replaces it completely.
 - [ ] **Step 5: Run complete build and production-contract checks**
-  - Run: `npm run build`, `python3 tests/site-output-smoke.py`, `python3 tests/csp-inline-hash-smoke.py`, `python3 tests/vercel-redirect-config-smoke.py`.
+  - Run: `npm run build`, `python3 tests/site-output-smoke.py`, `python3 tests/csp-inline-hash-smoke.py`, `python3 tests/previous hosting provider-redirect-config-smoke.py`.
   - Expected: same route inventory and public output contract as baseline.
 - [ ] **Step 6: Commit the independently passing deliverable**
   - Commit message: `build: publish validated site output atomically`.
@@ -326,11 +326,11 @@ A task is complete only when all gates relevant to that task pass and the eviden
 1. **Unit:** focused pure-function and configuration tests pass.
 2. **Integration:** generation, finalization, routes, metadata, sitemap, robots, schema, CSP and assets pass.
 3. **E2E:** real browser interactions pass for all affected user flows.
-4. **Regression:** route manifest, formula fixtures, calculator IDs, page placement and protected Vercel configuration match baseline.
+4. **Regression:** route manifest, formula fixtures, calculator IDs, page placement and protected previous hosting provider configuration match baseline.
 5. **Simulation:** deterministic generated cases run at the documented count and seed. Report actual results, not targets.
 6. **Security:** `npm audit --audit-level=moderate`, least-privilege workflow permissions, verified action SHA pins and CSP checks pass.
 7. **Build:** clean `npm ci` and `npm run build` succeed in the selected runtime.
-8. **Preview:** Vercel preview build is READY and all affected public URLs return expected HTML, metadata and assets.
+8. **Preview:** previous hosting provider preview build is READY and all affected public URLs return expected HTML, metadata and assets.
 9. **Production:** only after explicit release approval, verify the production deployment, aliases, representative calculator flows, redirects and sitemap. No production change is authorized merely by a passing preview.
 
 Do not describe a gate as passing unless its command or online equivalent was actually executed and its result captured.
@@ -349,7 +349,7 @@ For every task, record each failure with: identifier, affected file/route/engine
 
 ## Unresolved External Decisions
 
-- Confirm the actual Vercel project Node build-runtime setting before choosing Node 26. The repository workflow alone does not prove Vercel's runtime setting.
+- Confirm the actual previous hosting provider project Node build-runtime setting before choosing Node 26. The repository workflow alone does not prove previous hosting provider's runtime setting.
 - Confirm the supported production browser matrix before making any module-format or script-loading change.
 - Confirm whether the existing CI branch triggers and required-check names are relied on by branch protection. Branch protection was not exposed by the inspected repository tools.
 - Decide whether the route registry is generated from existing builders or maintained as a single explicit ordered list after the baseline inventory demonstrates which model avoids duplicated route declarations.

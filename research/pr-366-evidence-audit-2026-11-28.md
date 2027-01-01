@@ -8,7 +8,7 @@ Audited application/content/test commit: `e5b5254e6ff5ca71f46a1022a39a5507608027
 PR head at the audit snapshot: `2e5cd76aa6b40fbf3870f62f4546721f6bd64a17` (documentation-only commit)  
 Branch: `seo-tests-tasbih-years-emi-2026-11-27`
 
-This audit does not authorize merging, production deployment, ranking claims, or changes to calculator layout. No CSS stylesheet is among the PR's changed files. The changed-file list includes content, calculator logic/tests, workflow configuration, `emi-calculator.html`, and `vercel.json`. The source diff was reviewed for the calculator-first constraint. The content additions are explanatory copy/FAQ material; the browser first-screen and EMI viewport CI gates pass on the audited head.
+This audit does not authorize merging, production deployment, ranking claims, or changes to calculator layout. No CSS stylesheet is among the PR's changed files. The changed-file list includes content, calculator logic/tests, workflow configuration, `emi-calculator.html`, and `hosting configuration`. The source diff was reviewed for the calculator-first constraint. The content additions are explanatory copy/FAQ material; the browser first-screen and EMI viewport CI gates pass on the audited head.
 
 ## Exact-head CI evidence
 
@@ -24,7 +24,7 @@ All seven pull-request workflow runs associated with the audited SHA completed w
 | First-screen calculator browser audit | 46064253670 | success |
 | Build and smoke test | 46064253690 | success |
 
-The Build and smoke test job completed all 33 substantive steps, including site build, calculator behaviour, generated-page validation, Lighthouse SEO, headless browser console checks, and safe monetization configuration. These are CI/browser checks against the built artifact, not a live-browser check of a Vercel preview.
+The Build and smoke test job completed all 33 substantive steps, including site build, calculator behaviour, generated-page validation, Lighthouse SEO, headless browser console checks, and safe monetization configuration. These are CI/browser checks against the built artifact, not a live-browser check of a previous hosting provider preview.
 
 The latest commit `9b5d764...` updates the Tasbih content assertion to match the concise introduction. Its parent commit contains the actual content adjustment. The Query Calculator source change explicitly handles bare numeric input and number-plus-unit input without guessing a conversion target; the exact-head Query Calculator verification passed.
 
@@ -108,16 +108,16 @@ Independent plagiarism verification remains unresolved. The AISEO plagiarism-che
 
 ## Deployment and live-browser boundary
 
-The original code/test SHA `9b5d764774d65c2cc5321c6cf220d6f9ec2992b0` did not have its own Vercel deployment. A documentation-only commit `89ea871b8202bc5574c542f13a7708211cb96940` was subsequently deployed by Vercel and verified READY:
+The original code/test SHA `9b5d764774d65c2cc5321c6cf220d6f9ec2992b0` did not have its own previous hosting provider deployment. A documentation-only commit `89ea871b8202bc5574c542f13a7708211cb96940` was subsequently deployed by previous hosting provider and verified READY:
 - Deployment ID: `dpl_6vFt3hKjkzQZwHZie39kgEKswVtY`
-- Preview URL: https://calculatesall-cxyjtvkqd-malikadeelbhatti-1187.vercel.app
+- Preview URL: [historical hostname omitted]
 - Exact deployed SHA: `89ea871b8202bc5574c542f13a7708211cb96940`
 - The application code in this preview is unchanged from the code-tested SHA `9b5d764...`; the intervening commit added only this evidence report.
 - HTTP 200 and canonical page content were checked for homepage, EMI, Tasbih, Years-to-Days, Query Calculator, sitemap.xml, robots.txt and llms.txt. Sitemap contains 42 URLs.
 
 The browser automation provider available through the connected HYPD plan denied access. The Skyvern browser session creation interface returned a schema mismatch, and the TinyFish browser wallet had a negative balance. No paid browser automation or account top-up was initiated. Therefore an interactive live-preview session is still **not verified**. GitHub Actions' Playwright browser checks are the reliable alternative for the tested built artifact, but they are not a live deployed-browser check.
 
-The later documentation-only commit `ae4319b6957745a147de4e501ee393ea0937057d` has a Vercel Git status of **failure** with a `build-rate-limit` target and no deployment was found for that SHA. This did not change the app code. The READY preview at `89ea871...` remains the latest verified deployment of the same app code. Do not claim that `ae4319...` itself is deployed.
+The later documentation-only commit `ae4319b6957745a147de4e501ee393ea0937057d` has a previous hosting provider Git status of **failure** with a `build-rate-limit` target and no deployment was found for that SHA. This did not change the app code. The READY preview at `89ea871...` remains the latest verified deployment of the same app code. Do not claim that `ae4319...` itself is deployed.
 
 ## Originality spot-check and remaining evidence gates
 
@@ -139,7 +139,7 @@ Five exact-phrase web searches were also attempted against representative senten
 - GSC: **verified only for 22–24 November 2026**; 26 November export and keyword trend data remain unavailable.
 - Competitor comparison: **five substantive comparison pages reviewed per topic**. This is a content/feature benchmark, not proof of exact Google top-five ranking positions.
 - Independent originality score: **NOT VERIFIED** because the provider failed before returning results.
-- Vercel preview: **READY for documentation SHA `89ea871...`**, with HTTP 200 verified on the eight listed routes. The later docs-only SHA `ae4319...` was not deployed because its Vercel status reported `build-rate-limit`.
+- previous hosting provider preview: **READY for documentation SHA `89ea871...`**, with HTTP 200 verified on the eight listed routes. The later docs-only SHA `ae4319...` was not deployed because its previous hosting provider status reported `build-rate-limit`.
 - Interactive browser verification of the deployed preview: **NOT VERIFIED**. GitHub Actions Playwright checks against the generated build remain the reliable available alternative.
 - AdSense approval and account-side consent: **NOT VERIFIED**; only Google can approve the account and automated CI cannot inspect account settings.
 
@@ -187,18 +187,18 @@ Official AdSense guidance was checked:
 - Google reviews the whole site, and the site must be connected and approved before ads can show: https://support.google.com/adsense/answer/7584263
 - Publisher policies apply to all page content and can disable ad serving: https://support.google.com/adsense/answer/10008391
 
-The Vercel project environment was checked without decrypting secrets. The visible Production environment list contained only `GEMINI_API_KEY`; no `ADSENSE_SLOT` or `ADSENSE_CONSENT_READY` variables were present, and the API reported zero hidden Production variables. The build therefore correctly fails closed: the publisher client has a code default, but no ad-unit slot is configured and consent readiness is false. Do not set a fabricated slot ID or turn consent readiness on without the publisher's confirmed CMP/account-side setup. AdSense account approval and consent configuration remain unverified and require the actual publisher account details.
+The previous hosting provider project environment was checked without decrypting secrets. The visible Production environment list contained only `GEMINI_API_KEY`; no `ADSENSE_SLOT` or `ADSENSE_CONSENT_READY` variables were present, and the API reported zero hidden Production variables. The build therefore correctly fails closed: the publisher client has a code default, but no ad-unit slot is configured and consent readiness is false. Do not set a fabricated slot ID or turn consent readiness on without the publisher's confirmed CMP/account-side setup. AdSense account approval and consent configuration remain unverified and require the actual publisher account details.
 
 ### Search Console and trend evidence
 
-The SMEPost Search Console connection exposes the verified URL-prefix property `https://calculateallinone.vercel.app/` as `siteOwner`, but the account is on `free_recent_three_days` access. The latest finalized range returned was **22–24 November 2026**. It does not provide prior-period comparison.
+The SMEPost Search Console connection exposes the verified URL-prefix property `[historical hostname omitted]` as `siteOwner`, but the account is on `free_recent_three_days` access. The latest finalized range returned was **22–24 November 2026**. It does not provide prior-period comparison.
 
 Page insights for that exact range:
 - Tasbih: 14 impressions, 0 clicks, 0% CTR, average position 6.93. `tasbih calculator`: 10 impressions at position 6.2. `calculator tasbih`: 2 impressions at position 8.5.
 - Years-to-Days: 174 impressions, 0 clicks, average position 59.14. Queries include `how many days in 13 years` (3 impressions, position 50.33), `how many days are in 14 years` (2 impressions, position 79), `how many days are in 15 years` (3 impressions, position 77.33), `how many days are in 20 years` (2 impressions, position 76.5), `how many days are in 21 years` (1 impression, position 37), `how many days are in 60 years` (1 impression, position 37), and `800000/365` (1 impression, position 3).
 - EMI: 4 impressions, 0 clicks, 0% CTR, average position 7.5; no query rows were returned.
 
-These are small, finalized Search Console observations, not monthly search volumes or evidence of a rising trend. HYPD's selected domain property `sc-domain:calculateallinone.vercel.app` is marked `siteUnverifiedUser`, and Google refused that connector's request for insufficient property role. HYPD's Google Trends research tool also returned `plan_denied` on the current plan. Google Trends data therefore remains unavailable in this audit. No trending or growth claim is made. The HYPD plan/access details are shown here if the account owner chooses to review them: https://app.hypd.ai/plans?utm_source=mcp&utm_content=tool_access_plan&utm_term=seo_google_trends
+These are small, finalized Search Console observations, not monthly search volumes or evidence of a rising trend. HYPD's selected domain property `sc-domain:calculateallinone.previous hosting provider.app` is marked `siteUnverifiedUser`, and Google refused that connector's request for insufficient property role. HYPD's Google Trends research tool also returned `plan_denied` on the current plan. Google Trends data therefore remains unavailable in this audit. No trending or growth claim is made. The HYPD plan/access details are shown here if the account owner chooses to review them: https://app.hypd.ai/plans?utm_source=mcp&utm_content=tool_access_plan&utm_term=seo_google_trends
 
 ### Five named competitor benchmark
 
@@ -215,7 +215,7 @@ The topic-specific five-page scans already recorded above remain the stronger di
 
 - The Tasbih Worship hub factual mismatch has a source fix and a regression test, but the latest head still needs a fresh passing workflow run.
 - Google Trends and extended GSC history are unavailable on the connected plan/permissions; no fabricated trend data has been substituted.
-- The Vercel Production environment lacks the AdSense slot and consent-ready configuration; ads remain safely disabled.
+- The previous hosting provider Production environment lacks the AdSense slot and consent-ready configuration; ads remain safely disabled.
 - Exact Google first-page/top-five position, independent full-document originality score, interactive deployed-preview browser verification, and AdSense approval remain unverified.
 - PR #366 must remain OPEN / DRAFT / UNMERGED. Do not merge or deploy production until exact-head checks and remaining external/account gates are resolved.
 
@@ -249,10 +249,10 @@ Evidence from the successful build:
 
 ### Preview deployment and HTTP checks
 
-Vercel automatically created a **Preview**, not a Production deployment, for exact commit `e5b5254...`:
+previous hosting provider automatically created a **Preview**, not a Production deployment, for exact commit `e5b5254...`:
 - Deployment: `dpl_3b4L5v83NKx71MX6qCTjdD6v7GGE`
 - State: READY
-- Preview: https://calculatesall-9brindh8b-malikadeelbhatti-1187.vercel.app
+- Preview: [historical hostname omitted]
 
 HTTP fetch returned 200 for:
 - `/emi-calculator/`
@@ -264,7 +264,7 @@ The preview sitemap contains 42 URLs. The preview sends `X-Robots-Tag: noindex` 
 
 ### Google Search Console URL Inspection
 
-On the verified URL-prefix property `https://calculateallinone.vercel.app/`, direct URL Inspection returned:
+On the verified URL-prefix property `[historical hostname omitted]`, direct URL Inspection returned:
 - `/tasbih-counter/`: Submitted and indexed; robots allowed; successful mobile crawl; Google canonical equals user canonical; last crawl 2026-11-07.
 - `/years-to-days-calculator/`: Submitted and indexed; robots allowed; successful mobile crawl; Google canonical equals user canonical; last crawl 2026-11-07.
 - `/emi-calculator/`: Submitted and indexed; robots allowed; successful mobile crawl; Google canonical equals user canonical; last crawl 2026-11-07.
@@ -312,7 +312,7 @@ These constraints prevent a truthful statement that only Production deployment r
 A final read-only site-index audit on the verified Search Console property returned:
 - 44 known URLs and 44 previously inspected records.
 - 8 last-known URLs flagged as `Discovered - currently not indexed`.
-- Sitemap `https://calculateallinone.vercel.app/sitemap.xml`: HTTP 200, zero errors, zero warnings; last downloaded by Google on 21 November 2026.
+- Sitemap `[historical hostname omitted]`: HTTP 200, zero errors, zero warnings; last downloaded by Google on 21 November 2026.
 - The audit attempted five immediate rechecks, but Google did not return answers before timeout. Those five rows retain their last-known state and are not fresh confirmations.
 
 Eight last-known discovered/not-indexed URLs:
@@ -354,7 +354,7 @@ No calculator formula, control, page URL, CSS file, or calculator layout is chan
 
 ### Latest finalized Search Console refresh
 
-The connected SMEPost Search Console property `https://calculateallinone.vercel.app/` returned finalized data for **2026-11-23 through 2026-11-25**. Access remains `free_recent_three_days`, with no prior-period comparison.
+The connected SMEPost Search Console property `[historical hostname omitted]` returned finalized data for **2026-11-23 through 2026-11-25**. Access remains `free_recent_three_days`, with no prior-period comparison.
 
 - Tasbih page: 18 impressions, 0 clicks, 0% CTR, average position 6.50. `tasbih calculator`: 13 impressions at 6.23; `calculator tasbih`: 3 impressions at 8.67.
 - Years-to-Days page: 170 impressions, 0 clicks, 0% CTR, average position 56.54. `how many days in 19 years` appeared once at position 13; individual long-tail rows are small samples.
@@ -366,7 +366,7 @@ These are Search Console impressions, not monthly search volumes or total visits
 
 ### Exact preview and visible-content originality checks
 
-The Vercel preview for the pre-integration PR head `2e5cd76aa6b40fbf3870f62f4546721f6bd64a17` was READY. Authenticated preview fetches returned HTTP 200 for EMI, Tasbih, Years-to-Days, `sitemap.xml`, `robots.txt` and `llms.txt`. The three calculator pages retained their production canonical URLs and `index, follow` directives. A fresh preview is required for the integration commit.
+The previous hosting provider preview for the pre-integration PR head `2e5cd76aa6b40fbf3870f62f4546721f6bd64a17` was READY. Authenticated preview fetches returned HTTP 200 for EMI, Tasbih, Years-to-Days, `sitemap.xml`, `robots.txt` and `llms.txt`. The three calculator pages retained their production canonical URLs and `index, follow` directives. A fresh preview is required for the integration commit.
 
 The AISEO checker returned the following scores on the full visible main-content text extracted from the preview:
 - EMI: 89% unique, 11% matched, 1,471 words.
@@ -381,12 +381,12 @@ Keep PR #366 OPEN and DRAFT. Do not merge or deploy Production until the updated
 
 ## Exact current-head live preview verification — 28 November 2026
 
-Current PR head at verification: `7b1566ef92bca39473e0072d268ca0d57b8a1770`. The Vercel deployment lookup returned **READY** for this exact SHA:
+Current PR head at verification: `7b1566ef92bca39473e0072d268ca0d57b8a1770`. The previous hosting provider deployment lookup returned **READY** for this exact SHA:
 - Deployment: `dpl_DDzngmCcS1F1G4sgbdpL4RhqEpsX`
-- Preview: https://calculatesall-bsjeeaj02-malikadeelbhatti-1187.vercel.app
+- Preview: [historical hostname omitted]
 - Environment: Preview only. No Production deployment was triggered.
 
-The authenticated Vercel deployment fetch returned HTTP 200 for the three priority calculator pages, homepage, `ads.txt`, `robots.txt`, `sitemap.xml`, and Privacy, About, Contact, Terms, Editorial Policy, Methodology and Advertising Disclosure pages. The three priority pages expose the expected production canonical URLs and `index, follow` robots directives. The Preview response's `X-Robots-Tag: noindex` is an expected preview-only safeguard, not the page's production robots directive. The sitemap contains 42 URLs and robots.txt includes a sitemap declaration.
+The authenticated previous hosting provider deployment fetch returned HTTP 200 for the three priority calculator pages, homepage, `ads.txt`, `robots.txt`, `sitemap.xml`, and Privacy, About, Contact, Terms, Editorial Policy, Methodology and Advertising Disclosure pages. The three priority pages expose the expected production canonical URLs and `index, follow` robots directives. The Preview response's `X-Robots-Tag: noindex` is an expected preview-only safeguard, not the page's production robots directive. The sitemap contains 42 URLs and robots.txt includes a sitemap declaration.
 
 A direct HTML comparison against the current Production pages found the complete `#tool-calculator` section byte-identical for Tasbih, Years-to-Days and EMI. The shared CSS asset was HTTP 200 in both environments and byte-identical at 113,013 bytes. This independently verifies that the current preview has not shifted or restyled the three calculator interfaces. The CI viewport audit also remains green on this exact PR head (112 route/viewport scenarios, zero failures, as recorded in the PR check output). The authenticated fetch verifies deployed HTML and assets; it is not represented as a manual interactive live-browser session.
 

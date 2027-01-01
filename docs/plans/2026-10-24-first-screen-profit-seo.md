@@ -6,7 +6,7 @@
 
 **Architecture:** Preserve all existing URLs, calculator IDs, schema generation, navigation and sitemap. Move each non-excluded calculator above its introductory lead, use scoped responsive CSS for compact but accessible controls, and provide an explicit business/product mode switch on the profit page.
 
-**Tech Stack:** Python static generator, Tailwind CSS, vanilla JavaScript, GitHub Actions, Playwright and Vercel.
+**Tech Stack:** Python static generator, Tailwind CSS, vanilla JavaScript, GitHub Actions, Playwright and previous hosting provider.
 
 ## Global Constraints
 
@@ -48,13 +48,13 @@
 
 **Files:** Existing GitHub Actions workflows plus `.github/workflows/first-screen-audit.yml`.
 
-**Interfaces:** Production site `https://calculateallinone.vercel.app` and existing canonical calculator routes.
+**Interfaces:** Production site `[historical hostname omitted]` and existing canonical calculator routes.
 
 - [x] Compare profit calculator intent against published competitor product-profit, markup, margin and business-net-income tools.
 - [x] Ground recommendations in Google Search Central guidance on useful content, descriptive titles and technical eligibility.
 - [ ] Obtain current Google Search Console page/query data before attributing positions 6–14 to any particular root cause. Searcherries project currently has no GSC connection; keyword volume data is not available.
 - [ ] Require passing build, HTML/SEO and real-browser checks before merge.
-- [ ] Confirm Vercel production READY and canonical domain alias after merge.
+- [ ] Confirm previous hosting provider production READY and canonical domain alias after merge.
 - [ ] Check live production pages and report any test not completed.
 
 ## Verification acceptance criteria

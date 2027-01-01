@@ -84,7 +84,7 @@ Evidence date: 2026-11-02. Feature branch head at verification: `8d55ff38774072a
 - Nu HTML Checker: **PASS**, 10 generated HTML files, zero errors and zero warnings. The primary validator returned rate-limit/service errors during this run, so the test used its independent online fallback. The bounded fallback regression test also passed.
 - GitHub Actions **First-screen calculator browser audit**, run [41384307764](https://github.com/Beastmalik7424/calculatesallinone/actions/runs/41384307764): **PASS**. Chromium checks passed at 320×568, 390×844 and 1366×768 for the calorie page. The calculate control remained inside the viewport and no horizontal overflow or browser errors were reported. Existing calculator viewport and interaction checks also passed.
 - Calorie browser acceptance checks verified the Mifflin–St Jeor example, both coefficient outputs, activity-factor output, metric/imperial equivalence, age and pregnancy/breastfeeding exclusions, keyboard operation, reset behavior, and absence of non-GET requests or measurement values in URLs, request payloads, cookies, localStorage or sessionStorage.
-- Vercel preview deployment `dpl_9VeAhJ9gj2gPBwewqC1Rsvqkzkwu` is **READY** for this exact feature-branch head. Authenticated Vercel fetch returned HTTP 200 for `/calorie-calculator/`, `/health/` and `/sitemap.xml`. The preview has Vercel's expected `X-Robots-Tag: noindex`; its page canonical points to the production host.
+- previous hosting provider preview deployment `dpl_9VeAhJ9gj2gPBwewqC1Rsvqkzkwu` is **READY** for this exact feature-branch head. Authenticated previous hosting provider fetch returned HTTP 200 for `/calorie-calculator/`, `/health/` and `/sitemap.xml`. The preview has previous hosting provider's expected `X-Robots-Tag: noindex`; its page canonical points to the production host.
 - Sitemap comparison: current production contains 38 URLs; the preview contains 39. No existing production sitemap URL was removed or changed. The only addition is `/calorie-calculator/`.
 - Production publication has not yet occurred at this evidence capture.
 - Qualified clinical review: not performed. Medical certification or endorsement: none claimed.
@@ -112,7 +112,7 @@ The guest tool returned autocomplete suggestions but no cached numeric volume fo
 
 ### First-party Google Search Console evidence (2 November 2026 snapshot)
 
-For `https://calculateallinone.vercel.app/`, the 90-day window 2026-08-02 to 2026-10-30 reported 28 clicks, 396 impressions, 7.07% CTR and average position 34.3. Page-level examples:
+For `[historical hostname omitted]`, the 90-day window 2026-08-02 to 2026-10-30 reported 28 clicks, 396 impressions, 7.07% CTR and average position 34.3. Page-level examples:
 
 | Production page | Clicks | Impressions | CTR | Average position |
 |---|---:|---:|---:|---:|

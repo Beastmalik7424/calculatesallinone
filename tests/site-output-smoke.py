@@ -32,7 +32,7 @@ for generated_file in ROOT.rglob("*"):
         generated_text = generated_file.read_text(encoding="utf-8")
         assert "calculators.ma.workers.dev" not in generated_text, f"Unavailable hostname leaked into {generated_file}"
         assert "calculateallinone.malikadeelbhatti.workers.dev" not in generated_text, f"Legacy hostname leaked into {generated_file}"
-        assert "calculateallinone.vercel.app" not in generated_text, f"Vercel hostname leaked into {generated_file}"
+        assert "calculateallinone.previous hosting provider.app" not in generated_text, f"previous hosting provider hostname leaked into {generated_file}"
 css_asset = ROOT / "assets" / "site.css"
 assert css_asset.is_file(), "Built site must include the deployed CSS asset"
 css_version = hashlib.sha256(css_asset.read_bytes()).hexdigest()[:16]

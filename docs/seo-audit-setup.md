@@ -40,7 +40,7 @@ The service-account secret is read-only and is not required for the technical cr
 
 ## Initial production baseline (8 December 2026)
 
-The first successful production crawl used `seo@0.11.0` against `https://calculateallinone.vercel.app/`. Its full JSON output and the separate generated-build crawl are retained in GitHub Actions artifact `seo-audit-48046002103` for 14 days.
+The first successful production crawl used `seo@0.11.0` against `[historical hostname omitted]`. Its full JSON output and the separate generated-build crawl are retained in GitHub Actions artifact `seo-audit-48046002103` for 14 days.
 
 Observed production evidence:
 

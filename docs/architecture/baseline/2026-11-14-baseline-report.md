@@ -14,8 +14,8 @@ The route manifest snapshot is stored in [routes.json](baseline/routes.json) and
 | Indexable routes | 42 |
 | Intentionally noindex routes | 5 |
 | No-trailing-slash redirect exceptions | 5 |
-| Vercel output directory | `public` |
-| Vercel build command | `npm ci && npm run build` |
+| previous hosting provider output directory | `public` |
+| previous hosting provider build command | `npm ci && npm run build` |
 
 The indexable and noindex route groups are disjoint. Every no-slash exception maps to a corresponding slash-terminated canonical route. Existing formulas, page ordering/placement, DOM IDs, canonical URLs, redirects, hreflang, CSP and generated content remain protected and were not changed by Task 1.
 
@@ -36,7 +36,7 @@ GitHub's branch endpoint reported `protected: false`, `protection.enabled: false
 
 ### High: CI runtime is end-of-life
 
-The workflow pins Node.js 20. The official Node.js release schedule marks Node 20 as end-of-life. Node 26 is Active LTS as of the captured date and Node 24 is Maintenance LTS. Runtime migration is deliberately deferred until compatibility is tested against the actual Vercel build environment.
+The workflow pins Node.js 20. The official Node.js release schedule marks Node 20 as end-of-life. Node 26 is Active LTS as of the captured date and Node 24 is Maintenance LTS. Runtime migration is deliberately deferred until compatibility is tested against the actual previous hosting provider build environment.
 
 Sources:
 - https://nodejs.org/en/about/previous-releases
@@ -67,7 +67,7 @@ Some smoke tests are run from the `build` npm script and again in CI. The duplic
 New test file: `tests/architecture-baseline-contract.py`
 
 - Unit coverage: valid canonical routes, duplicate rejection, invalid route syntax, trailing-slash rules, overlapping index/noindex groups and orphaned no-slash exceptions.
-- Integration coverage: current route manifests must match the approved snapshot and Vercel's static output contract must match the snapshot.
+- Integration coverage: current route manifests must match the approved snapshot and previous hosting provider's static output contract must match the snapshot.
 - RED: 8 tests ran. 6 unit tests passed. 2 integration tests failed because the reviewed baseline snapshot did not yet exist. The first draft exposed one assertion failure and one unhandled missing-file error. The second test was corrected to report a clean assertion failure. The RED run was repeated and produced exactly 2 expected assertion failures.
 - GREEN: after adding the reviewed snapshot, the same 8 tests passed.
 - Local execution used Python 3.13 in an isolated fixture populated from the verified GitHub repository files. This is an equivalent local check, not a GitHub Actions run.
@@ -80,7 +80,7 @@ Official Python unittest reference: https://docs.python.org/3/library/unittest.h
 1. Missing architecture baseline snapshot: fixed by adding a versioned route/build contract snapshot.
 2. Missing-file test error in the first test draft: fixed by asserting snapshot existence in both integration tests.
 3. Main branch protection disabled: identified, not changed because the connected GitHub actions did not expose the required settings write operation.
-4. Node 20 end-of-life: identified, not changed before Vercel compatibility validation.
+4. Node 20 end-of-life: identified, not changed before previous hosting provider compatibility validation.
 5. Playwright not lockfile-pinned: identified, deferred to CI hardening task.
 6. Build output is deleted before regeneration: identified, deferred to staging-build task.
 7. Site URL duplicated across build/finalizer/calorie generator: identified, deferred to shared-config task.
