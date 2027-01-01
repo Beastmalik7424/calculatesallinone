@@ -1,7 +1,7 @@
 # Search intent and semantic coverage map: BERT and MUM
 
 **Repository:** `Beastmalik7424/calculatesallinone`  
-**Production URL:** https://calculateallinone.vercel.app  
+**Production URL:** https://calculators.malikadeelbhatti.workers.dev  
 **Prepared:** 24 December 2026  
 **Base commit reviewed:** `1550641adb30ab26d23ece92590415c64f3fe88d`  
 **Branch:** `seo/bert-mum-intent-map`
@@ -76,7 +76,7 @@ The phrases below are **query-intent hypotheses** derived from each tool's verif
 
 ## 5. Recommended execution order
 
-1. Obtain a 90-day Search Console export for the verified URL-prefix property `https://calculateallinone.vercel.app/`, including Queries and Pages, with clicks, impressions, CTR and average position.
+1. Obtain a 90-day Search Console export for the currently configured Search Console property; verify its exact hostname in GSC before exporting, including Queries and Pages, with clicks, impressions, CTR and average position.
 2. Group observed queries by existing canonical page and classify each as exact match, partial match, irrelevant or unsupported.
 3. Prioritize only pages with meaningful impressions and a clear query-to-page mismatch. Treat one-off or nonsensical query strings as noise until repeated.
 4. For each selected page, make the smallest useful source-generator change, add a focused regression assertion, run the complete build, and inspect generated HTML for duplication, metadata alignment, canonical/hreflang preservation and formula accuracy.
