@@ -25,7 +25,7 @@
 - Monetization safety tests passed for publisher ID format, ads.txt format, ad-slot gating and disabled-by-default behavior.
 - Site-output tests passed for 32 unique sitemap URLs, indexability directives, canonical URLs, internal links, JSON-LD parsing, language metadata and translated breadcrumbs.
 - Metadata tests passed for unique titles and descriptions and removal of irrelevant boilerplate.
-- The production Vercel deployment reached READY.
+- The production previous hosting provider deployment reached READY.
 
 ## Deliberately not indexed yet
 
