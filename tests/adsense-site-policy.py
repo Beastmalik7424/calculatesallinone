@@ -148,6 +148,26 @@ check(re.search(r"""href=["']https://www.aboutads.info["']""", privacy_html) is 
       "/privacy/ must link to the aboutads.info opt-out.")
 check(re.search(r"""<script\b[^>]*src=["']https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js""", all_html, re.I) is None,
       "AdSense must not be loaded in the initial HTML before explicit consent.")
+
+# High-trust hubs must never load an AdSense script, even if ad serving is
+# enabled elsewhere in a future build. These paths are generated category hubs.
+HUB_PATHS = (
+    "free-online-calculators", "health", "money", "math", "time", "worship",
+)
+for hub_slug in HUB_PATHS:
+    hub_path = ROOT / hub_slug / "index.html"
+    check(hub_path.is_file(), f"/{hub_slug}/ must be generated for the AdSense gate.")
+    if hub_path.is_file():
+        hub_html = hub_path.read_text(encoding="utf-8")
+        script_blocks = re.findall(r"<script\\b[^>]*>[\\s\\S]*?</script>", hub_html, re.I)
+        check(not any(re.search(r"adsbygoogle|pagead\\.googlesyndication\\.com", block, re.I)
+                      for block in script_blocks),
+              f"/{hub_slug}/ must not contain an AdSense script.")
+
+# Reviewer claims must never be rendered without a documented, qualified review.
+check(re.search(r'<aside\\b[^>]*aria-label=["\\']Reviewer["\\']', all_html, re.I) is None,
+      "Public pages must not render an unverified reviewer block.")
+
 build_source = (Path("build.py")).read_text(encoding="utf-8")
 check("ADSENSE_CMP_VERIFIED" in build_source,
       "AdSense must remain disabled until a verified CMP gate is configured.")
