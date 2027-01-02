@@ -34,7 +34,7 @@ for route, stamp in dates.items():
 for page in root.rglob("index.html"):
     route = "/" if page == root / "index.html" else "/" + page.parent.relative_to(root).as_posix() + "/"
     html = page.read_text(encoding="utf-8")
-    if route not in dates and re.search(r"Last updated:\\s*\\d{4}-\\d{2}-\\d{2}", html):
+    if route not in dates and re.search(r"Last updated:\s*\d{4}-\d{2}-\d{2}", html):
         failures.append(f"{route}: visible update date has no content_dates.json provenance")
 
 if failures:

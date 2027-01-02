@@ -159,13 +159,13 @@ for hub_slug in HUB_PATHS:
     check(hub_path.is_file(), f"/{hub_slug}/ must be generated for the AdSense gate.")
     if hub_path.is_file():
         hub_html = hub_path.read_text(encoding="utf-8")
-        script_blocks = re.findall(r"<script\\b[^>]*>[\\s\\S]*?</script>", hub_html, re.I)
-        check(not any(re.search(r"adsbygoogle|pagead\\.googlesyndication\\.com", block, re.I)
+        script_blocks = re.findall(r"<script\b[^>]*>[\s\S]*?</script>", hub_html, re.I)
+        check(not any(re.search(r"adsbygoogle|pagead\.googlesyndication\.com", block, re.I)
                       for block in script_blocks),
               f"/{hub_slug}/ must not contain an AdSense script.")
 
 # Reviewer claims must never be rendered without a documented, qualified review.
-check(re.search(r'<aside\\b[^>]*aria-label=["\\']Reviewer["\\']', all_html, re.I) is None,
+check('aria-label="Reviewer"' not in all_html,
       "Public pages must not render an unverified reviewer block.")
 
 build_source = (Path("build.py")).read_text(encoding="utf-8")
