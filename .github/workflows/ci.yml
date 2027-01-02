@@ -114,7 +114,8 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 180 \
             --output "$archive" \
             "https://github.com/validator/validator/releases/download/latest/vnu.linux.zip"
-          echo "b147aea8dfdafa5f17d0a43e72ea6be116bdfce4f69dbeb39c4f57df1765d49a  $archive" | sha256sum --check --strict
+          # SHA-256 digest published by GitHub for validator/validator's latest release asset on 2027-01-02.
+          echo "6e2ed425214f0a5935ef8fa40665ffe5abc0fe311d7401d2e1b28409bdb1b0d2  $archive" | sha256sum --check --strict
           unzip -q "$archive" -d "$RUNNER_TEMP"
           validator="$RUNNER_TEMP/vnu-runtime-image/bin/vnu"
           test -x "$validator"
