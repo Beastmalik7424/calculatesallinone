@@ -10,9 +10,8 @@ from content_v5 import GUIDE_EXTRA, HOME_EXTRA, REVIEW_STATUS, TRUST_EXTRA
 from urdu_v5 import URDU_EXTRA
 from content_v13 import HUB_EXTRA, TERMS_PARAS, CONTACT_EXTRA, ABOUT_EXTRA
 from lang_v6 import LANGS, UI
+from seo_finalize import VERIFIED_PAGE_UPDATE_DATES
 
-REVIEWERS_PATH = "reviewers.json"
-REVIEWERS = json.load(open(REVIEWERS_PATH, encoding="utf-8")) if os.path.exists(REVIEWERS_PATH) else {}
 from datetime import date
 
 SITE_URL = os.environ.get("SITE_URL", "https://calculators.malikadeelbhatti.workers.dev").rstrip("/")
@@ -31,16 +30,8 @@ if ADSENSE_SLOT and not ADSENSE_SLOT.isdigit():
     raise SystemExit("ADSENSE_SLOT must contain digits only, using the slot ID from your AdSense ad unit")
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "malikadeelbhatti@gmail.com").strip()
 SITE_DESCRIPTION = "Free browser-based calculators for adult BMI, Zakat, EMI, profit and loss, dates, unit conversions and a Tasbih counter. Clear formulas, no sign-up."
-# Visible dates reflect the latest substantive content update for each page.
-LASTMOD = {
-    "/zakat-calculator/": "2026-11-25",
-    "/years-to-days-calculator/": "2026-12-16",
-    "/unit-converter/": "2026-11-21",
-    "/tasbih-counter/": "2026-11-27",
-    "/profit-loss-calculator/": "2026-11-21",
-    "/ur/bmi-calculator/": "2026-11-21",
-    "/query-calculator/": "2026-11-27",
-}
+# Dates are centrally maintained in content_dates.json and validated by seo_finalize.py.
+LASTMOD = VERIFIED_PAGE_UPDATE_DATES
 OUT = os.environ.get("PUBLIC_ROOT", "public")
 STATIC = "static"
 
@@ -1378,25 +1369,6 @@ def home_extra_html(lang):
 URDU.update(URDU_EXTRA)
 
 
-def review_box(slug):
-    rv = REVIEWERS.get(slug)
-    if not rv:
-        return ""
-    return ('<aside class="mt-10 rounded-xl bg-white border border-stone-300 p-5 text-base text-stone-900" aria-label="Reviewer">'
-            '<p class="font-semibold">Reviewed by ' + rv["name"] + "</p>"
-            '<p class="mt-1 text-stone-800">' + rv["credentials"] + "</p>"
-            '<p class="mt-2 text-stone-800">' + rv["bio"] + "</p>"
-            '<p class="mt-2 text-sm text-stone-800">Review date: ' + rv["review_date"] + ". " + rv.get("scope", "") + "</p></aside>")
-
-
-def reviewer_schema(slug):
-    rv = REVIEWERS.get(slug)
-    if not rv:
-        return None
-    return {"@context": "https://schema.org", "@type": "Person", "name": rv["name"],
-            "jobTitle": rv["credentials"], "description": rv["bio"], "url": SITE_URL + "/editorial-policy/"}
-
-
 def write_ads_txt():
     # Do not publish a fake publisher ID. Google AdSense supplies the real ID
     # after account approval; until then, no ads.txt file should be generated.
@@ -2444,12 +2416,8 @@ def tool_page(t):
         + (('<h2 class="' + H2 + '">' + ("Scope and religious guidance" if t["slug"] == "tasbih-counter" else "Sources") + '</h2><p class="' + P + '">' + sources + '</p>') if sources else "")
         + '<p class="mt-6 text-sm text-stone-700 dark:text-stone-300">Maintained by <a class="' + LINK + '" href="/about/">Muhammad Fayyaz Adeel</a>.</p>'
         + updated
-        + review_box(t["slug"])
         + related_section
     )
-    rs = reviewer_schema(t["slug"])
-    if rs:
-        schema.append(rs)
     write(path, canon_override(head(title, desc, path, schema, alternates=alternates) + shell(body, current_path=path), path))
     return path
 
@@ -3074,7 +3042,7 @@ def sitemap(entries):
 
 
 def robots():
-    text = "User-agent: *\nAllow: /\nDisallow: /404\n\nSitemap: " + SITE_URL + "/sitemap.xml\n"
+    text = "User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\nDisallow: /404\n\nSitemap: " + SITE_URL + "/sitemap.xml\n"
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(text)
 

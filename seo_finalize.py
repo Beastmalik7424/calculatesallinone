@@ -3,6 +3,7 @@ import json
 import os
 import re
 from pathlib import Path
+from datetime import date
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
@@ -34,27 +35,23 @@ URDU_DESCRIPTION_FALLBACKS = {
     "/ur/stopwatch/": "براؤزر میں وقت شروع، روکیں اور دوبارہ صفر کریں، اور مختصر وقت کی پیمائش میں ممکنہ فرق سمجھیں۔",
     "/ur/tasbih-counter/": "ڈیجیٹل تسبیح کاؤنٹر میں گنتی، منتخب عبارت اور ہدف اسی براؤزر میں محفوظ رکھیں، جب مقامی اسٹوریج دستیاب ہو۔ گنتی واپس لینے اور ری سیٹ کرنے کا طریقہ دیکھیں۔",
 }
-VERIFIED_PAGE_UPDATE_DATES = {
-    # This date records the Urdu BMI search-intent explanation and source check.
-    "/ur/bmi-calculator/": "2026-11-21",
-    # This date records the new global Nisab, currency, asset and Urdu guidance update.
-    "/zakat-calculator/": "2026-11-25",
-    # This date records the percentage conversion, fixed-rate formula, mental-math guidance and IBCC context update.
-    "/percentage-calculator/": "2026-12-08",
-    "/ur/zakat-calculator/": "2026-11-25",
-    # This date records the age-page leap-day anniversary disclosure and boundary-test update.
-    "/age-calculator/": "2026-11-11",
-    # This date records a GSC-backed 20-year conversion example; calculator methods remain unchanged.
-    "/years-to-days-calculator/": "2026-12-16",
-    # This date records the explanation of invalid cross-dimension conversion searches.
-    "/unit-converter/": "2026-11-21",
-    # This date records the Tasbih calculator and Tasbeeh-counter wording update.
-    "/tasbih-counter/": "2026-11-27",
-    # This date records the online profit and loss calculator explanation.
-    "/profit-loss-calculator/": "2026-11-21",
-    # This date records the question-led examples and parser coverage refresh.
-    "/query-calculator/": "2026-11-27",
-}
+CONTENT_DATES_PATH = Path(__file__).with_name("content_dates.json")
+try:
+    VERIFIED_PAGE_UPDATE_DATES = json.loads(CONTENT_DATES_PATH.read_text(encoding="utf-8"))
+except (OSError, json.JSONDecodeError) as exc:
+    raise SystemExit("Cannot load content_dates.json: " + str(exc))
+if not isinstance(VERIFIED_PAGE_UPDATE_DATES, dict):
+    raise SystemExit("content_dates.json must be a JSON object mapping page paths to dates")
+for page_path, updated_date in VERIFIED_PAGE_UPDATE_DATES.items():
+    if (not isinstance(page_path, str) or not page_path.startswith("/") or
+            not page_path.endswith("/") or not isinstance(updated_date, str)):
+        raise SystemExit("Invalid content date entry: " + repr(page_path))
+    try:
+        if date.fromisoformat(updated_date).isoformat() != updated_date:
+            raise ValueError("date is not canonical ISO format")
+    except ValueError as exc:
+        raise SystemExit("Invalid content date for " + page_path + ": " + str(exc))
+
 NO_SLASH_PATHS = ["/contact", "/editorial-policy", "/methodology", "/privacy", "/terms"]
 
 def page_path(file):
@@ -397,6 +394,17 @@ def main():
             expected_prefix = '<p class="mt-8 text-sm text-stone-800 dark:text-stone-200">Last updated: ' + verified_date + '</p>'
             return stamp if stamp.startswith(expected_prefix) else ""
         raw = update_stamp.sub(retain_verified_update, raw, count=1)
+        if verified_date and not re.search(
+                r'<p class="mt-8 text-sm text-stone-800 dark:text-stone-200">Last updated: ' +
+                re.escape(verified_date) + r'</p>', raw):
+            stamp = ('<p class="mt-8 text-sm text-stone-800 dark:text-stone-200">Last updated: ' +
+                     verified_date + '</p>')
+            if "</main>" in raw:
+                raw = raw.replace("</main>", stamp + "</main>", 1)
+            elif "</body>" in raw:
+                raw = raw.replace("</body>", stamp + "</body>", 1)
+            else:
+                raise SystemExit("Cannot place verified update date on " + path + ": no main/body close tag")
         schemas = []
         jsonld_script_pattern = r"""<script\b(?=[^>]*\btype=["']application/ld\+json["'])[^>]*>(.*?)</script>"""
         for match in re.finditer(jsonld_script_pattern, raw, re.S | re.I):
