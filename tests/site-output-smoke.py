@@ -92,10 +92,8 @@ assert set(lastmod_entries) <= set(urls), "Sitemap lastmod entries must refer on
 assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) for value in lastmod_entries.values()), (
     "Sitemap lastmod values must use YYYY-MM-DD format."
 )
-seo_source = Path("seo_finalize.py").read_text(encoding="utf-8")
-date_block = re.search(r"VERIFIED_PAGE_UPDATE_DATES\s*=\s*\{(.*?)\n\}", seo_source, re.S)
-assert date_block, "Verified page-specific update-date registry must exist"
-verified_dates = dict(re.findall(r'"([^"]+)": "([0-9]{4}-[0-9]{2}-[0-9]{2})"', date_block.group(1)))
+verified_dates = json.loads(Path("content_dates.json").read_text(encoding="utf-8"))
+assert isinstance(verified_dates, dict), "content_dates.json must contain the verified page-specific update-date registry"
 expected_lastmod = {SITE + path: value for path, value in verified_dates.items()}
 assert lastmod_entries == expected_lastmod, (
     "Sitemap lastmod must be emitted only for pages with verified substantive update dates. "
